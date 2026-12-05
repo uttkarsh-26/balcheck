@@ -91,6 +91,12 @@ export const articles: ArticleMeta[] = [
       'Delhi consumer court ने 2016 cyber fraud में bank को ₹70,084 refund + ₹25,000 मुआवज़े का आदेश दिया — RBI zero-liability नियम और शिकायत का तरीका।',
     linkLabel: 'Cyber Fraud Refund — Delhi Court Order',
   },
+  {
+    slug: 'rbi-wilful-defaulter-threshold-2027',
+    title: 'RBI Wilful Defaulter Threshold: ₹50 Lakh Draft | BalCheck.in',
+    description: 'RBI का draft: wilful defaulter threshold ₹25 लाख से ₹50 लाख करने का प्रस्ताव 1 अप्रैल 2027 से; जानें current status, scope और borrower के कदम।',
+    linkLabel: 'RBI Wilful Defaulter Threshold — Draft',
+  },
 ];
 
 export const articlePath = (slug: string): string => `/article/${slug}/`;

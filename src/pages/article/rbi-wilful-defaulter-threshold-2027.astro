@@ -1,0 +1,141 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import ScannableArticleSummary from '../../components/ScannableArticleSummary.astro';
+import { getArticle } from '../../data/articles';
+
+const slug = 'rbi-wilful-defaulter-threshold-2027';
+const siteUrl = 'https://balcheck.in';
+const canonicalUrl = `${siteUrl}/article/${slug}/`;
+const publishDate = '2026-12-05';
+const modifiedDate = publishDate;
+const title = getArticle(slug).title;
+const description = getArticle(slug).description;
+
+const articleBrief = {
+  summary: 'RBI ने 1 अप्रैल 2027 से wilful defaulter classification threshold ₹25 लाख से ₹50 लाख करने का draft जारी किया है; यह अभी प्रस्ताव है, लागू final नियम नहीं।',
+  facts: [
+    { label: 'स्थिति', value: 'RBI का draft; consultation और final directions बाकी' },
+    { label: 'मौजूदा सीमा', value: '31 मार्च 2027 तक ₹25 लाख' },
+    { label: 'प्रस्तावित सीमा', value: '1 अप्रैल 2027 से ₹50 लाख, prospective' },
+    { label: 'Feedback की अंतिम तारीख', value: '28 दिसंबर 2026' },
+  ],
+  action: {
+    title: 'अभी borrower क्या जाँचें?',
+    steps: [
+      'इसे loan waiver न मानें: draft सिर्फ wilful defaulter classification/reporting threshold की बात करता है।',
+      'अगर bank से notice मिले, तो उसमें दिए facts और जवाब देने की समय-सीमा पढ़ें; इस draft को मौजूदा final rule न समझें।',
+      'अपनी स्थिति के लिए bank के grievance channel या योग्य वित्तीय/कानूनी सलाहकार से संपर्क करें।',
+    ],
+    officialUrl: 'https://rbidocs.rbi.org.in/rdocs/PublicConsultation/PDFs/520C2R0203202614889B55F412487D9290AAC7AAF74AA4.PDF',
+    officialLabel: 'RBI का draft Direction पढ़ें',
+  },
+};
+
+const faqItems = [
+  {
+    q: 'क्या ₹50 लाख की सीमा अभी लागू हो गई है?',
+    a: 'नहीं। RBI ने 2 दिसंबर 2026 को draft consultation जारी किया है। प्रस्तावित ₹50 लाख सीमा 1 अप्रैल 2027 से prospective रूप में है; feedback के बाद final directions अलग से जारी होने हैं।',
+  },
+  {
+    q: 'क्या ₹50 लाख से कम का कर्ज माफ हो जाएगा?',
+    a: 'नहीं। Draft wilful defaulter के रूप में classification और reporting की threshold बदलने का प्रस्ताव रखता है; इसे loan waiver या repayment से छूट न समझें।',
+  },
+  {
+    q: 'क्या यह प्रस्ताव सभी lenders पर एक साथ लागू है?',
+    a: 'यह प्रकाशित draft commercial banks के लिए है। RBI ने कहा है कि feedback देखने के बाद अन्य regulated entities की categories के लिए अलग final directions जारी होंगी; अपने lender पर लागू नियम उसके आधिकारिक notice से जाँचें।',
+  },
+  {
+    q: 'RBI को draft पर feedback कब तक दिया जा सकता है?',
+    a: 'RBI के consultation notice में 28 दिसंबर 2026 तक comments देने की अंतिम तारीख दी गई है। जमा करने से पहले official RBI consultation page पर प्रक्रिया और मौजूदा स्थिति जाँचें।',
+  },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  url: canonicalUrl,
+  datePublished: publishDate,
+  dateModified: modifiedDate,
+  inLanguage: 'hi-IN',
+  mainEntityOfPage: canonicalUrl,
+  author: { '@type': 'Organization', name: 'BalCheck.in', url: `${siteUrl}/` },
+  publisher: { '@type': 'Organization', name: 'BalCheck.in', url: `${siteUrl}/` },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question', name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: title, item: canonicalUrl },
+  ],
+};
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <main class="min-h-screen bg-gray-50">
+    <article class="container mx-auto max-w-copy px-4 py-8">
+      <nav aria-label="breadcrumb" class="mb-4 text-sm text-gray-600">
+        <a href="/" class="hover:underline">Home</a><span aria-hidden="true"> / </span>
+        <span class="text-gray-800">RBI Wilful Defaulter Threshold</span>
+      </nav>
+      <h1 class="text-h1 mb-4 font-bold text-gray-900">RBI Wilful Defaulter Threshold: ₹50 Lakh का Draft Rule</h1>
+      <p class="mb-6 text-lg text-gray-700">
+        Reserve Bank of India ने wilful defaulter classification की सीमा ₹25 लाख से ₹50 लाख करने का draft प्रस्तावित किया है। यह बदलाव अभी लागू नहीं है: RBI ने public comments माँगे हैं और feedback के बाद final directions जारी होंगे। जानिए draft में क्या है, क्या नहीं बदलता और borrower को अभी क्या करना चाहिए।
+      </p>
+      <section class="mb-6 rounded-r-lg border-l-4 border-amber-500 bg-amber-50 p-4">
+        <p class="font-medium text-amber-900"><strong>ज़रूरी:</strong> यह draft update है, final regulation या व्यक्तिगत legal/financial advice नहीं। कर्ज की repayment obligation माफ होने का दावा न करें; अपने lender की official communication देखें।</p>
+      </section>
+
+      <ScannableArticleSummary {...articleBrief} />
+
+      <h2 class="text-h2 mb-4 mt-8 font-bold text-gray-900">RBI ने क्या प्रस्ताव रखा है?</h2>
+      <p class="mb-4 text-gray-700">
+        RBI के 2 दिसंबर 2026 के consultation notice में commercial banks के लिए draft Directions जारी किए गए। इसमें wilful defaulter classification और reporting की threshold को 31 मार्च 2027 तक ₹25 लाख और 1 अप्रैल 2027 से ₹50 लाख रखने का प्रस्ताव है। RBI ने बदलाव को prospective बताया है—पुराने defaults अपने समय पर लागू directions के अनुसार देखे जाएंगे।
+      </p>
+      <p class="mb-4 text-gray-700">
+        Draft के अनुसार, केवल बकाया राशि होना अपने-आप किसी borrower को wilful defaulter नहीं बनाता। प्रस्तावित परिभाषा में लागू threshold के साथ repayment में चूक और निर्धारित परिस्थितियाँ—जैसे भुगतान की क्षमता होते हुए न चुकाना या funds divert करना—देखी जाती हैं। Classification से पहले notice और जवाब का अवसर देने की प्रक्रिया भी draft में है। ये सभी बातें draft text का सार हैं; final नियम बदल सकते हैं।
+      </p>
+
+      <h2 class="text-h2 mb-4 mt-8 font-bold text-gray-900">अभी क्या लागू है, और क्या केवल प्रस्ताव है?</h2>
+      <p class="mb-4 text-gray-700">
+        RBI ने draft पर regulated entities, stakeholders और public से 28 दिसंबर 2026 तक comments आमंत्रित किए हैं। Feedback की समीक्षा के बाद final Directions जारी किए जाने हैं। इसलिए ₹50 लाख को अभी लागू सीमा न बताएं। Draft में commercial banks का दायरा है; दूसरी regulated-entity categories के लिए RBI ने अलग directions जारी करने की बात कही है।
+      </p>
+      <p class="mb-4 text-gray-700">
+        प्रस्ताव classification/reporting के threshold से जुड़ा है—यह कर्ज माफ करने, EMI रोकने या हर पुराने account को list से हटाने की घोषणा नहीं है। RBI के draft में 1 अप्रैल 2027 से पहले के defaults को उस समय लागू निर्देशों के तहत रखने की बात है। किसी specific account पर असर हो तो bank का लिखित notice और लागू final directions देखें।
+      </p>
+
+      <h2 class="text-h2 mb-4 mt-8 font-bold text-gray-900">Borrower के लिए सुरक्षित अगले कदम</h2>
+      <ol class="mb-6 list-inside list-decimal space-y-2 text-gray-700">
+        <li>सिर्फ headline के आधार पर payment रोकने या किसी को advance fee देने का फैसला न करें।</li>
+        <li>Bank से classification या recovery notice मिले तो notice, रकम, कारण और reply की तारीख ध्यान से पढ़ें; सभी दस्तावेज़ सुरक्षित रखें।</li>
+        <li>असहमति हो तो notice में दिए bank grievance/contact channel पर लिखित जवाब दें और acknowledgement रखें।</li>
+        <li>RBI का draft और अंतिम प्रकाशित directions सीधे <a class="text-blue-700 underline" href="https://www.rbi.org.in/Scripts/DraftNotificationsGuildelines.aspx" target="_blank" rel="noopener noreferrer">RBI Draft Notifications</a> पर जाँचें।</li>
+      </ol>
+
+      <h2 class="text-h2 mb-4 mt-8 font-bold text-gray-900">अक्सर पूछे जाने वाले सवाल</h2>
+      <FaqAccordion items={faqItems} class="mb-8 space-y-4" />
+
+      <h2 class="text-h2 mb-4 mt-8 font-bold text-gray-900">Sources और official links</h2>
+      <ul class="mb-8 list-inside list-disc space-y-2 text-gray-700">
+        <li><a class="text-blue-700 underline" href="https://rbidocs.rbi.org.in/rdocs/PublicConsultation/PDFs/520C2R0203202614889B55F412487D9290AAC7AAF74AA4.PDF" target="_blank" rel="noopener noreferrer">RBI: Draft Commercial Banks Directions (PDF)</a> — threshold, scope, process और consultation details.</li>
+        <li><a class="text-blue-700 underline" href="https://indianexpress.com/article/business/rbi-proposes-raising-threshold-for-willful-defaulters-to-rs-50-lakh-10989303/" target="_blank" rel="noopener noreferrer">The Indian Express</a> — 2 दिसंबर 2026 की स्वतंत्र खबर और प्रस्ताव का संदर्भ.</li>
+      </ul>
+      <p class="mb-6 text-sm text-gray-600">BalCheck.in बैंकिंग जानकारी देता है; यह lender नहीं है और व्यक्तिगत वित्तीय या कानूनी सलाह नहीं देता।</p>
+    </article>
+  </main>
+</Layout>
