@@ -5,7 +5,7 @@ import { banks } from '../../data/banks';
 import type { Bank } from '../../data/banks';
 import MoreServices from '../../components/MoreServices.astro';
 import RecordEvidence from '../../components/RecordEvidence.astro';
-import { isTrueTollFreeNumber } from '../../lib/phone';
+import { isTrueTollFreeNumber, isVerifiedTollFreeNumber } from '../../lib/phone';
 import { composeDescription, composeTitle } from '../../lib/seo';
 
 export function getStaticPaths() {
@@ -28,6 +28,7 @@ interface Props {
 
 const { bank } = Astro.props;
 const isMissedCall = bank.balanceMode === 'missed-call';
+const isVerifiedTollFree = isVerifiedTollFreeNumber(bank.customerCare, bank.verified);
 const siteUrl = 'https://balcheck.in';
 const canonicalUrl = `${siteUrl}/toll-free-number/${bank.slug}/`;
 
@@ -36,24 +37,32 @@ const title = composeTitle(
   'BalCheck',
 );
 // Full Hindi bank name leads the description even when the title drops it.
-const description = composeDescription(`${bank.nameHindi} (${bank.name}) का verified 1800 customer care number ${bank.customerCare}। बैंकिंग समस्या और account help के लिए call करें।`);
+const description = composeDescription(
+  isVerifiedTollFree
+    ? `${bank.nameHindi} (${bank.name}) का 1800 संपर्क नंबर ${bank.customerCare}। कॉल करके उपलब्ध बैंकिंग सेवाओं और सहायता की पुष्टि बैंक से करें।`
+    : `${bank.nameHindi} (${bank.name}) का दर्ज 1800 नंबर ${bank.customerCare} (अपुष्ट / unconfirmed)। उपयोग से पहले आधिकारिक वेबसाइट पर पुष्टि करें।`,
+);
 
 const faqs = [
   {
     q: `${bank.shortName} toll free customer care number क्या है?`,
-    a: `${bank.name} का customer care number ${bank.customerCare} है। बैंकिंग समस्या, balance enquiry, card blocking या account help के लिए इस नंबर पर संपर्क करें। यह 1800 toll-free number है।`,
+    a: isVerifiedTollFree
+      ? `${bank.name} के लिए दर्ज 1800 customer care नंबर ${bank.customerCare} है। बैंकिंग सहायता के लिए इस नंबर पर कॉल करें और अपनी जरूरत के अनुसार उपलब्ध सेवाओं की पुष्टि बैंक से करें।`
+      : `${bank.name} के लिए हमारे रिकॉर्ड में 1800 नंबर ${bank.customerCare} दर्ज है, लेकिन इसकी आधिकारिक पुष्टि अभी नहीं हुई है। कॉल करने से पहले ${bank.website} पर नंबर और उपलब्ध सेवाओं की पुष्टि करें।`,
   },
   {
     q: `${bank.nameHindi} का customer care number क्या है?`,
-    a: `${bank.name} (${bank.shortName}) का customer care number ${bank.customerCare} है। यह 1800 toll-free number है।`,
+    a: isVerifiedTollFree
+      ? `${bank.name} (${bank.shortName}) का दर्ज 1800 customer care नंबर ${bank.customerCare} है। इस लाइन पर उपलब्ध सेवाओं की पुष्टि बैंक प्रतिनिधि या आधिकारिक वेबसाइट ${bank.website} से करें।`
+      : `${bank.name} (${bank.shortName}) के लिए दर्ज 1800 नंबर ${bank.customerCare} है (आधिकारिक पुष्टि अभी दर्ज नहीं है)। सटीक संपर्क जानकारी ${bank.website} पर जांचें।`,
   },
   {
     q: `${bank.shortName} customer care पर कब call करें?`,
-    a: `${isMissedCall ? 'Missed call balance SMS नहीं आया' : 'Balance enquiry या IVR में सहायता चाहिए'}, मोबाइल नंबर बैंक खाते से लिंक या update करना है, ATM/debit card block या transaction issue है, net banking/UPI/account service में दिक्कत है — इन सभी समस्याओं के लिए ${bank.customerCare} पर call करें।`,
+    a: `${isMissedCall ? 'Missed-call या balance enquiry से जुड़ी सहायता के लिए बैंक से उपलब्ध विकल्प पूछें' : 'Balance enquiry या IVR में सहायता चाहिए तो बैंक से उपलब्ध विकल्पों की पुष्टि करें'}। हर हेल्पलाइन पर कौन-सी सेवाएं उपलब्ध हैं यह बैंक की नीति पर निर्भर करता है — कॉल करके अपने काम के लिए सही सेवा या शाखा प्रक्रिया की पुष्टि ${bank.customerCare} से करें।`,
   },
   {
     q: `क्या ${bank.shortName} customer care number पर call करने का charge लगता है?`,
-    a: `${bank.name} का ${bank.customerCare} 1800 toll-free number है। फिर भी operator policy और call routing की जानकारी के लिए bank की official terms देखें।`,
+    a: `${bank.customerCare} एक 1800 प्रीफ़िक्स वाला नंबर है। कॉल शुल्क, समय और उपलब्धता बैंक व telecom operator की नीति पर निर्भर करते हैं — नवीनतम शर्तें ${bank.website} पर जांचें।`,
   },
   {
     q: `${bank.shortName} का official website क्या है?`,
@@ -67,7 +76,9 @@ const schema = {
     {
       "@type": "ContactPage",
       "name": `${bank.name} Toll Free Customer Care Number`,
-      "description": `${bank.name} customer care number ${bank.customerCare} (1800 toll-free) और balance enquiry number ${bank.missedCall}.`,
+      "description": isVerifiedTollFree
+        ? `${bank.name} का दर्ज 1800 संपर्क नंबर ${bank.customerCare} और balance enquiry नंबर ${bank.missedCall}।`
+        : `${bank.name} का दर्ज 1800 संपर्क नंबर ${bank.customerCare} (अपुष्ट / unconfirmed) — उपयोग से पहले ${bank.website} पर पुष्टि करें।`,
       "url": canonicalUrl,
       "mainEntity": {
         "@type": "BankOrCreditUnion",
@@ -116,12 +127,23 @@ const schema = {
     <!-- Header -->
     <div class="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-6 text-white mb-6">
       <h1 class="text-h1 font-bold mb-1">{bank.shortName} Toll Free Number</h1>
-      <p class="text-white text-sm">{bank.nameHindi} — 1800 customer care helpline</p>
+      <p class="text-white text-sm">{bank.nameHindi} — {isVerifiedTollFree ? '1800 customer care helpline' : 'दर्ज 1800 संपर्क नंबर (अपुष्ट / unconfirmed)'}</p>
     </div>
+
+    {!isVerifiedTollFree && (
+      <div data-testid="unverified-record-notice" class="bg-amber-50 rounded-xl border border-amber-300 p-4 mb-6 text-sm text-amber-900">
+        <p class="font-semibold">⚠️ अपुष्ट 1800 रिकॉर्ड (Unconfirmed Number)</p>
+        <p class="mt-1 leading-relaxed">
+          {bank.name} का यह 1800 नंबर ({bank.customerCare}) हमारे रिकॉर्ड में दर्ज है, लेकिन इसकी आधिकारिक पुष्टि अभी नहीं हुई है। 1800 प्रीफ़िक्स होने से नंबर सत्यापित नहीं हो जाता — कॉल करने से पहले कृपया
+          <a href={bank.website} target="_blank" rel="noopener noreferrer" class="underline font-medium">बैंक की आधिकारिक वेबसाइट</a>
+          पर जांचें।
+        </p>
+      </div>
+    )}
 
     <!-- Toll Free CTA -->
     <div class="bg-white rounded-xl border-2 border-brand-200 p-5 shadow-sm mb-6">
-      <p data-testid="toll-free-label" class="text-sm text-brand-700 font-medium mb-1">🎧 Toll-Free Customer Care Number</p>
+      <p data-testid="toll-free-label" class="text-sm text-brand-700 font-medium mb-1">{isVerifiedTollFree ? '🎧 1800 Customer Care Number' : '🎧 दर्ज 1800 संपर्क नंबर (अपुष्ट)'}</p>
       <a href={`tel:${bank.customerCare}`} class="block">
         <span class="text-3xl sm:text-4xl font-bold text-brand-700 tracking-wide"><PhoneNumber variant="display" number={bank.customerCare} /></span>
       </a>
@@ -137,15 +159,14 @@ const schema = {
       scope={`${bank.shortName} customer care`}
     />
 
-    <!-- When to Call -->
-    <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
-      <h2 class="text-h2 font-semibold text-gray-900 mb-3">{bank.shortName} toll-free customer care पर कब कॉल करें?</h2>
+    <!-- Helpline Guidance -->
+    <div data-testid="helpline-scope-guidance" class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+      <h2 class="text-h2 font-semibold text-gray-900 mb-3">{bank.shortName} हेल्पलाइन पर कॉल करते समय ध्यान रखें</h2>
       <ul class="space-y-2 text-sm text-gray-700">
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> {isMissedCall ? 'Missed call balance SMS नहीं आया' : 'Balance enquiry या IVR में सहायता चाहिए'}</li>
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> मोबाइल नंबर बैंक खाते से लिंक या update करना है</li>
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> ATM/debit card block या transaction issue है</li>
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> Net banking, UPI या account service में दिक्कत है</li>
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> Account statement, KYC या loan संबंधी जानकारी चाहिए</li>
+        <li class="flex gap-2"><span class="text-brand-600">✓</span> {isMissedCall ? 'Missed-call या balance enquiry से जुड़ी सहायता के लिए बैंक से उपलब्ध विकल्प पूछें' : 'Balance enquiry या IVR में सहायता चाहिए तो बैंक से उपलब्ध विकल्पों की पुष्टि करें'}</li>
+        <li class="flex gap-2"><span class="text-brand-600">✓</span> इस संपर्क नंबर पर कौन-सी बैंकिंग सेवाएं उपलब्ध हैं, इसकी पुष्टि कॉल करके बैंक प्रतिनिधि से करें</li>
+        <li class="flex gap-2"><span class="text-brand-600">✓</span> किसी विशेष सेवा के लिए अलग हेल्पलाइन, आधिकारिक पोर्टल या शाखा विज़िट की आवश्यकता हो तो <a href={bank.website} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">{bank.shortName} की वेबसाइट</a> पर जांचें</li>
+        <li class="flex gap-2"><span class="text-brand-600">✓</span> हेल्पलाइन के कार्य समय और कॉल शुल्क की शर्तें बैंक व telecom operator की नीति पर निर्भर करती हैं</li>
       </ul>
     </div>
 

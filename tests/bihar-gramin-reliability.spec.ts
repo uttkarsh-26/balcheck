@@ -11,7 +11,8 @@ test.beforeEach(async ({ context, baseURL }) => {
 test('Bihar contact claims, source scope and FAQ schema are consistent', async ({ page }) => {
   await page.goto('/bank/bihar-gramin/', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveTitle('Bihar Gramin Bank Balance Check Number 1800-180-7777');
-  await expect(page.locator('h1')).toHaveText('Bihar Gramin Bank Customer Care Number 24x7 & Balance Check 1800-180-7777');
+  await expect(page.locator('h1')).toHaveText('Bihar Gramin Bank Customer Care Number 1800-180-7777');
+  await expect(page.locator('h1')).not.toContainText(/24[x×]7|Balance Check/i);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://balcheck.in/bank/bihar-gramin/');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', description);
   expect(description.length).toBeLessThanOrEqual(160);

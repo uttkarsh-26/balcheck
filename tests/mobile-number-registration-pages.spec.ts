@@ -23,7 +23,11 @@ for (const bank of cases) {
     expect(body).not.toContain('branch जाने की जरूरत नहीं');
 
     const scripts = await getJsonLdScripts(page);
-    expect(findSchema(scripts, 'HowTo')).toBeDefined();
+    if (getMobileRegistrationGuide(bank)) {
+      expect(findSchema(scripts, 'HowTo')).toBeDefined();
+    } else {
+      expect(findSchema(scripts, 'HowTo')).toBeUndefined();
+    }
     expect(findSchema(scripts, 'FAQPage')).toBeDefined();
     expect(findSchema(scripts, 'BreadcrumbList')).toBeDefined();
   });
@@ -114,12 +118,16 @@ test('Indian Bank registration follows the policy without claiming unsupported f
   await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /Branch, ATM या official website से/);
 });
 
-test('unconfigured bank falls back to existing registration content', async ({ page }) => {
+test('unconfigured bank falls back to honest generic guidance without fabricated steps or SLA', async ({ page }) => {
   const bank = banks.find(item => item.slug === 'sbi')!;
   expect(getMobileRegistrationGuide(bank)).toBeUndefined();
   await gotoDom(page, '/mobile-number-registration/sbi/');
   await expect(page.locator('[data-testid="boi-registration-guide"]')).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: /Branch Visit/ })).toBeVisible();
+  await expect(page.getByTestId('mobile-reg-generic-guidance')).toBeVisible();
+  await expect(page.getByTestId('mobile-reg-safety-notice')).toBeVisible();
+  await expect(page.locator('main')).not.toContainText(/24-48 घंटे|Branch Visit|"Mobile Registration"/);
+  const scripts = await getJsonLdScripts(page);
+  expect(findSchema(scripts, 'HowTo')).toBeUndefined();
 });
 
 test('UCO targets online-link intent while recommending verified channels', async ({ page }) => {

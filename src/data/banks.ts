@@ -41,6 +41,17 @@ export interface Bank {
   category: 'Public Sector' | 'Private Sector' | 'Small Finance Bank' | 'Payments Bank' | 'Foreign Bank' | 'Cooperative Bank' | 'Regional Rural Bank';
   missedCall: string;
   missedCallAlt?: string;
+  /**
+   * Explicitly documented dedicated mini-statement missed-call service.
+   * Populate ONLY when an official bank source confirms this exact number is
+   * for mini statements; set `transactionCount` ONLY when explicitly documented.
+   * Never infer from `missedCallAlt`.
+   */
+  miniStatement?: {
+    number: string;
+    transactionCount?: number;
+    source: string;
+  };
   balanceMode: 'missed-call' | 'customer-care' | 'ivr';
   customerCare: string;
   website: string;
@@ -99,6 +110,10 @@ const bankData: BankInput[] = [
     category: 'Public Sector',
     missedCall: '9966066511',
     missedCallAlt: '9966066621', // mini statement
+    miniStatement: {
+      number: '9966066621',
+      source: 'https://bankofbaroda.bank.in/digital-products/other-digital-services/phone-banking/missed-call-service',
+    },
     customerCare: '1800-258-4435',
     website: 'https://bankofbaroda.bank.in',
     verified: true,
@@ -425,6 +440,11 @@ const bankData: BankInput[] = [
     category: 'Private Sector',
     missedCall: '09266292666',
     missedCallAlt: '09266292665', // mini statement (last 3 transactions) — Source: kvb.bank.in/ways-to-bank/missed-call-banking/
+    miniStatement: {
+      number: '09266292665',
+      transactionCount: 3,
+      source: 'https://www.kvb.bank.in/ways-to-bank/missed-call-banking/',
+    },
     customerCare: '1860-200-1913',
     website: 'https://www.kvb.co.in',
     verified: true,

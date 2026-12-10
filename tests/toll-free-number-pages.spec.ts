@@ -72,8 +72,11 @@ for (const bank of sampleBanks) {
       await expect(bankLink).toBeVisible();
     });
 
-    test('shows when to call section', async ({ page }) => {
-      await expect(page.locator('body')).toContainText('card block');
+    test('shows helpline scope guidance without claiming unsupported services', async ({ page }) => {
+      const guidance = page.getByTestId('helpline-scope-guidance');
+      await expect(guidance).toBeVisible();
+      await expect(guidance).toContainText('कौन-सी बैंकिंग सेवाएं उपलब्ध हैं, इसकी पुष्टि');
+      await expect(guidance).not.toContainText(/card block|UPI|KYC|loan/i);
     });
   });
 }

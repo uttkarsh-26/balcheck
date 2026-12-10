@@ -82,7 +82,7 @@ test('net-banking boi override title and description are pinned verbatim', async
   await expect(page).toHaveTitle('BOI Net Banking Login — Bank of India Online Banking | BalCheck');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    'BOI net banking login at https://bankofindia.bank.in — fund transfer, statement download, bill payment, FD/RD, 24×7 online banking.',
+    'BOI net banking login के लिए https://bankofindia.bank.in खोलें। उपलब्ध ऑनलाइन सेवाएं, पंजीकरण व सुरक्षा जानकारी बैंक पोर्टल से जांचें।',
   );
   await expect(page.locator('h1')).toHaveText('BOI Net Banking');
 });

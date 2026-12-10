@@ -39,23 +39,23 @@ const odishaUnverified = bank.slug === 'odisha-grameen';
 const netBankingOverrides: Record<string, { title: string; description: string }> = {
   boi: {
     title: 'BOI Net Banking Login — Bank of India Online Banking | BalCheck',
-    description: `BOI net banking login at ${bank.website} — fund transfer, statement download, bill payment, FD/RD, 24×7 online banking.`,
+    description: `BOI net banking login के लिए ${bank.website} खोलें। उपलब्ध ऑनलाइन सेवाएं, पंजीकरण व सुरक्षा जानकारी बैंक पोर्टल से जांचें।`,
   },
   tmb: {
     title: 'TMB Net Banking Login — TMB Netbanking Online Banking',
-    description: `TMB net banking login और TMB netbanking access के लिए official website ${bank.website} खोलें। Online banking registration, balance और statement सेवाएं।`,
+    description: `TMB net banking login और TMB netbanking access के लिए आधिकारिक वेबसाइट ${bank.website} खोलें। उपलब्ध सेवाएं और प्रक्रिया बैंक पोर्टल पर जांचें।`,
   },
   'mp-gramin': {
     title: 'MPGB Net Banking Login — Madhya Pradesh Gramin Bank Netbanking',
-    description: `MPGB net banking login और internet banking access के लिए ${bank.website} खोलें। Online registration, balance enquiry, statement और fund transfer।`,
+    description: `MPGB net banking login और internet banking access के लिए आधिकारिक वेबसाइट ${bank.website} खोलें। उपलब्ध सेवाएं व पंजीकरण प्रक्रिया बैंक से जांचें।`,
   },
   sib: {
     title: 'SIB Net Banking Login — South Indian Bank SIBnet Online Banking',
-    description: `SIB net banking login और SIBnet banking के लिए ${bank.website} खोलें। Online registration, balance check और fund transfer सेवाएं।`,
+    description: `SIB net banking login और SIBnet banking के लिए ${bank.website} खोलें। उपलब्ध ऑनलाइन सेवाएं व प्रक्रिया बैंक पोर्टल पर जांचें।`,
   },
   nainital: {
     title: 'Nainital Bank Net Banking Login — Online Banking Registration',
-    description: `Nainital Bank net banking login के लिए ${bank.website} पर जाएं। Online registration, balance enquiry और fund transfer।`,
+    description: `Nainital Bank net banking login के लिए ${bank.website} पर जाएं। उपलब्ध ऑनलाइन सेवाएं और पंजीकरण प्रक्रिया बैंक पोर्टल पर जांचें।`,
   },
   // Cosmos: 30d pull 2026-10-24 — 'cosmos bank net banking login' 514 impr @
   // 0.97% CTR pos 5.7; /net-banking/cosmos/ had no GSC override, so the
@@ -63,12 +63,12 @@ const netBankingOverrides: Record<string, { title: string; description: string }
   // Latin query. Same shape as nainital.
   cosmos: {
     title: 'Cosmos Bank Net Banking Login — Online Banking Registration',
-    description: `Cosmos Bank net banking login और internet banking access के लिए ${bank.website} खोलें। Online registration, balance check और fund transfer सेवाएं।`,
+    description: `Cosmos Bank net banking login और internet banking access के लिए आधिकारिक वेबसाइट ${bank.website} खोलें। उपलब्ध सेवाएं और प्रक्रिया बैंक से जांचें।`,
   },
   // 30d pull 2026-11-19 — 'shgb net banking' 523 impr @ 1.34% CTR pos 8.2.
   'haryana-gramin': {
     title: 'SHGB Net Banking Login — Sarva Haryana Gramin Bank | BalCheck',
-    description: `SHGB net banking login के लिए ${bank.website} पर जाएं। Online registration, balance enquiry और fund transfer।`,
+    description: `SHGB net banking login के लिए आधिकारिक वेबसाइट ${bank.website} पर जाएं। उपलब्ध ऑनलाइन सेवाएं और पंजीकरण प्रक्रिया बैंक पोर्टल पर जांचें।`,
   },
 };
 
@@ -80,7 +80,7 @@ const title = override?.title
 const description = composeDescription(odishaUnverified
   ? 'Odisha Grameen net banking login के लिए बैंक से प्रमाणित जानकारी लें। Certificate warning पर credentials न डालें; card portal अलग है।'
   : override?.description
-  ?? `${bank.nameHindi} (${bank.name}) net banking login at ${bank.website} — fund transfer, statement download, bill payment, FD/RD, 24×7 online banking.`);
+  ?? `${bank.nameHindi} (${bank.name}) net banking login के लिए आधिकारिक वेबसाइट ${bank.website} देखें। उपलब्ध सेवाएं, पंजीकरण प्रक्रिया और सहायता ${bank.customerCare} से जांचें।`);
 
 const faqs = odishaUnverified ? [
   {
@@ -97,24 +97,24 @@ const faqs = odishaUnverified ? [
   },
 ] : [
   {
-    q: `${bank.shortName} की net banking login URL क्या है?`,
-    a: `${bank.name} की net banking के लिए ${bank.website} पर जाएं। अपने user ID और password से login करें। नए user registration के लिए अपने account details और ATM card की जरूरत पड़ेगी।`,
+    q: `${bank.shortName} की आधिकारिक वेबसाइट और net banking जानकारी कहाँ देखें?`,
+    a: `${bank.name} की आधिकारिक वेबसाइट ${bank.website} है। Retail या corporate net banking का सही login विकल्प, उपलब्धता और शर्तें सीधे बैंक की वेबसाइट पर जांचें।`,
   },
   {
-    q: `Net banking से क्या-क्या काम होते हैं?`,
-    a: `${bank.shortName} net banking से आप कर सकते हैं: balance check, fund transfer (NEFT/RTGS/IMPS), mini statement download, bill payment, FD/RD खोलना, loan EMI payment, क्रेडिट card payment, और account statement download।`,
+    q: `${bank.shortName} net banking में कौन-सी सेवाएं उपलब्ध हैं?`,
+    a: `Net banking में उपलब्ध सुविधाएं, ट्रांज़ैक्शन सीमाएं और सेवा समय हर बैंक व खाते के प्रकार के अनुसार अलग होते हैं। BalCheck किसी बैंक के लिए निश्चित सुविधाओं या कार्य समय का दावा नहीं करता — वर्तमान जानकारी ${bank.website} या अपनी शाखा से पुष्टि करें।`,
   },
   {
-    q: `${bank.shortName} net banking registration कैसे करें?`,
-    a: `Net banking के लिए registration: 1) ${bank.website} पर जाएं, 2) "New User Registration" पर click करें, 3) अपना account number, CIF number, और ATM card details डालें, 4) OTP verify करें, 5) user ID और password set करें।`,
+    q: `${bank.shortName} net banking के लिए registration कैसे करें?`,
+    a: `Net banking registration की पात्रता, ऑनलाइन या शाखा प्रक्रिया और आवश्यक विवरण हर बैंक के नियमों के अनुसार अलग होते हैं। सही और ताज़ा प्रक्रिया के लिए ${bank.website} देखें या customer care ${bank.customerCare} / अपनी शाखा से पूछें।`,
   },
   {
-    q: `Net banking safe है?`,
-    a: `हाँ, ${bank.shortName} net banking 128-bit encryption के साथ secure है। Safety tips: 1) कभी भी OTP या password किसी को न दें, 2) public WiFi पर login न करें, 3) हमेशा URL में "https" और padlock icon check करें, 4) regular password बदलें।`,
+    q: `Net banking उपयोग करते समय किन सुरक्षा बातों का ध्यान रखें?`,
+    a: `केवल बैंक की आधिकारिक वेबसाइट पर ही login करें और ब्राउज़र में https व सही डोमेन नाम जांचें। कभी भी OTP, password, ATM PIN या card विवरण किसी को न दें, अनजान phishing लिंक से बचें और public WiFi पर login न करें।`,
   },
   {
-    q: `${bank.shortName} net banking password भूल गए?`,
-    a: `अगर password भूल गए हैं तो ${bank.website} पर जाएं, "Forgot Password" पर click करें। अपने user ID, account number और registered mobile number डालें। OTP verify करके नया password set करें। सहायता के लिए customer care ${bank.customerCare} पर call करें।`,
+    q: `Login में समस्या हो या password भूल जाएं तो क्या करें?`,
+    a: `Login या password reset के लिए किसी अनजान लिंक या तीसरे पक्ष के नंबर का उपयोग न करें। सही प्रक्रिया के लिए सीधे ${bank.website} पर जाएं या बैंक के customer care ${bank.customerCare} / अपनी नजदीकी शाखा से संपर्क करें।`,
   },
 ];
 
@@ -171,7 +171,7 @@ const schema = {
       src="/videos/balcheck-netbanking-hero.mp4"
       poster="/videos/balcheck-poster.webp"
       title={odishaUnverified ? 'Net Banking जानकारी' : 'Net Banking Login'}
-      subtitle={odishaUnverified ? 'सही retail login की जानकारी बैंक से लें' : "Quick access to your bank's online banking portal"}
+      subtitle={odishaUnverified ? 'सही retail login की जानकारी बैंक से लें' : 'आधिकारिक बैंक वेबसाइट और ऑनलाइन बैंकिंग सुरक्षा जानकारी'}
       ctaText={odishaUnverified ? 'जानकारी देखें' : 'Login Now'}
       ctaHref="#netbanking-content"
       headingLevel={2}
@@ -180,7 +180,7 @@ const schema = {
     <!-- Header -->
     <div id="netbanking-content" class="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-6 text-white mb-6">
       <h1 class="text-h1 font-bold mb-1">{bank.shortName} Net Banking</h1>
-      <p class="text-white text-sm">{bank.nameHindi} — इंटरनेट बैंकिंग सेवाएं</p>
+      <p class="text-white text-sm">{bank.nameHindi} — इंटरनेट बैंकिंग जानकारी</p>
     </div>
 
     {odishaUnverified ? (
@@ -191,12 +191,11 @@ const schema = {
       <p class="text-sm font-semibold text-amber-900">Browser में certificate या privacy warning दिखे तो उसे bypass न करें। उस पेज पर user ID, password, OTP या card details न डालें; पेज बंद करके शाखा से संपर्क करें।</p>
     </div>
     ) : (<>
-    <!-- Login CTA -->
-    <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
-      <h2 class="text-h2 font-semibold text-gray-900 mb-3">🔒 Net Banking Login</h2>
-      <p class="text-gray-600 text-sm mb-4">
-        {bank.name} की online banking सेवा के लिए नीचे दिए गए link पर click करें।
-        अपने user ID और password से login करें।
+    <!-- Official Portal CTA -->
+    <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6" data-testid="net-banking-official-portal">
+      <h2 class="text-h2 font-semibold text-gray-900 mb-3">🔒 आधिकारिक वेबसाइट और Net Banking जानकारी</h2>
+      <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+        {bank.name} की इंटरनेट बैंकिंग सेवा, सही retail/corporate login विकल्प और वर्तमान पात्रता की जानकारी सीधे बैंक की आधिकारिक वेबसाइट पर जांचें।
       </p>
       <a href={bank.website}
          target="_blank"
@@ -206,61 +205,37 @@ const schema = {
         <span>↗</span>
       </a>
       <p class="text-xs text-gray-600 mt-2">
-        ⚠️ केवल आधिकारिक website पर ही login करें। URL में "https" और padlock 🔒 जरूर check करें।
+        ⚠️ केवल बैंक के आधिकारिक डोमेन पर ही login करें। URL में "https" और सही स्पेलिंग जरूर जांचें।
       </p>
     </div>
 
-    <!-- Services -->
-    <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
-      <h2 class="text-h2 font-semibold text-gray-900 mb-3">📋 Net Banking से मिलने वाली सुविधाएं</h2>
-      <ul class="space-y-2 text-sm text-gray-700">
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> Balance check और mini statement download</li>
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> Fund transfer — NEFT, RTGS, IMPS</li>
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> Bill payment — electricity, water, gas, mobile</li>
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> FD/RD खोलना और manage करना</li>
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> Loan application और EMI payment</li>
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> क्रेडिट card payment और statement</li>
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> Cheque book request और stop payment</li>
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> Account statement download (PDF)</li>
+    <!-- Honest Guidance -->
+    <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6" data-testid="net-banking-generic-guidance">
+      <h2 class="text-h2 font-semibold text-gray-900 mb-3">📋 सेवाएं, पंजीकरण और सहायता की पुष्टि करें</h2>
+      <ul class="space-y-3 text-sm text-gray-700 leading-relaxed">
+        <li class="flex gap-2">
+          <span class="text-brand-600">•</span>
+          <span><strong>उपलब्ध सुविधाएं बैंक के अनुसार अलग होती हैं:</strong> ऑनलाइन बैंकिंग में उपलब्ध सेवाएं, लेन-देन की सीमाएं और सेवा समय हर बैंक व खाते के प्रकार पर निर्भर करते हैं। वर्तमान जानकारी <a href={bank.website} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">{bank.shortName} की आधिकारिक वेबसाइट</a> पर जांचें।</span>
+        </li>
+        <li class="flex gap-2">
+          <span class="text-brand-600">•</span>
+          <span><strong>पंजीकरण और पासवर्ड रीसेट:</strong> नए उपयोगकर्ता पंजीकरण (registration), आवश्यक विवरण या पासवर्ड रीसेट की सटीक प्रक्रिया हर बैंक में अलग हो सकती है — सही चरणों की पुष्टि बैंक पोर्टल या अपनी नजदीकी शाखा से करें।</span>
+        </li>
+        <li class="flex gap-2">
+          <span class="text-brand-600">•</span>
+          <span><strong>आधिकारिक सहायता:</strong> Login या पोर्टल संबंधी किसी भी शंका के लिए बैंक के customer care <a href={`tel:${bank.customerCare}`} class="text-brand-700 font-medium">{bank.customerCare}</a> या अपनी शाखा से सीधे संपर्क करें।</span>
+        </li>
       </ul>
     </div>
 
-    <!-- Registration Steps -->
-    <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
-      <h2 class="text-h2 font-semibold text-gray-900 mb-3">📝 Registration कैसे करें?</h2>
-      <ol class="space-y-3 text-sm text-gray-700">
-        <li class="flex gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">1</span>
-          <span>{bank.website} पर जाएं और "New User Registration" पर click करें</span>
-        </li>
-        <li class="flex gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">2</span>
-          <span>अपना account number, CIF number और ATM/debit card details डालें</span>
-        </li>
-        <li class="flex gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">3</span>
-          <span>Registered mobile number पर आए OTP को verify करें</span>
-        </li>
-        <li class="flex gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">4</span>
-          <span>अपना user ID और password set करें</span>
-        </li>
-        <li class="flex gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">5</span>
-          <span>Login करके net banking का लाभ उठाएं</span>
-        </li>
-      </ol>
-    </div>
-
     <!-- Safety Tips -->
-    <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-6">
-      <h2 class="text-h2 font-semibold text-amber-900 mb-3">⚠️ Net Banking Safety Tips</h2>
-      <ul class="space-y-2 text-sm text-amber-800">
-        <li class="flex gap-2"><span>🔒</span> कभी भी OTP, password या ATM PIN किसी को न दें — बैंक भी नहीं मांगता</li>
-        <li class="flex gap-2"><span>🔒</span> Public WiFi या cyber café पर login न करें</li>
-        <li class="flex gap-2"><span>🔒</span> URL में हमेशा "https" और padlock icon 🔒 check करें</li>
-        <li class="flex gap-2"><span>🔒</span> Regular password बदलें (3 महीने में एक बार)</li>
-        <li class="flex gap-2"><span>🔒</span> Unknown email या SMS में दिए लिंक पर click न करें</li>
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-6" data-testid="net-banking-safety-tips">
+      <h2 class="text-h2 font-semibold text-amber-900 mb-3">⚠️ Phishing और OTP सुरक्षा निर्देश</h2>
+      <ul class="space-y-2 text-sm text-amber-800 leading-relaxed">
+        <li class="flex gap-2"><span>🔒</span> कभी भी OTP, password, ATM PIN या card विवरण किसी के साथ साझा न करें — बैंक प्रतिनिधि कभी यह जानकारी नहीं मांगते</li>
+        <li class="flex gap-2"><span>🔒</span> SMS, WhatsApp, email या कॉल पर आए अनजान phishing लिंक से login न करें; बैंक की वेबसाइट खुद ब्राउज़र में खोलें</li>
+        <li class="flex gap-2"><span>🔒</span> URL में "https" और सही डोमेन नाम जांचें; ब्राउज़र में certificate या privacy warning दिखे तो उसे bypass न करें</li>
+        <li class="flex gap-2"><span>🔒</span> Public WiFi, cyber café या साझा डिवाइस पर login न करें और काम पूरा होने पर हमेशा log out करें</li>
       </ul>
     </div>
 

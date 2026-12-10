@@ -145,7 +145,7 @@ test.describe('truthful service architecture', () => {
     expect(nonTollFree).toBeDefined();
 
     await gotoDom(page, `/toll-free-number/${tollFree!.slug}/`);
-    await expect(page.locator('[data-testid="toll-free-label"]')).toContainText(/toll[- ]free/i);
+    await expect(page.locator('[data-testid="toll-free-label"]')).toContainText(/1800/i);
 
     // No true 1800 number → no toll-free route at all, and the bank page's
     // helpline tile sends the user to customer care instead.

@@ -263,3 +263,157 @@ test.describe('honest /aadhaar-link/ fallback (all 74 unverified leaves + verifi
     }
   });
 });
+
+test.describe('2026-12-10 template honesty regressions (dist + live)', () => {
+  test('bihar-gramin /bank/ H1 omits unverified 24x7 and Balance Check claims and emits no HowTo', () => {
+    const html = readFileSync(join(distDir, 'bank', 'bihar-gramin', 'index.html'), 'utf8');
+    const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.trim();
+    expect(h1).toBe('Bihar Gramin Bank Customer Care Number 1800-180-7777');
+    expect(h1).not.toMatch(/24[x×]7|Balance Check/i);
+    expect(html).not.toContain('"@type":"HowTo"');
+  });
+
+  test('suryoday and equitas unverified records carry unverified notices and withhold HowTo across balance and helpline routes', () => {
+    const unverifiedPages = [
+      join(distDir, 'bank', 'suryoday', 'index.html'),
+      join(distDir, 'missed-call', 'suryoday', 'index.html'),
+      join(distDir, 'balance-enquiry', 'suryoday', 'index.html'),
+      join(distDir, 'bank', 'equitas', 'index.html'),
+      join(distDir, 'toll-free-number', 'equitas', 'index.html'),
+      join(distDir, 'customer-care', 'equitas', 'index.html'),
+    ];
+    for (const file of unverifiedPages) {
+      const html = readFileSync(file, 'utf8');
+      expect(html, `${file} must display unverified-record-notice`).toContain('data-testid="unverified-record-notice"');
+      expect(html, `${file} must not emit fabricated HowTo`).not.toContain('"@type":"HowTo"');
+    }
+
+    const suryodayMissedCall = readFileSync(join(distDir, 'missed-call', 'suryoday', 'index.html'), 'utf8');
+    expect(suryodayMissedCall).toContain('data-testid="missed-call-unverified-guidance"');
+    expect(suryodayMissedCall).not.toContain('2-3 रिंग के बाद');
+
+    const equitasTollFree = readFileSync(join(distDir, 'toll-free-number', 'equitas', 'index.html'), 'utf8');
+    expect(equitasTollFree).toContain('अपुष्ट');
+    expect(equitasTollFree).toContain('data-testid="helpline-scope-guidance"');
+    expect(equitasTollFree).not.toContain('card block');
+  });
+
+  test('boi mini-statement does not promote undocumented missedCallAlt while verified bob/kvb/canara guides stay intact', () => {
+    const boiHtml = readFileSync(join(distDir, 'mini-statement', 'boi', 'index.html'), 'utf8');
+    expect(boiHtml).toContain('<h1 class="text-h1 font-bold mb-1">BOI Mini Statement</h1>');
+    expect(boiHtml).toContain('data-testid="unverified-alt-number-note"');
+    expect(boiHtml).not.toContain('href="tel:9811255450"');
+    expect(boiHtml).not.toContain('"@type":"HowTo"');
+    expect(boiHtml).not.toContain('last 5 transactions');
+
+    // Verified dedicated mini-statement guides stay intact
+    const kvbHtml = readFileSync(join(distDir, 'mini-statement', 'kvb', 'index.html'), 'utf8');
+    expect(kvbHtml).toContain('KVB Mini Statement Number');
+    expect(kvbHtml).toContain('href="tel:09266292665"');
+    expect(kvbHtml).toContain('last 3 transactions');
+    expect(kvbHtml).toContain('"@type":"HowTo"');
+
+    const bobHtml = readFileSync(join(distDir, 'mini-statement', 'bob', 'index.html'), 'utf8');
+    expect(bobHtml).toContain('BoB Mini Statement Number');
+    expect(bobHtml).toContain('href="tel:9966066621"');
+    expect(bobHtml).toContain('"@type":"HowTo"');
+
+    const canaraHtml = readFileSync(join(distDir, 'mini-statement', 'canara', 'index.html'), 'utf8');
+    expect(canaraHtml).toContain('"@type":"HowTo"');
+  });
+
+  test('every generic /net-banking/<slug>/ fallback omits fabricated claims/HowTo while odisha-grameen stays intact', () => {
+    const FORBIDDEN_NET_BANKING_CLAIMS = [
+      '128-bit',
+      'New User Registration',
+      '24×7 online banking',
+      'NEFT, RTGS, IMPS',
+      'NEFT/RTGS/IMPS',
+      'bill payment',
+      'FD/RD',
+      'Loan application',
+      'loan EMI',
+      'क्रेडिट card payment',
+      'Forgot Password',
+    ];
+    const fallbackSlugs = banks.map((b) => b.slug).filter((s) => s !== 'odisha-grameen');
+    expect(fallbackSlugs.length).toBe(74);
+
+    const failures: string[] = [];
+    for (const slug of fallbackSlugs) {
+      const bank = banks.find((b) => b.slug === slug)!;
+      const html = readFileSync(join(distDir, 'net-banking', slug, 'index.html'), 'utf8');
+      for (const claim of FORBIDDEN_NET_BANKING_CLAIMS) {
+        if (html.includes(claim)) {
+          failures.push(`/net-banking/${slug}/ still contains forbidden claim: ${claim}`);
+        }
+      }
+      if (html.includes('"@type":"HowTo"')) {
+        failures.push(`/net-banking/${slug}/ emits fabricated HowTo schema`);
+      }
+      if (!html.includes('data-testid="net-banking-generic-guidance"')) {
+        failures.push(`/net-banking/${slug}/ missing honest generic guidance block`);
+      }
+      if (!html.includes('data-testid="net-banking-safety-tips"')) {
+        failures.push(`/net-banking/${slug}/ missing phishing/OTP safety block`);
+      }
+      if (!html.includes(`href="${bank.website}"`) || !html.includes(`href="tel:${bank.customerCare}"`)) {
+        failures.push(`/net-banking/${slug}/ missing official website or customer care link`);
+      }
+    }
+    expect(failures, failures.slice(0, 15).join('\n')).toEqual([]);
+
+    // Odisha Grameen verified caution remains intact
+    const odishaHtml = readFileSync(join(distDir, 'net-banking', 'odisha-grameen', 'index.html'), 'utf8');
+    expect(odishaHtml).toContain('Card Services portal को retail net banking login न मानें');
+    expect(odishaHtml).not.toContain('data-testid="net-banking-generic-guidance"');
+  });
+
+  test('every generic /mobile-number-registration/<slug>/ fallback omits fabricated steps/SLA/HowTo while verified guides stay intact', () => {
+    const VERIFIED_MOBILE_REG_SLUGS = new Set(['up-gramin', 'uco-bank', 'indian-bank', 'boi']);
+    const FORBIDDEN_MOBILE_REG_CLAIMS = [
+      '24-48 घंटे',
+      '48 घंटे',
+      'Branch Visit (सबसे reliable',
+      'KYC / Mobile Registration form मांगें',
+      '"Mobile Registration" या "Other Services"',
+      '"Mobile Registration" option select करें',
+      'OTP आएगा — verify करें',
+      'Aadhaar card और passbook की copy',
+      'Aadhaar card (पहचान के लिए)',
+      'PAN card',
+      'हर deposit/withdrawal की SMS',
+      'SMS आता है → service registration active है',
+    ];
+    const fallbackSlugs = banks.map((b) => b.slug).filter((s) => !VERIFIED_MOBILE_REG_SLUGS.has(s));
+    expect(fallbackSlugs.length).toBe(71);
+
+    const failures: string[] = [];
+    for (const slug of fallbackSlugs) {
+      const bank = banks.find((b) => b.slug === slug)!;
+      const html = readFileSync(join(distDir, 'mobile-number-registration', slug, 'index.html'), 'utf8');
+      for (const claim of FORBIDDEN_MOBILE_REG_CLAIMS) {
+        if (html.includes(claim)) {
+          failures.push(`/mobile-number-registration/${slug}/ still contains forbidden claim: ${claim}`);
+        }
+      }
+      if (html.includes('"@type":"HowTo"')) {
+        failures.push(`/mobile-number-registration/${slug}/ emits fabricated HowTo schema`);
+      }
+      if (!html.includes('data-testid="mobile-reg-generic-guidance"')) {
+        failures.push(`/mobile-number-registration/${slug}/ missing honest generic guidance`);
+      }
+      if (!html.includes(`href="${bank.website}"`) || !html.includes(`href="tel:${bank.customerCare}"`)) {
+        failures.push(`/mobile-number-registration/${slug}/ missing official website or customer care link`);
+      }
+    }
+    expect(failures, failures.slice(0, 15).join('\n')).toEqual([]);
+
+    // Verified guides remain intact with their curated HowTo schema
+    for (const slug of VERIFIED_MOBILE_REG_SLUGS) {
+      const html = readFileSync(join(distDir, 'mobile-number-registration', slug, 'index.html'), 'utf8');
+      expect(html, `/mobile-number-registration/${slug}/ must keep its curated guide`).toContain(`data-testid="${slug}-registration-guide"`);
+      expect(html, `/mobile-number-registration/${slug}/ must keep its curated HowTo schema`).toContain('"@type":"HowTo"');
+    }
+  });
+});

@@ -76,7 +76,7 @@ const h1Overrides: Record<string, (bank: Bank) => string> = {
   'maharashtra-gramin': bank => `Maharashtra Gramin Bank (MGB) Balance Check Number ${bank.missedCall}`,
   'rajasthan-gramin': bank => `Rajasthan Gramin Bank (RGB) Balance Check Number ${bank.missedCall}`,
   'punjab-gramin': bank => `Punjab Gramin Bank Balance Check Number ${bank.missedCall}`,
-  'bihar-gramin': bank => `Bihar Gramin Bank Customer Care Number 24x7 & Balance Check ${bank.missedCall}`,
+  'bihar-gramin': bank => `Bihar Gramin Bank Customer Care Number ${bank.missedCall}`,
   ippb: bank => `${bank.missedCall} IPPB Balance Check Number`,
 };
 
@@ -133,10 +133,11 @@ for (const bank of banks) {
 
       test('uses the scalable default description and correct bank spelling', async ({ page }) => {
         const description = await page.locator('meta[name="description"]').getAttribute('content');
-        const expectedDescription = `${bank.nameHindi} (${bank.shortName}) का आधिकारिक बैलेंस चेक नंबर ${bank.missedCall} है। रजिस्टर्ड मोबाइल से मिस्ड कॉल दें, SMS में तुरंत बैलेंस पाएं। मुफ़्त, 24×7।`;
+        const expectedDescription = `${bank.nameHindi} (${bank.shortName}) का बैलेंस चेक नंबर ${bank.missedCall} है। रजिस्टर्ड मोबाइल से मिस्ड कॉल दें; सेवा व शर्तें बैंक वेबसाइट पर जांचें।`;
 
         expect(description).toBe(expectedDescription);
         expect(description).toContain(bank.nameHindi);
+        expect(description).not.toMatch(/आधिकारिक|तुरंत|मुफ़्त|24×7/);
       });
     }
 
@@ -166,7 +167,7 @@ for (const bank of banks) {
           expect(title).toContain('Balance Enquiry Number');
           expect(title).toContain(bank.missedCall);
           expect(title.length).toBeLessThanOrEqual(60);
-          expect(description).toBe(`Axis Bank balance enquiry number: ${bank.missedCall}. आधिकारिक missed call सेवा — registered mobile से call करें, SMS में तुरंत बैलेंस पाएं। मुफ़्त, 24×7।`);
+          expect(description).toBe(`Axis Bank balance enquiry number: ${bank.missedCall}। रजिस्टर्ड मोबाइल से मिस्ड कॉल दें; बैलेंस SMS और शर्तें बैंक वेबसाइट पर जांचें।`);
           expect(description?.length).toBeLessThanOrEqual(155);
         });
       }
@@ -193,12 +194,9 @@ for (const bank of banks) {
           expect(description).toContain('mini statement');
           expect(description).not.toMatch(/तुरंत|मुफ़्त|24×7/);
         } else {
-          // punjab-gramin's number is aggregator-confirmed only (official site bot-blocked),
-          // so its snippet deliberately avoids the आधिकारिक claim — see seoOverrides.
-          if (bank.slug !== 'punjab-gramin') expect(description).toContain('आधिकारिक');
-          expect(description).toContain('तुरंत');
+          expect(description).toContain(bank.missedCall);
+          expect(description).not.toMatch(/तुरंत|मुफ़्त|24×7/);
         }
-        if (bank.slug === 'boi') expect(description).toContain(bank.missedCallAlt);
       });
     }
 
@@ -213,7 +211,11 @@ for (const bank of banks) {
         await expect(page).toHaveTitle(expectedTitle);
         expect(expectedTitle.length).toBeLessThanOrEqual(60);
         expect(expectedTitle).not.toContain('Missed Call');
-        expect(description).toContain(`${bank.name} balance check number ${bank.missedCall}`);
+        if (bank.verified) {
+          expect(description).toContain(`${bank.name} balance check number ${bank.missedCall}`);
+        } else {
+          expect(description).toContain(`${bank.name} का दर्ज नंबर ${bank.missedCall} (अपुष्ट)`);
+        }
         expect(description).toContain('customer-care/IVR');
         expect(description).toContain('dedicated missed-call service verified नहीं है');
         expect(description?.length).toBeLessThanOrEqual(155);
@@ -268,7 +270,7 @@ for (const bank of banks) {
         : 0;
       expect(faqCount).toBeGreaterThanOrEqual(4);
 
-      if (bank.slug === 'bihar-gramin') expect(howToSchema).toBeUndefined();
+      if (bank.slug === 'bihar-gramin' || (!bank.verified && bank.slug !== 'ippb')) expect(howToSchema).toBeUndefined();
       else expect(howToSchema).toBeDefined();
       expect(breadcrumbSchema).toBeDefined();
       const crumbs = Array.isArray(breadcrumbSchema?.itemListElement)

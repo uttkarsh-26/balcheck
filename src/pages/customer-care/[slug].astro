@@ -18,6 +18,7 @@ export function getStaticPaths() {
 interface Props { bank: Bank }
 const { bank } = Astro.props;
 const isMissedCall = bank.balanceMode === 'missed-call';
+const isVerified = Boolean(bank.verified);
 
 const siteUrl = 'https://balcheck.in';
 const canonicalUrl = `${siteUrl}/customer-care/${bank.slug}/`;
@@ -31,11 +32,15 @@ const related = banks
 const faqs = [
   {
     q: `${bank.shortName} customer care number क्या है?`,
-    a: `${bank.name} (${bank.shortName}) का customer care number ${bank.customerCare} है। बैंकिंग समस्या, balance enquiry, card blocking या account help के लिए इस नंबर पर संपर्क करें।`,
+    a: isVerified
+      ? `${bank.name} (${bank.shortName}) के लिए दर्ज customer care number ${bank.customerCare} है। बैंकिंग सहायता के लिए इस नंबर पर कॉल करें और उपलब्ध सेवाओं की पुष्टि बैंक से करें।`
+      : `${bank.name} (${bank.shortName}) के लिए हमारे रिकॉर्ड में customer care number ${bank.customerCare} दर्ज है, लेकिन इसकी आधिकारिक पुष्टि अभी नहीं हुई है। कॉल करने से पहले ${bank.website} पर पुष्टि करें।`,
   },
   {
     q: `${bank.nameHindi} में बैलेंस enquiry काम नहीं कर रही तो क्या करें?`,
-    a: isMissedCall ? `पहले जांचें कि mobile registered है। ${bank.missedCall} पर missed call के बाद SMS नहीं आए तो ${bank.customerCare} पर संपर्क करें।` : `${bank.missedCall} Customer Care / IVR number है। Call करके balance enquiry विकल्प चुनें या bank representative से सहायता लें।`,
+    a: isMissedCall
+      ? `पहले जांचें कि आपका मोबाइल नंबर खाते में registered है। ${bank.missedCall} पर कॉल करने के बाद जवाब न मिले तो ${bank.customerCare} या बैंक की वेबसाइट ${bank.website} से उपलब्ध विकल्पों की पुष्टि करें।`
+      : `${bank.missedCall} Customer Care / IVR नंबर के रूप में दर्ज है। कॉल करके उपलब्ध balance enquiry विकल्प या सहायता के बारे में बैंक प्रतिनिधि से पूछें।`,
   },
   {
     q: `${bank.shortName} की आधिकारिक वेबसाइट क्या है?`,
@@ -43,7 +48,7 @@ const faqs = [
   },
   {
     q: `क्या BalCheck customer care सेवा देता है?`,
-    a: `नहीं। BalCheck.in सिर्फ bank missed call balance और customer care numbers की directory है। Account, KYC, card या transaction issue के लिए सीधे अपने बैंक से संपर्क करें।`,
+    a: `नहीं। BalCheck.in सिर्फ़ बैंक संपर्क नंबरों की डायरेक्टरी है। खाते से जुड़ी किसी भी सहायता के लिए सीधे अपने बैंक या शाखा से संपर्क करें।`,
   },
 ];
 
@@ -115,7 +120,7 @@ const pageDesc = composeDescription(
     <p class="text-sm text-gray-600 mt-2">{bank.name} · {categoryHindi[bank.category]}</p>
 
     <div class="mt-6 bg-white rounded-2xl border-2 border-brand-200 p-5 shadow-sm">
-      <p class="text-sm text-brand-700 font-medium mb-1">🎧 Customer Care Number</p>
+      <p class="text-sm text-brand-700 font-medium mb-1">{isVerified ? '🎧 Customer Care Number' : '🎧 दर्ज Customer Care नंबर (अपुष्ट)'}</p>
       <a href={`tel:${bank.customerCare}`} class="block">
         <span class="text-3xl sm:text-4xl font-bold text-brand-700 tracking-wide"><PhoneNumber variant="display" number={bank.customerCare} /></span>
       </a>
@@ -126,6 +131,16 @@ const pageDesc = composeDescription(
         अभी कॉल करें
       </a>
     </div>
+    {!isVerified && (
+      <div data-testid="unverified-record-notice" class="mt-4 bg-amber-50 rounded-xl border border-amber-300 p-4 text-sm text-amber-900">
+        <p class="font-semibold">⚠️ अपुष्ट रिकॉर्ड (Unconfirmed Number)</p>
+        <p class="mt-1 leading-relaxed">
+          {bank.name} के इस संपर्क नंबर ({bank.customerCare}) की आधिकारिक पुष्टि अभी दर्ज नहीं है। कॉल करने से पहले कृपया
+          <a href={bank.website} target="_blank" rel="noopener noreferrer" class="underline font-medium">बैंक की वेबसाइट</a>
+          पर पुष्टि कर लें।
+        </p>
+      </div>
+    )}
   </div>
 </section>
 
@@ -148,13 +163,13 @@ const pageDesc = composeDescription(
     </a>
   </div>
 
-  <section class="mt-8 bg-white rounded-2xl border border-gray-200 p-5">
-    <h2 class="text-h2 font-bold text-gray-900 mb-4">{bank.shortName} customer care पर कब कॉल करें?</h2>
+  <section data-testid="helpline-scope-guidance" class="mt-8 bg-white rounded-2xl border border-gray-200 p-5">
+    <h2 class="text-h2 font-bold text-gray-900 mb-4">{bank.shortName} हेल्पलाइन पर कॉल करते समय ध्यान रखें</h2>
     <ul class="space-y-3 text-sm text-gray-700">
-      <li>• {isMissedCall ? 'Missed call balance SMS नहीं आया' : 'Balance enquiry या IVR में सहायता चाहिए'}</li>
-      <li>• मोबाइल नंबर बैंक खाते से लिंक या update करना है</li>
-      <li>• ATM/debit card block या transaction issue है</li>
-      <li>• Net banking, UPI या account service में दिक्कत है</li>
+      <li>• {isMissedCall ? 'Missed-call या balance enquiry से जुड़ी सहायता के लिए बैंक से उपलब्ध विकल्प पूछें' : 'Balance enquiry या IVR में सहायता चाहिए तो बैंक से उपलब्ध विकल्पों की पुष्टि करें'}</li>
+      <li>• यह {bank.name} का दर्ज संपर्क नंबर है — कॉल करने पर इस लाइन पर उपलब्ध सेवाओं, समय और सही विभाग की पुष्टि बैंक प्रतिनिधि से करें</li>
+      <li>• यदि किसी विशेष सेवा के लिए अलग हेल्पलाइन, आधिकारिक पोर्टल या शाखा विज़िट आवश्यक हो, तो उसकी जानकारी <a href={bank.website} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">{bank.shortName} की वेबसाइट</a> या बैंक से प्राप्त करें</li>
+      <li>• कॉल पर कभी भी OTP, PIN, CVV या पासवर्ड साझा न करें</li>
     </ul>
   </section>
 

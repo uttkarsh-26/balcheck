@@ -18,35 +18,40 @@ const { bank } = Astro.props;
 const canaraGuide = getCanaraBalanceGuide(bank);
 const siteUrl = 'https://balcheck.in';
 const canonicalUrl = `${siteUrl}/mini-statement/${bank.slug}/`;
-const hasDedicatedNumber = Boolean(bank.missedCallAlt);
-const transactionCount = bank.slug === 'kvb' ? 3 : 5;
+const miniSpec = bank.miniStatement;
+const hasDedicatedNumber = Boolean(miniSpec);
+const dedicatedNumber = miniSpec?.number;
 const displayName = ({ axis: 'Axis Bank', federal: 'Federal Bank' } as Record<string, string>)[bank.slug] ?? bank.shortName;
 const title = hasDedicatedNumber
-  ? `${bank.shortName} Mini Statement Number ${bank.missedCallAlt} | BalCheck`
+  ? `${bank.shortName} Mini Statement Number ${dedicatedNumber} | BalCheck`
   : `${displayName} Mini Statement — Official Methods | BalCheck`;
-// A record only claims a documented transaction count when it has citable evidence.
-const documentedTransactionCount = hasDedicatedNumber && hasDocumentedEvidence(bank) ? transactionCount : null;
+// A record only claims a documented transaction count when it has explicit
+// mini-statement metadata AND citable verification evidence.
+const documentedTransactionCount =
+  miniSpec && hasDocumentedEvidence(bank) && typeof miniSpec.transactionCount === 'number'
+    ? miniSpec.transactionCount
+    : null;
 const description = canaraGuide
   ? composeDescription(`${bank.name} mini statement: ${canaraGuide.miniSummary}। Official missed-call table: last ${canaraGuide.transactionCount} transactions; balance number अलग है।`)
   : hasDedicatedNumber
   ? composeDescription(documentedTransactionCount
-    ? `${bank.name} verified mini statement number ${bank.missedCallAlt}. Registered mobile से missed call देकर last ${documentedTransactionCount} transactions पाएं।`
-    : `${bank.name} recorded mini statement number ${bank.missedCallAlt}. Exact transaction count के लिए official website या customer care ${bank.customerCare} से confirm करें।`)
+    ? `${bank.name} documented mini statement number ${dedicatedNumber}. Registered mobile से missed call देकर last ${documentedTransactionCount} transactions की जानकारी लें।`
+    : `${bank.name} documented mini statement number ${dedicatedNumber}. Exact transaction count के लिए official website या customer care ${bank.customerCare} से confirm करें।`)
   : composeDescription(`${bank.name} का dedicated mini-statement missed-call number verified नहीं है। ATM, official app, net banking या customer care ${bank.customerCare} से confirm करें।`);
 const h1Text = hasDedicatedNumber ? `${bank.shortName} Mini Statement Number` : `${displayName} Mini Statement`;
 const websiteHost = bank.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const accessSteps = canaraGuide?.miniStatementSteps ?? (hasDedicatedNumber ? [
   `${bank.name} account में registered mobile number तैयार रखें।`,
-  `${bank.missedCallAlt} पर missed call दें और bank को call disconnect करने दें।`,
+  `${dedicatedNumber} पर missed call दें और bank को call समाप्त करने दें।`,
   documentedTransactionCount
     ? `SMS आने का इंतज़ार करें; last ${documentedTransactionCount} transactions को date और amount के साथ check करें।`
     : `SMS आने का इंतज़ार करें और recent transactions check करें। Exact transaction count इस record में documented नहीं है।`,
   `SMS न आए तो network/mobile registration check करके ${bank.customerCare} पर official help लें।`,
 ] : [
   `Balance number ${bank.missedCall} को mini-statement number न मानें; dedicated mini-statement missed-call number verified नहीं है।`,
-  `${bank.shortName} ATM में debit card डालकर “Mini Statement” option चुनें, या official app/net banking में recent transactions खोलें।`,
-  `Digital method उपलब्ध न हो तो passbook update कराएं या ${bank.customerCare} पर official process पूछें।`,
-  `Latest service availability और safe login path ${bank.website} पर confirm करें।`,
+  `${bank.shortName} की आधिकारिक वेबसाइट (${bank.website}) या मोबाइल ऐप में उपलब्ध mini statement / recent transactions विकल्प जांचें।`,
+  `ATM या शाखा/पासबुक से हाल के लेन-देन देखने की प्रक्रिया बैंक से confirm करें।`,
+  `नवीनतम सुविधा और सहायता के लिए customer care ${bank.customerCare} से पुष्टि करें।`,
 ]);
 
 const faqs = canaraGuide?.miniFaqs ?? [
@@ -54,9 +59,9 @@ const faqs = canaraGuide?.miniFaqs ?? [
     q: `${bank.shortName} mini statement कैसे प्राप्त करें?`,
     a: hasDedicatedNumber
       ? documentedTransactionCount
-        ? `Registered mobile से verified number ${bank.missedCallAlt} पर missed call दें। SMS में last ${documentedTransactionCount} transactions मिलेंगे।`
-        : `Registered mobile से recorded number ${bank.missedCallAlt} पर missed call दें। SMS में recent transactions मिल सकते हैं; exact count के लिए ${bank.website} से confirm करें।`
-      : `Dedicated mini-statement missed-call number verified नहीं है। ${bank.name} की official app, net banking, ATM या customer care ${bank.customerCare} का उपयोग करें।`,
+        ? `Registered mobile से documented number ${dedicatedNumber} पर missed call दें। बैंक की सेवा सक्रिय होने पर SMS में last ${documentedTransactionCount} transactions मिल सकते हैं।`
+        : `Registered mobile से documented number ${dedicatedNumber} पर missed call दें। बैंक की सेवा सक्रिय होने पर SMS में recent transactions मिल सकते हैं; exact count के लिए ${bank.website} से confirm करें।`
+      : `Dedicated mini-statement missed-call number verified नहीं है। ${bank.name} की official website (${bank.website}), app, ATM, net banking या customer care ${bank.customerCare} से उपलब्ध तरीके confirm करें।`,
   },
   {
     q: `Mini statement नहीं मिले तो क्या करें?`,
@@ -64,11 +69,15 @@ const faqs = canaraGuide?.miniFaqs ?? [
   },
   {
     q: `${bank.shortName} balance number से mini statement मिलेगा?`,
-    a: hasDedicatedNumber ? `नहीं, balance number और dedicated mini-statement number अलग हो सकते हैं। ${bank.name} का recorded mini-statement number ${bank.missedCallAlt} है; balance number ${bank.missedCall} को इसके स्थान पर use न करें।` : `Dedicated mini-statement number verified नहीं है। Balance number ${bank.missedCall} को mini-statement number न मानें। ATM, official app, net banking या customer care ${bank.customerCare} उपयोग करें।`,
+    a: hasDedicatedNumber
+      ? `नहीं, balance number और dedicated mini-statement number अलग हो सकते हैं। ${bank.name} का documented mini-statement number ${dedicatedNumber} है; balance number ${bank.missedCall} को इसके स्थान पर use न करें।`
+      : `Dedicated mini-statement number verified नहीं है। Balance number ${bank.missedCall} को mini-statement number न मानें। Official website (${bank.website}), app, ATM या customer care ${bank.customerCare} से सही प्रक्रिया पूछें।`,
   },
   {
     q: `Mini statement में कितने transactions दिखते हैं?`,
-    a: documentedTransactionCount ? `${bank.shortName} के documented missed-call flow में last ${documentedTransactionCount} transactions मिलते हैं। Exact fields और response timing bank service पर निर्भर है।` : `Exact transaction count इस record में documented नहीं है। ATM, app और net banking अलग-अलग count दिखा सकते हैं; full period के लिए official account statement download करें।`,
+    a: documentedTransactionCount
+      ? `${bank.shortName} के documented missed-call flow में last ${documentedTransactionCount} transactions का उल्लेख है। Exact fields और response timing bank service पर निर्भर है।`
+      : `Exact transaction count इस record में documented नहीं है। ATM, app और net banking अलग-अलग count दिखा सकते हैं; सटीक जानकारी ${bank.website} या बैंक से confirm करें।`,
   },
   {
     q: `Mini statement और full account statement में क्या फर्क है?`,
@@ -90,16 +99,28 @@ const graph: Record<string, unknown>[] = [
     ],
   },
 ];
-if (hasDedicatedNumber) {
+if (canaraGuide) {
+  graph.unshift({
+    '@type': 'HowTo',
+    name: `${bank.shortName} Mini Statement कैसे प्राप्त करें`,
+    description: `${bank.name} के भाषा-वार missed-call नंबरों से last ${canaraGuide.transactionCount} transactions की जानकारी प्राप्त करें।`,
+    step: canaraGuide.miniStatementSteps.map((text, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name: `Step ${index + 1}`,
+      text,
+    })),
+  });
+} else if (hasDedicatedNumber && dedicatedNumber) {
   graph.unshift({
     '@type': 'HowTo',
     name: `${bank.shortName} Mini Statement कैसे प्राप्त करें`,
     description: documentedTransactionCount
-      ? `${bank.name} के verified dedicated mini-statement number से last ${documentedTransactionCount} transactions प्राप्त करें।`
-      : `${bank.name} के recorded mini-statement number से recent transactions प्राप्त करें; exact count official source से confirm करें।`,
+      ? `${bank.name} के documented dedicated mini-statement number से last ${documentedTransactionCount} transactions प्राप्त करें।`
+      : `${bank.name} के documented mini-statement number से recent transactions जांचें; exact count official source से confirm करें।`,
     step: [
-      { '@type': 'HowToStep', position: 1, name: 'Registered mobile से call करें', text: `${bank.missedCallAlt} पर missed call दें।` },
-      { '@type': 'HowToStep', position: 2, name: 'SMS प्राप्त करें', text: documentedTransactionCount ? `SMS में last ${documentedTransactionCount} transactions प्राप्त करें।` : `SMS में recent transactions देखें; exact count bank service पर निर्भर है।` },
+      { '@type': 'HowToStep', position: 1, name: 'Registered mobile से call करें', text: `${dedicatedNumber} पर missed call दें।` },
+      { '@type': 'HowToStep', position: 2, name: 'SMS प्राप्त करें', text: documentedTransactionCount ? `सेवा सक्रिय होने पर SMS में last ${documentedTransactionCount} transactions देखें।` : `सेवा सक्रिय होने पर SMS में recent transactions देखें; exact count bank service पर निर्भर है।` },
     ],
   });
 }
@@ -118,8 +139,13 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
 
     <section class="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-6">
       <h2 class="text-h2 font-semibold text-blue-950 mb-2">सीधा जवाब</h2>
-      <p class="text-sm text-blue-900 leading-relaxed">{canaraGuide ? `बैंक mini statement / last ${canaraGuide.transactionCount} transactions के लिए दो भाषा-वार missed-call नंबर देता है: ${canaraGuide.miniSummary}।` : hasDedicatedNumber ? documentedTransactionCount ? `${bank.name} का documented dedicated mini-statement number ${bank.missedCallAlt} है। Registered mobile से missed call देकर last ${documentedTransactionCount} transactions का SMS पाएं।` : `${bank.name} का recorded mini-statement number ${bank.missedCallAlt} है। Registered mobile से missed call दें; exact transaction count इस record में documented नहीं है।` : `${bank.name} के लिए dedicated mini-statement missed-call number verified नहीं है। Balance number ${bank.missedCall} को mini-statement number न मानें; ATM, official app, net banking या customer care ${bank.customerCare} उपयोग करें।`}</p>
-      {canaraGuide ? <div class="mt-4"><CanaraMiniStatementNumbers guide={canaraGuide} /></div> : <a href={`tel:${hasDedicatedNumber ? bank.missedCallAlt : bank.customerCare}`} class="mt-4 inline-flex bg-brand-600 text-white px-5 py-2.5 rounded-lg font-medium">📞 {hasDedicatedNumber ? bank.missedCallAlt : bank.customerCare}</a>}
+      <p class="text-sm text-blue-900 leading-relaxed">{canaraGuide ? `बैंक mini statement / last ${canaraGuide.transactionCount} transactions के लिए दो भाषा-वार missed-call नंबर देता है: ${canaraGuide.miniSummary}।` : hasDedicatedNumber ? documentedTransactionCount ? `${bank.name} का documented dedicated mini-statement number ${dedicatedNumber} है। Registered mobile से missed call देने पर बैंक की सेवा सक्रिय होने पर last ${documentedTransactionCount} transactions का SMS मिल सकता है।` : `${bank.name} का documented mini-statement number ${dedicatedNumber} है। Registered mobile से missed call दें; exact transaction count इस record में documented नहीं है।` : `${bank.name} के लिए dedicated mini-statement missed-call number verified नहीं है। Balance number ${bank.missedCall} को mini-statement number न मानें; official website (${bank.website}), app, ATM या customer care ${bank.customerCare} से सही प्रक्रिया confirm करें।`}</p>
+      {canaraGuide ? <div class="mt-4"><CanaraMiniStatementNumbers guide={canaraGuide} /></div> : <a href={`tel:${hasDedicatedNumber ? dedicatedNumber : bank.customerCare}`} class="mt-4 inline-flex bg-brand-600 text-white px-5 py-2.5 rounded-lg font-medium">📞 {hasDedicatedNumber ? dedicatedNumber : bank.customerCare}</a>}
+      {!canaraGuide && !hasDedicatedNumber && bank.missedCallAlt && (
+        <p data-testid="unverified-alt-number-note" class="mt-3 text-xs text-blue-900 leading-relaxed">
+          नोट: हमारे रिकॉर्ड में एक वैकल्पिक नंबर ({bank.missedCallAlt}) दर्ज है, लेकिन इसकी पुष्टि dedicated mini-statement number के रूप में नहीं हुई है — उपयोग से पहले {bank.website} या {bank.customerCare} पर confirm करें।
+        </p>
+      )}
     </section>
 
     <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
@@ -127,7 +153,7 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
       <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
         <div class="rounded-lg bg-gray-50 p-3"><dt class="text-gray-500">Bank</dt><dd class="font-medium text-gray-900">{bank.name} · {bank.nameHindi}</dd></div>
         <div class="rounded-lg bg-gray-50 p-3"><dt class="text-gray-500">Category</dt><dd class="font-medium text-gray-900">{bank.category}</dd></div>
-        <div class="rounded-lg bg-gray-50 p-3"><dt class="text-gray-500">Dedicated mini-statement number</dt><dd class="font-medium text-gray-900">{canaraGuide?.miniSummary ?? (hasDedicatedNumber ? bank.missedCallAlt : 'verified नहीं')}</dd></div>
+        <div class="rounded-lg bg-gray-50 p-3"><dt class="text-gray-500">Dedicated mini-statement number</dt><dd class="font-medium text-gray-900">{canaraGuide?.miniSummary ?? (hasDedicatedNumber ? dedicatedNumber : 'verified नहीं')}</dd></div>
         <div class="rounded-lg bg-gray-50 p-3"><dt class="text-gray-500">Balance number (different purpose)</dt><dd class="font-medium text-gray-900">{bank.missedCall}</dd></div>
         <div class="rounded-lg bg-gray-50 p-3"><dt class="text-gray-500">Customer care fallback</dt><dd class="font-medium text-gray-900">{bank.customerCare}</dd></div>
         <div class="rounded-lg bg-gray-50 p-3"><dt class="text-gray-500">Official website</dt><dd><a href={bank.website} target="_blank" rel="noopener noreferrer" class="font-medium text-brand-700 break-all">{bank.website}</a></dd></div>
@@ -137,17 +163,17 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
     {!canaraGuide && <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
       {hasDedicatedNumber ? (
         <>
-          <h2 class="text-h2 font-semibold mb-3">{documentedTransactionCount ? 'Verified Mini Statement Number' : 'Recorded Mini Statement Number'}</h2>
-          <p class="text-gray-700 text-sm mb-4">{bank.name} का {documentedTransactionCount ? 'documented' : 'recorded'} dedicated number <strong>{bank.missedCallAlt}</strong> है। Registered mobile से missed call दें; {documentedTransactionCount ? `SMS में last ${documentedTransactionCount} transactions मिलेंगे।` : 'SMS में recent transactions मिल सकते हैं; exact count official source से confirm करें।'} Balance number {bank.missedCall} को इसके स्थान पर use न करें।</p>
-          <a href={`tel:${bank.missedCallAlt}`} class="inline-flex bg-brand-600 text-white px-5 py-2.5 rounded-lg font-medium">📞 {bank.missedCallAlt}</a>
+          <h2 class="text-h2 font-semibold mb-3">{documentedTransactionCount ? 'Documented Mini Statement Number' : 'Documented Mini Statement Number (Count Unspecified)'}</h2>
+          <p class="text-gray-700 text-sm mb-4">{bank.name} का documented dedicated number <strong>{dedicatedNumber}</strong> है। Registered mobile से missed call दें; {documentedTransactionCount ? `बैंक की सेवा सक्रिय होने पर SMS में last ${documentedTransactionCount} transactions मिल सकते हैं।` : 'बैंक की सेवा सक्रिय होने पर SMS में recent transactions मिल सकते हैं; exact count official source से confirm करें।'} Balance number {bank.missedCall} को इसके स्थान पर use न करें।</p>
+          <a href={`tel:${dedicatedNumber}`} class="inline-flex bg-brand-600 text-white px-5 py-2.5 rounded-lg font-medium">📞 {dedicatedNumber}</a>
         </>
       ) : (
         <>
           <h2 class="text-h2 font-semibold mb-3">Official Mini Statement Methods</h2>
           <p class="text-gray-700 text-sm mb-3">{bank.name} का dedicated mini-statement missed-call number verified नहीं है। Balance number {bank.missedCall} को mini-statement number न मानें।</p>
           <ul class="space-y-2 text-sm text-gray-700 mb-4">
-            <li>✓ Official mobile app या net banking में recent transactions देखें</li>
-            <li>✓ ATM में “Mini Statement” विकल्प चुनें</li>
+            <li>✓ Official mobile app या net banking में उपलब्ध recent transactions विकल्प देखें</li>
+            <li>✓ ATM या शाखा/पासबुक से mini statement की सुविधा बैंक से confirm करें</li>
             <li>✓ Official instructions के लिए <a href={bank.website} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium">bank website</a> देखें</li>
           </ul>
           <a href={`tel:${bank.customerCare}`} class="inline-flex bg-brand-600 text-white px-5 py-2.5 rounded-lg font-medium">Customer Care: {bank.customerCare}</a>
@@ -181,7 +207,7 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
     <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
       <h2 class="text-h2 font-semibold mb-3">कौन सा method कब use करें?</h2>
       <div class="space-y-4 text-sm text-gray-700 leading-relaxed">
-        <div><h3 class="font-semibold text-gray-900">Missed-call SMS</h3><p>{hasDedicatedNumber ? `${bank.missedCallAlt} quick recent-transaction summary के लिए उपयोगी है, जब registered mobile active हो।` : `${bank.shortName} के लिए dedicated number verified नहीं है, इसलिए किसी third-party number पर call या SMS न करें।`}</p></div>
+        <div><h3 class="font-semibold text-gray-900">Missed-call SMS</h3><p>{hasDedicatedNumber ? `${dedicatedNumber} quick recent-transaction summary के लिए documented है, जब registered mobile और बैंक सेवा active हो।` : `${bank.shortName} के लिए dedicated number verified नहीं है, इसलिए किसी third-party number पर call या SMS न करें।`}</p></div>
         <div><h3 class="font-semibold text-gray-900">ATM</h3><p>Internet या app access न हो तो {bank.shortName} ATM का “Mini Statement” option चुनें। Card और PIN सुरक्षित रखें; printed slip खुले में न छोड़ें।</p></div>
         <div><h3 class="font-semibold text-gray-900">Official app / net banking</h3><p>Longer transaction list, downloadable PDF और custom date range के लिए {websiteHost} से official login path खोलें। Search ads या SMS link से login न करें।</p></div>
         <div><h3 class="font-semibold text-gray-900">Branch / passbook</h3><p>Dormant account, disputed transaction या digital access failure में branch record और updated passbook बेहतर evidence देते हैं।</p></div>
@@ -191,7 +217,7 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
     <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
       <h2 class="text-h2 font-semibold mb-3">Mini statement नहीं मिला तो troubleshooting</h2>
       <ol class="space-y-2 text-sm text-gray-700 leading-relaxed">
-        <li><strong>1. Number purpose:</strong> {hasDedicatedNumber ? `${bank.missedCallAlt} dedicated mini-statement number है; ${bank.missedCall} balance service के लिए है।` : `Dedicated number verified नहीं है; ${bank.missedCall} केवल recorded balance service है।`}</li>
+        <li><strong>1. Number purpose:</strong> {hasDedicatedNumber ? `${dedicatedNumber} documented mini-statement number है; ${bank.missedCall} balance service के लिए है।` : `Dedicated mini-statement number verified नहीं है; ${bank.missedCall} केवल recorded balance service है।`}</li>
         <li><strong>2. Mobile registration:</strong> SMS service के लिए account-linked mobile active होना चाहिए। Status branch, ATM या {bank.customerCare} से confirm करें।</li>
         <li><strong>3. Network delay:</strong> कुछ मिनट wait करें; repeated calls या unverified SMS keywords भेजने से बचें।</li>
         <li><strong>4. Safe fallback:</strong> ATM, official app, net banking या passbook से recent transactions check करें।</li>

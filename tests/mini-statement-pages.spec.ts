@@ -14,24 +14,29 @@ for (const bank of cases) {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toContainText(bank.shortName);
     await expect(page.locator('body')).toContainText(bank.customerCare);
-    const expectedNumber = bank.missedCallAlt ?? bank.customerCare;
+    const expectedNumber = bank.miniStatement?.number ?? bank.customerCare;
     await expect(page.locator(`a[href="tel:${expectedNumber}"]`).first()).toBeVisible();
 
     const scripts = await getJsonLdScripts(page);
-    if (bank.missedCallAlt) expect(findSchema(scripts, 'HowTo')).toBeDefined();
+    if (bank.miniStatement) expect(findSchema(scripts, 'HowTo')).toBeDefined();
     else expect(findSchema(scripts, 'HowTo')).toBeUndefined();
     expect(findSchema(scripts, 'FAQPage')).toBeDefined();
     expect(findSchema(scripts, 'BreadcrumbList')).toBeDefined();
   });
 }
 
-test('BOI targets its verified dedicated mini-statement number', async ({ page }) => {
+test('BOI does not promote undocumented missedCallAlt as a dedicated mini-statement number', async ({ page }) => {
   const boi = banks.find(bank => bank.slug === 'boi')!;
+  expect(boi.miniStatement).toBeUndefined();
   await gotoDom(page, '/mini-statement/boi/');
-  await expect(page).toHaveTitle(/^BOI Mini Statement Number/);
-  await expect(page).toHaveTitle(new RegExp(boi.missedCallAlt!));
-  await expect(page.locator('h1')).toHaveText('BOI Mini Statement Number');
-  await expect(page.locator('.bg-white.rounded-xl').first()).toContainText(boi.missedCallAlt!);
+  await expect(page).toHaveTitle('BOI Mini Statement — Official Methods | BalCheck');
+  await expect(page).not.toHaveTitle(new RegExp(boi.missedCallAlt!));
+  await expect(page.locator('h1')).toHaveText('BOI Mini Statement');
+  await expect(page.getByTestId('unverified-alt-number-note')).toContainText(boi.missedCallAlt!);
+  await expect(page.locator(`a[href="tel:${boi.missedCallAlt}"]`)).toHaveCount(0);
+  await expect(page.locator(`a[href="tel:${boi.customerCare}"]`).first()).toBeVisible();
+  const scripts = await getJsonLdScripts(page);
+  expect(findSchema(scripts, 'HowTo')).toBeUndefined();
 });
 
 test('Axis answers demand without mislabelling its balance number', async ({ page }) => {
@@ -45,15 +50,17 @@ test('Axis answers demand without mislabelling its balance number', async ({ pag
   await expect(answer).toContainText(axis.customerCare);
 });
 
-test('TMB uses its official dedicated last-five-transactions number', async ({ page }) => {
+test('TMB keeps aggregator-only missedCallAlt labeled unconfirmed until an official page is read', async ({ page }) => {
   const tmb = banks.find(bank => bank.slug === 'tmb')!;
   expect(tmb.missedCallAlt).toBe('09211947474');
+  expect(tmb.miniStatement).toBeUndefined();
   await gotoDom(page, '/mini-statement/tmb/');
-  await expect(page.locator('h1')).toHaveText('TMB Mini Statement Number');
-  await expect(page).toHaveTitle(/^TMB Mini Statement Number/);
-  await expect(page).toHaveTitle(new RegExp(tmb.missedCallAlt!));
-  await expect(page.locator('a[href="tel:09211947474"]').first()).toBeVisible();
-  await expect(page.locator('body')).toContainText('09211947474');
+  await expect(page.locator('h1')).toHaveText('TMB Mini Statement');
+  await expect(page).toHaveTitle('TMB Mini Statement — Official Methods | BalCheck');
+  await expect(page.getByTestId('unverified-alt-number-note')).toContainText('09211947474');
+  await expect(page.locator('a[href="tel:09211947474"]')).toHaveCount(0);
+  const scripts = await getJsonLdScripts(page);
+  expect(findSchema(scripts, 'HowTo')).toBeUndefined();
 });
 
 test('KVB shows its verified dedicated mini-statement number (last 3 transactions)', async ({ page }) => {
@@ -173,20 +180,19 @@ for (const { label, banks: chunkBanks } of miniStatementSweep) {
           }
           expect(text).toContain(`last ${languageGuide.transactionCount} transactions`);
           expect(text).not.toContain('dedicated mini-statement missed-call number verified नहीं है');
-        } else if (bank.missedCallAlt) {
-          expect(text, `${bank.slug}: missing dedicated mini-statement number`).toContain(bank.missedCallAlt);
-          if (!bank.verificationSource || !bank.lastVerified) {
-            const scripts = await getJsonLdScripts(page);
-            const howTo = findSchema(scripts, 'HowTo');
-            const howToText = JSON.stringify(howTo);
-            expect(text, `${bank.slug}: undocumented number is presented as verified`).not.toContain(`verified number ${bank.missedCallAlt}`);
+        } else if (bank.miniStatement) {
+          expect(text, `${bank.slug}: missing documented mini-statement number`).toContain(bank.miniStatement.number);
+          if (typeof bank.miniStatement.transactionCount === 'number' && hasEvidence) {
+            expect(text).toContain(`last ${bank.miniStatement.transactionCount} transactions`);
+          } else {
             expect(text, `${bank.slug}: undocumented transaction count is presented as fact`).not.toMatch(/last \d+ transactions/);
-            expect(howToText, `${bank.slug}: schema presents undocumented method as verified`).not.toContain('verified');
-            expect(howToText, `${bank.slug}: schema presents undocumented count as fact`).not.toMatch(/last \d+ transactions/);
           }
         } else {
           expect(text, `${bank.slug}: unsupported mini-statement service is not disclosed`).toContain('dedicated mini-statement missed-call number verified नहीं है');
           expect(text, `${bank.slug}: balance number must not be presented as mini-statement number`).toContain(`Balance number ${bank.missedCall} को mini-statement number न मानें`);
+          if (bank.missedCallAlt) {
+            await expect(guide.getByTestId('unverified-alt-number-note')).toContainText(bank.missedCallAlt);
+          }
         }
       }
     },

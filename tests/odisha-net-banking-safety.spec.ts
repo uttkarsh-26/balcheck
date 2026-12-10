@@ -28,10 +28,14 @@ test('Odisha retail login guidance stays evidence-bounded in text and schema', a
   expect(robots || '').not.toMatch(/noindex/i);
 });
 
-test('normal SBI control keeps its generic login, registration and schema', async ({ page }) => {
+test('normal SBI control renders honest portal guidance, safety tips and schema without fabricated steps', async ({ page }) => {
   await page.goto('/net-banking/sbi/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('main')).toContainText('New User Registration');
+  await expect(page.getByTestId('net-banking-official-portal')).toBeVisible();
+  await expect(page.getByTestId('net-banking-generic-guidance')).toBeVisible();
+  await expect(page.getByTestId('net-banking-safety-tips')).toBeVisible();
+  await expect(page.locator('main')).not.toContainText(/New User Registration|128-bit|NEFT|RTGS|IMPS|24×7/i);
   await expect(page.getByRole('link', { name: 'Login Now' })).toHaveAttribute('href', '#netbanking-content');
   const data = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(x => JSON.parse(x));
   expect(data.flatMap(x => x['@graph'] ?? []).find(x => x['@type'] === 'FAQPage').mainEntity).toHaveLength(5);
+  expect(data.flatMap(x => x['@graph'] ?? []).find(x => x['@type'] === 'HowTo')).toBeUndefined();
 });
