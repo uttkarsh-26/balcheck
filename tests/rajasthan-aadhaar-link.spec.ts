@@ -173,10 +173,12 @@ test('source links, frozen identity, metadata and unsafe claims', async ({ page 
 
 test('default page and unknown route stay separate', async ({ page }) => {
   await page.goto('/aadhaar-link/sbi/', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByText('Aadhaar link करने के 4 तरीके हैं', { exact: false })).toBeVisible();
+  await expect(page.getByTestId('aadhaar-fallback-overview')).toBeVisible();
+  await expect(page.getByTestId('aadhaar-fallback-distinctions')).toBeVisible();
+  await expect(page.locator('main')).not.toContainText('Aadhaar link करने के 4 तरीके हैं');
   await expect(page.locator('[data-testid="more-services"]')).toHaveCount(1);
   await expect(page.locator('[data-testid="record-evidence"]')).toHaveCount(1);
-  expect((await page.locator('script[type="application/ld+json"]').allTextContents()).join()).toContain('HowTo');
+  expect((await page.locator('script[type="application/ld+json"]').allTextContents()).join()).not.toContain('"HowTo"');
   const response = await page.goto('/aadhaar-link/unknown-bank/', { waitUntil: 'domcontentloaded' });
   expect(response?.status()).toBe(404);
 });
@@ -191,5 +193,5 @@ test('getter is exact-slug only and default without evidence still renders', asy
   await page.goto(`/aadhaar-link/${noEvidence!.slug}/`, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('[data-testid="record-evidence"]')).toHaveCount(0);
   await expect(page.locator('[data-testid="more-services"]')).toHaveCount(1);
-  await expect(page.getByText('Aadhaar link करने के 4 तरीके हैं', { exact: false })).toBeVisible();
+  await expect(page.getByTestId('aadhaar-fallback-overview')).toBeVisible();
 });

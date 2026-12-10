@@ -43,8 +43,9 @@ test('IndSMART facts, separate ATM limits and FAQ schema agree', async ({ page, 
   await expect(app).toBeFocused();
 });
 
-test('SBI retains the generic sibling rendering', async ({ page }) => {
+test('SBI retains the honest generic sibling rendering', async ({ page }) => {
   await gotoDom(page, '/atm-pin/sbi/');
   await expect(page.getByTestId('indsmart-guide')).toHaveCount(0);
-  await expect(page.getByTestId('atm-pin-generic-steps').locator('li')).toHaveCount(5);
+  await expect(page.getByTestId('atm-pin-generic-guidance')).toBeVisible();
+  await expect(page.getByTestId('atm-pin-generic-steps')).toHaveCount(0);
 });

@@ -265,20 +265,30 @@ function guideBlockEntryLink(page: import('@playwright/test').Page) {
 for (const path of NON_PILOT_PATHS) {
   const slug = path.replace('/atm-pin/', '').replace('/', '');
   test.describe(`non-pilot fallback ${path}`, () => {
-    test('keeps the generic template and renders no pilot block', async ({ page }) => {
+    test('renders honest fallback guidance and no pilot or fabricated step blocks', async ({ page }) => {
       await gotoDom(page, path);
       await expect(page.getByTestId('atm-pin-guide')).toHaveCount(0);
       await expect(page.getByTestId('atm-pin-procedure-source')).toHaveCount(0);
       await expect(page.getByTestId('atm-pin-safety-warning')).toHaveCount(0);
       await expect(page.getByTestId('atm-pin-undocumented')).toHaveCount(0);
 
-      // The generic five-step HowTo body is still there, unchanged.
-      const steps = page.getByTestId('atm-pin-generic-steps').locator('li');
-      await expect(steps).toHaveCount(5);
-      await expect(page.locator('h2', { hasText: 'PIN Generate के अन्य तरीके' })).toHaveCount(1);
+      // Honest fallback guidance replaces the old fabricated 5-step flow and 4-channel claim.
+      await expect(page.getByTestId('atm-pin-generic-guidance')).toBeVisible();
+      await expect(page.getByTestId('atm-pin-fallback-safety')).toBeVisible();
+      await expect(page.getByTestId('atm-pin-generic-steps')).toHaveCount(0);
+      await expect(page.locator('h2', { hasText: 'PIN Generate के अन्य तरीके' })).toHaveCount(0);
+
+      const body = normalize((await page.locator('main').textContent()) ?? '');
+      for (const claim of FORBIDDEN_BODY_CLAIMS) {
+        expect(body, `fallback body must not claim "${claim}"`).not.toContain(claim);
+      }
+
+      const schemas = await getJsonLdScripts(page);
+      expect(findSchema(schemas, 'HowTo')).toBeFalsy();
+      expect(findSchema(schemas, 'FAQPage')).toBeTruthy();
     });
 
-    test('keeps its canonical, title, generic meta description and number provenance', async ({
+    test('keeps its canonical, title, honest meta description and phone-scoped provenance', async ({
       page,
     }) => {
       const bank = bankBySlug(slug);
@@ -294,19 +304,21 @@ for (const path of NON_PILOT_PATHS) {
       await expect(page.locator('h1')).toHaveText(`${bank.shortName} ATM PIN Generate`);
 
       const description = await page.locator('meta[name="description"]').getAttribute('content');
-      expect(description).toContain(FORBIDDEN_DESCRIPTION_CLAIM);
+      expect(description).toBeTruthy();
+      expect(description!.length).toBeLessThanOrEqual(165);
+      expect(description).not.toContain(FORBIDDEN_DESCRIPTION_CLAIM);
 
-      // The untouched fallback still scopes its number citation to customer care.
       const scopeLabel = normalize(
         (await page.getByTestId('record-evidence').locator('dt').first().textContent()) ?? '',
       );
-      expect(scopeLabel).toContain(`${bank.shortName} customer care`);
+      expect(scopeLabel).toContain('phone number record');
     });
 
-    test('keeps the generic Green PIN ऑनलाइन subtitle', async ({ page }) => {
+    test('uses an honest fallback subtitle without claiming online Green PIN', async ({ page }) => {
       await gotoDom(page, path);
       const subtitle = page.getByTestId('atm-pin-subtitle');
-      await expect(subtitle).toContainText('Green PIN ऑनलाइन');
+      await expect(subtitle).toContainText('ATM PIN और Green PIN जानकारी');
+      await expect(subtitle).not.toContainText('ऑनलाइन');
     });
   });
 }

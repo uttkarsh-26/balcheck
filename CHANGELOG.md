@@ -2,6 +2,20 @@
 
 All notable changes to this repository are recorded here, newest first.
 
+## [2026-12-10]
+
+> Note: These two changes are recorded as separate, dated site-hygiene interventions rather than attributed as causes of or recovery levers for the Dec 8–9, 2026 traffic drop (finalized GSC data for that window was not yet settled when the pre-incident 90-day policy was generated).
+
+### Service-leaf GSC-demand index policy (single source of truth)
+- Added `src/data/index-policy.mjs` (plus `src/data/index-policy.d.ts`), generated outside the repo by `~/.hermes/workspace/balcheck-index-prune/generate_policy.py` from finalized 90-day Search Console data (`2026-09-09..2026-12-07`, criterion `clicks >= 3 OR impressions >= 500`).
+- Scoped strictly to service leaves across the 10 service families (`/atm-pin/`, `/toll-free-number/`, `/missed-call/`, `/balance-enquiry/`, `/customer-care/`, `/mini-statement/`, `/sms-banking/`, `/net-banking/`, `/aadhaar-link/`, `/mobile-number-registration/`). All hubs, `/`, `/bank/*`, `/merged-banks/*`, `/article/*`, `/banks/*`, and utility/static pages remain unconditionally indexable.
+- Wired the single path helper into both `astro.config.mjs` (`sitemap({ filter: isPathIndexable })`) and `src/layouts/Layout.astro` (`robotsForPath(Astro.url.pathname, noindex)`). All 850 content pages (+ `404.html`, 851 built HTML files) remain 200 OK for users; sitemap URLs drop from 850 to 586 (-264 low-demand service leaves rendered with `noindex, follow`, retaining 99.74% of 90-day clicks).
+
+### Honest fallback guidance on `/atm-pin/` and `/aadhaar-link/` templates
+- **`/atm-pin/[slug].astro`** (72 generic fallback leaves; verified guides for `psb`, `odisha-grameen`, and `indian-bank` preserved untouched): removed unsupported universal 4-channel guarantees, "free service" fee claims, "Green PIN ऑनलाइन" subtitle, and fabricated net-banking-first `HowTo` steps across visible prose, meta description, FAQ, and JSON-LD. Replaced with honest guidance that available channels vary by bank, linking the bank's official website and customer care plus a never-share PIN/OTP safety warning.
+- **`/aadhaar-link/[slug].astro`** (74 generic fallback leaves; verified `rajasthan-gramin` guide preserved untouched): removed unsupported claims that Aadhaar linking is universally mandatory for all accounts, fixed processing timelines (`24-48 घंटे`, `5-7 दिन`), universal free/channel promises, and fabricated `HowTo` schema. Replaced with honest guidance distinguishing bank-side CBS/KYC records vs NPCI APBS/DBT subsidy mapping, clarifying Aadhaar is voluntary for general KYC except notified Section 7 DBT/subsidy schemes, and directing users to verify channels via the bank's official site/branch and UIDAI (`myaadhaar.uidai.gov.in`).
+- Updated `tests/sitemap.spec.ts`, `tests/atm-pin-pilot-pages.spec.ts`, `tests/indian-bank-atm-pin.spec.ts`, `tests/rajasthan-aadhaar-link.spec.ts`, `scripts/test-ci-runtime-contract.mjs`, and `AGENTS.md`, and added exhaustive `dist/` + live behavioral regression coverage in `tests/index-policy-and-fallbacks.spec.ts`.
+
 ## [Unreleased]
 
 ### Odisha Grameen retail net banking safety

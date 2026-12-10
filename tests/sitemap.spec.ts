@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { banks, categories } from '../src/data/banks';
 import { isTrueTollFreeNumber } from '../src/lib/phone';
 import { resolveLegacyRedirect } from '../src/lib/legacy-redirects.mjs';
+import { isPathIndexable } from '../src/data/index-policy.mjs';
 import { mergers } from '../src/data/mergers';
 import { gotoDom, categorySlug } from './utils';
 
@@ -34,34 +35,45 @@ const TOLL_FREE_BANKS = banks.filter((bank) => isTrueTollFreeNumber(bank.custome
 const MERGED_BANKS_HUB = '/merged-banks/';
 
 /**
- * Exact sitemap URL count derived from the current route families and data
- * (no magic numbers): homepage + how-it-works + bank pages + banks index and
- * category pages + each vertical's hub and per-bank pages + article pages +
- * merged-banks hub and per-merger pages.
+ * Exact sitemap URL count derived from the current route families, data, and
+ * single-source index policy (no magic numbers): homepage + how-it-works +
+ * static pages + bank pages + banks index and category pages + each vertical's
+ * hub and policy-indexable per-bank leaves + article pages + merged-banks hub
+ * and per-merger pages + number-lookup.
  */
 function expectedSitemapUrlCount(): number {
-  const articleCount = readdirSync(
+  const articleSlugs = readdirSync(
     join(process.cwd(), 'src', 'pages', 'article')
-  ).filter((f) => f.endsWith('.astro')).length;
-  // Hub page per vertical, plus one page per bank for every vertical except
-  // toll-free-number, which only builds the banks with a true 1800 number.
-  const verticalPages = VERTICAL_HUBS.reduce(
-    (total, hub) => total + (hub === TOLL_FREE_HUB ? TOLL_FREE_BANKS.length : banks.length),
-    VERTICAL_HUBS.length,
-  );
-  return (
-    1 + // homepage /
-    1 + // /how-it-works/
-    3 + // /privacy/ /about/ /contact/
-    banks.length + // /bank/[slug]/
-    (1 + categories.length) + // /banks/ index + /banks/[category]/
-    verticalPages +
-    articleCount + // /article/[slug]/
-    (1 + mergers.length) + // /merged-banks/ hub + one page per merger record
-    1 + // /missed-call/ hub
-    MISSED_CALL_BANKS.length + // /missed-call/[slug]/ (one page per missed-call bank)
-    1 // /number-lookup/ standalone tool page
-  );
+  )
+    .filter((f) => f.endsWith('.astro'))
+    .map((f) => f.replace(/\.astro$/, ''));
+
+  const paths: string[] = [
+    '/',
+    '/how-it-works/',
+    '/privacy/',
+    '/about/',
+    '/contact/',
+    '/number-lookup/',
+    '/banks/',
+    ...categories.map((c) => `/banks/${categorySlug(c)}/`),
+    ...banks.map((b) => `/bank/${b.slug}/`),
+    MERGED_BANKS_HUB,
+    ...mergers.map((m) => `/merged-banks/${m.oldSlug}/`),
+    ...articleSlugs.map((slug) => `/article/${slug}/`),
+    MISSED_CALL_HUB,
+    ...MISSED_CALL_BANKS.map((b) => `/missed-call/${b.slug}/`),
+  ];
+
+  for (const hub of VERTICAL_HUBS) {
+    paths.push(hub);
+    const list = hub === TOLL_FREE_HUB ? TOLL_FREE_BANKS : banks;
+    for (const bank of list) {
+      paths.push(`${hub}${bank.slug}/`);
+    }
+  }
+
+  return paths.filter((p) => isPathIndexable(p)).length;
 }
 
 test.describe('sitemap', () => {
@@ -115,15 +127,21 @@ test.describe('sitemap', () => {
     }
   });
 
-  test('sitemap contains the missed-call hub and every missed-call bank page', async ({ request }) => {
+  test('sitemap contains the missed-call hub and policy-indexable missed-call bank pages', async ({ request }) => {
     const response = await request.get('/sitemap-0.xml');
     expect(response.status()).toBe(200);
     const text = await response.text();
     expect(text).toContain(`https://balcheck.in${MISSED_CALL_HUB}`);
 
     for (const bank of MISSED_CALL_BANKS) {
-      expect(text, `${bank.slug} has a dedicated missed-call number, so its page must be submitted`)
-        .toContain(`https://balcheck.in/missed-call/${bank.slug}/`);
+      const path = `/missed-call/${bank.slug}/`;
+      if (isPathIndexable(path)) {
+        expect(text, `${path} qualifies under index-policy and must be in sitemap`)
+          .toContain(`https://balcheck.in${path}`);
+      } else {
+        expect(text, `${path} is noindexed under index-policy and must not be in sitemap`)
+          .not.toContain(`https://balcheck.in${path}`);
+      }
     }
 
     // Banks whose balance number is their customer-care/IVR line have no page
@@ -165,26 +183,37 @@ test.describe('sitemap', () => {
     }
   });
 
-  test('sitemap lists every true toll-free bank page', async ({ request }) => {
+  test('sitemap lists policy-indexable true toll-free bank pages and omits noindexed ones', async ({ request }) => {
     const response = await request.get('/sitemap-0.xml');
     const text = await response.text();
 
     for (const bank of TOLL_FREE_BANKS) {
-      expect(text, `${bank.slug} has a true 1800 number, so its toll-free page must be submitted`)
-        .toContain(`https://balcheck.in/toll-free-number/${bank.slug}/`);
+      const path = `/toll-free-number/${bank.slug}/`;
+      if (isPathIndexable(path)) {
+        expect(text, `${path} qualifies under index-policy and must be in sitemap`)
+          .toContain(`https://balcheck.in${path}`);
+      } else {
+        expect(text, `${path} is noindexed under index-policy and must not be in sitemap`)
+          .not.toContain(`https://balcheck.in${path}`);
+      }
     }
   });
 
-  test('sitemap contains balance-enquiry and toll-free-number bank pages', async ({ request }) => {
+  test('sitemap honors index-policy for sampled balance-enquiry and toll-free-number pages', async ({ request }) => {
     const response = await request.get('/sitemap-0.xml');
     const text = await response.text();
 
-    // Check a sample of banks for each new vertical
     const sampleSlugs = ['sbi', 'hdfc', 'icici', 'pnb', 'boi', 'canara', 'psb', 'baroda-up-gramin'];
 
     for (const slug of sampleSlugs) {
-      expect(text).toContain(`https://balcheck.in/balance-enquiry/${slug}/`);
-      expect(text).toContain(`https://balcheck.in/toll-free-number/${slug}/`);
+      for (const family of ['balance-enquiry', 'toll-free-number'] as const) {
+        const path = `/${family}/${slug}/`;
+        if (isPathIndexable(path)) {
+          expect(text, `${path} should be in sitemap`).toContain(`https://balcheck.in${path}`);
+        } else {
+          expect(text, `${path} should be excluded from sitemap`).not.toContain(`https://balcheck.in${path}`);
+        }
+      }
     }
   });
 

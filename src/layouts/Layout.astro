@@ -2,6 +2,7 @@
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { GA4_MEASUREMENT_ID } from '../lib/site-config';
+import { robotsForPath } from '../data/index-policy.mjs';
 import '../styles/global.css';
 
 interface Props {
@@ -25,6 +26,7 @@ const { title, description = 'भारतीय बैंकों के balan
 const siteUrl = 'https://balcheck.in';
 const canonicalUrl = (canonical ?? new URL(Astro.url.pathname, siteUrl).href).replace(/(?<!:)\/\/$/, '/');
 const canonicalHref = canonicalUrl.endsWith('/') ? canonicalUrl : `${canonicalUrl}/`;
+const robotsContent = robotsForPath(Astro.url.pathname, noindex);
 
 // HTML: browser always revalidates (max-age=0), CF edge caches 1h with SWR
 // Short edge TTL ensures deploys are visible within ~1h even if purge fails
@@ -71,7 +73,7 @@ if (window.location.hostname === 'balcheck.in' || window.location.hostname === '
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+  <meta name="robots" content={robotsContent} />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 

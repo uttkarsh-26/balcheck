@@ -27,47 +27,35 @@ const canonicalUrl = `${siteUrl}/aadhaar-link/${bank.slug}/`;
 const title = composeTitle([`${bank.shortName} Aadhaar Link`, `${bank.nameHindi} आधार लिंक कैसे करें`], 'BalCheck');
 // Full Hindi bank name leads the description even when the title drops it.
 const description = guide?.description ?? composeDescription(
-  `${bank.nameHindi} (${bank.name}) account में Aadhaar link करने के तरीके। Net banking, SMS, ATM या branch जाकर आधार लिंक करें। ${bank.shortName} Aadhaar seeding online।`,
+  `${bank.nameHindi} (${bank.name}) में Aadhaar KYC/CBS लिंक और NPCI DBT मैपिंग का अंतर समझें। उपलब्ध माध्यम व प्रक्रिया बैंक की आधिकारिक वेबसाइट या शाखा से जाँचें।`,
 );
 
 const faqs = guide?.faqs ?? [
   {
-    q: `${bank.shortName} account में Aadhaar कैसे link करें?`,
-    a: `${bank.name} account में Aadhaar link करने के 4 तरीके हैं: 1) Net banking में login करके "Aadhaar Linking" option से, 2) ATM में जाकर "Aadhaar Seeding" option से, 3) Branch में जाकर Aadhaar seeding form भरकर, 4) SMS के ज़रिए (अगर बैंक SMS सेवा देता है)। सबसे आसान तरीका net banking है।`,
+    q: `${bank.shortName} खाते में Aadhaar कैसे link कराएँ?`,
+    a: `${bank.name} में Aadhaar लिंक या सीडिंग के उपलब्ध माध्यम (शाखा में फॉर्म या बैंक द्वारा समर्थित कोई अन्य चैनल), जरूरी दस्तावेज और लगने वाला समय बैंक की वर्तमान नीति के अनुसार अलग हो सकते हैं। सही जानकारी के लिए ${bank.website}, अपनी शाखा या customer care ${bank.customerCare} से पुष्टि करें।`,
   },
   {
-    q: `क्या Aadhaar link करना ज़रूरी है?`,
-    a: `हाँ, RBI के अनुसार सभी bank accounts को Aadhaar से link करना ज़रूरी है। बिना Aadhaar linking के आपको scheme benefits, subsidy direct transfer, LPG subsidy और कई सरकारी योजनाओं का लाभ नहीं मिल सकता। ${bank.shortName} में भी Aadhaar linking mandatory है।`,
+    q: `क्या सभी बैंक खातों में Aadhaar link करना अनिवार्य है?`,
+    a: `नहीं, सामान्य बैंक KYC के लिए Aadhaar देना स्वैच्छिक (voluntary) है और लागू KYC आवश्यकताओं के लिए अन्य आधिकारिक वैध दस्तावेज (OVD) भी उपयोग किए जा सकते हैं। केवल Aadhaar अधिनियम की धारा 7 के तहत अधिसूचित सरकारी सब्सिडी या DBT लाभ प्राप्त करने के लिए Aadhaar देना आवश्यक होता है।`,
   },
   {
-    q: `${bank.shortName} Aadhaar link करने में कितना समय लगता है?`,
-    a: `Net banking या ATM से Aadhaar link करने पर तुरंत request submit हो जाती है। Verification में 24-48 घंटे लगते हैं। Branch से कराने पर 5-7 कार्य दिवस लग सकते हैं। लिंक होने की जानकारी आपके registered mobile पर SMS आती है।`,
+    q: `बैंक में Aadhaar KYC/CBS लिंक और NPCI APBS/DBT मैपिंग में क्या अंतर है?`,
+    a: `बैंक के CBS/KYC रिकॉर्ड में Aadhaar जुड़ना आपके बैंक खाते के पहचान रिकॉर्ड से संबंधित है, जबकि सरकारी सब्सिडी के लिए NPCI के APBS मैपर में सीडिंग (DBT मैपिंग) एक अलग चरण है। सब्सिडी के लिए बैंक से दोनों स्थितियों की अलग-अलग पुष्टि करें।`,
   },
   {
-    q: `Aadhaar link है या नहीं कैसे check करें?`,
-    a: `${bank.shortName} में Aadhaar link है या नहीं check करने के लिए: 1) Net banking में "Aadhaar Status" देखें, 2) UIDAI की वेबसाइट myaadhaar.uidai.gov.in पर जाकर "Bank Seeding Status" check करें, 3) Branch में जाकर पूछें, 4) Customer care ${bank.customerCare} पर call करें।`,
+    q: `${bank.shortName} में Aadhaar seeding में कितना समय लगता है?`,
+    a: `प्रक्रिया में लगने वाला समय बैंक, चुने गए माध्यम और सत्यापन के चरणों पर निर्भर करता है। BalCheck कोई निश्चित समय-सीमा का दावा नहीं करता — आवेदन करते समय ${bank.shortName} शाखा या आधिकारिक सहायता से अपेक्षित समय पूछें।`,
   },
   {
-    q: `Aadhaar link नहीं हो रहा तो क्या करें?`,
-    a: `अगर Aadhaar link नहीं हो रहा तो: 1) Check करें कि आपके Aadhaar और bank account में नाम और mobile number match करते हैं, 2) ATM से कोशिश करें, 3) ${bank.website} पर net banking से कोशिश करें, 4) Nearest ${bank.shortName} branch में जाकर form भरें, 5) Customer care ${bank.customerCare} पर संपर्क करें।`,
+    q: `Aadhaar सीडिंग या DBT स्थिति कैसे जाँचें?`,
+    a: `NPCI मैपर में DBT बैंक मैपिंग की स्थिति UIDAI के आधिकारिक पोर्टल myaadhaar.uidai.gov.in पर "Bank Seeding Status" से देखी जा सकती है। खाते के CBS/KYC रिकॉर्ड या किसी समस्या की पुष्टि के लिए अपनी ${bank.shortName} शाखा या customer care ${bank.customerCare} से संपर्क करें।`,
   },
 ];
 
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
-    ...(!guide ? [{
-      "@type": "HowTo",
-      "name": `${bank.shortName} Account में Aadhaar Link कैसे करें`,
-      "description": `${bank.name} account में Aadhaar link करने की विधि — net banking, ATM, branch या SMS से`,
-      "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Net banking में login करें", "text": `${bank.website} पर जाकर अपने net banking account में login करें।` },
-        { "@type": "HowToStep", "position": 2, "name": "Aadhaar Linking option ढूंढें", "text": `"My Profile" या "Service Requests" में जाकर "Aadhaar Linking" या "Aadhaar Seeding" option select करें।` },
-        { "@type": "HowToStep", "position": 3, "name": "Aadhaar number डालें", "text": `अपना 12-digit Aadhaar number दर्ज करें और submit करें।` },
-        { "@type": "HowToStep", "position": 4, "name": "OTP verify करें", "text": `आपके registered mobile पर OTP आएगा। OTP डालकर verify करें।` },
-        { "@type": "HowToStep", "position": 5, "name": "Confirmation का इंतज़ार करें", "text": `24-48 घंटे में Aadhaar link हो जाएगा। SMS में confirmation आती है।` },
-      ],
-    }] : []),
     {
       "@type": "FAQPage",
       "mainEntity": faqs.map(f => ({
@@ -129,66 +117,47 @@ const schema = {
         </section>
       </>
     ) : (<>
-    <!-- CTA -->
-    <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
-      <h2 class="text-h2 font-semibold text-gray-900 mb-3">🔗 Aadhaar Link करें</h2>
-      <p class="text-gray-600 text-sm mb-4">
-        {bank.name} account में Aadhaar link करने के लिए net banking या ATM का उपयोग करें।
-        यह सेवा मुफ़्त है।
+    <!-- Generic fallback overview -->
+    <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6" data-testid="aadhaar-fallback-overview">
+      <h2 class="text-h2 font-semibold text-gray-900 mb-3">🔗 Aadhaar और {bank.shortName} बैंक खाता</h2>
+      <p class="text-gray-700 text-sm leading-relaxed mb-4">
+        {bank.name} खाते में Aadhaar से जुड़ी प्रक्रिया, उपलब्ध माध्यम, आवश्यक दस्तावेज और लगने वाला समय बैंक के वर्तमान नियमों पर निर्भर करते हैं।
+        सामान्य बैंक KYC के लिए Aadhaar देना स्वैच्छिक (voluntary) है; केवल Aadhaar अधिनियम की धारा 7 के तहत अधिसूचित सरकारी सब्सिडी या DBT लाभ प्राप्त करने के लिए Aadhaar आवश्यक होता है।
       </p>
       <a href={bank.website}
          target="_blank" rel="noopener noreferrer"
          class="inline-flex items-center gap-2 bg-brand-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-brand-700 transition-colors">
-        <span>🌐 {bank.shortName} Net Banking →</span>
+        <span>🌐 {bank.shortName} की आधिकारिक वेबसाइट →</span>
       </a>
-      <p class="text-xs text-gray-500 mt-3">
-        अगर net banking नहीं है तो nearest branch में जाकर Aadhaar seeding form भरें।
-        सहायता के लिए <a href={`tel:${bank.customerCare}`} class="text-brand-700 font-medium">{bank.customerCare}</a> पर call करें।
+      <p class="text-xs text-gray-600 mt-3 leading-relaxed">
+        मौजूदा उपलब्ध तरीकों और दस्तावेजों की पुष्टि के लिए अपनी नजदीकी {bank.shortName} शाखा या customer care <a href={`tel:${bank.customerCare}`} class="text-brand-700 font-medium">{bank.customerCare}</a> से संपर्क करें।
       </p>
     </div>
 
-    <!-- Steps -->
-    <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
-      <h2 class="text-h2 font-semibold text-gray-900 mb-4">📝 Aadhaar Link कैसे करें?</h2>
-      <ol class="space-y-3 text-sm text-gray-700">
-        <li class="flex gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">1</span>
-          <span>{bank.website} पर net banking में login करें</span>
-        </li>
-        <li class="flex gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">2</span>
-          <span>"My Profile" या "Service Requests" → "Aadhaar Linking" select करें</span>
-        </li>
-        <li class="flex gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">3</span>
-          <span>अपना 12-digit Aadhaar number दर्ज करें और submit करें</span>
-        </li>
-        <li class="flex gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">4</span>
-          <span>Registered mobile पर आए OTP को verify करें</span>
-        </li>
-        <li class="flex gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">5</span>
-          <span>24-48 घंटे में Aadhaar link हो जाएगा — SMS में confirmation आती है</span>
-        </li>
-      </ol>
+    <!-- Distinctions: Bank CBS/KYC vs NPCI APBS/DBT -->
+    <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6" data-testid="aadhaar-fallback-distinctions">
+      <h2 class="text-h2 font-semibold text-gray-900 mb-3">🧩 बैंक KYC/CBS और NPCI DBT मैपिंग का अंतर</h2>
+      <ul class="space-y-3 text-sm text-gray-700 leading-relaxed">
+        <li class="flex gap-2"><span class="text-brand-600">•</span><span><strong>बैंक का CBS/KYC रिकॉर्ड:</strong> खाते में पहचान (KYC) के लिए Aadhaar देना बैंक-स्तर का रिकॉर्ड है। सामान्य KYC के लिए अन्य आधिकारिक वैध दस्तावेज (OVD) भी उपयोग किए जा सकते हैं।</span></li>
+        <li class="flex gap-2"><span class="text-brand-600">•</span><span><strong>NPCI APBS / DBT मैपिंग:</strong> सरकारी सब्सिडी और Direct Benefit Transfer (DBT) राशि के लिए बैंक द्वारा Aadhaar को NPCI के APBS मैपर में सीड करना एक अलग चरण है — केवल बैंक KYC में Aadhaar होने का अर्थ स्वतः DBT मैपिंग नहीं होता।</span></li>
+        <li class="flex gap-2"><span class="text-brand-600">•</span><span><strong>UIDAI मोबाइल रिकॉर्ड अलग है:</strong> UIDAI में आधार से जुड़ा मोबाइल नंबर और बैंक खाते में पंजीकृत मोबाइल नंबर अलग-अलग रिकॉर्ड हैं।</span></li>
+      </ul>
     </div>
 
-    <!-- Alternative Methods -->
-    <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
-      <h2 class="text-h2 font-semibold text-gray-900 mb-3">📋 Aadhaar Link के अन्य तरीके</h2>
-      <ul class="space-y-2 text-sm text-gray-700">
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> ATM से — card डालकर "Aadhaar Seeding" option select करें</li>
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> Branch में जाकर Aadhaar seeding form भरें (5-7 दिन)</li>
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> Mobile app — {bank.shortName} की official app से</li>
-        <li class="flex gap-2"><span class="text-brand-600">✓</span> SMS — अगर बैंक SMS seeding सेवा देता है (format बैंक के अनुसार)</li>
+    <!-- How to verify channels & status -->
+    <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6" data-testid="aadhaar-fallback-verify">
+      <h2 class="text-h2 font-semibold text-gray-900 mb-3">📋 प्रक्रिया और स्थिति कैसे जाँचें</h2>
+      <ul class="space-y-2.5 text-sm text-gray-700 leading-relaxed">
+        <li class="flex gap-2"><span class="text-brand-600">•</span><span><strong>उपलब्ध माध्यम की पुष्टि:</strong> हर बैंक में ATM, SMS, mobile app या ऑनलाइन पोर्टल से Aadhaar seeding उपलब्ध होना ज़रूरी नहीं है — सही माध्यम, शुल्क और अपेक्षित समय के लिए {bank.shortName} की आधिकारिक वेबसाइट या शाखा से पूछें।</span></li>
+        <li class="flex gap-2"><span class="text-brand-600">•</span><span><strong>DBT मैपिंग स्थिति:</strong> NPCI मैपर में किस बैंक का नाम दर्ज है, यह देखने के लिए <a href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener noreferrer" class="text-brand-700 underline">UIDAI के myAadhaar पोर्टल</a> पर Bank Seeding Status देख सकते हैं; खाते के CBS/KYC रिकॉर्ड की पुष्टि सीधे बैंक शाखा से करें।</span></li>
+        <li class="flex gap-2"><span class="text-brand-600">•</span><span><strong>सुरक्षा:</strong> BalCheck पर या किसी अनजान कॉल/लिंक पर अपना Aadhaar नंबर, OTP या बैंक खाता विवरण साझा न करें।</span></li>
       </ul>
     </div>
 
     <RecordEvidence
       source={bank.verificationSource}
       lastVerified={bank.lastVerified}
-      scope={`${bank.shortName} Aadhaar link`}
+      scope={`${bank.shortName} phone number record — balance enquiry और customer care number`}
     />
     </>)}
 

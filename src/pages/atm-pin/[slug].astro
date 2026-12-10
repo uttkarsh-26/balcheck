@@ -8,7 +8,7 @@ import IndianBankPinGuide from '../../components/IndianBankPinGuide.astro';
 import { indianBankPinDescription, indianBankPinFaqs } from '../../data/indian-bank-atm-pin';
 import { banks } from '../../data/banks';
 import type { Bank } from '../../data/banks';
-import { getAtmPinGuide } from '../../data/atm-pin-guides';
+import { ATM_PIN_SAFETY_WARNING, getAtmPinGuide } from '../../data/atm-pin-guides';
 import { composeDescription, composeTitle } from '../../lib/seo';
 
 export function getStaticPaths() {
@@ -27,16 +27,11 @@ const siteUrl = 'https://balcheck.in';
 const canonicalUrl = `${siteUrl}/atm-pin/${bank.slug}/`;
 
 /**
- * The ATM-PIN pilot. `guide` is present only for the banks whose official
- * procedure was actually read (src/data/atm-pin-guides.ts — today psb and
- * odisha-grameen). Every other bank renders the generic template below as its
- * deterministic fallback, unchanged.
- *
- * The audited defect this overrides: the generic copy asserted four Green PIN
- * channels, called the service free, and published a net-banking-first menu
- * path for all 75 banks with no source anywhere. On a pilot page none of that
- * survives — the meta description, the FAQs, the HowTo steps and the procedure
- * body all come from the cited official source instead.
+ * Bank-specific ATM-PIN guides (`psb` and `odisha-grameen` via `atm-pin-guides.ts`,
+ * plus `indian-bank` via `indian-bank-atm-pin.ts`) render verified official
+ * procedure data. Every other bank renders the honest generic fallback below:
+ * no fabricated 4-channel guarantees, no universal "free" fee claim, and no
+ * unverified net-banking-first HowTo steps.
  */
 const guide = getAtmPinGuide(bank.slug);
 const isIndianBank = bank.slug === 'indian-bank';
@@ -46,52 +41,42 @@ const title = composeTitle([`${bank.shortName} ATM PIN Generate`, bank.nameHindi
 const description = isIndianBank ? composeDescription(indianBankPinDescription) : guide
   ? composeDescription(guide.metaDescription)
   : composeDescription(
-      `${bank.nameHindi} (${bank.name}) ATM PIN generate करने के तरीके। Net banking, ATM, SMS या customer care से Green PIN generate करें। ${bank.shortName} debit card PIN online।`,
+      `${bank.nameHindi} (${bank.name}) ATM PIN generate के उपलब्ध तरीके बैंक के अनुसार अलग होते हैं। सही प्रक्रिया के लिए आधिकारिक वेबसाइट या helpline देखें।`,
     );
 
 const faqs = isIndianBank ? indianBankPinFaqs : guide ? guide.faqs : [
   {
     q: `${bank.shortName} ATM PIN कैसे generate करें?`,
-    a: `${bank.name} ATM PIN generate करने के 4 तरीके हैं: 1) Net banking में login करके "ATM PIN Generation" से, 2) ATM में जाकर "Green PIN" या "PIN Generation" option से, 3) SMS के ज़रिए (अगर बैंक सेवा देता है), 4) Customer care ${bank.customerCare} पर call करके OTP लेकर। सबसे आसान तरीका net banking है।`,
+    a: `${bank.name} में debit card PIN बनाने के उपलब्ध माध्यम (जैसे ATM/Green PIN, आधिकारिक mobile app, net banking या शाखा) बैंक की वर्तमान नीति और कार्ड के प्रकार के अनुसार अलग हो सकते हैं। सटीक प्रक्रिया के लिए ${bank.website} देखें या customer care ${bank.customerCare} / अपनी शाखा से पुष्टि करें।`,
   },
   {
-    q: `${bank.shortName} Green PIN क्या है?`,
-    a: `Green PIN एक paperless तरीका है जिससे आप बिना branch जाए ATM PIN generate कर सकते हैं। ${bank.name} में net banking या ATM से Green PIN generate करके OTP लेते हैं, फिर उस OTP से ATM में नया PIN set करते हैं। यह सेवा मुफ़्त है।`,
+    q: `${bank.shortName} Green PIN क्या होता है?`,
+    a: `Green PIN एक पेपरलेस तरीका है जिसमें कई बैंक पंजीकृत मोबाइल नंबर पर OTP या बैंक के आधिकारिक चैनल के ज़रिए नया ATM PIN सेट करने की सुविधा देते हैं। ${bank.shortName} में यह सुविधा किन माध्यमों पर उपलब्ध है, इसकी पुष्टि बैंक की आधिकारिक वेबसाइट या शाखा से करें।`,
   },
   {
-    q: `ATM PIN generate करने के लिए क्या ज़रूरी है?`,
-    a: `${bank.shortName} ATM PIN generate करने के लिए ज़रूरी है: 1) Active debit card, 2) Registered mobile number (OTP के लिए), 3) Net banking login (अगर online कर रहे हैं), 4) Account number। बिना registered mobile के PIN generate नहीं होगा।`,
+    q: `ATM PIN generate करने के लिए सामान्यतः क्या चाहिए?`,
+    a: `आमतौर पर active debit card, बैंक खाते से जुड़ा registered mobile number और खाता विवरण की आवश्यकता पड़ सकती है। वास्तविक पात्रता और आवश्यक विवरण ${bank.shortName} के चुने गए माध्यम के अनुसार अलग हो सकते हैं।`,
   },
   {
     q: `ATM PIN भूल गए तो क्या करें?`,
-    a: `अगर ${bank.shortName} ATM PIN भूल गए हैं तो: 1) Net banking से नया PIN generate करें, 2) ATM में "Green PIN" option से नया PIN set करें, 3) Customer care ${bank.customerCare} पर call करें, 4) Branch में जाकर नया PIN request करें। नया PIN तुरंत set हो जाता है।`,
+    a: `यदि आप ${bank.shortName} debit card का PIN भूल गए हैं, तो किसी अनजान कॉल या लिंक पर जानकारी साझा न करें। बैंक की आधिकारिक वेबसाइट (${bank.website}), customer care ${bank.customerCare} या अपनी नजदीकी शाखा से PIN reset / re-generation का सही तरीका पूछें।`,
   },
   {
-    q: `क्या ATM PIN generate करने का charge लगता है?`,
-    a: `नहीं, ${bank.name} में ATM PIN generate करना मुफ़्त है। Green PIN या net banking से PIN generate करने पर कोई charge नहीं लगता। अगर branch से नया debit card issue कराते हैं तो उसका charge लग सकता है, लेकिन PIN generation मुफ़्त है।`,
+    q: `क्या ATM PIN generate करने का शुल्क लगता है?`,
+    a: `PIN generation या कार्ड से जुड़े शुल्क और नियम बैंक की ताज़ा शुल्क सूची (schedule of charges) पर निर्भर करते हैं। BalCheck किसी बैंक के लिए मुफ़्त सेवा का दावा नहीं करता — ताज़ा जानकारी के लिए ${bank.shortName} की आधिकारिक वेबसाइट या शाखा देखें।`,
   },
 ];
 
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
-    ...(!isIndianBank ? [{
+    ...(guide ? [{
       "@type": "HowTo",
       "name": `${bank.shortName} ATM PIN Generate कैसे करें`,
-      // The pilot's description names the one channel its cited source
-      // documents — it must not assert a channel or a fee nobody read.
-      "description": guide
-        ? `${bank.name} debit card ATM PIN — ${guide.channel}. स्रोत: ${guide.sourceLabel}, ${guide.checkedOn} को पढ़ा गया।`
-        : `${bank.name} debit card ATM PIN generate करने की विधि — net banking, ATM, या customer care से`,
-      "step": guide
-        ? guide.steps.map((step, index) => ({ "@type": "HowToStep", "position": index + 1, "name": step.label, "text": step.detail }))
-        : [
-            { "@type": "HowToStep", "position": 1, "name": "Net banking में login करें", "text": `${bank.website} पर जाकर अपने net banking account में login करें।` },
-            { "@type": "HowToStep", "position": 2, "name": "ATM PIN Generation option ढूंढें", "text": `"Cards" या "Debit Card" section में जाकर "ATM PIN Generation" या "Green PIN" option select करें।` },
-            { "@type": "HowToStep", "position": 3, "name": "OTP verify करें", "text": `आपके registered mobile पर OTP आएगा। OTP डालकर verify करें।` },
-            { "@type": "HowToStep", "position": 4, "name": "ATM पर जाएं", "text": `नजदीकी ${bank.shortName} ATM पर जाकर debit card डालें और "Green PIN" या "PIN Generation" option select करें।` },
-            { "@type": "HowToStep", "position": 5, "name": "नया PIN set करें", "text": `OTP डालें और अपना नया 4-digit PIN set करें। PIN तुरंत active हो जाएगा।` },
-          ],
+      // Only emit HowTo when an official step-by-step source was read;
+      // unverified fallback pages must not fabricate bank-specific steps.
+      "description": `${bank.name} debit card ATM PIN — ${guide.channel}. स्रोत: ${guide.sourceLabel}, ${guide.checkedOn} को पढ़ा गया।`,
+      "step": guide.steps.map((step, index) => ({ "@type": "HowToStep", "position": index + 1, "name": step.label, "text": step.detail })),
     }] : []),
     {
       "@type": "FAQPage",
@@ -138,7 +123,7 @@ const schema = {
         Instant PIN Re-generation". A pilot page names its documented channel
         (guide.channel); the other 73 banks keep the generic string.
       */}
-      <p class="text-white text-sm" data-testid="atm-pin-subtitle">{bank.nameHindi} — {isIndianBank ? 'IndSMART और ATM की जानकारी' : guide ? guide.channel : 'Green PIN ऑनलाइन'}</p>
+      <p class="text-white text-sm" data-testid="atm-pin-subtitle">{bank.nameHindi} — {isIndianBank ? 'IndSMART और ATM की जानकारी' : guide ? guide.channel : 'ATM PIN और Green PIN जानकारी'}</p>
     </div>
 
     {
@@ -148,60 +133,41 @@ const schema = {
         <AtmPinGuide guide={guide} bank={bank} />
       ) : (
         <>
-          <!-- CTA -->
-          <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
-            <h2 class="text-h2 font-semibold text-gray-900 mb-3">🔑 ATM PIN Generate करें</h2>
-            <p class="text-gray-600 text-sm mb-4">
-              {bank.name} debit card का ATM PIN net banking या ATM से generate करें।
-              Green PIN सेवा मुफ़्त है।
+          <!-- Official Verification CTA -->
+          <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6" data-testid="atm-pin-generic-guidance">
+            <h2 class="text-h2 font-semibold text-gray-900 mb-3">🔑 ATM PIN Generate की सामान्य जानकारी</h2>
+            <p class="text-gray-700 text-sm leading-relaxed mb-4">
+              {bank.name} debit card का ATM PIN या Green PIN बनाने के उपलब्ध माध्यम बैंक और कार्ड के प्रकार के अनुसार अलग-अलग हो सकते हैं।
+              किसी एक तरीके को सभी खातों के लिए निश्चित न मानें — PIN सेट या रीसेट करने से पहले बैंक की आधिकारिक वेबसाइट या helpline से ताज़ा प्रक्रिया की पुष्टि करें।
             </p>
             <a href={bank.website}
                target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center gap-2 bg-brand-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-brand-700 transition-colors">
-              <span>🌐 {bank.shortName} Net Banking →</span>
+              <span>🌐 {bank.shortName} की आधिकारिक वेबसाइट →</span>
             </a>
-            <p class="text-xs text-gray-500 mt-3">
-              अगर net banking नहीं है तो ATM से "Green PIN" option select करें या
-              customer care <a href={`tel:${bank.customerCare}`} class="text-brand-700 font-medium">{bank.customerCare}</a> पर call करें।
+            <p class="text-xs text-gray-600 mt-3 leading-relaxed">
+              सही चैनल, पात्रता और शुल्क की जानकारी के लिए बैंक के customer care <a href={`tel:${bank.customerCare}`} class="text-brand-700 font-medium">{bank.customerCare}</a> या अपनी शाखा से संपर्क करें।
             </p>
           </div>
 
-          <!-- Steps -->
+          <!-- Possible Channels -->
           <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
-            <h2 class="text-h2 font-semibold text-gray-900 mb-4">📝 ATM PIN Generate कैसे करें?</h2>
-            <ol class="space-y-3 text-sm text-gray-700" data-testid="atm-pin-generic-steps">
-              <li class="flex gap-3">
-                <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">1</span>
-                <span>{bank.website} पर net banking में login करें</span>
-              </li>
-              <li class="flex gap-3">
-                <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">2</span>
-                <span>"Cards" → "ATM PIN Generation" या "Green PIN" select करें</span>
-              </li>
-              <li class="flex gap-3">
-                <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">3</span>
-                <span>Registered mobile पर आए OTP को verify करें</span>
-              </li>
-              <li class="flex gap-3">
-                <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">4</span>
-                <span>नजदीकी {bank.shortName} ATM पर जाकर debit card डालें</span>
-              </li>
-              <li class="flex gap-3">
-                <span class="flex-shrink-0 w-6 h-6 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-xs font-bold">5</span>
-                <span>"Green PIN" option में OTP डालें और नया 4-digit PIN set करें</span>
-              </li>
-            </ol>
+            <h2 class="text-h2 font-semibold text-gray-900 mb-3">📋 बैंक के अनुसार संभावित विकल्प</h2>
+            <p class="text-gray-600 text-sm mb-3 leading-relaxed">
+              विभिन्न भारतीय बैंक अपने नियमों के अनुसार इनमें से एक या अधिक विकल्प दे सकते हैं (हर बैंक में सभी माध्यम उपलब्ध होना ज़रूरी नहीं है):
+            </p>
+            <ul class="space-y-2.5 text-sm text-gray-700 leading-relaxed">
+              <li class="flex gap-2"><span class="text-brand-600">•</span><span><strong>ATM / Green PIN</strong> — कुछ बैंकों के अपने ATM पर debit card और पंजीकृत मोबाइल पर आए OTP से PIN बनाने की सुविधा होती है।</span></li>
+              <li class="flex gap-2"><span class="text-brand-600">•</span><span><strong>आधिकारिक Mobile App या Net Banking</strong> — यदि बैंक ने आपके कार्ड व खाते के लिए यह डिजिटल विकल्प सक्रिय रखा है।</span></li>
+              <li class="flex gap-2"><span class="text-brand-600">•</span><span><strong>शाखा या IVR / Helpline</strong> — यदि ऑनलाइन या ATM विकल्प उपलब्ध न हो, तो अपनी शाखा या बैंक की आधिकारिक helpline से सहायता लें।</span></li>
+            </ul>
           </div>
 
-          <!-- Alternative Methods -->
-          <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
-            <h2 class="text-h2 font-semibold text-gray-900 mb-3">📋 PIN Generate के अन्य तरीके</h2>
-            <ul class="space-y-2 text-sm text-gray-700">
-              <li class="flex gap-2"><span class="text-brand-600">✓</span> ATM से — card डालकर "PIN Generation" option select करें</li>
-              <li class="flex gap-2"><span class="text-brand-600">✓</span> Customer care — {bank.customerCare} पर call करके OTP लें</li>
-              <li class="flex gap-2"><span class="text-brand-600">✓</span> Mobile app — {bank.shortName} की official mobile app से</li>
-              <li class="flex gap-2"><span class="text-brand-600">✓</span> Branch — nearest branch में जाकर request करें</li>
-            </ul>
+          <!-- Safety Warning -->
+          <div class="bg-red-50 rounded-xl border border-red-200 p-4 mb-6" data-testid="atm-pin-fallback-safety">
+            <p class="text-sm font-medium text-red-900 leading-relaxed">
+              🔒 सुरक्षा चेतावनी: {ATM_PIN_SAFETY_WARNING}
+            </p>
           </div>
         </>
       )
@@ -242,15 +208,7 @@ const schema = {
     <RecordEvidence
       source={bank.verificationSource}
       lastVerified={bank.lastVerified}
-      scope={
-        // The audited defect: this scope read "customer care" on a page whose
-        // procedure is not the customer-care number's. On a pilot page it names
-        // what the record actually covers — the phone numbers, not the PIN
-        // procedure, which the AtmPinGuide block cites separately.
-        guide || isIndianBank
-          ? `${bank.shortName} phone number record — balance enquiry और customer care number`
-          : `${bank.shortName} customer care`
-      }
+      scope={`${bank.shortName} phone number record — balance enquiry और customer care number`}
     />
 
     <MoreServices bank={bank} />
