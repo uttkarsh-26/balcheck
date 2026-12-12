@@ -18,6 +18,134 @@ interface MobileRegistrationGuide {
 }
 
 export function getMobileRegistrationGuide(bank: Bank): MobileRegistrationGuide | undefined {
+  if (bank.slug === 'bihar-gramin') {
+    // Official public sources verified 2026-12-12:
+    // - https://bgb.bank.in/mobile-banking (BGB mBanking App: branch contact or self-register via debit card after SMS Alert activation; passbook CUSTOMER_ID = USER ID)
+    // - https://mbs.bgb.bank.in/ (FAQ: "I have changed my mobile number. Should I update bank? Yes. Please contact the concerned branch."; assistance 0612-2385432, toll-free 1800-180-7777)
+    // - https://bgb.bank.in/contact (TOLL FREE NO 18001807777)
+    // - https://bgb.bank.in/amalgamation (mobile banking follows existing guidelines until technical/CBS migration; pre-01.05.2025 services apply)
+    // Evidence limit: bgb.bank.in publishes NO online/ATM account mobile-update steps, form, fee, or turnaround time.
+    const steps = [
+      {
+        name: 'संबंधित शाखा (Concerned Branch) से संपर्क करें',
+        text: 'आधिकारिक FAQ (mbs.bgb.bank.in) के अनुसार मोबाइल नंबर बदलने पर अपनी संबंधित शाखा से संपर्क करना आवश्यक है। पहली बार मोबाइल नंबर जोड़ने या पुराना SIM उपलब्ध न होने की स्थिति में भी शाखा से प्रक्रिया पूछें; सहायता के लिए टोल-फ्री 18001807777 (1800-180-7777) या मोबाइल बैंकिंग सहायता 0612-2385432 पर संपर्क कर सकते हैं।',
+      },
+      {
+        name: 'फॉर्म, पहचान, शुल्क और समय शाखा से पूछें',
+        text: 'bgb.bank.in पर खाते का मोबाइल नंबर online या ATM से जोड़ने/बदलने के चरण, आवेदन फॉर्म, शुल्क (fee) या लगने वाला समय (turnaround time) प्रकाशित नहीं है। अपनी स्थिति के अनुसार जरूरी फॉर्म, पहचान दस्तावेज़, शुल्क और अपेक्षित समय सीधे शाखा से पुष्टि करें। OTP, PIN या password किसी को न बताएं।',
+      },
+      {
+        name: 'खाते का नंबर और BGB mBanking / SMS Alert अलग जांचें',
+        text: 'bgb.bank.in/mobile-banking के अनुसार BGB mBanking App के लिए शाखा से रजिस्टर किया जा सकता है या खाते में SMS Alert सक्रिय कराकर डेबिट कार्ड से स्वयं रजिस्टर किया जा सकता है (पासबुक का CUSTOMER_ID ही User ID होता है)। यह app registration है, खाते का मोबाइल नंबर बदलने की प्रक्रिया नहीं — दोनों की स्थिति बैंक से अलग-अलग पुष्टि करें।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Bihar Gramin Bank में मोबाइल नंबर कैसे जोड़ें या बदलें?',
+        a: 'आधिकारिक FAQ (mbs.bgb.bank.in) के अनुसार मोबाइल नंबर बदलने पर संबंधित शाखा (concerned branch) से संपर्क करना होता है। पहली बार नंबर जोड़ने या बदलने के लिए अपनी BGB शाखा जाएं; मार्गदर्शन के लिए टोल-फ्री 18001807777 (bgb.bank.in/contact) या 0612-2385432 पर भी पूछ सकते हैं।',
+      },
+      {
+        q: 'क्या BGB में online या ATM से खाते का मोबाइल नंबर अपडेट हो सकता है?',
+        a: 'bgb.bank.in पर खाते का मोबाइल नंबर online या ATM से जोड़ने या बदलने के कोई चरण प्रकाशित नहीं हैं। मोबाइल नंबर अपडेट के लिए अपनी संबंधित शाखा से संपर्क करें और वर्तमान उपलब्ध विकल्पों की पुष्टि वहीं से करें।',
+      },
+      {
+        q: 'BGB मोबाइल नंबर registration/update में शुल्क और समय कितना लगता है?',
+        a: 'bgb.bank.in पर मोबाइल नंबर जोड़ने या बदलने के लिए कोई आवेदन फॉर्म, शुल्क (fee) या लगने वाला समय (turnaround time) प्रकाशित नहीं है। हम किसी तय समय या मुफ़्त सेवा का दावा नहीं करते — सटीक जानकारी अपनी शाखा से पूछें।',
+      },
+      {
+        q: 'क्या BGB mBanking App registration से खाते का मोबाइल नंबर बदल जाता है?',
+        a: 'नहीं। bgb.bank.in/mobile-banking पर BGB mBanking App के लिए शाखा से पंजीकरण या खाते में SMS Alert सक्रिय कराकर डेबिट कार्ड के ज़रिए self-registration (पासबुक का CUSTOMER_ID ही User ID) बताया गया है। यह मोबाइल बैंकिंग ऐप पंजीकरण है, खाते का मोबाइल नंबर बदलने की विधि नहीं।',
+      },
+      {
+        q: 'BGB amalgamation / CBS migration के बाद मोबाइल बैंकिंग कैसे काम करती है?',
+        a: 'bgb.bank.in/amalgamation FAQ के अनुसार तकनीकी/CBS माइग्रेशन पूरा होने तक मोबाइल बैंकिंग मौजूदा दिशानिर्देशों पर काम करती है और 01.05.2025 से पहले उपलब्ध सेवाएँ जारी रहती हैं; मौजूदा eDBGB ग्राहक अपनी मौजूदा सुविधाओं के अनुसार बैंकिंग सेवाओं का उपयोग कर सकते हैं।',
+      },
+      {
+        q: 'सहायता के लिए Bihar Gramin Bank का आधिकारिक helpline नंबर क्या है?',
+        a: 'bgb.bank.in/contact पर प्रकाशित टोल-फ्री नंबर 18001807777 (1800-180-7777) है। इसके अलावा mbs.bgb.bank.in पर मोबाइल बैंकिंग सहायता के लिए 0612-2385432 प्रकाशित है। कॉल पर कभी भी OTP, PIN या password साझा न करें।',
+      },
+    ];
+    return {
+      description: 'बिहार ग्रामीण बैंक (BGB) में मोबाइल नंबर जोड़ने या बदलने के लिए संबंधित शाखा से संपर्क करें। आधिकारिक स्रोत, टोल-फ्री 18001807777 व जानकारी।',
+      quickAnswer: 'Bihar Gramin Bank (BGB) के आधिकारिक FAQ (mbs.bgb.bank.in) के अनुसार मोबाइल नंबर बदलने पर अपनी संबंधित शाखा (concerned branch) से संपर्क करें। bgb.bank.in पर online या ATM से मोबाइल नंबर अपडेट के चरण, शुल्क या लगने वाला समय प्रकाशित नहीं है। सहायता के लिए टोल-फ्री 18001807777 (1800-180-7777) पर संपर्क करें।',
+      context: 'Bihar Gramin Bank में खाते का मोबाइल नंबर अपडेट करना और BGB mBanking App पंजीकरण अलग प्रक्रियाएँ हैं। bgb.bank.in/amalgamation के अनुसार तकनीकी/CBS माइग्रेशन तक मोबाइल बैंकिंग मौजूदा दिशानिर्देशों पर काम करती है। स्रोत जांचे गए: 2026-12-12।',
+      steps,
+      faqs,
+      benefits: [
+        'bgb.bank.in/mobile-banking के अनुसार BGB mBanking App में डेबिट कार्ड से स्वयं पंजीकरण के लिए खाते में SMS Alert सक्रिय होना बताया गया है।',
+        'खाते का पंजीकृत मोबाइल नंबर और BGB mBanking / SMS Alert सेवा की स्थिति बैंक से अलग-अलग पुष्टि करें।',
+      ],
+      sources: [
+        { href: 'https://bgb.bank.in/mobile-banking', label: 'BGB: Mobile Banking (BGB mBanking App)' },
+        { href: 'https://mbs.bgb.bank.in/', label: 'BGB: Mobile Banking पोर्टल व FAQ (mbs.bgb.bank.in)' },
+        { href: 'https://bgb.bank.in/contact', label: 'BGB: Contact Us व टोल-फ्री 18001807777' },
+        { href: 'https://bgb.bank.in/amalgamation', label: 'BGB: Amalgamation FAQs' },
+      ],
+    };
+  }
+  if (bank.slug === 'rajasthan-gramin') {
+    // Official public sources verified 2026-12-12:
+    // - https://rgb.bank.in/Documents/FAQ_For_Customers_cbs.pdf (Q4: RGB Mobile Banking App SIM Binding; Q7: WhatsApp Banking 87501-87504 from registered mobile)
+    // - https://rgb.bank.in/contact-us (Call Us +91 291 259 3100; Amalgamation +91 0291-3504567; RuPay/ATM toll-free 1800-532-7444, 1800-833-1004, 1800-123-6230)
+    // - https://inb.rgb.bank.in/OnlineRGB/ (Internet Banking portal: Retail User Login / New User Registration)
+    // Evidence limit: rgb.bank.in publishes NO online/SMS account mobile-registration steps, form, fee, or turnaround time — contact branch.
+    const steps = [
+      {
+        name: 'खाते में मोबाइल नंबर के लिए RGB शाखा से संपर्क करें',
+        text: 'rgb.bank.in पर खाते या CIF में मोबाइल नंबर जोड़ने या बदलने की कोई online या SMS प्रक्रिया, फॉर्म, शुल्क (fee) या लगने वाला समय (turnaround time) प्रकाशित नहीं है। नया नंबर पंजीकृत करने या पुराना नंबर बदलने के लिए अपनी Rajasthan Gramin Bank शाखा से संपर्क करें; सामान्य संपर्क के लिए +91 291 259 3100 (rgb.bank.in/contact-us) या 18005327444 देखें।',
+      },
+      {
+        name: 'फॉर्म, पहचान, शुल्क और समय सीधे शाखा से पूछें',
+        text: 'अपनी स्थिति (पहली बार नंबर जोड़ना, नंबर बदलना या पुराना SIM उपलब्ध न होना) के अनुसार जरूरी फॉर्म, KYC दस्तावेज़, शुल्क और अपडेट में लगने वाला समय शाखा से पुष्टि करें। हम किसी तय समय या दस्तावेज़ सूची का अनुमान नहीं लगाते। OTP, PIN या password किसी को न बताएं।',
+      },
+      {
+        name: 'डिजिटल सेवाओं के लिए पहले से पंजीकृत मोबाइल ज़रूरी है',
+        text: 'आधिकारिक CBS Migration FAQ (FAQ_For_Customers_cbs.pdf) के अनुसार RGB Mobile Banking App में SIM-binding होती है और आधिकारिक WhatsApp Banking नंबर 87501-87504 पर "Hi" भेजना पंजीकृत मोबाइल से होता है; Internet Banking पोर्टल (inb.rgb.bank.in/OnlineRGB/) भी पहले से पंजीकृत मोबाइल से जुड़ा है। पहले शाखा से खाते में नंबर अपडेट होने की पुष्टि करें।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Rajasthan Gramin Bank (RGB) में मोबाइल नंबर कैसे जोड़ें या बदलें?',
+        a: 'rgb.bank.in पर खाते या CIF में मोबाइल नंबर जोड़ने या बदलने के लिए कोई online या SMS चरण, फॉर्म, शुल्क या समय प्रकाशित नहीं है। इसलिए मोबाइल नंबर registration या update के लिए अपनी RGB शाखा से संपर्क करें। सामान्य पूछताछ के लिए +91 291 259 3100 (rgb.bank.in/contact-us) पर संपर्क कर सकते हैं।',
+      },
+      {
+        q: 'क्या RGB में online या SMS से खाते का मोबाइल नंबर register या update कर सकते हैं?',
+        a: 'नहीं, rgb.bank.in पर खाते का मोबाइल नंबर online या SMS से पंजीकृत या अपडेट करने की कोई प्रक्रिया प्रकाशित नहीं है। इस काम के लिए अपनी RGB शाखा से संपर्क करें।',
+      },
+      {
+        q: 'क्या RGB Mobile Banking App या WhatsApp Banking (87501-87504) से खाते का नंबर बदल सकते हैं?',
+        a: 'नहीं। आधिकारिक FAQ_For_Customers_cbs.pdf के अनुसार RGB Mobile Banking App सक्रिय करने के लिए SIM-binding होती है और WhatsApp Banking (87501-87504) पर "Hi" भेजना पहले से पंजीकृत मोबाइल नंबर से होता है। ये सेवाएँ पहले से registered mobile की अपेक्षा करती हैं, खाते का नंबर बदलने की विधि नहीं हैं।',
+      },
+      {
+        q: 'क्या RGB Internet Banking (inb.rgb.bank.in/OnlineRGB/) से मोबाइल नंबर बदलता है?',
+        a: 'inb.rgb.bank.in/OnlineRGB/ Rajasthan Gramin Bank का आधिकारिक Internet Banking पोर्टल है (Retail User Login / New User Registration)। हालांकि rgb.bank.in पर इस पोर्टल से खाते का मोबाइल नंबर जोड़ने या बदलने की कोई प्रक्रिया प्रकाशित नहीं है — इसके लिए शाखा से संपर्क करें।',
+      },
+      {
+        q: 'RGB मोबाइल नंबर अपडेट के लिए कौन-सा फॉर्म, शुल्क और कितना समय लगता है?',
+        a: 'rgb.bank.in पर खाता मोबाइल-पंजीकरण के लिए कोई फॉर्म, शुल्क (fee) या turnaround time प्रकाशित नहीं है। हम किसी तय समय-सीमा या शुल्क का दावा नहीं करते — सही जानकारी अपनी शाखा से पूछें।',
+      },
+      {
+        q: 'Rajasthan Gramin Bank के आधिकारिक संपर्क नंबर क्या हैं?',
+        a: 'rgb.bank.in/contact-us पर Head/Camp Office संपर्क +91 291 259 3100, Amalgamation Service +91 0291-3504567 और ATM/RuPay Debit Card टोल-फ्री नंबर 1800-532-7444, 1800-833-1004 व 1800-123-6230 प्रकाशित हैं। किसी को भी OTP, PIN या password न बताएं।',
+      },
+    ];
+    return {
+      description: 'राजस्थान ग्रामीण बैंक (RGB) में मोबाइल नंबर जोड़ने या बदलने के लिए शाखा से संपर्क करें। आधिकारिक FAQ, संपर्क +91 291 259 3100 व जानकारी।',
+      quickAnswer: 'Rajasthan Gramin Bank (RGB) की आधिकारिक वेबसाइट rgb.bank.in पर खाते में मोबाइल नंबर जोड़ने या बदलने के कोई online या SMS चरण, फॉर्म, शुल्क या लगने वाला समय प्रकाशित नहीं है — इसके लिए अपनी RGB शाखा से संपर्क करें। आधिकारिक संपर्क: +91 291 259 3100 (rgb.bank.in/contact-us)।',
+      context: 'आधिकारिक CBS Migration FAQ (FAQ_For_Customers_cbs.pdf) के अनुसार RGB Mobile Banking App (SIM-binding) और WhatsApp Banking (87501-87504) तथा Internet Banking पोर्टल (inb.rgb.bank.in/OnlineRGB/) पहले से पंजीकृत मोबाइल नंबर की अपेक्षा करते हैं। खाते में नया नंबर जोड़ने या बदलने के लिए शाखा से संपर्क करें। स्रोत जांचे गए: 2026-12-12।',
+      steps,
+      faqs,
+      benefits: [
+        'FAQ_For_Customers_cbs.pdf के अनुसार RGB Mobile Banking App (SIM-binding) और WhatsApp Banking (87501-87504) के उपयोग के लिए पहले से पंजीकृत मोबाइल नंबर आवश्यक है।',
+        'खाते/CIF में मोबाइल नंबर अपडेट और डिजिटल बैंकिंग सेवाओं की सक्रियता अलग-अलग होती है; अपनी स्थिति शाखा से पुष्टि करें।',
+      ],
+      sources: [
+        { href: 'https://rgb.bank.in/Documents/FAQ_For_Customers_cbs.pdf', label: 'RGB: Customer CBS Migration FAQ (PDF)' },
+        { href: 'https://rgb.bank.in/contact-us', label: 'RGB: Contact Us (+91 291 259 3100)' },
+        { href: 'https://inb.rgb.bank.in/OnlineRGB/', label: 'RGB: Internet Banking Portal (OnlineRGB)' },
+      ],
+    };
+  }
   if (bank.slug === 'up-gramin') {
     // Official public sources reviewed 2026-11-12: SMS alerts, missed-call
     // facility and M-Tarang enrolment have different scopes; none establishes

@@ -35,7 +35,7 @@ const listClass = 'list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-70
 ---
 
 <section class={sectionClass} data-testid="atm-pin-guide">
-  <h2 class={headingClass}>📌 आधिकारिक तरीका — {guide.channel}</h2>
+  <h2 class={headingClass}>{guide.sectionHeading ?? `📌 आधिकारिक तरीका — ${guide.channel}`}</h2>
   <p class={`${bodyClass} mb-4`}>{guide.summary}</p>
 
   <a
@@ -64,29 +64,35 @@ const listClass = 'list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-70
     )
   }
 
-  <h3 class={subHeadingClass}>ज़रूरी शर्तें</h3>
+  <h3 class={subHeadingClass}>{guide.prerequisitesHeading ?? 'ज़रूरी शर्तें'}</h3>
   <ul class={listClass} data-testid="atm-pin-guide-prerequisites">
     {guide.prerequisites.map((item) => <li>{item}</li>)}
   </ul>
 
-  <h3 class={subHeadingClass}>चरण दर चरण ({guide.steps.length} चरण)</h3>
-  <ol class="space-y-2 text-sm leading-relaxed text-gray-700" data-testid="atm-pin-guide-steps">
-    {
-      guide.steps.map((step, index) => (
-        <li class="flex gap-3">
-          <span
-            class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-700"
-            aria-hidden="true"
-          >
-            {index + 1}
-          </span>
-          <span>
-            <strong class="text-gray-900">{step.label}:</strong> {step.detail}
-          </span>
-        </li>
-      ))
-    }
-  </ol>
+  {
+    guide.steps.length > 0 && (
+      <>
+        <h3 class={subHeadingClass}>चरण दर चरण ({guide.steps.length} चरण)</h3>
+        <ol class="space-y-2 text-sm leading-relaxed text-gray-700" data-testid="atm-pin-guide-steps">
+          {
+            guide.steps.map((step, index) => (
+              <li class="flex gap-3">
+                <span
+                  class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-700"
+                  aria-hidden="true"
+                >
+                  {index + 1}
+                </span>
+                <span>
+                  <strong class="text-gray-900">{step.label}:</strong> {step.detail}
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </>
+    )
+  }
 
   <h3 class={subHeadingClass}>अगर दिक़्कत आए</h3>
   <dl class="space-y-3" data-testid="atm-pin-troubleshooting">
@@ -139,6 +145,26 @@ const listClass = 'list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-70
         आधिकारिक स्रोत खोलें
       </a>
     </p>
+    {
+      guide.additionalSources && guide.additionalSources.length > 0 && (
+        <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-emerald-900" data-testid="atm-pin-additional-sources">
+          {
+            guide.additionalSources.map((src) => (
+              <li>
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-semibold underline"
+                >
+                  {src.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      )
+    }
     <p class="mt-1 text-sm leading-relaxed text-emerald-900">
       स्रोत पढ़ा गया: <time datetime={guide.checkedOn} class="font-semibold">{guide.checkedOn}</time>
     </p>

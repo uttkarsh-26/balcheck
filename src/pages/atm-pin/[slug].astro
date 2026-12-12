@@ -70,11 +70,12 @@ const faqs = isIndianBank ? indianBankPinFaqs : guide ? guide.faqs : [
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
-    ...(guide ? [{
+    ...(guide && guide.steps.length > 0 ? [{
       "@type": "HowTo",
       "name": `${bank.shortName} ATM PIN Generate कैसे करें`,
       // Only emit HowTo when an official step-by-step source was read;
-      // unverified fallback pages must not fabricate bank-specific steps.
+      // unverified fallback pages and evidence-limit guides without published
+      // step-by-step instructions must not fabricate bank-specific steps.
       "description": `${bank.name} debit card ATM PIN — ${guide.channel}. स्रोत: ${guide.sourceLabel}, ${guide.checkedOn} को पढ़ा गया।`,
       "step": guide.steps.map((step, index) => ({ "@type": "HowToStep", "position": index + 1, "name": step.label, "text": step.detail })),
     }] : []),

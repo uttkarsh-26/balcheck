@@ -53,6 +53,12 @@ export interface AtmPinGuide {
   faqs: AtmPinGuideFaq[];
   /** Meta description for this page (the generic one asserted four channels). */
   metaDescription: string;
+  /** Optional custom heading for the guide section (defaults to "📌 आधिकारिक तरीका — <channel>"). */
+  sectionHeading?: string;
+  /** Optional custom heading for the prerequisites/facts list (defaults to "ज़रूरी शर्तें"). */
+  prerequisitesHeading?: string;
+  /** Additional official URLs cited alongside `sourceUrl`. */
+  additionalSources?: { label: string; url: string }[];
   /** Optional bank-context note with its own official source. */
   contextNote?: { text: string; sourceUrl: string; checkedOn: string };
 }
@@ -263,6 +269,87 @@ export const ATM_PIN_GUIDES: Record<string, AtmPinGuide> = {
       text: 'नाम बदला है: इस बैंक की स्थापना 1 मई 2025 को ओडिशा ग्राम्य बैंक (Odisha Gramya Bank) और उत्कल ग्रामीण बैंक (Utkal Grameen Bank) के amalgamation से हुई — Government of India, Department of Financial Services, Ministry of Finance, Notification No. CG-DL-E-07042025-262329 (05/04/2025)। पुराने बैंक के ग्राहक हों, तो इस PIN सेवा की खाता व कार्ड पात्रता बैंक के पोर्टल पर जाँचें।',
       sourceUrl: 'https://odishabank.bank.in/',
       checkedOn: '2026-10-31',
+    },
+  },
+
+  'rajasthan-gramin': {
+    slug: 'rajasthan-gramin',
+    channel: 'आधिकारिक ATM व Debit Card जानकारी (Green PIN चरण प्रकाशित नहीं)',
+    sectionHeading: '📌 आधिकारिक जानकारी — Rajasthan Gramin Bank ATM व Debit Card PIN',
+    prerequisitesHeading: 'आधिकारिक स्रोतों में सत्यापित तथ्य',
+    summary:
+      'राजस्थान ग्रामीण बैंक की आधिकारिक वेबसाइट rgb.bank.in (और inb.rgb.bank.in) पर ATM/Debit Card Green PIN generate करने की चरण-दर-चरण प्रक्रिया प्रकाशित नहीं है। इसलिए हम ATM, SMS, IVR या Internet Banking के कोई काल्पनिक चरण नहीं देते। नीचे केवल बैंक के आधिकारिक पेजों और CBS माइग्रेशन FAQ से सत्यापित जानकारी दी गई है।',
+    officialEntry: {
+      label: 'Rajasthan Gramin Bank — आधिकारिक ATM जानकारी पेज',
+      url: 'https://rgb.bank.in/atm',
+    },
+    sourceUrl: 'https://rgb.bank.in/atm',
+    checkedOn: '2026-12-12',
+    sourceLabel: 'Rajasthan Gramin Bank — ATM पेज (rgb.bank.in/atm) व CBS Migration FAQ PDF',
+    additionalSources: [
+      {
+        label: 'RGB: Customer CBS Migration FAQ PDF (27.08.2025 Debit Card/PIN निरंतरता)',
+        url: 'https://rgb.bank.in/Documents/FAQ_For_Customers_cbs.pdf',
+      },
+      {
+        label: 'RGB: Contact Us — ATM/RuPay टोल-फ्री 1800-532-7444, 1800-833-1004, 1800-123-6230',
+        url: 'https://rgb.bank.in/contact-us',
+      },
+      {
+        label: 'RGB: Loss of Card — ATM कार्ड ब्लॉक टोल-फ्री नंबर',
+        url: 'https://rgb.bank.in/losscard',
+      },
+    ],
+    prerequisites: [
+      'Easy PIN व ATM निकासी सीमा (rgb.bank.in/atm): आधिकारिक ATM पेज पर "Easy PIN" के तहत गोपनीयता बनाए रखने के लिए 4-अंकों का PIN नियमित बदलने का उल्लेख है, और 01-11-2018 से लागू Debit/KCC निकासी सीमा ₹10,000 प्रति लेनदेन व ₹20,000 दैनिक बताई गई है।',
+      '27.08.2025 CBS माइग्रेशन के बाद मौजूदा कार्ड व PIN (FAQ_For_Customers_cbs.pdf, Q5): 27 अगस्त 2025 से सभी ATM/Debit Card सेवाएँ पहले की तरह उपलब्ध हैं, और e-RMGB व e-BRKGB ग्राहक अपने मौजूदा डेबिट कार्ड और PIN से लेनदेन जारी रख सकते हैं।',
+      'ATM/RuPay टोल-फ्री सहायता (rgb.bank.in/contact-us व rgb.bank.in/losscard): ATM/RuPay डेबिट कार्ड के लिए टोल-फ्री नंबर 1800-532-7444, 1800-833-1004 और 1800-123-6230 प्रकाशित हैं (e-BRKGB कार्ड गुम होने पर पंजीकृत मोबाइल से 1800-229-779 भी losscard पेज पर दर्ज है)।',
+    ],
+    // rgb.bank.in does NOT publish step-by-step Green PIN generation instructions;
+    // keep steps empty so no invented ATM/SMS/IVR/INB HowTo schema is emitted.
+    steps: [],
+    undocumented: [
+      'rgb.bank.in या inb.rgb.bank.in पर ATM/Debit Card Green PIN generate करने की कोई चरण-दर-चरण प्रक्रिया (ATM, SMS, IVR, Internet Banking या Mobile App के steps) प्रकाशित नहीं है। नया PIN सेट करने या भूलने पर अपनी RGB शाखा या टोल-फ्री 1800-532-7444 / 1800-833-1004 / 1800-123-6230 से ताज़ा प्रक्रिया पूछें।',
+      'OTP की वैधता अवधि (OTP validity), PIN generation का शुल्क (fee) या लगने वाला समय (turnaround time) इन आधिकारिक स्रोतों में प्रकाशित नहीं है — इसलिए हम कोई शुल्क या समय-सीमा नहीं बताते।',
+    ],
+    troubleshooting: [
+      {
+        q: 'नया RGB डेबिट कार्ड मिला है या PIN भूल गए हैं तो क्या करें?',
+        a: 'चूंकि rgb.bank.in पर Green PIN बनाने के चरण प्रकाशित नहीं हैं, इसलिए किसी अनजान वेबसाइट या कॉल पर जानकारी न दें। अपनी RGB शाखा में संपर्क करें या आधिकारिक ATM/RuPay टोल-फ्री 1800-532-7444, 1800-833-1004, 1800-123-6230 से सही प्रक्रिया पूछें।',
+      },
+      {
+        q: 'क्या 27 अगस्त 2025 के CBS माइग्रेशन के बाद नया ATM PIN बनाना ज़रूरी है?',
+        a: 'आधिकारिक FAQ_For_Customers_cbs.pdf (Q5) के अनुसार 27 अगस्त 2025 से सभी ATM/Debit Card सेवाएँ पहले की तरह उपलब्ध हैं और मौजूदा e-RMGB व e-BRKGB ग्राहक अपने मौजूदा डेबिट कार्ड और PIN से लेनदेन जारी रख सकते हैं। किसी समस्या पर शाखा या टोल-फ्री नंबर से संपर्क करें।',
+      },
+      {
+        q: 'ATM कार्ड खो जाने या चोरी होने पर किस नंबर पर कॉल करें?',
+        a: 'rgb.bank.in/losscard और rgb.bank.in/contact-us के अनुसार तुरंत कार्ड ब्लॉक करने के लिए टोल-फ्री नंबर 1800-532-7444, 1800-833-1004 या 1800-123-6230 पर कॉल करें (e-BRKGB के लिए losscard पेज पर पंजीकृत मोबाइल से 1800-229-779 भी दिया गया है)।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'क्या rgb.bank.in पर Rajasthan Gramin Bank ATM Green PIN बनाने के चरण दिए गए हैं?',
+        a: 'नहीं। 2026-12-12 को जांचे गए आधिकारिक स्रोतों (rgb.bank.in/atm, FAQ_For_Customers_cbs.pdf, inb.rgb.bank.in/OnlineRGB/) में ATM/Debit Card Green PIN generate करने की चरण-दर-चरण प्रक्रिया प्रकाशित नहीं है। नया PIN सेट करने के लिए अपनी RGB शाखा या टोल-फ्री 1800-532-7444, 1800-833-1004, 1800-123-6230 से पूछें।',
+      },
+      {
+        q: 'क्या 27.08.2025 के माइग्रेशन के बाद पुराने e-RMGB / e-BRKGB कार्ड और PIN चलेंगे?',
+        a: 'आधिकारिक CBS Migration FAQ (FAQ_For_Customers_cbs.pdf, Q5) के अनुसार 27 अगस्त 2025 से सभी ATM/Debit Card सेवाएँ पहले की तरह उपलब्ध हैं और ग्राहक अपने मौजूदा डेबिट कार्ड तथा PIN से लेनदेन जारी रख सकते हैं।',
+      },
+      {
+        q: 'rgb.bank.in/atm पर Easy PIN और निकासी सीमा के बारे में क्या बताया गया है?',
+        a: 'आधिकारिक rgb.bank.in/atm पेज पर "Easy PIN" के अंतर्गत सुरक्षा के लिए 4-अंकों का PIN नियमित बदलने का सुझाव है और 01-11-2018 से लागू Debit/KCC ATM निकासी सीमा ₹10,000 प्रति लेनदेन व ₹20,000 प्रतिदिन प्रकाशित है।',
+      },
+      {
+        q: 'RGB ATM/RuPay डेबिट कार्ड के लिए आधिकारिक टोल-फ्री नंबर क्या हैं?',
+        a: 'rgb.bank.in/contact-us और rgb.bank.in/losscard पर ATM/RuPay डेबिट कार्ड के लिए टोल-फ्री नंबर 1800-532-7444, 1800-833-1004 और 1800-123-6230 प्रकाशित हैं। सामान्य पूछताछ के लिए +91 291 259 3100 भी दिया गया है। कभी भी किसी को अपना PIN या OTP न बताएं।',
+      },
+    ],
+    metaDescription:
+      'राजस्थान ग्रामीण बैंक (Rajasthan Gramin Bank) ATM PIN: rgb.bank.in पर Green PIN चरण प्रकाशित नहीं। Easy PIN, 27.08.2025 माइग्रेशन व टोल-फ्री जानकारी।',
+    contextNote: {
+      text: 'CBS माइग्रेशन नोट (27.08.2025): आधिकारिक Customer CBS Migration FAQ PDF (Q5) के अनुसार 27 अगस्त 2025 से e-RMGB और e-BRKGB के मौजूदा डेबिट कार्ड और PIN पूर्ववत काम करते हैं।',
+      sourceUrl: 'https://rgb.bank.in/Documents/FAQ_For_Customers_cbs.pdf',
+      checkedOn: '2026-12-12',
     },
   },
 };

@@ -11,7 +11,8 @@ import { banks } from '../src/data/banks';
  * pages only (odisha-grameen, psb) with a typed, source-cited guide; every
  * other bank keeps the generic template as its deterministic fallback.
  */
-const PILOT_SLUGS = ['odisha-grameen', 'psb'] as const;
+const STEP_BY_STEP_SLUGS = ['odisha-grameen', 'psb'] as const;
+const GUIDE_SLUGS = ['odisha-grameen', 'psb', 'rajasthan-gramin'] as const;
 
 /** Claims the audited template made that no cited source supports. */
 const UNSUPPORTED_CLAIMS = [
@@ -22,15 +23,15 @@ const UNSUPPORTED_CLAIMS = [
   'यह सेवा मुफ़्त', // "this service is free"
 ] as const;
 
-test('the ATM-PIN pilot covers exactly the two approved banks', () => {
-  expect(Object.keys(ATM_PIN_GUIDES).sort()).toEqual([...PILOT_SLUGS].sort());
-  for (const slug of PILOT_SLUGS) {
+test('the ATM-PIN registry covers exactly the verified banks', () => {
+  expect(Object.keys(ATM_PIN_GUIDES).sort()).toEqual([...GUIDE_SLUGS].sort());
+  for (const slug of GUIDE_SLUGS) {
     expect(banks.find((bank) => bank.slug === slug), `${slug} must exist in banks.ts`).toBeTruthy();
   }
 });
 
-test('every pilot guide cites an official https source read on a stated ISO date', () => {
-  for (const slug of PILOT_SLUGS) {
+test('every guide cites an official https source read on a stated ISO date', () => {
+  for (const slug of GUIDE_SLUGS) {
     const guide = getAtmPinGuide(slug)!;
     expect(guide, `${slug} guide`).toBeTruthy();
     expect(guide.sourceUrl.startsWith('https://'), `${slug} sourceUrl`).toBe(true);
@@ -44,8 +45,8 @@ test('every pilot guide cites an official https source read on a stated ISO date
   }
 });
 
-test('pilot procedure steps are contiguous, ordered and substantial', () => {
-  for (const slug of PILOT_SLUGS) {
+test('step-by-step pilot guides have contiguous, ordered, substantial steps while evidence-limit guides keep steps empty', () => {
+  for (const slug of STEP_BY_STEP_SLUGS) {
     const guide = getAtmPinGuide(slug)!;
     expect(guide.steps.length, `${slug} step count`).toBeGreaterThanOrEqual(7);
     guide.steps.forEach((step, index) => {
@@ -56,6 +57,16 @@ test('pilot procedure steps are contiguous, ordered and substantial', () => {
       guide.steps.length,
     );
   }
+
+  // rajasthan-gramin publishes no official step-by-step Green PIN procedure;
+  // steps must stay empty so no invented HowTo is emitted.
+  const rgb = getAtmPinGuide('rajasthan-gramin')!;
+  expect(rgb.steps).toEqual([]);
+  expect(rgb.additionalSources?.map((s) => s.url)).toEqual([
+    'https://rgb.bank.in/Documents/FAQ_For_Customers_cbs.pdf',
+    'https://rgb.bank.in/contact-us',
+    'https://rgb.bank.in/losscard',
+  ]);
 });
 
 test('the PSB guide keeps the documented nine-step ATM flow in source order', () => {
@@ -68,8 +79,8 @@ test('the PSB guide keeps the documented nine-step ATM flow in source order', ()
   expect(steps[7].detail).toContain('4 अंक');
 });
 
-test('no pilot guide repeats the unsupported four-channel, free or easiest-channel claims', () => {
-  for (const slug of PILOT_SLUGS) {
+test('no guide repeats the unsupported four-channel, free or easiest-channel claims', () => {
+  for (const slug of GUIDE_SLUGS) {
     const guide = getAtmPinGuide(slug)!;
     const haystack = JSON.stringify(guide);
     for (const phrase of UNSUPPORTED_CLAIMS) {
@@ -78,8 +89,8 @@ test('no pilot guide repeats the unsupported four-channel, free or easiest-chann
   }
 });
 
-test('pilot guides declare the channels the cited source does not document', () => {
-  for (const slug of PILOT_SLUGS) {
+test('guides declare what the cited source does not document', () => {
+  for (const slug of GUIDE_SLUGS) {
     const guide = getAtmPinGuide(slug)!;
     expect(guide.undocumented.length, `${slug} undocumented lines`).toBeGreaterThan(0);
     for (const line of guide.undocumented) {
@@ -88,8 +99,8 @@ test('pilot guides declare the channels the cited source does not document', () 
   }
 });
 
-test('pilot prerequisites, troubleshooting and FAQs are present and non-empty', () => {
-  for (const slug of PILOT_SLUGS) {
+test('prerequisites, troubleshooting and FAQs are present and non-empty', () => {
+  for (const slug of GUIDE_SLUGS) {
     const guide = getAtmPinGuide(slug)!;
     expect(guide.prerequisites.length, `${slug} prerequisites`).toBeGreaterThan(0);
     for (const line of guide.prerequisites) {

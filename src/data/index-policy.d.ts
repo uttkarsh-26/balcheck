@@ -22,6 +22,7 @@ export interface IndexPolicy {
   scopedFamilies: readonly GatedServiceFamily[];
   totals: FamilyPolicyCounts;
   counts: Record<GatedServiceFamily, FamilyPolicyCounts>;
+  verifiedGuides: Record<GatedServiceFamily, string[]>;
   keep: Record<GatedServiceFamily, string[]>;
 }
 

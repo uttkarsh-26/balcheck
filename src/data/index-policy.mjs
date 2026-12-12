@@ -2,16 +2,17 @@
 //
 // AUTO-GENERATED from finalized Search Console demand — do not hand-edit.
 // Generator: ~/.hermes/workspace/balcheck-index-prune/generate_policy.py
-// Input: /home/uttkarsh/.hermes/cache/scratch/balcheck-spam-diagnostic-20261210.json
+// Input: /home/uttkarsh/.hermes/workspace/balcheck-index-prune/gsc-90d-20261210.json
 //
 // Source: GSC finalized 90-day window for sc-domain:balcheck.in, 2026-09-09..2026-12-07.
-// Generated: 2026-12-10
+// Generated: 2026-12-12
 // Scope: service leaves ONLY across the 10 service route families.
-// Criterion: keep indexable when clicks >= 3 OR impressions >= 500 across the window.
+// Criterion: keep indexable when clicks >= 50 OR URL is a verified bank-specific guide (18 service-leaf guides).
 //
-// Counts: 264 service-leaf URLs noindexed of 722 in the repo inventory (458 kept).
-// Per family (inventory/keep/noindex): atm-pin=75/69/6, toll-free-number=63/6/57, missed-call=59/27/32, balance-enquiry=75/51/24, customer-care=75/24/51, mini-statement=75/48/27, sms-banking=75/52/23, net-banking=75/64/11, aadhaar-link=75/51/24, mobile-number-registration=75/66/9.
-// 90d retention (service_leaves_only): 99.74% clicks (48190/48318), 98.90% impressions (3422643/3460682).
+// Counts: 638 service-leaf URLs noindexed of 722 in the repo inventory (84 kept).
+// Per family (inventory/keep/noindex): atm-pin=75/20/55, toll-free-number=63/0/63, missed-call=59/2/57, balance-enquiry=75/4/71, customer-care=75/3/72, mini-statement=75/12/63, sms-banking=75/5/70, net-banking=75/6/69, aadhaar-link=75/4/71, mobile-number-registration=75/28/47.
+// 90d retention (site total): 90.95% clicks (44059/48443), 80.84% impressions (2809557/3475607).
+// 90d retention (service leaves only): 87.14% clicks (29702/34086), 58.29% impressions (930818/1596868).
 //
 // Always indexable (unaffected by this gate):
 //   - Homepage (/)
@@ -41,117 +42,86 @@ export const GATED_SERVICE_FAMILIES = Object.freeze([
 
 export const indexPolicy = {
   measuredWindow: { start: '2026-09-09', end: '2026-12-07' },
-  criterion: 'clicks>=3 OR impressions>=500',
+  criterion: 'clicks>=50 OR verified-guide',
   scopedFamilies: GATED_SERVICE_FAMILIES,
-  totals: { inventory: 722, keep: 458, noindex: 264 },
+  totals: { inventory: 722, keep: 84, noindex: 638 },
   counts: {
-    'atm-pin': { inventory: 75, keep: 69, noindex: 6 },
-    'toll-free-number': { inventory: 63, keep: 6, noindex: 57 },
-    'missed-call': { inventory: 59, keep: 27, noindex: 32 },
-    'balance-enquiry': { inventory: 75, keep: 51, noindex: 24 },
-    'customer-care': { inventory: 75, keep: 24, noindex: 51 },
-    'mini-statement': { inventory: 75, keep: 48, noindex: 27 },
-    'sms-banking': { inventory: 75, keep: 52, noindex: 23 },
-    'net-banking': { inventory: 75, keep: 64, noindex: 11 },
-    'aadhaar-link': { inventory: 75, keep: 51, noindex: 24 },
-    'mobile-number-registration': { inventory: 75, keep: 66, noindex: 9 },
+    'atm-pin': { inventory: 75, keep: 20, noindex: 55 },
+    'toll-free-number': { inventory: 63, keep: 0, noindex: 63 },
+    'missed-call': { inventory: 59, keep: 2, noindex: 57 },
+    'balance-enquiry': { inventory: 75, keep: 4, noindex: 71 },
+    'customer-care': { inventory: 75, keep: 3, noindex: 72 },
+    'mini-statement': { inventory: 75, keep: 12, noindex: 63 },
+    'sms-banking': { inventory: 75, keep: 5, noindex: 70 },
+    'net-banking': { inventory: 75, keep: 6, noindex: 69 },
+    'aadhaar-link': { inventory: 75, keep: 4, noindex: 71 },
+    'mobile-number-registration': { inventory: 75, keep: 28, noindex: 47 },
+  },
+  verifiedGuides: {
+    'atm-pin': [
+      'indian-bank', 'odisha-grameen', 'psb', 'rajasthan-gramin'
+    ],
+    'toll-free-number': [],
+    'missed-call': [
+      'ippb'
+    ],
+    'balance-enquiry': [
+      'up-gramin'
+    ],
+    'customer-care': [],
+    'mini-statement': [
+      'bob', 'canara', 'kvb'
+    ],
+    'sms-banking': [
+      'canara'
+    ],
+    'net-banking': [
+      'odisha-grameen'
+    ],
+    'aadhaar-link': [
+      'rajasthan-gramin'
+    ],
+    'mobile-number-registration': [
+      'bihar-gramin', 'boi', 'indian-bank', 'rajasthan-gramin', 'uco-bank', 'up-gramin'
+    ],
   },
   keep: {
     'atm-pin': [
-      'airtel-payments', 'andhra-pradesh-grameena', 'arunachal-pradesh-rural', 'assam-gramin',
-      'au-sfb', 'axis', 'bandhan', 'baroda-up-gramin', 'bihar-gramin', 'bob', 'boi', 'canara',
-      'capital-sfb', 'chhattisgarh-rajya', 'cosmos', 'csb', 'cub', 'dbs', 'dhanlaxmi', 'equitas',
-      'esaf', 'federal', 'gujarat-gramin', 'haryana-gramin', 'hdfc', 'himachal-pradesh-gramin',
-      'hsbc', 'idbi', 'idfc-first', 'indian-bank', 'indusind', 'iob', 'ippb', 'jana',
-      'jharkhand-gramin', 'jio-payments', 'jk-bank', 'karnataka-bank', 'karnataka-grameena',
-      'kerala-grameena', 'kotak', 'kvb', 'maharashtra', 'maharashtra-gramin', 'mizoram-rural',
-      'mp-gramin', 'nainital', 'ne-sfb', 'odisha-grameen', 'pnb', 'psb', 'puduvai-bharathiar',
-      'punjab-gramin', 'rajasthan-gramin', 'rbl', 'saraswat', 'sbi', 'sib', 'suryoday',
-      'tamil-nadu-grama', 'telangana-grameena', 'tmb', 'ubi', 'uco-bank', 'ujjivan', 'up-gramin',
-      'utkarsh-sfb', 'uttarakhand-gramin', 'yes-bank'
+      'assam-gramin', 'baroda-up-gramin', 'bihar-gramin', 'chhattisgarh-rajya', 'gujarat-gramin',
+      'haryana-gramin', 'himachal-pradesh-gramin', 'indian-bank', 'iob', 'jio-payments',
+      'jk-bank', 'maharashtra-gramin', 'mp-gramin', 'nainital', 'odisha-grameen', 'psb',
+      'punjab-gramin', 'rajasthan-gramin', 'up-gramin', 'uttarakhand-gramin'
     ],
-    'toll-free-number': [
-      'baroda-up-gramin', 'bob', 'jana', 'jio-payments', 'suryoday', 'utkarsh-sfb'
-    ],
+    'toll-free-number': [],
     'missed-call': [
-      'airtel-payments', 'axis', 'bob', 'boi', 'canara', 'central-bank', 'cosmos', 'esaf',
-      'federal', 'haryana-gramin', 'icici', 'ippb', 'jio-payments', 'karnataka-grameena',
-      'kotak', 'kvb', 'maharashtra', 'mp-gramin', 'pnb', 'saraswat', 'sbi', 'suryoday', 'tmb',
-      'ubi', 'uco-bank', 'uttarakhand-gramin', 'yes-bank'
+      'boi', 'ippb'
     ],
     'balance-enquiry': [
-      'airtel-payments', 'andhra-pradesh-grameena', 'assam-gramin', 'baroda-rajasthan',
-      'baroda-up-gramin', 'bihar-gramin', 'bob', 'boi', 'canara', 'central-bank', 'cosmos',
-      'equitas', 'esaf', 'federal', 'gujarat-gramin', 'haryana-gramin', 'icici', 'idbi',
-      'indian-bank', 'indusind', 'iob', 'ippb', 'jana', 'jharkhand-gramin', 'jio-payments',
-      'jk-bank', 'karnataka-grameena', 'kerala-grameena', 'kotak', 'kvb', 'maharashtra-gramin',
-      'mp-gramin', 'nainital', 'ne-sfb', 'odisha-grameen', 'pnb', 'psb', 'punjab-gramin', 'rbl',
-      'saraswat', 'sbi', 'sib', 'suryoday', 'tamil-nadu-grama', 'ubi', 'uco-bank', 'ujjivan',
-      'up-gramin', 'utkarsh-sfb', 'uttarakhand-gramin', 'yes-bank'
+      'baroda-up-gramin', 'bihar-gramin', 'mp-gramin', 'up-gramin'
     ],
     'customer-care': [
-      'andhra-pradesh-grameena', 'baroda-rajasthan', 'baroda-up-gramin', 'bihar-gramin', 'bob',
-      'boi', 'canara', 'central-bank', 'chhattisgarh-rajya', 'gujarat-gramin', 'haryana-gramin',
-      'himachal-pradesh-gramin', 'idbi', 'indian-bank', 'ippb', 'jharkhand-gramin', 'mp-gramin',
-      'nainital', 'ne-sfb', 'odisha-grameen', 'pnb', 'rajasthan-gramin', 'up-gramin', 'yes-bank'
+      'bihar-gramin', 'rajasthan-gramin', 'up-gramin'
     ],
     'mini-statement': [
-      'airtel-payments', 'andhra-pradesh-grameena', 'assam-gramin', 'bandhan',
-      'baroda-up-gramin', 'bihar-gramin', 'bob', 'boi', 'capital-sfb', 'central-bank',
-      'chhattisgarh-rajya', 'cosmos', 'cub', 'dbs', 'equitas', 'esaf', 'gujarat-gramin',
-      'haryana-gramin', 'himachal-pradesh-gramin', 'idfc-first', 'indian-bank', 'indusind',
-      'ippb', 'jana', 'jharkhand-gramin', 'jio-payments', 'jk-bank', 'karnataka-grameena',
-      'kerala-grameena', 'kotak', 'kvb', 'maharashtra-gramin', 'mp-gramin', 'odisha-grameen',
-      'psb', 'puduvai-bharathiar', 'punjab-gramin', 'sbi', 'suryoday', 'tamil-nadu-grama',
-      'telangana-grameena', 'tmb', 'ubi', 'ujjivan', 'up-gramin', 'utkarsh-sfb',
-      'uttarakhand-gramin', 'yes-bank'
+      'airtel-payments', 'andhra-pradesh-grameena', 'baroda-up-gramin', 'bihar-gramin', 'bob',
+      'boi', 'canara', 'gujarat-gramin', 'jio-payments', 'karnataka-grameena', 'kvb',
+      'up-gramin'
     ],
     'sms-banking': [
-      'airtel-payments', 'andhra-pradesh-grameena', 'assam-gramin', 'axis', 'baroda-rajasthan',
-      'baroda-up-gramin', 'bihar-gramin', 'bob', 'boi', 'canara', 'central-bank',
-      'chhattisgarh-rajya', 'cosmos', 'dbs', 'esaf', 'federal', 'gujarat-gramin',
-      'haryana-gramin', 'hdfc', 'himachal-pradesh-gramin', 'icici', 'idbi', 'idfc-first',
-      'indian-bank', 'iob', 'ippb', 'jana', 'jharkhand-gramin', 'jio-payments', 'jk-bank',
-      'karnataka-grameena', 'kerala-grameena', 'kvb', 'maharashtra', 'maharashtra-gramin',
-      'mp-gramin', 'nainital', 'odisha-grameen', 'pnb', 'psb', 'puduvai-bharathiar',
-      'punjab-gramin', 'rajasthan-gramin', 'sbi', 'suryoday', 'telangana-grameena', 'ubi',
-      'uco-bank', 'up-gramin', 'utkarsh-sfb', 'uttarakhand-gramin', 'yes-bank'
+      'canara', 'chhattisgarh-rajya', 'mp-gramin', 'punjab-gramin', 'rajasthan-gramin'
     ],
     'net-banking': [
-      'airtel-payments', 'arunachal-pradesh-rural', 'assam-gramin', 'axis', 'baroda-up-gramin',
-      'bihar-gramin', 'bob', 'boi', 'canara', 'capital-sfb', 'central-bank',
-      'chhattisgarh-rajya', 'cosmos', 'cub', 'dbs', 'dcb', 'dhanlaxmi', 'equitas', 'esaf',
-      'federal', 'gujarat-gramin', 'haryana-gramin', 'hdfc', 'himachal-pradesh-gramin', 'hsbc',
-      'icici', 'idbi', 'idfc-first', 'indian-bank', 'indusind', 'iob', 'ippb', 'jana',
-      'jharkhand-gramin', 'jio-payments', 'jk-bank', 'karnataka-bank', 'karnataka-grameena',
-      'kerala-grameena', 'kotak', 'kvb', 'maharashtra', 'maharashtra-gramin', 'mp-gramin',
-      'nainital', 'ne-sfb', 'odisha-grameen', 'pnb', 'psb', 'punjab-gramin', 'rbl', 'saraswat',
-      'sbi', 'sib', 'standard-chartered', 'tamil-nadu-grama', 'telangana-grameena', 'tmb', 'ubi',
-      'uco-bank', 'ujjivan', 'up-gramin', 'uttarakhand-gramin', 'yes-bank'
+      'bihar-gramin', 'boi', 'cosmos', 'mp-gramin', 'odisha-grameen', 'uttarakhand-gramin'
     ],
     'aadhaar-link': [
-      'airtel-payments', 'andhra-pradesh-grameena', 'assam-gramin', 'au-sfb', 'bandhan',
-      'baroda-up-gramin', 'bihar-gramin', 'bob', 'boi', 'canara', 'central-bank',
-      'chhattisgarh-rajya', 'cosmos', 'cub', 'esaf', 'gujarat-gramin', 'haryana-gramin', 'hdfc',
-      'himachal-pradesh-gramin', 'hsbc', 'idbi', 'idfc-first', 'indusind', 'iob', 'ippb', 'jana',
-      'jharkhand-gramin', 'jio-payments', 'karnataka-grameena', 'kvb', 'maharashtra',
-      'maharashtra-gramin', 'mizoram-rural', 'mp-gramin', 'nainital', 'odisha-grameen', 'psb',
-      'punjab-gramin', 'rajasthan-gramin', 'saraswat', 'sbi', 'sib', 'suryoday',
-      'tamil-nadu-grama', 'ubi', 'uco-bank', 'ujjivan', 'up-gramin', 'utkarsh-sfb',
-      'uttarakhand-gramin', 'yes-bank'
+      'bihar-gramin', 'maharashtra-gramin', 'rajasthan-gramin', 'up-gramin'
     ],
     'mobile-number-registration': [
-      'airtel-payments', 'andhra-pradesh-grameena', 'assam-gramin', 'bandhan',
-      'baroda-rajasthan', 'baroda-up-gramin', 'bihar-gramin', 'bob', 'boi', 'canara',
-      'capital-sfb', 'central-bank', 'chhattisgarh-rajya', 'cosmos', 'csb', 'cub', 'dcb',
-      'dhanlaxmi', 'equitas', 'esaf', 'federal', 'gujarat-gramin', 'haryana-gramin', 'hdfc',
-      'himachal-pradesh-gramin', 'icici', 'idbi', 'indian-bank', 'indusind', 'iob', 'ippb',
-      'jana', 'jharkhand-gramin', 'jio-payments', 'jk-bank', 'karnataka-bank',
-      'karnataka-grameena', 'kerala-grameena', 'kotak', 'kvb', 'maharashtra',
-      'maharashtra-gramin', 'mizoram-rural', 'mp-gramin', 'nainital', 'ne-sfb', 'odisha-grameen',
-      'pnb', 'psb', 'punjab-gramin', 'rajasthan-gramin', 'rbl', 'saraswat', 'sbi', 'sib',
-      'suryoday', 'tamil-nadu-grama', 'telangana-grameena', 'tmb', 'ubi', 'uco-bank', 'ujjivan',
-      'up-gramin', 'utkarsh-sfb', 'uttarakhand-gramin', 'yes-bank'
+      'assam-gramin', 'baroda-up-gramin', 'bihar-gramin', 'bob', 'boi', 'canara', 'central-bank',
+      'chhattisgarh-rajya', 'gujarat-gramin', 'haryana-gramin', 'idbi', 'indian-bank', 'iob',
+      'ippb', 'jharkhand-gramin', 'jk-bank', 'maharashtra', 'maharashtra-gramin', 'mp-gramin',
+      'odisha-grameen', 'pnb', 'psb', 'rajasthan-gramin', 'sbi', 'ubi', 'uco-bank', 'up-gramin',
+      'uttarakhand-gramin'
     ],
   },
 };
@@ -196,7 +166,8 @@ export function isServiceLeafPath(urlOrPath) {
  *
  * Non-gated routes (hubs, /bank/*, /merged-banks/*, /article/*, /banks/*,
  * homepage, static/utility pages) always return true.
- * Gated service leaves return true iff their slug is in the GSC demand allowlist.
+ * Gated service leaves return true iff their slug is in the GSC demand /
+ * verified-guide allowlist.
  */
 export function isPathIndexable(urlOrPath) {
   const leaf = isServiceLeafPath(urlOrPath);
