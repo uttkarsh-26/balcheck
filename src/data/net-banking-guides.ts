@@ -479,5 +479,113 @@ export function getNetBankingGuide(bank: Bank): NetBankingGuide | undefined {
     };
   }
 
+  if (bank.slug === 'cosmos') {
+    // Official public sources verified 2026-12-13 (balcheck-final-b-20261213.json, item 11):
+    // - https://cosmos.bank.in/ (official .bank.in domain; footer publishes Toll-Free 1800 233 0234)
+    // - https://www.cosmos.bank.in/product-services-details?id=6 (CosmoNet Retail Banking; Self Onboarding listed under 'Next Generation Features – Launching soon')
+    // - https://www.cosmos.bank.in/product-services-details?id=7 (CosmoNet Corporate Banking; Self Onboarding listed under 'Next Generation Features – Launching soon')
+    // - https://www.cosmos.bank.in/product-services-details?id=30 (Mobile Banking app supports 'Self-Onboarding with Net Banking Credentials')
+    // - https://www.cosmos.bank.in/form-center ('ebanking Services Final Approval Form' and 'Cosmo Net Mobile Change Mandate Form')
+    // - https://www.cosmos.bank.in/contact-us (Toll-Free 1800 233 0234, landline +91-20-67086708; Weekdays 10:30 a.m. to 6:30 p.m., closed 2nd & 4th Saturdays and all Sundays; ibhelp@cosmosbank.in, customercare@cosmos.bank.in, customercare@cosmosbank.in, atmhelp@cosmosbank.in)
+    // - Portal URLs: https://online.cosmos.bank.in/RetailCorporate/#/login/retailcorporate, https://online.cosmos.bank.in/, https://online.cosmosbank.in/
+    // Evidence limits:
+    // - Live self-service online Net Banking registration flow is NOT yet live (explicitly marked 'Launching soon' on CosmoNet Retail/Corporate product pages).
+    // - Baseline discrepancy: banks.ts lists 1800-233-3583; live cosmos.bank.in footer and contact pages publish 1800 233 0234.
+    return {
+      slug: 'cosmos',
+      checkedOn: '2026-12-13',
+      description:
+        'Cosmos Bank net banking login (CosmoNet): आधिकारिक पोर्टल online.cosmos.bank.in, Form Center शाखा पंजीकरण व टोल-फ्री 1800 233 0234।',
+      heroTitle: 'Cosmos Bank CosmoNet Login',
+      heroSubtitle: 'आधिकारिक पोर्टल online.cosmos.bank.in — Retail & Corporate लॉगिन व पंजीकरण स्थिति',
+      heroCtaText: 'CosmoNet पोर्टल खोलें',
+      subtitleHindi: 'कॉसमॉस को-ऑपरेटिव बैंक — आधिकारिक CosmoNet (online.cosmos.bank.in) जानकारी',
+      quickAnswer:
+        'Cosmos Co-operative Bank की आधिकारिक इंटरनेट बैंकिंग सेवा का नाम CosmoNet (Retail & Corporate Banking) है, जिसका लाइव लॉगिन पोर्टल https://online.cosmos.bank.in/RetailCorporate/#/login/retailcorporate (व https://online.cosmos.bank.in/) है। वर्तमान पंजीकरण फॉर्म/शाखा आधारित है (Form Center पर "ebanking Services Final Approval Form" उपलब्ध है); ऑनलाइन Self Onboarding ("Online User creation with first time password generation") CosmoNet पेजों पर "Next Generation Features – Launching soon" के अंतर्गत सूचीबद्ध है। लाइव टोल-फ्री: 1800 233 0234।',
+      officialEntry: {
+        heading: '🔒 आधिकारिक Cosmos Bank Net Banking पोर्टल — CosmoNet',
+        intro:
+          'Cosmos Co-operative Bank के Retail और Corporate CosmoNet लॉगिन के लिए आधिकारिक पोर्टल https://online.cosmos.bank.in/RetailCorporate/#/login/retailcorporate (एवं https://online.cosmos.bank.in/ व https://online.cosmosbank.in/) प्रकाशित है।',
+        url: 'https://online.cosmos.bank.in/RetailCorporate/#/login/retailcorporate',
+        label: 'online.cosmos.bank.in — आधिकारिक CosmoNet Retail & Corporate लॉगिन',
+        note: '⚠️ केवल आधिकारिक cosmos.bank.in / online.cosmos.bank.in पर ही लॉगिन करें। OTP, पासवर्ड या ATM PIN किसी से साझा न करें।',
+      },
+      channelsHeading: 'Cosmos Bank CosmoNet पंजीकरण व आधिकारिक विकल्प (cosmos.bank.in)',
+      channelsIntro:
+        '2026-12-13 को cosmos.bank.in के आधिकारिक उत्पाद, फॉर्म सेंटर व संपर्क पेजों से सत्यापित जानकारी:',
+      channels: [
+        {
+          title: '1. CosmoNet Retail & Corporate लॉगिन पोर्टल',
+          detail:
+            'Cosmos Bank की आधिकारिक Retail और Corporate इंटरनेट बैंकिंग सेवा "CosmoNet" है (product-services-details?id=6 व id=7)। आधिकारिक लॉगिन URL https://online.cosmos.bank.in/RetailCorporate/#/login/retailcorporate (और https://online.cosmos.bank.in/ / https://online.cosmosbank.in/) हैं।',
+          href: 'https://www.cosmos.bank.in/product-services-details?id=6',
+          linkLabel: 'CosmoNet Retail Banking पेज देखें',
+        },
+        {
+          title: '2. वर्तमान पंजीकरण — Form Center व शाखा प्रक्रिया',
+          detail:
+            'आधिकारिक Form Center (cosmos.bank.in/form-center) पर "ebanking Services Final Approval Form" और "Cosmo Net Mobile Change Mandate Form" उपलब्ध हैं। CosmoNet Retail व Corporate उत्पाद पेजों पर "Self Onboarding – Online User creation with first time password generation" अभी "Next Generation Features – Launching soon" के अंतर्गत सूचीबद्ध है।',
+          href: 'https://www.cosmos.bank.in/form-center',
+          linkLabel: 'Cosmos Bank Form Center खोलें',
+        },
+        {
+          title: '3. Mobile Banking App व आधिकारिक संपर्क (Discrepancy नोट सहित)',
+          detail:
+            'Cosmos Mobile Banking ऐप पेज (id=30) "Self-Onboarding with Net Banking Credentials" का समर्थन सूचीबद्ध करता है। लाइव cosmos.bank.in/contact-us पर टोल-फ्री 1800 233 0234, लैंडलाइन +91-20-67086708 (कार्यदिवस 10:30 a.m. से 6:30 p.m.; दूसरे व चौथे शनिवार और सभी रविवार बंद) और ईमेल ibhelp@cosmosbank.in / customercare@cosmos.bank.in / customercare@cosmosbank.in / atmhelp@cosmosbank.in प्रकाशित हैं। (पुराने रिकॉर्ड में दर्ज 1800-233-3583 के बजाय लाइव साइट 1800 233 0234 प्रकाशित करती है।)',
+          href: 'https://www.cosmos.bank.in/contact-us',
+          linkLabel: 'Cosmos Bank Contact Us देखें',
+        },
+      ],
+      stepsHeading: 'Cosmos Bank CosmoNet शुरू व लॉगिन करने के सत्यापित चरण',
+      steps: [
+        'नए CosmoNet पंजीकरण के लिए https://www.cosmos.bank.in/form-center से "ebanking Services Final Approval Form" डाउनलोड करें (या शाखा से प्राप्त करें) और अपनी Cosmos Bank शाखा में जमा करें।',
+        'यदि मोबाइल नंबर बदलना है तो Form Center पर उपलब्ध "Cosmo Net Mobile Change Mandate Form" के बारे में अपनी शाखा से पुष्टि करें।',
+        'पंजीकरण स्वीकृत होने और लॉगिन क्रेडेंशियल मिलने के बाद आधिकारिक पोर्टल https://online.cosmos.bank.in/RetailCorporate/#/login/retailcorporate (या https://online.cosmos.bank.in/) पर लॉगिन करें।',
+        'सक्रिय Net Banking क्रेडेंशियल होने पर आप Cosmos Mobile Banking ऐप में "Self-Onboarding with Net Banking Credentials" का उपयोग कर सकते हैं। इंटरनेट/मोबाइल बैंकिंग सहायता के लिए ibhelp@cosmosbank.in या टोल-फ्री 1800 233 0234 (+91-20-67086708) पर संपर्क करें।',
+      ],
+      evidenceLimits: [
+        'ऑनलाइन self-service Net Banking पंजीकरण ("Self Onboarding – Online User creation with first time password generation") अभी लाइव नहीं है — CosmoNet Retail (id=6) व Corporate (id=7) पेजों पर यह स्पष्ट रूप से "Next Generation Features – Launching soon" के अंतर्गत दर्ज है।',
+        'हेल्पलाइन अंतर: हमारे पुराने रिकॉर्ड में 1800-233-3583 दर्ज है, लेकिन 2026-12-13 की लाइव जांच में cosmos.bank.in के फुटर और contact-us पेज पर टोल-फ्री 1800 233 0234 (व लैंडलाइन +91-20-67086708) प्रकाशित है।',
+        'ग्राहक सेवा समय सीमित है: कार्यदिवस (Weekdays) सुबह 10:30 a.m. से शाम 6:30 p.m. (दूसरे व चौथे शनिवार और सभी रविवार बंद)।',
+      ],
+      sources: [
+        { href: 'https://cosmos.bank.in/', label: 'Cosmos Bank: आधिकारिक वेबसाइट (cosmos.bank.in — टोल-फ्री 1800 233 0234)' },
+        { href: 'https://www.cosmos.bank.in/product-services-details?id=6', label: 'Cosmos Bank: CosmoNet Retail Banking (Self Onboarding Launching soon)' },
+        { href: 'https://www.cosmos.bank.in/product-services-details?id=7', label: 'Cosmos Bank: CosmoNet Corporate Banking' },
+        { href: 'https://www.cosmos.bank.in/product-services-details?id=30', label: 'Cosmos Bank: Mobile Banking (Self-Onboarding with Net Banking Credentials)' },
+        { href: 'https://www.cosmos.bank.in/form-center', label: 'Cosmos Bank: Form Center (ebanking Services Final Approval Form)' },
+        { href: 'https://www.cosmos.bank.in/contact-us', label: 'Cosmos Bank: Contact Us (1800 233 0234, +91-20-67086708, ibhelp@cosmosbank.in)' },
+      ],
+      supportCard: {
+        heading: '🎧 आधिकारिक Cosmos Co-operative Bank संपर्क (cosmos.bank.in/contact-us)',
+        primaryPhone: '1800-233-0234',
+        note: 'टोल-फ्री: 1800 233 0234 · लैंडलाइन: +91-20-67086708 (कार्यदिवस 10:30 a.m. – 6:30 p.m.; 2nd/4th शनिवार व रविवार बंद) · IB/MB ईमेल: ibhelp@cosmosbank.in · Customer Care: customercare@cosmos.bank.in / customercare@cosmosbank.in · ATM: atmhelp@cosmosbank.in। (पुराने रिकॉर्ड का 1800-233-3583 लाइव साइट पर 1800 233 0234 से बदल चुका है।)',
+      },
+      evidenceScope: 'Cosmos Bank phone number record',
+      faqs: [
+        {
+          q: 'Cosmos Bank Net Banking (CosmoNet) का आधिकारिक लॉगिन URL क्या है?',
+          a: 'Cosmos Co-operative Bank का आधिकारिक CosmoNet (Retail & Corporate) लॉगिन पोर्टल https://online.cosmos.bank.in/RetailCorporate/#/login/retailcorporate (तथा https://online.cosmos.bank.in/ व https://online.cosmosbank.in/) है।',
+        },
+        {
+          q: 'क्या Cosmos Bank Net Banking का ऑनलाइन self-onboarding अभी उपलब्ध है?',
+          a: 'नहीं। CosmoNet Retail (id=6) और Corporate (id=7) पेजों पर "Self Onboarding – Online User creation with first time password generation" को स्पष्ट रूप से "Next Generation Features – Launching soon" के अंतर्गत सूचीबद्ध किया गया है। वर्तमान पंजीकरण Form Center से "ebanking Services Final Approval Form" द्वारा शाखा से होता है।',
+        },
+        {
+          q: 'Cosmos Bank Mobile Banking ऐप और CosmoNet में क्या संबंध है?',
+          a: 'आधिकारिक Mobile Banking पेज (product-services-details?id=30) के अनुसार Cosmos Mobile Banking ऐप "Self-Onboarding with Net Banking Credentials" का समर्थन करता है।',
+        },
+        {
+          q: 'Cosmos Bank Internet Banking सहायता का आधिकारिक नंबर, समय और ईमेल क्या है?',
+          a: 'लाइव cosmos.bank.in/contact-us पर टोल-फ्री 1800 233 0234 और लैंडलाइन +91-20-67086708 (कार्यदिवस 10:30 a.m. से 6:30 p.m.; दूसरे व चौथे शनिवार और सभी रविवार बंद) प्रकाशित हैं। ईमेल: ibhelp@cosmosbank.in (IB/MB), customercare@cosmos.bank.in / customercare@cosmosbank.in और atmhelp@cosmosbank.in।',
+        },
+        {
+          q: 'पुराने डेटासेट में दर्ज 1800-233-3583 और लाइव 1800 233 0234 में क्या अंतर है?',
+          a: 'हमारे पुराने बेसलाइन रिकॉर्ड में 1800-233-3583 दर्ज है, लेकिन 2026-12-13 को जांचे गए लाइव cosmos.bank.in फुटर और contact-us पेज पर आधिकारिक टोल-फ्री नंबर 1800 233 0234 प्रकाशित है — सहायता के लिए लाइव साइट का नंबर उपयोग करें।',
+        },
+      ],
+    };
+  }
+
   return undefined;
 }

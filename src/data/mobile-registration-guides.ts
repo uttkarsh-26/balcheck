@@ -26,6 +26,308 @@ interface MobileRegistrationGuide {
 }
 
 export function getMobileRegistrationGuide(bank: Bank): MobileRegistrationGuide | undefined {
+  if (bank.slug === 'haryana-gramin') {
+    // Official public sources verified 2026-12-13 (balcheck-final-a-20261213.json):
+    // - https://hgb.bank.in/e-services/sms-banking (Branch visit with valid KYC documents to register/change mobile number; SMS Banking on +91-8750711119 requires no separate registration once registered, Circular No. 01/2023 dated 03.01.2023)
+    // - https://hgb.bank.in/e-services/whatsapp-banking (WhatsApp Banking on +91-8750711119 requires no separate registration, Circular No. 21/2024 dated 28.11.2024)
+    // - https://hgb.bank.in/e-services/mobile-banking
+    // - https://hgb.bank.in/contact & https://hgb.bank.in/grievance (Nodal Officer Sh. Sameer Chaudhary, Customer Service Division; HGB House, Plot No. 1, Sector 3, Rohtak-124001, Haryana; hgbcomplaints@hgb.bank.in)
+    // - https://hgb.bank.in/ (24/7 Toll-free Helpline 1800 180 7777)
+    // Evidence limits:
+    // - No online, Internet Banking, Mobile App, or ATM self-service mobile number registration/update channel published on hgb.bank.in.
+    // - No downloadable mobile-number-update PDF form URL published on hgb.bank.in.
+    // - No exact turnaround time (TAT) published for mobile number update.
+    const steps = [
+      {
+        name: 'वैध KYC दस्तावेज़ों के साथ नजदीकी Haryana Gramin Bank शाखा जाएँ',
+        text: 'आधिकारिक hgb.bank.in/e-services/sms-banking के अनुसार मोबाइल नंबर पंजीकृत करने या बदलने के लिए वैध KYC दस्तावेज़ों के साथ अपनी नजदीकी Haryana Gramin Bank (पूर्व Sarva Haryana Gramin Bank / SHGB) शाखा जाएँ; आवेदन शाखा में ही पूरा किया जाता है।',
+      },
+      {
+        name: 'पंजीकरण के बाद SMS व WhatsApp Banking स्वतः उपलब्ध (+91-8750711119)',
+        text: 'Circular No. 01/2023 (03.01.2023) और Circular No. 21/2024 (28.11.2024) के अनुसार खाते में मोबाइल नंबर पंजीकृत होने के बाद +91-8750711119 पर SMS Banking और WhatsApp Banking के लिए अलग से पंजीकरण की आवश्यकता नहीं होती।',
+      },
+      {
+        name: 'सहायता या शिकायत के लिए आधिकारिक हेल्पलाइन व नोडल अधिकारी से संपर्क करें',
+        text: 'सहायता के लिए 24/7 टोल-फ्री हेल्पलाइन 1800 180 7777 पर कॉल करें। शिकायत के लिए hgbcomplaints@hgb.bank.in या नोडल अधिकारी Sh. Sameer Chaudhary (Customer Service Division, HGB House, Plot No. 1, Sector 3, Rohtak-124001, Haryana) से संपर्क किया जा सकता है।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Haryana Gramin Bank (SHGB) में मोबाइल नंबर कैसे रजिस्टर या बदलें?',
+        a: 'आधिकारिक hgb.bank.in/e-services/sms-banking के अनुसार मोबाइल नंबर पंजीकृत करने या बदलने के लिए वैध KYC दस्तावेज़ों के साथ अपनी नजदीकी Haryana Gramin Bank शाखा जाएँ; आवेदन शाखा में पूरा किया जाता है।',
+      },
+      {
+        q: 'क्या Haryana Gramin Bank (SHGB) में ऑनलाइन, ऐप या ATM से मोबाइल नंबर बदला जा सकता है?',
+        a: '2026-12-13 को जांचे गए आधिकारिक hgb.bank.in पेजों पर कोई ऑनलाइन, Internet Banking, Mobile App या ATM self-service मोबाइल नंबर पंजीकरण/बदलाव चैनल प्रकाशित नहीं है।',
+      },
+      {
+        q: 'मोबाइल नंबर पंजीकृत होने के बाद SHGB SMS और WhatsApp Banking कैसे शुरू होती हैं?',
+        a: 'hgb.bank.in/e-services/sms-banking (Circular No. 01/2023, दिनांक 03.01.2023) और /e-services/whatsapp-banking (Circular No. 21/2024, दिनांक 28.11.2024) के अनुसार खाते में मोबाइल नंबर पंजीकृत होने के बाद +91-8750711119 पर SMS Banking व WhatsApp Banking के लिए अलग से पंजीकरण नहीं करना पड़ता।',
+      },
+      {
+        q: 'क्या hgb.bank.in पर मोबाइल नंबर अपडेट का डाउनलोड PDF फॉर्म या तय समय-सीमा (TAT) प्रकाशित है?',
+        a: 'नहीं। hgb.bank.in पर कोई डाउनलोड योग्य mobile-number-update PDF फॉर्म URL या अपडेट पूरा होने का सटीक समय (TAT) प्रकाशित नहीं है। इसकी पुष्टि अपनी शाखा या 1800 180 7777 से करें।',
+      },
+      {
+        q: 'Haryana Gramin Bank (SHGB) के आधिकारिक हेल्पलाइन और नोडल अधिकारी संपर्क क्या हैं?',
+        a: 'hgb.bank.in पर 24/7 टोल-फ्री हेल्पलाइन 1800 180 7777 है। शिकायत निवारण के लिए ईमेल hgbcomplaints@hgb.bank.in और नोडल अधिकारी Sh. Sameer Chaudhary (Customer Service Division, HGB House, Plot No. 1, Sector 3, Rohtak-124001, Haryana) प्रकाशित हैं।',
+      },
+    ];
+    return {
+      description: 'हरियाणा ग्रामीण बैंक (SHGB, hgb.bank.in) मोबाइल नंबर रजिस्ट्रेशन: वैध KYC संग शाखा विज़िट। SMS/WhatsApp +91-8750711119; हेल्पलाइन 1800 180 7777।',
+      quickAnswer: 'Haryana Gramin Bank (पूर्व Sarva Haryana Gramin Bank / SHGB, hgb.bank.in) में मोबाइल नंबर जोड़ने या बदलने के लिए वैध KYC दस्तावेज़ों के साथ अपनी नजदीकी शाखा जाना होता है। खाते में मोबाइल पंजीकृत होने पर +91-8750711119 पर SMS Banking (Circular 01/2023) और WhatsApp Banking (Circular 21/2024) बिना अलग पंजीकरण उपलब्ध हैं। ऑनलाइन/ऐप/ATM self-service चैनल प्रकाशित नहीं है। हेल्पलाइन: 1800 180 7777।',
+      context: 'Haryana Gramin Bank (पूर्व Sarva Haryana Gramin Bank / SHGB) एक regional rural bank है जिसका आधिकारिक डोमेन https://hgb.bank.in और प्रधान कार्यालय HGB House, Plot No. 1, Sector 3, Rohtak-124001, Haryana है। नोडल अधिकारी: Sh. Sameer Chaudhary (Customer Service Division, hgbcomplaints@hgb.bank.in)। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'Circular No. 01/2023 (03.01.2023) के अनुसार खाते में मोबाइल पंजीकृत होते ही +91-8750711119 पर SMS Banking बिना अलग पंजीकरण उपलब्ध होती है।',
+        'Circular No. 21/2024 (28.11.2024) के अनुसार +91-8750711119 पर WhatsApp Banking के लिए भी अलग पंजीकरण आवश्यक नहीं है।',
+        'आधिकारिक मोबाइल बैंकिंग (hgb.bank.in/e-services/mobile-banking) व खाता अलर्ट के लिए खाते में सही मोबाइल नंबर आवश्यक है।',
+      ],
+      evidenceDisclosure: 'hgb.bank.in पर कोई ऑनलाइन, Internet Banking, Mobile App या ATM self-service मोबाइल नंबर पंजीकरण/बदलाव माध्यम, डाउनलोड योग्य mobile-number-update PDF फॉर्म URL और सटीक turnaround time (TAT) प्रकाशित नहीं है। OTP, PIN या पासवर्ड किसी से साझा न करें।',
+      supportCard: {
+        heading: '🎧 आधिकारिक Haryana Gramin Bank (SHGB) संपर्क (hgb.bank.in/contact)',
+        primaryPhone: '1800-180-7777',
+        note: '24/7 टोल-फ्री हेल्पलाइन: 1800 180 7777 · शिकायत ईमेल: hgbcomplaints@hgb.bank.in · नोडल अधिकारी: Sh. Sameer Chaudhary (Customer Service Division), HGB House, Plot No. 1, Sector 3, Rohtak-124001, Haryana · SMS/WhatsApp Banking: +91-8750711119।',
+      },
+      evidenceScope: 'SHGB phone number record',
+      sources: [
+        { href: 'https://hgb.bank.in/e-services/sms-banking', label: 'HGB: SMS Banking (शाखा में KYC संग मोबाइल अपडेट व +91-8750711119, Circular 01/2023)' },
+        { href: 'https://hgb.bank.in/e-services/whatsapp-banking', label: 'HGB: WhatsApp Banking (+91-8750711119, Circular 21/2024)' },
+        { href: 'https://hgb.bank.in/e-services/mobile-banking', label: 'HGB: Mobile Banking सेवाएँ' },
+        { href: 'https://hgb.bank.in/contact', label: 'HGB: Contact Us (HGB House Rohtak व संपर्क विवरण)' },
+        { href: 'https://hgb.bank.in/grievance', label: 'HGB: Grievance Redressal व Nodal Officer (hgbcomplaints@hgb.bank.in)' },
+        { href: 'https://hgb.bank.in/', label: 'HGB: आधिकारिक वेबसाइट (24/7 टोल-फ्री 1800 180 7777)' },
+      ],
+    };
+  }
+
+  if (bank.slug === 'jk-bank') {
+    // Official public sources verified 2026-12-13 (balcheck-final-a-20261213.json):
+    // - https://www.jkb.bank.in/internet-banking ("Visit our nearest Branch today to update your mobile number and/or email.")
+    // - https://jkb.bank.in/transactions/services/debit-cards ("In case OTP is not received, kindly contact your Branch to register/update current mobile number.")
+    // - https://jkb.bank.in/mobile-banking (mPay Delight+ lists 'Email Update' under Additional Services Available, NOT mobile number update; registration requires SIM matching bank record)
+    // - https://jkb.bank.in/contactUs (Toll-free 1800 890 2122, email jkbcustomercare@jkbmail.com, ATM helpdesk +91-194-2713333)
+    // Evidence limits:
+    // - No ATM self-service mobile number registration/update published on jkb.bank.in.
+    // - No mPay Delight+ App or Internet Banking self-service mobile number update published on jkb.bank.in.
+    // - No downloadable mobile-number-update PDF form URL or turnaround time (TAT) published on jkb.bank.in.
+    const steps = [
+      {
+        name: 'नजदीकी J&K Bank शाखा में जाकर मोबाइल नंबर पंजीकृत या अपडेट कराएँ',
+        text: 'आधिकारिक www.jkb.bank.in/internet-banking स्पष्ट निर्देश देता है: "Visit our nearest Branch today to update your mobile number and/or email." और jkb.bank.in/transactions/services/debit-cards भी OTP न मिलने पर वर्तमान मोबाइल नंबर पंजीकृत/अपडेट कराने के लिए अपनी शाखा से संपर्क करने को कहता है।',
+      },
+      {
+        name: 'mPay Delight+ व Internet Banking की सीमा समझें',
+        text: 'jkb.bank.in/mobile-banking के अनुसार mPay Delight+ ऐप में Additional Services के अंतर्गत "Email Update" सूचीबद्ध है, लेकिन मोबाइल नंबर बदलाव सूचीबद्ध नहीं है — ऐप पंजीकरण के लिए भी बैंक रिकॉर्ड से मेल खाने वाला SIM आवश्यक है।',
+      },
+      {
+        name: 'सहायता के लिए आधिकारिक J&K Bank टोल-फ्री व हेल्पडेस्क पर संपर्क करें',
+        text: 'jkb.bank.in/contactUs पर आधिकारिक टोल-फ्री नंबर 1800 890 2122, ईमेल jkbcustomercare@jkbmail.com और ATM हेल्पडेस्क +91-194-2713333 प्रकाशित हैं। (नोट: पुराने डेटासेट में दर्ज 1800-1800-236 के बजाय लाइव jkb.bank.in/contactUs पर 1800 890 2122 प्रकाशित है।)',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Jammu & Kashmir Bank (J&K Bank) में मोबाइल नंबर कैसे रजिस्टर या अपडेट करें?',
+        a: 'आधिकारिक www.jkb.bank.in/internet-banking ("Visit our nearest Branch today to update your mobile number and/or email.") और jkb.bank.in/transactions/services/debit-cards के अनुसार मोबाइल नंबर पंजीकृत या अपडेट कराने के लिए अपनी नजदीकी J&K Bank शाखा से संपर्क करना होता है।',
+      },
+      {
+        q: 'क्या mPay Delight+ ऐप, Internet Banking या ATM से J&K Bank का मोबाइल नंबर बदला जा सकता है?',
+        a: 'नहीं। jkb.bank.in/mobile-banking के अनुसार mPay Delight+ में "Email Update" सूचीबद्ध है लेकिन मोबाइल नंबर अपडेट नहीं है (और पंजीकरण के लिए पहले से दर्ज SIM आवश्यक है)। लाइव jkb.bank.in पर ATM या Internet Banking से self-service मोबाइल नंबर अपडेट प्रकाशित नहीं है।',
+      },
+      {
+        q: 'क्या jkb.bank.in पर मोबाइल नंबर अपडेट का PDF फॉर्म या turnaround time (TAT) प्रकाशित है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक jkb.bank.in पेजों पर कोई डाउनलोड योग्य mobile-number-update PDF फॉर्म URL या सटीक turnaround time (TAT) प्रकाशित नहीं है। आवश्यक दस्तावेज़ व समय अपनी शाखा से पुष्टि करें।',
+      },
+      {
+        q: 'J&K Bank का आधिकारिक कस्टमर केयर नंबर, ईमेल और वेबसाइट क्या है?',
+        a: 'लाइव आधिकारिक डोमेन https://jkb.bank.in है। jkb.bank.in/contactUs पर टोल-फ्री हेल्पलाइन 1800 890 2122, ईमेल jkbcustomercare@jkbmail.com और ATM हेल्पडेस्क +91-194-2713333 प्रकाशित हैं।',
+      },
+      {
+        q: 'डेबिट कार्ड या ऑनलाइन लेनदेन का OTP नहीं आ रहा हो तो क्या करें?',
+        a: 'jkb.bank.in/transactions/services/debit-cards के अनुसार यदि OTP नहीं मिल रहा है, तो वर्तमान मोबाइल नंबर पंजीकृत/अपडेट कराने के लिए अपनी J&K Bank शाखा से संपर्क करें। कभी भी किसी को OTP या PIN साझा न करें।',
+      },
+    ];
+    return {
+      description: 'जेएंडके बैंक (J&K Bank, jkb.bank.in) मोबाइल नंबर रजिस्ट्रेशन: नजदीकी शाखा विज़िट। mPay Delight+/ATM self-service नहीं; टोल-फ्री 1800 890 2122।',
+      quickAnswer: 'Jammu & Kashmir Bank (J&K Bank, आधिकारिक डोमेन https://jkb.bank.in) में खाते का मोबाइल नंबर पंजीकृत या बदलने का आधिकारिक प्रकाशित माध्यम नजदीकी शाखा (Branch Visit) है। mPay Delight+ ऐप केवल "Email Update" सूचीबद्ध करता है (मोबाइल अपडेट नहीं) और ATM/Internet Banking self-service अपडेट प्रकाशित नहीं है। आधिकारिक टोल-फ्री: 1800 890 2122।',
+      context: 'Jammu & Kashmir Bank (J&K Bank) एक private sector bank है जिसकी वर्तमान आधिकारिक वेबसाइट https://jkb.bank.in है। jkb.bank.in/internet-banking और /debit-cards दोनों मोबाइल नंबर अपडेट के लिए नजदीकी शाखा जाने का निर्देश देते हैं। टोल-फ्री: 1800 890 2122, ईमेल: jkbcustomercare@jkbmail.com। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'jkb.bank.in/transactions/services/debit-cards के अनुसार डेबिट कार्ड व डिजिटल लेनदेन के OTP प्राप्त करने के लिए वर्तमान मोबाइल नंबर खाते में पंजीकृत होना आवश्यक है।',
+        'jkb.bank.in/mobile-banking के अनुसार mPay Delight+ ऐप पंजीकरण के लिए बैंक रिकॉर्ड से मेल खाने वाला SIM अनिवार्य है।',
+      ],
+      evidenceDisclosure: 'jkb.bank.in पर ATM, mPay Delight+ ऐप या Internet Banking के माध्यम से self-service मोबाइल नंबर पंजीकरण/बदलाव, डाउनलोड योग्य mobile-number-update PDF फॉर्म URL और सटीक turnaround time (TAT) प्रकाशित नहीं है। OTP, PIN और पासवर्ड किसी से साझा न करें।',
+      supportCard: {
+        heading: '🎧 आधिकारिक J&K Bank संपर्क (jkb.bank.in/contactUs)',
+        primaryPhone: '1800-890-2122',
+        note: 'टोल-फ्री: 1800 890 2122 · ईमेल: jkbcustomercare@jkbmail.com · ATM हेल्पडेस्क: +91-194-2713333। (पुराने रिकॉर्ड में दर्ज 1800-1800-236 के बजाय लाइव jkb.bank.in/contactUs पर 1800 890 2122 प्रकाशित है।)',
+      },
+      evidenceScope: 'J&K Bank phone number record',
+      sources: [
+        { href: 'https://www.jkb.bank.in/internet-banking', label: 'J&K Bank: Internet Banking (मोबाइल/ईमेल अपडेट हेतु नजदीकी शाखा निर्देश)' },
+        { href: 'https://jkb.bank.in/transactions/services/debit-cards', label: 'J&K Bank: Debit Cards (OTP न मिलने पर शाखा में मोबाइल पंजीकरण/अपडेट)' },
+        { href: 'https://jkb.bank.in/mobile-banking', label: 'J&K Bank: mPay Delight+ Mobile Banking (केवल Email Update सूचीबद्ध)' },
+        { href: 'https://jkb.bank.in/contactUs', label: 'J&K Bank: Contact Us (1800 890 2122, +91-194-2713333, jkbcustomercare@jkbmail.com)' },
+      ],
+    };
+  }
+
+  if (bank.slug === 'uttarakhand-gramin') {
+    // Official public sources verified 2026-12-13 (balcheck-final-a-20261213.json):
+    // - https://ukgb.bank.in/forms (Application Form, KYC-FORM, and RE-KYC-FORM PDFs; no online self-service mobile update portal)
+    // - https://ukgb.bank.in/contact (Head Office: 8 (A), I.T. PARK, DEHRADUN, 248013 Uttarakhand, India; Tel 0135-2710660; info@ukgb.bank.in; ATM Toll-Free 1800-532-7444, 1800-833-1004, 1800-123-6230)
+    // - https://ukgb.bank.in/services/missed-call-alerts (9212005002 free for all UKGB customers)
+    // - https://ukgb.bank.in/services/sms-alerts (SMS Alert on every transaction)
+    // - https://ukgb.bank.in/mobile-banking & https://ukgb.bank.in/services/internet-banking
+    // Evidence limits:
+    // - No online, Internet Banking, Mobile App, or ATM self-service mobile number registration/update channel on ukgb.bank.in.
+    // - No dedicated step-by-step mobile number update instructions or dedicated mobile-update form on ukgb.bank.in.
+    // - No exact turnaround time (TAT) or document checklist specifically for mobile number change published on ukgb.bank.in.
+    const steps = [
+      {
+        name: 'UKGB शाखा से संपर्क करें व उपलब्ध फॉर्म (ukgb.bank.in/forms) देखें',
+        text: 'आधिकारिक ukgb.bank.in पर कोई ऑनलाइन self-service मोबाइल नंबर अपडेट पोर्टल प्रकाशित नहीं है। ukgb.bank.in/forms पर सामान्य Application Form, KYC-FORM और RE-KYC-FORM PDF उपलब्ध हैं — मोबाइल नंबर पंजीकरण या बदलाव के लिए आवश्यक फॉर्म और दस्तावेज़ अपनी UKGB शाखा से पुष्टि करके जमा करें।',
+      },
+      {
+        name: 'आधिकारिक संपर्क व ATM टोल-फ्री से जानकारी पुष्टि करें',
+        text: 'ukgb.bank.in/contact पर Head Office फोन 0135-2710660, ईमेल info@ukgb.bank.in (पता: 8 (A), I.T. PARK, DEHRADUN, 248013 Uttarakhand, India) और ATM टोल-फ्री नंबर 1800-532-7444, 1800-833-1004 व 1800-123-6230 प्रकाशित हैं।',
+      },
+      {
+        name: 'मोबाइल पंजीकृत होने के बाद Missed Call व SMS Alert सेवाएँ उपयोग करें',
+        text: 'खाते में मोबाइल नंबर पंजीकृत होने के बाद आप ukgb.bank.in/services/missed-call-alerts के अनुसार 9212005002 पर मिस्ड कॉल अलर्ट और /services/sms-alerts के अनुसार लेनदेन SMS अलर्ट का उपयोग कर सकते हैं।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'क्या Uttarakhand Gramin Bank (UKGB) में ऑनलाइन, ऐप या ATM से मोबाइल नंबर बदला जा सकता है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक ukgb.bank.in पेजों (mobile-banking, services/internet-banking, forms) पर कोई ऑनलाइन, Internet Banking, Mobile App या ATM self-service मोबाइल नंबर पंजीकरण/बदलाव पोर्टल प्रकाशित नहीं है।',
+      },
+      {
+        q: 'ukgb.bank.in/forms पर मोबाइल नंबर अपडेट के लिए कौन-से फॉर्म उपलब्ध हैं?',
+        a: 'आधिकारिक ukgb.bank.in/forms पेज पर सामान्य Application Form, KYC-FORM और RE-KYC-FORM PDF प्रकाशित हैं। कोई अलग समर्पित mobile-number-update फॉर्म या चरण-दर-चरण निर्देश वेबसाइट पर प्रकाशित नहीं हैं — सही फॉर्म अपनी UKGB शाखा से पुष्टि करें।',
+      },
+      {
+        q: 'UKGB में मोबाइल नंबर अपडेट होने का समय (TAT) और दस्तावेज़ सूची क्या है?',
+        a: 'ukgb.bank.in पर मोबाइल नंबर बदलाव के लिए कोई सटीक turnaround time (TAT) या अलग दस्तावेज़ सूची प्रकाशित नहीं है। कृपया अनुरोध देते समय अपनी UKGB शाखा से अपेक्षित समय और जरूरी KYC दस्तावेज़ पूछ लें।',
+      },
+      {
+        q: 'पंजीकृत मोबाइल नंबर से UKGB की कौन-सी सेवाएँ जुड़ती हैं?',
+        a: 'आधिकारिक पेजों के अनुसार 9212005002 पर Missed Call Alerts (ukgb.bank.in/services/missed-call-alerts के अनुसार सभी UKGB ग्राहकों के लिए निःशुल्क) और हर लेनदेन पर SMS Alerts (/services/sms-alerts) पंजीकृत मोबाइल नंबर से जुड़ी सेवाएँ हैं।',
+      },
+      {
+        q: 'Uttarakhand Gramin Bank (UKGB) का आधिकारिक संपर्क और हेल्पलाइन क्या है?',
+        a: 'ukgb.bank.in/contact के अनुसार प्रधान कार्यालय 8 (A), I.T. PARK, DEHRADUN, 248013 Uttarakhand, India; फोन 0135-2710660; ईमेल info@ukgb.bank.in; तथा ATM टोल-फ्री नंबर 1800-532-7444, 1800-833-1004 और 1800-123-6230 हैं।',
+      },
+    ];
+    return {
+      description: 'उत्तराखंड ग्रामीण बैंक (UKGB, ukgb.bank.in) मोबाइल नंबर रजिस्ट्रेशन: ऑनलाइन self-service नहीं; /forms व शाखा से प्रक्रिया पुष्टि करें। 0135-2710660।',
+      quickAnswer: 'Uttarakhand Gramin Bank (UKGB, https://ukgb.bank.in) पर कोई ऑनलाइन, Internet Banking, Mobile App या ATM self-service मोबाइल नंबर पंजीकरण/बदलाव पोर्टल प्रकाशित नहीं है। आधिकारिक /forms पेज पर सामान्य Application Form, KYC-FORM और RE-KYC-FORM PDF उपलब्ध हैं — मोबाइल नंबर जोड़ने/बदलने की प्रक्रिया अपनी UKGB शाखा से पूरी करें। संपर्क: 0135-2710660 / info@ukgb.bank.in (ATM टोल-फ्री: 1800-532-7444)।',
+      context: 'Uttarakhand Gramin Bank (UKGB) एक regional rural bank है जिसका आधिकारिक पोर्टल https://ukgb.bank.in और प्रधान कार्यालय 8 (A), I.T. PARK, DEHRADUN, 248013 Uttarakhand, India है। संपर्क: 0135-2710660, info@ukgb.bank.in; ATM टोल-फ्री: 1800-532-7444 / 1800-833-1004 / 1800-123-6230। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'ukgb.bank.in/services/missed-call-alerts के अनुसार पंजीकृत मोबाइल से 9212005002 पर Missed Call Alerts सुविधा सभी UKGB ग्राहकों के लिए निःशुल्क प्रकाशित है।',
+        'ukgb.bank.in/services/sms-alerts के अनुसार खाते के हर लेनदेन पर SMS Alert के लिए पंजीकृत मोबाइल आवश्यक है।',
+        'UKGB Mobile Banking और OnlineUTGB Internet Banking के लिए खाते में सही मोबाइल नंबर जुड़ा होना आवश्यक है।',
+      ],
+      evidenceDisclosure: 'ukgb.bank.in पर कोई ऑनलाइन, Internet Banking, Mobile App या ATM self-service मोबाइल नंबर पंजीकरण/बदलाव चैनल, समर्पित चरण-दर-चरण निर्देश या अलग mobile-update फॉर्म, तथा सटीक turnaround time (TAT) या दस्तावेज़ सूची प्रकाशित नहीं है। OTP, PIN और पासवर्ड किसी से साझा न करें।',
+      supportCard: {
+        heading: '🎧 आधिकारिक Uttarakhand Gramin Bank (UKGB) संपर्क (ukgb.bank.in/contact)',
+        primaryPhone: '1800-532-7444',
+        note: 'ATM टोल-फ्री: 1800-532-7444, 1800-833-1004, 1800-123-6230 · Head Office फोन: 0135-2710660 · ईमेल: info@ukgb.bank.in · पता: 8 (A), I.T. PARK, DEHRADUN, 248013 Uttarakhand, India।',
+      },
+      evidenceScope: 'UKGB phone number record',
+      sources: [
+        { href: 'https://ukgb.bank.in/forms', label: 'UKGB: Downloadable Forms (Application Form, KYC-FORM, RE-KYC-FORM PDFs)' },
+        { href: 'https://ukgb.bank.in/contact', label: 'UKGB: Contact Us (0135-2710660, info@ukgb.bank.in, ATM टोल-फ्री)' },
+        { href: 'https://ukgb.bank.in/services/missed-call-alerts', label: 'UKGB: Missed Call Alerts (9212005002)' },
+        { href: 'https://ukgb.bank.in/services/sms-alerts', label: 'UKGB: SMS Alerts सेवा' },
+        { href: 'https://ukgb.bank.in/mobile-banking', label: 'UKGB: Mobile Banking सेवाएँ' },
+        { href: 'https://ukgb.bank.in/services/internet-banking', label: 'UKGB: Internet Banking सेवाएँ' },
+      ],
+    };
+  }
+
+  if (bank.slug === 'maharashtra') {
+    // Official public sources verified 2026-12-13 (balcheck-final-b-20261213.json, item 13):
+    // - https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/f67abcd8-6314-4b8f-a0af-7147293075fa.pdf
+    //   ('Add/Update Personal Details Customer Request Form', item 10: 'Activate SMS alerts on My Mobile No/Change Mobile No' at home branch; processed within 2 working days per form acknowledgement)
+    // - https://bankofmaharashtra.bank.in/zen-lyfe (Zen Lyfe requires mandatory device binding using an already-registered mobile number)
+    // - https://bankofmaharashtra.bank.in/mahabankcares-covid-19 (Mahamobile Plus requires already-registered mobile in SIM1 slot; unregistered numbers receive 'Your mobile number is not registered' error)
+    // - https://bankofmaharashtra.bank.in/internet-banking (Mahaconnect https://mahaconnect.bank.in/ & MahaSecure require already-linked mobile number and email for online retail registration)
+    // - https://bankofmaharashtra.bank.in/smsalert/sms_alert.aspx (requires Account Number and already-registered Mobile Number)
+    // - https://bankofmaharashtra.bank.in/toll-free-numbers & https://bankofmaharashtra.bank.in/contact-us (24x7 Toll-Free 1800-233-4526 / 1800-102-2636; hocomplaints@bankofmaharashtra.bank.in, cmcustomerservice@bankofmaharashtra.bank.in, mahaconnect@bankofmaharashtra.bank.in)
+    // Evidence limits:
+    // - Self-service mobile number registration or change via ATM, Internet Banking (Mahaconnect), or Mobile Banking (Mahamobile Plus / Zen Lyfe) is NOT published on bankofmaharashtra.bank.in.
+    const steps = [
+      {
+        name: 'होम शाखा में Customer Request Form (Item 10) जमा करें',
+        text: 'आधिकारिक Bank of Maharashtra "Add/Update Personal Details Customer Request Form" PDF के Item 10 ("Activate SMS alerts on My Mobile No/Change Mobile No") को भरकर अपनी होम शाखा में जमा करें। फॉर्म की पावती (acknowledgement) के अनुसार अनुरोध 2 working days के भीतर प्रोसेस किया जाता है।',
+      },
+      {
+        name: 'Zen Lyfe, Mahamobile Plus, Mahaconnect व SMS Alert पोर्टल की सीमा जानें',
+        text: 'Zen Lyfe में पहले से पंजीकृत मोबाइल से अनिवार्य device binding चाहिए; Mahamobile Plus में dual-SIM फोन के SIM1 स्लॉट में पहले से पंजीकृत नंबर अनिवार्य है (वरना "Your mobile number is not registered" त्रुटि आती है); Mahaconnect (https://mahaconnect.bank.in/) / MahaSecure और SMS Alert पोर्टल (sms_alert.aspx) भी पहले से जुड़े मोबाइल नंबर की मांग करते हैं।',
+      },
+      {
+        name: 'सहायता के लिए आधिकारिक 24×7 टोल-फ्री व ईमेल पर संपर्क करें',
+        text: 'bankofmaharashtra.bank.in/toll-free-numbers व /contact-us के अनुसार 24×7 टोल-फ्री हेल्पलाइन 1800-233-4526 और 1800-102-2636 हैं, तथा सहायता ईमेल cmcustomerservice@bankofmaharashtra.bank.in, hocomplaints@bankofmaharashtra.bank.in और mahaconnect@bankofmaharashtra.bank.in हैं।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Bank of Maharashtra (BoM) में मोबाइल नंबर कैसे रजिस्टर या बदलें?',
+        a: 'आधिकारिक bankofmaharashtra.bank.in पर प्रकाशित "Add/Update Personal Details Customer Request Form" PDF के Item 10 ("Activate SMS alerts on My Mobile No/Change Mobile No") के माध्यम से अपनी होम शाखा में अनुरोध जमा करें।',
+      },
+      {
+        q: 'Bank of Maharashtra में शाखा से मोबाइल नंबर अपडेट होने में कितना समय लगता है?',
+        a: 'आधिकारिक "Add/Update Personal Details Customer Request Form" PDF की acknowledgement के अनुसार मोबाइल नंबर अपडेट/SMS अलर्ट अनुरोध 2 working days के भीतर प्रोसेस किया जाता है।',
+      },
+      {
+        q: 'क्या ATM, Mahaconnect Internet Banking, Mahamobile Plus या Zen Lyfe से मोबाइल नंबर बदला जा सकता है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक bankofmaharashtra.bank.in पेजों पर ATM, Mahaconnect, Mahamobile Plus या Zen Lyfe के ज़रिए self-service मोबाइल नंबर पंजीकरण या बदलाव प्रकाशित नहीं है। ये सभी चैनल पहले से पंजीकृत मोबाइल नंबर की मांग करते हैं।',
+      },
+      {
+        q: 'क्या bankofmaharashtra.bank.in/smsalert/sms_alert.aspx से नया मोबाइल नंबर जोड़ा जा सकता है?',
+        a: 'नहीं। आधिकारिक SMS Alert पोर्टल (sms_alert.aspx) Account Number और पहले से पंजीकृत Mobile Number की मांग करता है — खाते में नया मोबाइल नंबर जोड़ने या बदलने के लिए होम शाखा में Customer Request Form (Item 10) देना होता है।',
+      },
+      {
+        q: 'Bank of Maharashtra के आधिकारिक 24×7 कस्टमर केयर नंबर और ईमेल क्या हैं?',
+        a: 'bankofmaharashtra.bank.in/toll-free-numbers व /contact-us पर 24×7 टोल-फ्री नंबर 1800-233-4526 व 1800-102-2636, तथा ईमेल cmcustomerservice@bankofmaharashtra.bank.in, hocomplaints@bankofmaharashtra.bank.in और mahaconnect@bankofmaharashtra.bank.in प्रकाशित हैं।',
+      },
+    ];
+    return {
+      description: 'बैंक ऑफ महाराष्ट्र (BoM, bankofmaharashtra.bank.in) मोबाइल नंबर रजिस्ट्रेशन: होम शाखा में Customer Request Form (Item 10, 2 working days); 1800-233-4526।',
+      quickAnswer: 'Bank of Maharashtra (BoM, आधिकारिक डोमेन https://bankofmaharashtra.bank.in/) में खाते का मोबाइल नंबर जोड़ने या बदलने के लिए होम शाखा में "Add/Update Personal Details Customer Request Form" (Item 10: "Activate SMS alerts on My Mobile No/Change Mobile No") जमा करना होता है — फॉर्म पावती के अनुसार यह 2 working days में प्रोसेस होता है। ATM, Mahaconnect, Mahamobile Plus या Zen Lyfe से self-service बदलाव प्रकाशित नहीं है। टोल-फ्री: 1800-233-4526 / 1800-102-2636।',
+      context: 'Bank of Maharashtra एक public sector bank है जिसकी वर्तमान आधिकारिक वेबसाइट https://bankofmaharashtra.bank.in/ है। 24×7 टोल-फ्री हेल्पलाइन 1800-233-4526 व 1800-102-2636 हैं; Zen Lyfe, Mahamobile Plus, Mahaconnect (https://mahaconnect.bank.in/) और SMS Alert पोर्टल सभी पहले से पंजीकृत मोबाइल नंबर पर निर्भर करते हैं। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'Zen Lyfe में device binding और Mahamobile Plus में SIM1 स्लॉट सत्यापन के लिए खाते में पंजीकृत मोबाइल नंबर अनिवार्य है।',
+        'Mahaconnect (https://mahaconnect.bank.in/) व MahaSecure रिटेल ऑनलाइन पंजीकरण के लिए पहले से जुड़ा मोबाइल नंबर और ईमेल आवश्यक हैं।',
+        'आधिकारिक SMS Alert पोर्टल (sms_alert.aspx) और मिस्ड कॉल बैलेंस सेवा (9833335555) पंजीकृत मोबाइल नंबर से ही चलते हैं।',
+      ],
+      evidenceDisclosure: 'bankofmaharashtra.bank.in पर ATM, Internet Banking (Mahaconnect) या Mobile Banking (Mahamobile Plus / Zen Lyfe) के ज़रिए self-service मोबाइल नंबर पंजीकरण या बदलाव प्रकाशित नहीं है। OTP, PIN या पासवर्ड किसी से साझा न करें।',
+      supportCard: {
+        heading: '🎧 आधिकारिक Bank of Maharashtra संपर्क (bankofmaharashtra.bank.in/toll-free-numbers)',
+        primaryPhone: '1800-233-4526',
+        note: '24×7 टोल-फ्री: 1800-233-4526, 1800-102-2636 · ईमेल: cmcustomerservice@bankofmaharashtra.bank.in, hocomplaints@bankofmaharashtra.bank.in, mahaconnect@bankofmaharashtra.bank.in।',
+      },
+      evidenceScope: 'BoM phone number record',
+      sources: [
+        { href: 'https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/f67abcd8-6314-4b8f-a0af-7147293075fa.pdf', label: 'BoM: Add/Update Personal Details Customer Request Form PDF (Item 10, 2 working days)' },
+        { href: 'https://bankofmaharashtra.bank.in/zen-lyfe', label: 'BoM: Zen Lyfe ऐप (पंजीकृत मोबाइल device binding)' },
+        { href: 'https://bankofmaharashtra.bank.in/mahabankcares-covid-19', label: 'BoM: Mahamobile Plus (SIM1 पंजीकृत मोबाइल आवश्यकता)' },
+        { href: 'https://bankofmaharashtra.bank.in/internet-banking', label: 'BoM: Mahaconnect & MahaSecure Internet Banking' },
+        { href: 'https://bankofmaharashtra.bank.in/smsalert/sms_alert.aspx', label: 'BoM: SMS Alert पोर्टल (पहले से पंजीकृत मोबाइल आवश्यक)' },
+        { href: 'https://bankofmaharashtra.bank.in/toll-free-numbers', label: 'BoM: 24×7 Toll-Free Numbers (1800-233-4526, 1800-102-2636)' },
+        { href: 'https://bankofmaharashtra.bank.in/contact-us', label: 'BoM: Contact Us (आधिकारिक ईमेल व संपर्क)' },
+        { href: 'https://bankofmaharashtra.bank.in/', label: 'BoM: आधिकारिक वेबसाइट (bankofmaharashtra.bank.in)' },
+      ],
+    };
+  }
+
   if (bank.slug === 'pnb') {
     // Official public sources verified 2026-12-13 (balcheck-wave6b-verified-20261213.json):
     // - https://www.pnb.bank.in/SMS-banking.html & https://pnb.bank.in/Missed-Call.html & https://pnb.bank.in/mobile-banking.html (FAQ #17)

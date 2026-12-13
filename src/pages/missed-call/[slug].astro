@@ -8,6 +8,7 @@ import type { Bank } from '../../data/banks';
 import { mergers } from '../../data/mergers';
 import { composeDescription, composeTitle } from '../../lib/seo';
 import { IPPB_MISSED_CALL_REGISTRATION } from '../../data/ippb-missed-call';
+import { getMissedCallGuide } from '../../data/missed-call-guides';
 
 // Scope: only banks whose balance number is a dedicated missed-call facility —
 // the same predicate the /missed-call/ hub uses (see src/pages/missed-call/index.astro).
@@ -47,8 +48,10 @@ const spacedNumber = (value: string) => {
 };
 const missedCallSpaced = spacedNumber(bank.missedCall);
 const ippbRegistration = bank.slug === 'ippb' ? IPPB_MISSED_CALL_REGISTRATION : undefined;
+const verifiedGuide = getMissedCallGuide(bank);
 const isVerified = Boolean(bank.verified);
 const hasVerifiedMissedCall = isVerified || Boolean(ippbRegistration);
+const emitHowTo = verifiedGuide ? Boolean(verifiedGuide.emitHowTo) : hasVerifiedMissedCall;
 
 // Both lists are derived from banks.ts — never hand-maintained, so the page can
 // never drift from the hub or from /bank/[slug]/.
@@ -73,12 +76,13 @@ const title = composeTitle(
 // The full Hindi bank name leads the description so it stays in the SERP
 // snippet even when the 65-char title budget drops it from the title.
 const description = composeDescription(
-  hasVerifiedMissedCall
-    ? `${bank.nameHindi} (${bank.name}) का missed call balance check number ${bank.missedCall}। Registered mobile से मिस्ड कॉल दें; सेवा सक्रिय होने पर SMS में बैलेंस जानकारी मिल सकती है।`
-    : `${bank.nameHindi} (${bank.name}) के लिए दर्ज नंबर ${bank.missedCall} (अपुष्ट / unconfirmed)। उपयोग से पहले बैंक की वेबसाइट या customer care ${bank.customerCare} से पुष्टि करें।`,
+  verifiedGuide?.description
+    ?? (hasVerifiedMissedCall
+      ? `${bank.nameHindi} (${bank.name}) का missed call balance check number ${bank.missedCall}। Registered mobile से मिस्ड कॉल दें; सेवा सक्रिय होने पर SMS में बैलेंस जानकारी मिल सकती है।`
+      : `${bank.nameHindi} (${bank.name}) के लिए दर्ज नंबर ${bank.missedCall} (अपुष्ट / unconfirmed)। उपयोग से पहले बैंक की वेबसाइट या customer care ${bank.customerCare} से पुष्टि करें।`),
 );
 
-const faqs = [
+const faqs = verifiedGuide?.faqs ?? [
   {
     q: `${bank.shortName} का missed call balance check number क्या है?`,
     a: hasVerifiedMissedCall
@@ -118,7 +122,7 @@ const faqs = [
 ];
 
 const graph: Record<string, unknown>[] = [
-  ...(hasVerifiedMissedCall ? [{
+  ...(emitHowTo ? [{
     "@type": "HowTo",
     "name": `${bank.shortName} को मिस्ड कॉल कैसे दें (${bank.missedCall} पर)`,
     "description": `${bank.name} के registered mobile से ${bank.missedCall} पर मिस्ड कॉल देकर SMS में बैलेंस की जानकारी जांचने के चरण`,
@@ -155,7 +159,7 @@ const graph: Record<string, unknown>[] = [
     "description": description,
     "inLanguage": "hi-IN",
     "isPartOf": { "@type": "WebSite", "name": "BalCheck.in", "url": siteUrl },
-    ...(lastVerified ? { "dateModified": `${lastVerified}T00:00:00+05:30` } : {}),
+    ...((verifiedGuide?.checkedOn ?? lastVerified) ? { "dateModified": `${verifiedGuide?.checkedOn ?? lastVerified}T00:00:00+05:30` } : {}),
   },
 ];
 const schema = {
@@ -180,7 +184,9 @@ const schema = {
     <div data-testid="missed-call-hero" class="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-6 text-white mb-4">
       <h1 class="text-h1 font-bold mb-2">{bank.shortName} Missed Call Balance Check Number {bank.missedCall}</h1>
       <p class="text-white text-sm leading-relaxed">
-        {hasVerifiedMissedCall ? (
+        {verifiedGuide ? (
+          verifiedGuide.heroLead
+        ) : hasVerifiedMissedCall ? (
           <>
             {bank.nameHindi} ({bank.name}) का missed call balance check number <strong class="text-white">{missedCallSpaced}</strong>
             — यानी {bank.missedCall} है। इसे उसी मोबाइल से डायल करें जो आपके खाते में registered है; बैंक की सेवा सक्रिय होने पर SMS में बैलेंस की जानकारी मिल सकती है।
@@ -194,10 +200,76 @@ const schema = {
       <p class="mt-3 flex flex-wrap items-center gap-2 text-xs font-medium">
         <span class="rounded-full bg-brand-900/40 px-3 py-1">{categoryHindi[bank.category] ?? bank.category} · {bank.category}</span>
         <span data-testid="freshness-chip" class="rounded-full bg-brand-900/40 px-3 py-1">
-          {lastVerified ? `अंतिम सत्यापन: ${lastVerified}` : 'सत्यापन तिथि दर्ज नहीं — बैंक की website पर जांचें'}
+          {verifiedGuide ? `आधिकारिक जांच: ${verifiedGuide.checkedOn}` : lastVerified ? `अंतिम सत्यापन: ${lastVerified}` : 'सत्यापन तिथि दर्ज नहीं — बैंक की website पर जांचें'}
         </span>
       </p>
     </div>
+
+    {verifiedGuide ? (
+      <>
+        <div data-testid="missed-call-status-disclosure" class="bg-amber-50 rounded-xl border border-amber-300 p-5 mb-6 text-sm text-amber-950">
+          <h2 class="text-h2 font-semibold text-amber-950 mb-2">{verifiedGuide.statusBannerHeading}</h2>
+          <p class="leading-relaxed">{verifiedGuide.statusBannerBody}</p>
+        </div>
+
+        <RecordEvidence
+          source={bank.verificationSource}
+          lastVerified={bank.lastVerified}
+          scope={`${bank.shortName} recorded baseline`}
+        />
+
+        {verifiedGuide.ckycClarification && (
+          <div data-testid="missed-call-ckyc-clarification" class="bg-blue-50 rounded-xl border border-blue-200 p-5 mb-6 text-sm text-blue-950">
+            <h2 class="text-h2 font-semibold text-blue-950 mb-2">{verifiedGuide.ckycClarification.heading}</h2>
+            <p class="leading-relaxed">{verifiedGuide.ckycClarification.body}</p>
+            <p class="mt-2">
+              <a href={verifiedGuide.ckycClarification.sourceHref} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-semibold underline">{verifiedGuide.ckycClarification.sourceLabel}</a>
+            </p>
+          </div>
+        )}
+
+        <section data-testid="verified-missed-call-guide" class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+          <h2 class="text-h2 font-semibold text-gray-900 mb-3">{verifiedGuide.sectionHeading}</h2>
+          <p class="text-sm text-gray-700 leading-relaxed mb-4">{verifiedGuide.summary}</p>
+
+          <h3 class="text-base font-semibold text-gray-900 mb-3">{verifiedGuide.channelsHeading}</h3>
+          <div class="space-y-3 text-sm text-gray-700 leading-relaxed mb-5">
+            {verifiedGuide.channels.map(channel => (
+              <div class="rounded-lg bg-gray-50 p-4">
+                <h4 class="font-semibold text-gray-900 mb-1">{channel.title}</h4>
+                <p>{channel.detail}</p>
+                {channel.href && channel.linkLabel && (
+                  <p class="mt-2">
+                    <a href={channel.href} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">{channel.linkLabel}</a>
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div data-testid="missed-call-evidence-limits" class="rounded-lg bg-amber-50 border border-amber-200 p-4 mb-5">
+            <h3 class="font-semibold text-amber-950 text-sm mb-2">आधिकारिक स्रोतों की सीमाएँ (जांचे गए: {verifiedGuide.checkedOn})</h3>
+            <ul class="space-y-1.5 text-sm text-amber-900 leading-relaxed">
+              {verifiedGuide.evidenceLimits.map(limit => <li>• {limit}</li>)}
+            </ul>
+          </div>
+
+          <div data-testid="missed-call-official-sources">
+            <p class="text-sm font-semibold text-gray-900 mb-1.5">आधिकारिक स्रोत (जांचे गए: <time datetime={verifiedGuide.checkedOn}>{verifiedGuide.checkedOn}</time>):</p>
+            <ul class="space-y-1 text-sm">
+              {verifiedGuide.sources.map(source => (
+                <li><a href={source.href} target="_blank" rel="noopener noreferrer" class="text-brand-700 underline break-all">{source.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <div class="bg-red-50 rounded-xl border border-red-200 p-4 mb-6">
+          <p class="text-sm text-red-800 leading-relaxed">{verifiedGuide.safetyNote}</p>
+        </div>
+      </>
+    ) : (
+      <>
 
     <!-- The number -->
     {ippbRegistration && (
@@ -537,6 +609,8 @@ const schema = {
         वह कभी OTP या PIN नहीं मांगता।
       </p>
     </div>
+      </>
+    )}
 
     <!-- FAQ -->
     <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
@@ -578,10 +652,18 @@ const schema = {
     </div>
 
     <!-- Customer Care -->
-    <div class="bg-white rounded-xl border border-gray-200 p-4">
-      <p class="text-xs text-gray-500 font-medium mb-1">🎧 सहायता के लिए Customer Care</p>
-      <a href={`tel:${bank.customerCare}`}><PhoneNumber variant="inline" number={bank.customerCare} /></a>
-    </div>
+    {verifiedGuide ? (
+      <div class="bg-white rounded-xl border border-gray-200 p-4" data-testid="missed-call-support-card">
+        <p class="text-xs text-gray-500 font-medium mb-1">{verifiedGuide.supportCard.heading}</p>
+        <a href={`tel:${verifiedGuide.supportCard.primaryPhone}`}><PhoneNumber variant="inline" number={verifiedGuide.supportCard.primaryPhone} /></a>
+        <p class="text-xs text-gray-600 leading-relaxed mt-2">{verifiedGuide.supportCard.note}</p>
+      </div>
+    ) : (
+      <div class="bg-white rounded-xl border border-gray-200 p-4">
+        <p class="text-xs text-gray-500 font-medium mb-1">🎧 सहायता के लिए Customer Care</p>
+        <a href={`tel:${bank.customerCare}`}><PhoneNumber variant="inline" number={bank.customerCare} /></a>
+      </div>
+    )}
 
     <p class="text-xs text-gray-500 mt-4 leading-relaxed">
       BalCheck.in किसी भी बैंक का आधिकारिक प्रतिनिधि नहीं है। नंबर bank websites और cross-check sources से संकलित किए जाते हैं

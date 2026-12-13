@@ -172,5 +172,104 @@ export function getBalanceEnquiryGuide(bank: Bank): BalanceEnquiryGuide | undefi
     };
   }
 
+  if (bank.slug === 'bihar-gramin') {
+    // Official public sources verified 2026-12-13 (balcheck-final-a-20261213.json):
+    // - https://bgb.bank.in/welcome/eservices/12 & https://bgb.bank.in/mobile-banking
+    //   (BGB mBanking App lists Balance enquiry and Mini Statement; self-registration via Debit Card
+    //    after activating SMS Alert; passbook CUSTOMER_ID serves as User ID)
+    // - https://bgb.bank.in/ (Homepage lists 'Branches & ATMs' and RuPay Kisan Card ATM usage; passbook issued with CUSTOMER_ID)
+    // - https://bgb.bank.in/welcome/contact ('TOLL FREE NO 18001807777' — NOT explicitly labeled as a missed-call balance number)
+    // Evidence limits:
+    // - No dedicated missed-call balance enquiry number published on bgb.bank.in (18001807777 is published as TOLL FREE NO only).
+    // - No SMS balance enquiry keywords/shortcodes or WhatsApp banking number published on bgb.bank.in.
+    // - No explicit ATM balance-enquiry menu steps or passbook-printing kiosk details published on bgb.bank.in.
+    return {
+      slug: 'bihar-gramin',
+      checkedOn: '2026-12-13',
+      description: 'बिहार ग्रामीण बैंक (bgb.bank.in) बैलेंस चेक: BGB mBanking App, ATM/शाखा पासबुक व टोल-फ्री 18001807777। समर्पित मिस्ड-कॉल नंबर प्रकाशित नहीं।',
+      ctaLead: 'आधिकारिक bgb.bank.in/welcome/contact पर 18001807777 को "TOLL FREE NO" के रूप में प्रकाशित किया गया है (समर्पित मिस्ड-कॉल बैलेंस नंबर के रूप में नहीं)। बैलेंस देखने के आधिकारिक प्रकाशित माध्यम BGB mBanking App, ATM व शाखा/पासबुक हैं।',
+      sectionHeading: 'Bihar Gramin Bank (BGB) Balance Enquiry: आधिकारिक प्रकाशित माध्यम व सीमाएँ',
+      summary: '2026-12-13 को जांचे गए आधिकारिक bgb.bank.in पेजों के अनुसार Bihar Gramin Bank (BGB) ने कोई समर्पित मिस्ड-कॉल बैलेंस नंबर, SMS कीवर्ड या WhatsApp बैंकिंग नंबर प्रकाशित नहीं किया है। नीचे केवल bgb.bank.in से सत्यापित बैलेंस पूछताछ माध्यम और सीमाएँ दी गई हैं:',
+      eligibilityHeading: 'bgb.bank.in पर सत्यापित मुख्य तथ्य',
+      eligibilityPoints: [
+        'BGB mBanking App (bgb.bank.in/welcome/eservices/12 व /mobile-banking) पर "Balance enquiry" और "Mini Statement" आधिकारिक रूप से सूचीबद्ध हैं।',
+        'BGB mBanking App में डेबिट कार्ड से स्वयं पंजीकरण (self-registration) के लिए खाते में SMS Alert सक्रिय होना आवश्यक है; पासबुक पर छपा CUSTOMER_ID ही User ID के रूप में काम करता है।',
+        'आधिकारिक होमपेज (bgb.bank.in) "Branches & ATMs" और RuPay Kisan Card के ATM उपयोग को सूचीबद्ध करता है; शाखा से जारी पासबुक में CUSTOMER_ID दर्ज होता है।',
+        'bgb.bank.in/welcome/contact पर 18001807777 को केवल "TOLL FREE NO 18001807777" के रूप में प्रकाशित किया गया है — इसे मिस्ड-कॉल बैलेंस नंबर के रूप में लेबल नहीं किया गया है।',
+      ],
+      stepsHeading: '📝 BGB में बैलेंस जांचने के सत्यापित आधिकारिक तरीके',
+      steps: [
+        {
+          name: 'BGB mBanking App में बैलेंस देखें',
+          text: 'खाते में SMS Alert सक्रिय कराने के बाद अपने Debit Card से BGB mBanking App में self-registration करें (पासबुक पर छपा CUSTOMER_ID आपका User ID होगा) और ऐप में उपलब्ध Balance enquiry व Mini Statement विकल्प उपयोग करें।',
+        },
+        {
+          name: 'ATM या अपनी BGB शाखा / पासबुक का उपयोग करें',
+          text: 'bgb.bank.in के अनुसार सक्रिय RuPay Debit / Kisan Card के साथ ATM का उपयोग करें या अपनी Bihar Gramin Bank शाखा में पासबुक अपडेट कराकर बैलेंस देखें।',
+        },
+        {
+          name: 'सहायता के लिए आधिकारिक टोल-फ्री 18001807777 पर कॉल करें',
+          text: 'यदि ऐप पंजीकरण या खाता सहायता चाहिए तो bgb.bank.in/welcome/contact पर प्रकाशित टोल-फ्री नंबर 18001807777 पर कॉल करें (यह टोल-फ्री हेल्पलाइन है, समर्पित मिस्ड-कॉल बैलेंस नंबर नहीं)।',
+        },
+      ],
+      channelsHeading: 'Bihar Gramin Bank के सत्यापित आधिकारिक चैनल (bgb.bank.in)',
+      channels: [
+        {
+          title: '1. BGB mBanking App (Balance Enquiry व Mini Statement)',
+          detail: 'bgb.bank.in/welcome/eservices/12 और bgb.bank.in/mobile-banking स्पष्ट रूप से Balance enquiry और Mini Statement सूचीबद्ध करते हैं। SMS Alert सक्रिय होने के बाद डेबिट कार्ड से self-registration किया जा सकता है; पासबुक का CUSTOMER_ID ही User ID होता है।',
+          href: 'https://bgb.bank.in/mobile-banking',
+          linkLabel: 'BGB Mobile Banking पेज (bgb.bank.in/mobile-banking) देखें',
+        },
+        {
+          title: '2. ATMs और BGB शाखाएँ / पासबुक',
+          detail: 'bgb.bank.in होमपेज "Branches & ATMs" और RuPay Kisan Card के ATM उपयोग का उल्लेख करता है। पासबुक में छपा CUSTOMER_ID डिजिटल पंजीकरण में भी काम आता है।',
+          href: 'https://bgb.bank.in/',
+          linkLabel: 'BGB आधिकारिक होमपेज (bgb.bank.in) देखें',
+        },
+        {
+          title: '3. आधिकारिक टोल-फ्री हेल्पलाइन — 18001807777',
+          detail: 'bgb.bank.in/welcome/contact पर "TOLL FREE NO 18001807777" प्रकाशित है। ध्यान दें: आधिकारिक साइट इस नंबर को मिस्ड-कॉल बैलेंस नंबर के रूप में नहीं दर्शाती।',
+          href: 'https://bgb.bank.in/welcome/contact',
+          linkLabel: 'BGB Contact Us (bgb.bank.in/welcome/contact) देखें',
+        },
+      ],
+      evidenceLimits: [
+        'bgb.bank.in पर कोई समर्पित मिस्ड-कॉल बैलेंस पूछताछ नंबर प्रकाशित नहीं है (18001807777 केवल "TOLL FREE NO" के रूप में प्रकाशित है)।',
+        'bgb.bank.in पर बैलेंस चेक के लिए कोई SMS कीवर्ड/शॉर्टकोड या आधिकारिक WhatsApp बैंकिंग नंबर प्रकाशित नहीं है।',
+        'bgb.bank.in पर ATM बैलेंस-चेक के स्क्रीन-दर-स्क्रीन मेन्यू चरण या पासबुक-प्रिंटिंग कियोस्क का विवरण प्रकाशित नहीं है।',
+      ],
+      sources: [
+        { href: 'https://bgb.bank.in/welcome/eservices/12', label: 'BGB: E-Services — BGB mBanking App (Balance enquiry, Mini Statement, CUSTOMER_ID)' },
+        { href: 'https://bgb.bank.in/mobile-banking', label: 'BGB: Mobile Banking पेज (bgb.bank.in/mobile-banking)' },
+        { href: 'https://bgb.bank.in/welcome/contact', label: 'BGB: Contact Us (TOLL FREE NO 18001807777)' },
+        { href: 'https://bgb.bank.in/', label: 'BGB: आधिकारिक वेबसाइट (Branches & ATMs, RuPay Kisan Card)' },
+      ],
+      supportCard: {
+        heading: '🎧 आधिकारिक Bihar Gramin Bank (BGB) टोल-फ्री हेल्पलाइन (bgb.bank.in/welcome/contact)',
+        primaryPhone: '1800-180-7777',
+        note: 'TOLL FREE NO: 18001807777 (यह टोल-फ्री हेल्पलाइन है; bgb.bank.in पर इसे मिस्ड-कॉल बैलेंस नंबर के रूप में लेबल नहीं किया गया है)। आधिकारिक साइट: https://bgb.bank.in/',
+      },
+      evidenceScope: 'BGB balance enquiry & helpline record',
+      faqs: [
+        {
+          q: 'क्या Bihar Gramin Bank (BGB) का कोई समर्पित मिस्ड-कॉल बैलेंस चेक नंबर प्रकाशित है?',
+          a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक bgb.bank.in पेजों पर कोई समर्पित मिस्ड-कॉल बैलेंस नंबर प्रकाशित नहीं है। bgb.bank.in/welcome/contact पर 18001807777 को केवल "TOLL FREE NO 18001807777" के रूप में प्रकाशित किया गया है।',
+        },
+        {
+          q: 'BGB mBanking App से बिहार ग्रामीण बैंक का बैलेंस कैसे चेक करें?',
+          a: 'bgb.bank.in/welcome/eservices/12 और /mobile-banking के अनुसार BGB mBanking App में Balance enquiry और Mini Statement उपलब्ध हैं। खाते में SMS Alert सक्रिय होने के बाद डेबिट कार्ड से self-registration करें; पासबुक पर छपा CUSTOMER_ID ही आपका User ID होता है।',
+        },
+        {
+          q: 'क्या Bihar Gramin Bank में SMS कीवर्ड या WhatsApp Banking से बैलेंस चेक किया जा सकता है?',
+          a: '2026-12-13 की जांच में bgb.bank.in पर कोई SMS बैलेंस पूछताछ कीवर्ड/शॉर्टकोड या WhatsApp बैंकिंग नंबर प्रकाशित नहीं मिला। अनजान नंबर या कीवर्ड पर संदेश न भेजें।',
+        },
+        {
+          q: 'BGB mBanking App के अलावा बैलेंस देखने के आधिकारिक माध्यम कौन-से हैं?',
+          a: 'bgb.bank.in के अनुसार आप ATM (डेबिट / RuPay Kisan Card से) और अपनी BGB शाखा / पासबुक का उपयोग कर सकते हैं। किसी भी सहायता के लिए टोल-फ्री नंबर 18001807777 पर संपर्क करें।',
+        },
+      ],
+    };
+  }
+
   return undefined;
 }

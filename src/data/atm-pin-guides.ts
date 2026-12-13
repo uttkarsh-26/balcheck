@@ -1246,6 +1246,358 @@ export const ATM_PIN_GUIDES: Record<string, AtmPinGuide> = {
       checkedOn: '2026-12-13',
     },
   },
+
+  'jk-bank': {
+    // Official public sources verified 2026-12-13 (balcheck-final-a-20261213.json):
+    // - https://jkb.bank.in/transactions/services/debit-cards
+    //   (J&K Bank ATMs 2-step Green PIN: Step 1 Generate OTP -> card auto-ejected; Step 2 Re-insert card -> Validate OTP -> new 4-digit PIN.
+    //    mPay Delight+ App: Services and Requests -> Debit Card -> Set/Reset PIN -> new 4-digit PIN -> validate via TPIN)
+    // - https://jkb.bank.in/mobile-banking (mPay Delight+ App)
+    // - https://jkb.bank.in/contactUs (Toll-free 1800 890 2122, Debit/Credit Cards landline 0194-2482463 / 0194-2486424, ATM Helpdesk +91-194-2713333, Card Loss 24x7 1800-890-2922 / helpdesk@jkbmail.com)
+    // - https://www.jkbank.com/pdfs/policy/IVR_Functionality.pdf (covers T-PIN, card block, balance, statement only — NOT Debit Card Green PIN)
+    // Evidence limits:
+    // - No e-Banking / Internet Banking self-service Debit Card Green PIN generation published on live jkb.bank.in/internet-banking or /debit-cards.
+    // - No IVR self-service Debit Card Green PIN generation published on live jkb.bank.in (IVR_Functionality.pdf covers T-PIN, card block, balance, and statement only).
+    slug: 'jk-bank',
+    channel: 'J&K Bank ATM और mPay Delight+ App (Green PIN)',
+    sectionHeading: '📌 आधिकारिक तरीका — J&K Bank ATM और mPay Delight+ App Green PIN',
+    prerequisitesHeading: 'आधिकारिक jkb.bank.in पर सत्यापित माध्यम व शर्तें',
+    summary:
+      'आधिकारिक jkb.bank.in/transactions/services/debit-cards के अनुसार Jammu & Kashmir Bank (J&K Bank) डेबिट कार्ड का 4-अंकीय Green PIN दो सत्यापित माध्यमों से बनाया जा सकता है: (1) J&K Bank ATM पर दो-चरणीय OTP प्रवाह से, या (2) J&K Bank mPay Delight+ मोबाइल ऐप (Services and Requests → Debit Card → Set/Reset PIN → TPIN सत्यापन) से।',
+    officialEntry: {
+      label: 'J&K Bank — आधिकारिक Debit Cards व Green PIN पेज (jkb.bank.in)',
+      url: 'https://jkb.bank.in/transactions/services/debit-cards',
+    },
+    sourceUrl: 'https://jkb.bank.in/transactions/services/debit-cards',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'J&K Bank — Debit Cards Green PIN निर्देश (jkb.bank.in/transactions/services/debit-cards)',
+    additionalSources: [
+      {
+        label: 'J&K Bank: mPay Delight+ Mobile Banking (jkb.bank.in/mobile-banking)',
+        url: 'https://jkb.bank.in/mobile-banking',
+      },
+      {
+        label: 'J&K Bank: Contact Us व ATM Helpdesk (jkb.bank.in/contactUs)',
+        url: 'https://jkb.bank.in/contactUs',
+      },
+      {
+        label: 'J&K Bank: IVR Functionality PDF (T-PIN, कार्ड ब्लॉक, बैलेंस व स्टेटमेंट दायरा)',
+        url: 'https://www.jkbank.com/pdfs/policy/IVR_Functionality.pdf',
+      },
+    ],
+    prerequisites: [
+      'सक्रिय J&K Bank Debit Card और खाते में पंजीकृत मोबाइल नंबर (OTP प्राप्त करने के लिए; OTP न मिलने पर शाखा में मोबाइल नंबर अपडेट कराएँ)।',
+      'विकल्प 1 — J&K Bank ATM: नीचे दिए दो आधिकारिक ATM चरणों (Generate OTP व Validate OTP) से नया 4-अंकीय PIN सेट करें।',
+      'विकल्प 2 — J&K Bank mPay Delight+ App: ऐप में लॉगिन करें → "Services and Requests" → "Debit Card" → "Set/Reset PIN" चुनें → नया 4-अंकीय PIN दर्ज व कन्फ़र्म करें → Transaction PIN (TPIN) से सत्यापित करें → Green PIN तैयार हो जाता है।',
+      'आधिकारिक सहायता (jkb.bank.in/contactUs): टोल-फ्री 1800 890 2122 · Debit/Credit Cards लैंडलाइन 0194-2482463 / 0194-2486424 · ATM हेल्पडेस्क +91-194-2713333 · 24×7 कार्ड लॉस 1800-890-2922 / helpdesk@jkbmail.com।',
+    ],
+    steps: [
+      {
+        label: 'ATM चरण 1 — Generate OTP',
+        detail:
+          'J&K Bank ATM में अपना Debit Card डालें → भाषा चुनें (English, Hindi या Urdu) → "Generate PIN" चुनें → "Generate OTP" चुनें। आपके पंजीकृत मोबाइल नंबर पर OTP भेजा जाएगा और कार्ड अपने-आप बाहर (auto-ejected) आ जाएगा।',
+      },
+      {
+        label: 'ATM चरण 2 — Validate OTP और नया 4-अंकीय PIN सेट करें',
+        detail:
+          'Debit Card को ATM में दोबारा डालें → भाषा चुनें → "Generate PIN" चुनें → "Validate OTP" चुनें → पंजीकृत मोबाइल पर आया OTP दर्ज करें → अपना नया 4-अंकीय PIN दर्ज कर दोबारा कन्फ़र्म करें।',
+      },
+    ],
+    undocumented: [
+      'लाइव jkb.bank.in/internet-banking या /debit-cards पर e-Banking / Internet Banking के ज़रिए self-service Debit Card Green PIN बनाने की प्रक्रिया प्रकाशित नहीं है।',
+      'लाइव jkb.bank.in पर IVR से self-service Debit Card Green PIN बनाने की सुविधा प्रकाशित नहीं है (आधिकारिक IVR_Functionality.pdf केवल T-PIN, कार्ड ब्लॉक, बैलेंस और स्टेटमेंट कवर करता है)।',
+      'SMS के ज़रिए Green PIN OTP जनरेशन या OTP की सटीक वैधता अवधि jkb.bank.in/transactions/services/debit-cards पर प्रकाशित नहीं है।',
+    ],
+    troubleshooting: [
+      {
+        q: 'J&K Bank ATM पर Generate OTP चुनने पर OTP नहीं आ रहा है तो क्या करें?',
+        a: 'jkb.bank.in/transactions/services/debit-cards के अनुसार यदि OTP नहीं मिलता, तो खाते में वर्तमान मोबाइल नंबर पंजीकृत/अपडेट कराने के लिए अपनी J&K Bank शाखा से संपर्क करें।',
+      },
+      {
+        q: 'ATM जाए बिना J&K Bank डेबिट कार्ड PIN कैसे सेट/रीसेट करें?',
+        a: 'यदि आपका J&K Bank mPay Delight+ ऐप सक्रिय है, तो लॉगिन करके Services and Requests → Debit Card → Set/Reset PIN में जाकर नया 4-अंकीय PIN दर्ज करें और Transaction PIN (TPIN) से सत्यापित करें।',
+      },
+      {
+        q: 'डेबिट कार्ड गुम होने या ATM समस्या पर किस आधिकारिक नंबर पर कॉल करें?',
+        a: 'कार्ड गुम होने पर 24×7 नंबर 1800-890-2922 (ईमेल helpdesk@jkbmail.com), सामान्य सहायता के लिए टोल-फ्री 1800 890 2122, ATM हेल्पडेस्क +91-194-2713333 या Debit/Credit Cards लैंडलाइन 0194-2482463 / 0194-2486424 पर संपर्क करें।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'J&K Bank ATM पर Debit Card Green PIN कैसे जनरेट करें?',
+        a: 'आधिकारिक jkb.bank.in/transactions/services/debit-cards के अनुसार चरण 1 में J&K Bank ATM में कार्ड डालकर भाषा (English/Hindi/Urdu) चुनें → Generate PIN → Generate OTP (पंजीकृत मोबाइल पर OTP आएगा व कार्ड बाहर आ जाएगा)। चरण 2 में कार्ड दोबारा डालकर Generate PIN → Validate OTP चुनें, OTP डालें और नया 4-अंकीय PIN सेट करें।',
+      },
+      {
+        q: 'mPay Delight+ ऐप से J&K Bank ATM PIN कैसे सेट या रीसेट करें?',
+        a: 'J&K Bank mPay Delight+ ऐप में लॉगिन करें → Services and Requests → Debit Card → Set/Reset PIN चुनें → नया 4-अंकीय PIN दर्ज व कन्फ़र्म करें → Transaction PIN (TPIN) डालकर सत्यापित करें, जिससे Green PIN तैयार हो जाता है।',
+      },
+      {
+        q: 'क्या J&K Bank Internet Banking या IVR से Debit Card Green PIN बन सकता है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए लाइव jkb.bank.in पेजों पर Internet Banking या IVR के ज़रिए Debit Card Green PIN जनरेशन प्रकाशित नहीं है (IVR_Functionality.pdf केवल T-PIN, कार्ड ब्लॉक, बैलेंस और स्टेटमेंट कवर करता है)।',
+      },
+      {
+        q: 'J&K Bank ATM PIN सहायता और कार्ड लॉस के आधिकारिक हेल्पलाइन नंबर क्या हैं?',
+        a: 'jkb.bank.in/contactUs के अनुसार टोल-फ्री 1800 890 2122, ATM हेल्पडेस्क +91-194-2713333, Debit/Credit Cards लैंडलाइन 0194-2482463 / 0194-2486424 और 24×7 कार्ड लॉस नंबर 1800-890-2922 (helpdesk@jkbmail.com) हैं।',
+      },
+    ],
+    metaDescription:
+      'J&K Bank (jkb.bank.in) ATM Green PIN: J&K Bank ATM (Generate/Validate OTP) व mPay Delight+ App (Set/Reset PIN + TPIN)। टोल-फ्री 1800 890 2122।',
+  },
+
+  'chhattisgarh-rajya': {
+    // Official public sources verified 2026-12-13 (balcheck-final-a-20261213.json):
+    // - https://cgb.bank.in/Home/Page/IT (CGB Mobile Banking App 'M-Tej' lists 'Green PIN Generation'; CRGB Internet Banking Retail & Corporate lists 'Green PIN Generation')
+    // - https://cgb.bank.in/Home/Page/Download
+    // - https://cgb.bank.in/ (Toll-free 1800-233-2300, ATM Toll-Free 1800 123 6230 / 1800 833 1004, care@cgb.bank.in, Corporate Office Sector 24, Atal Nagar, Naya Raipur, Chhattisgarh)
+    // Evidence limits:
+    // - No step-by-step ATM-machine Green PIN instructions published on cgb.bank.in.
+    // - No IVR or SMS Green PIN generation channel published on cgb.bank.in.
+    // - No OTP validity duration or daily PIN-reset attempt limits published on cgb.bank.in.
+    slug: 'chhattisgarh-rajya',
+    channel: 'M-Tej Mobile App व CRGB Internet Banking (cgb.bank.in)',
+    sectionHeading: '📌 आधिकारिक जानकारी — Chhattisgarh Rajya Gramin Bank (CRGB) Green PIN',
+    prerequisitesHeading: 'आधिकारिक cgb.bank.in पर सत्यापित Green PIN चैनल व संपर्क',
+    summary:
+      'Chhattisgarh Rajya Gramin Bank (CRGB / CGB) के आधिकारिक IT सेवा पेज (cgb.bank.in/Home/Page/IT) पर "Green PIN Generation" दो डिजिटल माध्यमों के अंतर्गत सूचीबद्ध है: (1) CGB Mobile Banking App ("M-Tej", Google Play Store व Apple App Store) और (2) CRGB Internet Banking (Retail & Corporate)। हालांकि cgb.bank.in पर ATM मशीन के चरण-दर-चरण निर्देश, SMS या IVR प्रक्रिया प्रकाशित नहीं है — इसलिए हम कोई काल्पनिक चरण नहीं देते।',
+    officialEntry: {
+      label: 'CRGB — आधिकारिक IT व डिजिटल सेवा पेज (cgb.bank.in/Home/Page/IT)',
+      url: 'https://cgb.bank.in/Home/Page/IT',
+    },
+    sourceUrl: 'https://cgb.bank.in/Home/Page/IT',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Chhattisgarh Rajya Gramin Bank — IT / डिजिटल बैंकिंग सेवाएँ (cgb.bank.in/Home/Page/IT)',
+    additionalSources: [
+      {
+        label: 'CRGB: Download पेज (cgb.bank.in/Home/Page/Download)',
+        url: 'https://cgb.bank.in/Home/Page/Download',
+      },
+      {
+        label: 'CRGB: आधिकारिक वेबसाइट व हेल्पलाइन (cgb.bank.in)',
+        url: 'https://cgb.bank.in/',
+      },
+    ],
+    prerequisites: [
+      'CGB Mobile Banking App ("M-Tej"): cgb.bank.in/Home/Page/IT के अनुसार Google Play Store और Apple App Store पर उपलब्ध M-Tej ऐप की सुविधाओं में "Green PIN Generation" सूचीबद्ध है।',
+      'CRGB Internet Banking (Retail & Corporate): cgb.bank.in/Home/Page/IT पर Internet Banking सुविधाओं में भी "Green PIN Generation" सूचीबद्ध है।',
+      'आधिकारिक हेल्पलाइन (cgb.bank.in): टोल-फ्री 1800-233-2300 · ATM टोल-फ्री 1800 123 6230 / 1800 833 1004 · ईमेल care@cgb.bank.in · कॉर्पोरेट कार्यालय: Sector 24, Atal Nagar, Naya Raipur, Chhattisgarh।',
+    ],
+    steps: [],
+    undocumented: [
+      'cgb.bank.in पर ATM मशीन से Green PIN बनाने के चरण-दर-चरण निर्देश प्रकाशित नहीं हैं।',
+      'cgb.bank.in पर IVR या SMS के माध्यम से Green PIN जनरेशन चैनल प्रकाशित नहीं है।',
+      'cgb.bank.in पर Green PIN OTP की वैधता अवधि (validity duration) या प्रतिदिन PIN रीसेट प्रयास सीमा प्रकाशित नहीं है।',
+    ],
+    troubleshooting: [
+      {
+        q: 'M-Tej ऐप या CRGB Internet Banking सक्रिय नहीं है तो Green PIN कैसे बनाएँ?',
+        a: 'चूंकि cgb.bank.in पर ATM मशीन के चरण-दर-चरण Green PIN निर्देश प्रकाशित नहीं हैं, अपनी CRGB शाखा या ATM टोल-फ्री 1800 123 6230 / 1800 833 1004 (या सामान्य टोल-फ्री 1800-233-2300) से वर्तमान प्रक्रिया पुष्टि करें।',
+      },
+      {
+        q: 'क्या CRGB में SMS या IVR से ATM Green PIN बनाया जा सकता है?',
+        a: '2026-12-13 को जांचे गए आधिकारिक cgb.bank.in पेजों पर कोई SMS या IVR Green PIN चैनल प्रकाशित नहीं है। किसी अनजान नंबर पर SMS या कॉल न करें।',
+      },
+      {
+        q: 'कार्ड या PIN सहायता के लिए CRGB के आधिकारिक संपर्क कौन-से हैं?',
+        a: 'टोल-फ्री 1800-233-2300, ATM टोल-फ्री 1800 123 6230 व 1800 833 1004 और ईमेल care@cgb.bank.in का उपयोग करें। कभी भी OTP या PIN किसी को न बताएँ।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Chhattisgarh Rajya Gramin Bank (CRGB) में Green PIN Generation किन आधिकारिक चैनलों पर सूचीबद्ध है?',
+        a: 'आधिकारिक cgb.bank.in/Home/Page/IT के अनुसार "Green PIN Generation" सुविधा CGB Mobile Banking App ("M-Tej", Google Play Store व Apple App Store) और CRGB Internet Banking (Retail & Corporate) दोनों के अंतर्गत सूचीबद्ध है।',
+      },
+      {
+        q: 'क्या cgb.bank.in पर ATM मशीन के चरण-दर-चरण Green PIN निर्देश प्रकाशित हैं?',
+        a: 'नहीं। 2026-12-13 की जांच में cgb.bank.in पर ATM मशीन के चरण-दर-चरण Green PIN निर्देश, SMS/IVR चैनल, OTP वैधता अवधि या दैनिक प्रयास सीमा प्रकाशित नहीं मिली। सटीक मार्गदर्शन के लिए शाखा या ATM टोल-फ्री से संपर्क करें।',
+      },
+      {
+        q: 'CRGB ATM सहायता व सामान्य कस्टमर केयर नंबर क्या हैं?',
+        a: 'cgb.bank.in के अनुसार सामान्य टोल-फ्री 1800-233-2300, ATM टोल-फ्री 1800 123 6230 व 1800 833 1004 और आधिकारिक ईमेल care@cgb.bank.in हैं। कॉर्पोरेट कार्यालय Sector 24, Atal Nagar, Naya Raipur, Chhattisgarh में है।',
+      },
+      {
+        q: 'क्या CRGB में Green PIN के लिए SMS या IVR नंबर दिया गया है?',
+        a: 'नहीं। cgb.bank.in पर Green PIN के लिए कोई SMS कीवर्ड/शॉर्टकोड या IVR चैनल प्रकाशित नहीं है। केवल आधिकारिक M-Tej ऐप, Internet Banking या शाखा का उपयोग करें।',
+      },
+    ],
+    metaDescription:
+      'Chhattisgarh Rajya Gramin Bank (CRGB, cgb.bank.in) ATM Green PIN: M-Tej ऐप व Internet Banking में सूचीबद्ध। ATM/SMS चरण प्रकाशित नहीं; 1800-233-2300।',
+  },
+
+  'uttarakhand-gramin': {
+    // Official public sources verified 2026-12-13 (balcheck-final-b-20261213.json, item 10):
+    // - https://ukgb.bank.in/personal/cards/rupay-debit-card (RuPay Debit Card ATM/PoS/E-commerce)
+    // - https://ukgb.bank.in/mobile-banking (UGB Mobile App / UTGB Mobile Banking; homepage lists Debit Card Management)
+    // - https://ukgb.bank.in/services/internet-banking (Internet Banking portal https://inb.ukgb.bank.in/OnlineUTGB/)
+    // - https://ukgb.bank.in/docs/AnnualReportFY25-26_UttarakhandGraminBank1-61-90.pdf (references Green PIN generation under card/digital services, no standalone step-by-step guide)
+    // - https://ukgb.bank.in/contact (ATM Toll-Free 1800-532-7444, 1800-833-1004, 1800-123-6230; Head Office 0135-2710660; info@ukgb.bank.in)
+    // Evidence limits:
+    // - Step-by-step Debit Card Green PIN generation instructions (ATM, SMS shortcode, IVR, Mobile App, or Internet Banking flow) are NOT published on ukgb.bank.in/personal/cards/rupay-debit-card or ukgb.bank.in/mobile-banking.
+    slug: 'uttarakhand-gramin',
+    channel: 'UKGB RuPay Debit Card व UGB Mobile App / OnlineUTGB (ukgb.bank.in)',
+    sectionHeading: '📌 आधिकारिक जानकारी — Uttarakhand Gramin Bank (UKGB) ATM / Debit Card PIN',
+    prerequisitesHeading: 'आधिकारिक ukgb.bank.in व Annual Report FY25-26 में सत्यापित तथ्य',
+    summary:
+      'Uttarakhand Gramin Bank (UKGB) की Annual Report FY25-26 में कार्ड/डिजिटल सेवाओं के अंतर्गत Green PIN generation का संदर्भ है और ukgb.bank.in होमपेज पर UGB Mobile App / UTGB Mobile Banking के अंतर्गत Debit Card Management सूचीबद्ध है। हालांकि ukgb.bank.in/personal/cards/rupay-debit-card या /mobile-banking पर चरण-दर-चरण Green PIN निर्देश प्रकाशित नहीं हैं — इसलिए हम कोई काल्पनिक चरण नहीं देते।',
+    officialEntry: {
+      label: 'UKGB — आधिकारिक RuPay Debit Card पेज (ukgb.bank.in)',
+      url: 'https://ukgb.bank.in/personal/cards/rupay-debit-card',
+    },
+    sourceUrl: 'https://ukgb.bank.in/personal/cards/rupay-debit-card',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Uttarakhand Gramin Bank — RuPay Debit Card पेज (ukgb.bank.in/personal/cards/rupay-debit-card)',
+    additionalSources: [
+      {
+        label: 'UKGB: आधिकारिक वेबसाइट (ukgb.bank.in)',
+        url: 'https://ukgb.bank.in/',
+      },
+      {
+        label: 'UKGB: Mobile Banking — UGB Mobile App / UTGB Mobile Banking (ukgb.bank.in/mobile-banking)',
+        url: 'https://ukgb.bank.in/mobile-banking',
+      },
+      {
+        label: 'UKGB: Internet Banking — OnlineUTGB पोर्टल (ukgb.bank.in/services/internet-banking)',
+        url: 'https://ukgb.bank.in/services/internet-banking',
+      },
+      {
+        label: 'UKGB: Contact Us — ATM टोल-फ्री व Head Office संपर्क (ukgb.bank.in/contact)',
+        url: 'https://ukgb.bank.in/contact',
+      },
+      {
+        label: 'UKGB: Annual Report FY25-26 PDF (Green PIN संदर्भ)',
+        url: 'https://ukgb.bank.in/docs/AnnualReportFY25-26_UttarakhandGraminBank1-61-90.pdf',
+      },
+    ],
+    prerequisites: [
+      'डेबिट कार्ड उत्पाद (rupay-debit-card): UKGB ATM, PoS और E-commerce उपयोग के लिए RuPay Debit Card जारी करता है।',
+      'मोबाइल व इंटरनेट बैंकिंग: आधिकारिक होमपेज पर UGB Mobile App / UTGB Mobile Banking के अंतर्गत "Debit Card Management" सूचीबद्ध है; इंटरनेट बैंकिंग पोर्टल https://inb.ukgb.bank.in/OnlineUTGB/ है।',
+      'Annual Report FY25-26 संदर्भ: रिपोर्ट में कार्ड/डिजिटल सेवाओं के तहत Green PIN generation का उल्लेख है, लेकिन वेबसाइट पर कोई अलग चरण-दर-चरण गाइड प्रकाशित नहीं है।',
+      'आधिकारिक सहायता (ukgb.bank.in/contact): ATM टोल-फ्री 1800-532-7444, 1800-833-1004, 1800-123-6230 · Head Office फोन 0135-2710660 · ईमेल info@ukgb.bank.in।',
+    ],
+    steps: [],
+    undocumented: [
+      'ukgb.bank.in/personal/cards/rupay-debit-card या ukgb.bank.in/mobile-banking पर Debit Card Green PIN बनाने के चरण-दर-चरण निर्देश (ATM, SMS शॉर्टकोड, IVR, Mobile App या Internet Banking प्रवाह) प्रकाशित नहीं हैं।',
+      'OTP वैधता अवधि, दैनिक प्रयास सीमा या डुप्लिकेट PIN शुल्क आधिकारिक कार्ड पेज पर प्रकाशित नहीं हैं।',
+    ],
+    troubleshooting: [
+      {
+        q: 'UKGB RuPay Debit Card का नया PIN बनाने की सही प्रक्रिया कहाँ से पुष्टि करें?',
+        a: 'चूंकि ukgb.bank.in पर चरण-दर-चरण Green PIN निर्देश प्रकाशित नहीं हैं, अपनी UKGB शाखा या आधिकारिक ATM टोल-फ्री 1800-532-7444 / 1800-833-1004 / 1800-123-6230 (Head Office: 0135-2710660) से ताज़ा प्रक्रिया पूछें।',
+      },
+      {
+        q: 'क्या UKGB में SMS शॉर्टकोड या IVR से ATM PIN जनरेट करने की प्रक्रिया प्रकाशित है?',
+        a: 'नहीं। 2026-12-13 की जांच में ukgb.bank.in पर कोई SMS शॉर्टकोड या IVR Green PIN प्रक्रिया प्रकाशित नहीं मिली। किसी अपुष्ट शॉर्टकोड पर SMS न भेजें।',
+      },
+      {
+        q: 'UGB Mobile App या OnlineUTGB में डेबिट कार्ड विकल्प न मिले तो क्या करें?',
+        a: 'आधिकारिक संपर्क info@ukgb.bank.in, 0135-2710660 या अपनी नजदीकी UKGB शाखा से सहायता लें। कभी भी OTP, PIN या पासवर्ड किसी से साझा न करें।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'क्या Uttarakhand Gramin Bank (UKGB) ने वेबसाइट पर ATM Green PIN के चरण-दर-चरण निर्देश प्रकाशित किए हैं?',
+        a: 'नहीं। UKGB की Annual Report FY25-26 में कार्ड/डिजिटल सेवाओं के तहत Green PIN generation का संदर्भ है, लेकिन ukgb.bank.in/personal/cards/rupay-debit-card या /mobile-banking पर ATM, SMS, IVR, Mobile App या Internet Banking के चरण-दर-चरण निर्देश प्रकाशित नहीं हैं।',
+      },
+      {
+        q: 'UKGB के आधिकारिक डिजिटल चैनल कौन-से हैं?',
+        a: 'ukgb.bank.in के अनुसार UGB Mobile App / UTGB Mobile Banking (होमपेज पर Debit Card Management सूचीबद्ध) और Internet Banking पोर्टल https://inb.ukgb.bank.in/OnlineUTGB/ आधिकारिक डिजिटल माध्यम हैं।',
+      },
+      {
+        q: 'UKGB ATM और Debit Card सहायता के आधिकारिक हेल्पलाइन नंबर क्या हैं?',
+        a: 'ukgb.bank.in/contact के अनुसार ATM टोल-फ्री नंबर 1800-532-7444, 1800-833-1004 और 1800-123-6230, Head Office फोन 0135-2710660 और ईमेल info@ukgb.bank.in हैं।',
+      },
+      {
+        q: 'UKGB RuPay Debit Card का उपयोग किन माध्यमों पर होता है?',
+        a: 'ukgb.bank.in/personal/cards/rupay-debit-card के अनुसार UKGB का RuPay Debit Card ATM, PoS और E-commerce लेनदेन के लिए जारी किया जाता है।',
+      },
+    ],
+    metaDescription:
+      'Uttarakhand Gramin Bank (UKGB, ukgb.bank.in) ATM PIN: RuPay कार्ड, UGB App व OnlineUTGB जानकारी। चरण-दर-चरण Green PIN प्रकाशित नहीं; 1800-532-7444।',
+  },
+
+  'mp-gramin': {
+    // Official public sources verified 2026-12-13 (balcheck-final-b-20261213.json, item 14):
+    // - https://mpgb.bank.in/cards.php (RuPay Debit Card, Kisan Credit Card)
+    // - https://mpgb.bank.in/downloads/MPGB_ATM.pdf (RuPay Debit Card application form)
+    // - https://mpgb.bank.in/contactus.php (24x7 General Enquiries 1800 233 6295 / (0731) 244 5333; Digital Payments Queries 1800 123 3313; Debit Card Hotlisting 1800 425 1112; helpline@mpgb.bank.in)
+    // - https://mpgb.bank.in/ & https://mpgb.bank.in/index.php?amg=1
+    // Evidence limits:
+    // - Official Debit Card Green PIN / ATM PIN generation or reset steps (ATM, SMS, IVR, Mobile Banking, or Internet Banking) are NOT published on mpgb.bank.in/cards.php or mpgb.bank.in/contactus.php.
+    slug: 'mp-gramin',
+    channel: 'MPGB RuPay Debit Card व आधिकारिक हेल्पलाइन (mpgb.bank.in)',
+    sectionHeading: '📌 आधिकारिक जानकारी — Madhya Pradesh Gramin Bank (MPGB) ATM / Debit Card PIN',
+    prerequisitesHeading: 'आधिकारिक mpgb.bank.in पर सत्यापित डेबिट कार्ड व हेल्पलाइन विवरण',
+    summary:
+      'आधिकारिक mpgb.bank.in/cards.php पर Madhya Pradesh Gramin Bank (MPGB) RuPay Debit Card (आवेदन फॉर्म MPGB_ATM.pdf) और Kisan Credit Card प्रकाशित हैं, तथा /contactus.php पर 24×7 हेल्पलाइन, डिजिटल भुगतान सहायता व कार्ड हॉटलिस्टिंग नंबर दिए गए हैं। हालांकि mpgb.bank.in/cards.php या /contactus.php पर Debit Card Green PIN / ATM PIN बनाने या रीसेट करने के आधिकारिक चरण प्रकाशित नहीं हैं — इसलिए हम कोई काल्पनिक चरण नहीं देते।',
+    officialEntry: {
+      label: 'MPGB — आधिकारिक Cards पेज (mpgb.bank.in/cards.php)',
+      url: 'https://mpgb.bank.in/cards.php',
+    },
+    sourceUrl: 'https://mpgb.bank.in/cards.php',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Madhya Pradesh Gramin Bank — Cards पेज (mpgb.bank.in/cards.php)',
+    additionalSources: [
+      {
+        label: 'MPGB: आधिकारिक वेबसाइट (mpgb.bank.in)',
+        url: 'https://mpgb.bank.in/',
+      },
+      {
+        label: 'MPGB: Contact Us — 24×7 हेल्पलाइन व कार्ड हॉटलिस्टिंग (mpgb.bank.in/contactus.php)',
+        url: 'https://mpgb.bank.in/contactus.php',
+      },
+      {
+        label: 'MPGB: Amalgamation व बैंक संदर्भ (mpgb.bank.in/index.php?amg=1)',
+        url: 'https://mpgb.bank.in/index.php?amg=1',
+      },
+      {
+        label: 'MPGB: RuPay Debit Card आवेदन फॉर्म PDF (MPGB_ATM.pdf)',
+        url: 'https://mpgb.bank.in/downloads/MPGB_ATM.pdf',
+      },
+    ],
+    prerequisites: [
+      'डेबिट कार्ड उत्पाद (mpgb.bank.in/cards.php): MPGB RuPay Debit Card (डाउनलोड योग्य आवेदन फॉर्म https://mpgb.bank.in/downloads/MPGB_ATM.pdf) और Kisan Credit Card जारी करता है।',
+      '24×7 सामान्य पूछताछ हेल्पलाइन (contactus.php): 1800 233 6295 और (0731) 244 5333 · ईमेल: helpline@mpgb.bank.in।',
+      'डिजिटल भुगतान पूछताछ व कार्ड हॉटलिस्टिंग (contactus.php): Digital Payments Queries के लिए 1800 123 3313 और Debit Card Hotlisting के लिए 1800 425 1112। (नोट: डेटासेट में दर्ज 8010968293 मिस्ड-कॉल बैलेंस नंबर है, कार्ड सहायता के लिए उपरोक्त contactus.php नंबर उपयोग करें।)',
+    ],
+    steps: [],
+    undocumented: [
+      'mpgb.bank.in/cards.php या mpgb.bank.in/contactus.php पर Debit Card Green PIN / ATM PIN जनरेट या रीसेट करने के आधिकारिक चरण (ATM, SMS, IVR, Mobile Banking या Internet Banking) प्रकाशित नहीं हैं।',
+      'PIN रीजनरेशन शुल्क, OTP वैधता अवधि या दैनिक प्रयास सीमा आधिकारिक पेजों पर प्रकाशित नहीं हैं।',
+    ],
+    troubleshooting: [
+      {
+        q: 'MPGB RuPay Debit Card का नया PIN या PIN रीसेट कैसे कराएँ?',
+        a: 'चूंकि mpgb.bank.in पर आधिकारिक Green PIN चरण प्रकाशित नहीं हैं, सटीक प्रक्रिया के लिए अपनी MPGB शाखा, 24×7 हेल्पलाइन 1800 233 6295 / (0731) 244 5333 या Digital Payments हेल्पलाइन 1800 123 3313 से पुष्टि करें।',
+      },
+      {
+        q: 'MPGB डेबिट कार्ड गुम या चोरी होने पर तुरंत कहाँ कॉल करें?',
+        a: 'आधिकारिक mpgb.bank.in/contactus.php के अनुसार Debit Card Hotlisting के लिए तुरंत 1800 425 1112 पर कॉल करें।',
+      },
+      {
+        q: 'क्या MPGB में SMS या IVR से ATM Green PIN बनाने की प्रक्रिया वेबसाइट पर उपलब्ध है?',
+        a: 'नहीं। 2026-12-13 की जांच में mpgb.bank.in पर कोई SMS या IVR Green PIN प्रक्रिया प्रकाशित नहीं मिली। किसी अपुष्ट नंबर पर SMS या कॉल न करें।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'क्या Madhya Pradesh Gramin Bank (MPGB) की वेबसाइट पर ATM / Green PIN जनरेट करने के चरण प्रकाशित हैं?',
+        a: 'नहीं। 2026-12-13 को जांचे गए mpgb.bank.in/cards.php और /contactus.php पर ATM, SMS, IVR, Mobile Banking या Internet Banking के ज़रिए Debit Card Green PIN जनरेट या रीसेट करने के आधिकारिक चरण प्रकाशित नहीं हैं। सही प्रक्रिया के लिए अपनी शाखा या हेल्पलाइन 1800 233 6295 से पूछें।',
+      },
+      {
+        q: 'MPGB के आधिकारिक Debit Card और Digital Payments हेल्पलाइन नंबर क्या हैं?',
+        a: 'mpgb.bank.in/contactus.php के अनुसार 24×7 सामान्य पूछताछ 1800 233 6295 / (0731) 244 5333, Digital Payments Queries 1800 123 3313, Debit Card Hotlisting 1800 425 1112 और ईमेल helpline@mpgb.bank.in हैं।',
+      },
+      {
+        q: 'MPGB RuPay Debit Card का आवेदन फॉर्म कहाँ से डाउनलोड करें?',
+        a: 'आधिकारिक MPGB RuPay Debit Card आवेदन फॉर्म https://mpgb.bank.in/downloads/MPGB_ATM.pdf पर प्रकाशित है और कार्ड जानकारी mpgb.bank.in/cards.php पर उपलब्ध है।',
+      },
+      {
+        q: 'क्या 8010968293 से MPGB ATM PIN जनरेट होता है?',
+        a: 'नहीं। 8010968293 होमपेज पर मिस्ड-कॉल सुविधा के रूप में दर्ज है, ATM PIN जनरेशन के लिए नहीं। कार्ड सहायता के लिए 1800 233 6295, 1800 123 3313 या कार्ड हॉटलिस्टिंग हेतु 1800 425 1112 का उपयोग करें।',
+      },
+    ],
+    metaDescription:
+      'Madhya Pradesh Gramin Bank (MPGB, mpgb.bank.in) ATM PIN: आधिकारिक Green PIN चरण प्रकाशित नहीं; 24×7 हेल्पलाइन 1800 233 6295, कार्ड ब्लॉक 1800 425 1112।',
+  },
 };
 
 /**

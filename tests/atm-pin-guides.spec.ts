@@ -15,16 +15,20 @@ const STEP_BY_STEP_SLUGS = ['odisha-grameen', 'psb'] as const;
 const GUIDE_SLUGS = [
   'assam-gramin',
   'bihar-gramin',
+  'chhattisgarh-rajya',
   'gujarat-gramin',
   'haryana-gramin',
   'himachal-pradesh-gramin',
   'iob',
   'jio-payments',
+  'jk-bank',
+  'mp-gramin',
   'nainital',
   'odisha-grameen',
   'psb',
   'rajasthan-gramin',
   'up-gramin',
+  'uttarakhand-gramin',
 ] as const;
 
 /** Claims the audited template made that no cited source supports. */
@@ -177,6 +181,44 @@ test('step-by-step pilot guides have contiguous, ordered, substantial steps whil
     'https://www.ggb.bank.in/webdata/pdf/ATM%20CARD%20REQUEST%20FORM%20GGB.pdf',
     'https://www.ggb.bank.in/webdata/pdf/MULTIPURPOSE%20APPLICATION%20FORM.pdf',
     'https://ggb.bank.in/',
+  ]);
+
+  // Wave 7 ATM PIN guides: jk-bank publishes a verified 2-step ATM OTP flow (plus mPay Delight+ App);
+  // chhattisgarh-rajya, uttarakhand-gramin and mp-gramin keep steps empty.
+  const jkb = getAtmPinGuide('jk-bank')!;
+  expect(jkb.steps).toHaveLength(2);
+  expect(jkb.steps[0].detail).toContain('Generate OTP');
+  expect(jkb.steps[1].detail).toContain('Validate OTP');
+  expect(jkb.additionalSources?.map((s) => s.url)).toEqual([
+    'https://jkb.bank.in/mobile-banking',
+    'https://jkb.bank.in/contactUs',
+    'https://www.jkbank.com/pdfs/policy/IVR_Functionality.pdf',
+  ]);
+
+  const crgb = getAtmPinGuide('chhattisgarh-rajya')!;
+  expect(crgb.steps).toEqual([]);
+  expect(crgb.additionalSources?.map((s) => s.url)).toEqual([
+    'https://cgb.bank.in/Home/Page/Download',
+    'https://cgb.bank.in/',
+  ]);
+
+  const ukgb = getAtmPinGuide('uttarakhand-gramin')!;
+  expect(ukgb.steps).toEqual([]);
+  expect(ukgb.additionalSources?.map((s) => s.url)).toEqual([
+    'https://ukgb.bank.in/',
+    'https://ukgb.bank.in/mobile-banking',
+    'https://ukgb.bank.in/services/internet-banking',
+    'https://ukgb.bank.in/contact',
+    'https://ukgb.bank.in/docs/AnnualReportFY25-26_UttarakhandGraminBank1-61-90.pdf',
+  ]);
+
+  const mpgb = getAtmPinGuide('mp-gramin')!;
+  expect(mpgb.steps).toEqual([]);
+  expect(mpgb.additionalSources?.map((s) => s.url)).toEqual([
+    'https://mpgb.bank.in/',
+    'https://mpgb.bank.in/contactus.php',
+    'https://mpgb.bank.in/index.php?amg=1',
+    'https://mpgb.bank.in/downloads/MPGB_ATM.pdf',
   ]);
 });
 

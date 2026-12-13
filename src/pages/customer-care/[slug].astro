@@ -6,6 +6,7 @@ import MoreServices from '../../components/MoreServices.astro';
 import RecordEvidence from '../../components/RecordEvidence.astro';
 import { banks, categoryHindi } from '../../data/banks';
 import type { Bank } from '../../data/banks';
+import { getCustomerCareGuide } from '../../data/customer-care-guides';
 import { composeDescription, composeTitle } from '../../lib/seo';
 
 export function getStaticPaths() {
@@ -17,6 +18,7 @@ export function getStaticPaths() {
 
 interface Props { bank: Bank }
 const { bank } = Astro.props;
+const verifiedGuide = getCustomerCareGuide(bank);
 const isMissedCall = bank.balanceMode === 'missed-call';
 const isVerified = Boolean(bank.verified);
 
@@ -29,7 +31,7 @@ const related = banks
   .filter(b => b.category === bank.category && b.slug !== bank.slug)
   .slice(0, 4);
 
-const faqs = [
+const faqs = verifiedGuide?.faqs ?? [
   {
     q: `${bank.shortName} customer care number क्या है?`,
     a: isVerified
@@ -94,7 +96,8 @@ const pageTitle = composeTitle(
   [`${bank.shortName} Customer Care Number ${bank.customerCare}`, bank.nameHindi],
 );
 const pageDesc = composeDescription(
-  `${bank.nameHindi} (${bank.name}) customer care number ${bank.customerCare}. Balance enquiry number ${bank.missedCall}, official website और help details एक जगह।`,
+  verifiedGuide?.description
+    ?? `${bank.nameHindi} (${bank.name}) customer care number ${bank.customerCare}. Balance enquiry number ${bank.missedCall}, official website और help details एक जगह।`,
 );
 ---
 
@@ -163,15 +166,83 @@ const pageDesc = composeDescription(
     </a>
   </div>
 
-  <section data-testid="helpline-scope-guidance" class="mt-8 bg-white rounded-2xl border border-gray-200 p-5">
-    <h2 class="text-h2 font-bold text-gray-900 mb-4">{bank.shortName} हेल्पलाइन पर कॉल करते समय ध्यान रखें</h2>
-    <ul class="space-y-3 text-sm text-gray-700">
-      <li>• {isMissedCall ? 'Missed-call या balance enquiry से जुड़ी सहायता के लिए बैंक से उपलब्ध विकल्प पूछें' : 'Balance enquiry या IVR में सहायता चाहिए तो बैंक से उपलब्ध विकल्पों की पुष्टि करें'}</li>
-      <li>• यह {bank.name} का दर्ज संपर्क नंबर है — कॉल करने पर इस लाइन पर उपलब्ध सेवाओं, समय और सही विभाग की पुष्टि बैंक प्रतिनिधि से करें</li>
-      <li>• यदि किसी विशेष सेवा के लिए अलग हेल्पलाइन, आधिकारिक पोर्टल या शाखा विज़िट आवश्यक हो, तो उसकी जानकारी <a href={bank.website} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">{bank.shortName} की वेबसाइट</a> या बैंक से प्राप्त करें</li>
-      <li>• कॉल पर कभी भी OTP, PIN, CVV या पासवर्ड साझा न करें</li>
-    </ul>
-  </section>
+  {verifiedGuide ? (
+    <>
+      <section data-testid="customer-care-quick-answer" class="mt-8 bg-blue-50 rounded-2xl border border-blue-200 p-5">
+        <h2 class="text-h2 font-bold text-blue-950 mb-2">सीधा जवाब</h2>
+        <p class="text-sm text-blue-900 leading-relaxed">{verifiedGuide.quickAnswer}</p>
+      </section>
+
+      <section data-testid="verified-customer-care-guide" class="mt-8 bg-white rounded-2xl border border-gray-200 p-5">
+        <h2 class="text-h2 font-bold text-gray-900 mb-2">{verifiedGuide.helplinesHeading}</h2>
+        <p class="text-sm text-gray-700 leading-relaxed mb-4">{verifiedGuide.helplinesIntro}</p>
+        <div class="space-y-3 mb-6">
+          {verifiedGuide.helplines.map(item => (
+            <div class="rounded-xl bg-gray-50 border border-gray-100 p-4">
+              <h3 class="text-sm font-semibold text-gray-900 mb-2">{item.label}</h3>
+              <div class="flex flex-wrap gap-2">
+                {item.numbers.map(num => (
+                  <a
+                    href={`tel:${num.replace(/[^+\d]/g, '')}`}
+                    class="inline-flex items-center gap-1 rounded-lg bg-white border border-brand-200 px-3 py-1.5 text-sm font-bold text-brand-700 hover:bg-brand-50 transition-colors"
+                  >
+                    📞 {num}
+                  </a>
+                ))}
+              </div>
+              {item.note && <p class="text-xs text-gray-600 mt-2 leading-relaxed">{item.note}</p>}
+            </div>
+          ))}
+        </div>
+
+        <h2 class="text-h2 font-bold text-gray-900 mb-2">{verifiedGuide.escalationHeading}</h2>
+        <p class="text-sm text-gray-700 leading-relaxed mb-4">{verifiedGuide.escalationIntro}</p>
+        <div class="space-y-3 text-sm text-gray-700 leading-relaxed mb-5">
+          {verifiedGuide.escalation.map(level => (
+            <div class="rounded-xl bg-gray-50 p-4">
+              <h3 class="font-semibold text-gray-900 mb-1">{level.title}</h3>
+              <p class="whitespace-pre-line leading-relaxed">{level.detail}</p>
+              {level.href && level.linkLabel && (
+                <p class="mt-2">
+                  <a href={level.href} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">{level.linkLabel}</a>
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <p class="text-xs text-gray-600 bg-gray-50 rounded-lg border border-gray-200 p-3 mb-5 leading-relaxed">
+          🏛️ {verifiedGuide.headOfficeNote}
+        </p>
+
+        <div data-testid="customer-care-evidence-limits" class="rounded-xl bg-amber-50 border border-amber-200 p-4 mb-5">
+          <h3 class="font-semibold text-amber-950 text-sm mb-2">आधिकारिक स्रोतों की सीमाएँ (जांचे गए: {verifiedGuide.checkedOn})</h3>
+          <ul class="space-y-1.5 text-sm text-amber-900 leading-relaxed">
+            {verifiedGuide.evidenceLimits.map(limit => <li>• {limit}</li>)}
+          </ul>
+        </div>
+
+        <div data-testid="customer-care-official-sources">
+          <p class="text-sm font-semibold text-gray-900 mb-1.5">आधिकारिक स्रोत (जांचे गए: <time datetime={verifiedGuide.checkedOn}>{verifiedGuide.checkedOn}</time>):</p>
+          <ul class="space-y-1 text-sm">
+            {verifiedGuide.sources.map(source => (
+              <li><a href={source.href} target="_blank" rel="noopener noreferrer" class="text-brand-700 underline break-all">{source.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
+  ) : (
+    <section data-testid="helpline-scope-guidance" class="mt-8 bg-white rounded-2xl border border-gray-200 p-5">
+      <h2 class="text-h2 font-bold text-gray-900 mb-4">{bank.shortName} हेल्पलाइन पर कॉल करते समय ध्यान रखें</h2>
+      <ul class="space-y-3 text-sm text-gray-700">
+        <li>• {isMissedCall ? 'Missed-call या balance enquiry से जुड़ी सहायता के लिए बैंक से उपलब्ध विकल्प पूछें' : 'Balance enquiry या IVR में सहायता चाहिए तो बैंक से उपलब्ध विकल्पों की पुष्टि करें'}</li>
+        <li>• यह {bank.name} का दर्ज संपर्क नंबर है — कॉल करने पर इस लाइन पर उपलब्ध सेवाओं, समय और सही विभाग की पुष्टि बैंक प्रतिनिधि से करें</li>
+        <li>• यदि किसी विशेष सेवा के लिए अलग हेल्पलाइन, आधिकारिक पोर्टल या शाखा विज़िट आवश्यक हो, तो उसकी जानकारी <a href={bank.website} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">{bank.shortName} की वेबसाइट</a> या बैंक से प्राप्त करें</li>
+        <li>• कॉल पर कभी भी OTP, PIN, CVV या पासवर्ड साझा न करें</li>
+      </ul>
+    </section>
+  )}
 
   <section class="mt-8 bg-amber-50 rounded-2xl border border-amber-200 p-5">
     <h2 class="text-h2 font-bold text-amber-900 mb-2">Safety note</h2>
