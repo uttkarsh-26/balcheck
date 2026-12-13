@@ -435,6 +435,202 @@ export const ATM_PIN_GUIDES: Record<string, AtmPinGuide> = {
     metaDescription:
       'उत्तर प्रदेश ग्रामीण बैंक (Uttar Pradesh Gramin Bank) ATM PIN: UPGB/BoB ATM, M-Tarang व शाखा। IVR व सटीक मेन्यू चरण प्रकाशित नहीं।',
   },
+
+  'bihar-gramin': {
+    slug: 'bihar-gramin',
+    channel: 'ATM Green PIN (NIL शुल्क) व शाखा Duplicate PIN (₹50)',
+    sectionHeading: '📌 आधिकारिक जानकारी — Bihar Gramin Bank ATM / Green PIN',
+    prerequisitesHeading: 'आधिकारिक स्रोतों में सत्यापित चैनल, शुल्क और तथ्य',
+    summary:
+      'बिहार ग्रामीण बैंक के आधिकारिक सेवा शुल्क परिपत्र (Circular 18_2025_ACNTS, दिनांक 14.07.2025) में "Green Pin at ATMs: NIL" और "Duplicate PIN/ Regeneration of PIN through Branch: ₹50/-" (सरकारी प्रायोजित योजनाओं के लिए छूट) प्रकाशित है। हालांकि bgb.bank.in पर ATM Green PIN के स्क्रीन-दर-स्क्रीन मेन्यू चरण, SMS कीवर्ड या IVR नंबर प्रकाशित नहीं हैं — इसलिए हम कोई काल्पनिक चरण नहीं देते।',
+    officialEntry: {
+      label: 'Bihar Gramin Bank — आधिकारिक RuPay Debit Card पेज',
+      url: 'https://bgb.bank.in/rupay-debit-card',
+    },
+    sourceUrl: 'https://bgb.bank.in/services-charge',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Bihar Gramin Bank — Service Charges (Circular 18_2025_ACNTS, 14.07.2025) व आधिकारिक bgb.bank.in पेज',
+    additionalSources: [
+      {
+        label: 'BGB: Digital Banking Charges PDF (Circular 18_2025_ACNTS — ATM Green PIN NIL, Branch ₹50)',
+        url: 'https://bgb.bank.in/public/assets/assets_web/images/225131027Digital%20Banking%20Charges.pdf',
+      },
+      {
+        label: 'BGB: RuPay Debit Card जानकारी (bgb.bank.in/rupay-debit-card)',
+        url: 'https://bgb.bank.in/rupay-debit-card',
+      },
+      {
+        label: 'BGB: PMJDY Debit Card जानकारी — PNB ATM व भारत के सभी ATM (bgb.bank.in/pmjdy-debit-card)',
+        url: 'https://bgb.bank.in/pmjdy-debit-card',
+      },
+      {
+        label: 'BGB: Mobile Banking — BGB mBanking App सुविधाएँ (bgb.bank.in/mobile-banking)',
+        url: 'https://bgb.bank.in/mobile-banking',
+      },
+      {
+        label: 'BGB: About Us — 1 मई 2025 विलय व PNB प्रायोजन (bgb.bank.in/welcome/aboutus/1)',
+        url: 'https://bgb.bank.in/welcome/aboutus/1',
+      },
+      {
+        label: 'BGB: Contact Us — टोल-फ्री हेल्पलाइन 18001807777 (bgb.bank.in/contact)',
+        url: 'https://bgb.bank.in/contact',
+      },
+    ],
+    prerequisites: [
+      'ATM पर Green PIN शुल्क (Circular 18_2025_ACNTS, 14.07.2025): आधिकारिक डिजिटल बैंकिंग सेवा शुल्क सूची में "Green Pin at ATMs: NIL" (₹0 शुल्क) दर्ज है। PMJDY Debit Card पेज (bgb.bank.in/pmjdy-debit-card) के अनुसार BGB RuPay Debit Card, PNB ATM और भारत भर के किसी भी ATM पर काम करते हैं।',
+      'शाखा से Duplicate PIN / PIN Regeneration शुल्क (Circular 18_2025_ACNTS, 14.07.2025): शाखा के माध्यम से Duplicate PIN / PIN Regeneration का शुल्क ₹50/- निर्धारित है (सरकारी प्रायोजित योजनाओं / Govt. Sponsored Scheme के खातों के लिए छूट)।',
+      'BGB mBanking App (bgb.bank.in/mobile-banking): SMS Alert सक्रिय होने पर Debit Card से स्वयं पंजीकरण संभव है (पासबुक पर छपा Customer ID ही User ID है)। इस पेज पर Balance enquiry, Mini Statement, Fund transfer (Self, Within bank, NEFT, IMPS), Mobile/DTH recharge, Cheque Status / Stop payment Request और Online registration / Password reset सूचीबद्ध हैं — Debit Card Green PIN generation सूचीबद्ध नहीं है।',
+      'आधिकारिक टोल-फ्री हेल्पलाइन (bgb.bank.in/contact): सहायता के लिए 18001807777 (1800-180-7777) पर संपर्क करें।',
+    ],
+    // bgb.bank.in does NOT publish step-by-step ATM Green PIN menu prompts/flow;
+    // keep steps empty so no invented HowTo schema is emitted.
+    steps: [],
+    undocumented: [
+      'ATM Green PIN के स्क्रीन-दर-स्क्रीन मेन्यू चरण या विकल्प (step-by-step ATM Green PIN menu prompts/flow) bgb.bank.in पर प्रकाशित नहीं हैं। सटीक प्रक्रिया के लिए ATM स्क्रीन निर्देश देखें या अपनी BGB शाखा / टोल-फ्री 18001807777 से पुष्टि करें।',
+      'Green PIN OTP के लिए कोई SMS कीवर्ड या IVR फोन नंबर bgb.bank.in पर प्रकाशित नहीं है।',
+      'BGB mBanking App पेज (bgb.bank.in/mobile-banking) पर उपलब्ध सुविधाओं की सूची में Debit Card Green PIN generation सूचीबद्ध नहीं है।',
+    ],
+    troubleshooting: [
+      {
+        q: 'ATM पर BGB Green PIN बनाने के सटीक मेन्यू विकल्प कहाँ से जानें?',
+        a: 'bgb.bank.in पर ATM Green PIN के स्क्रीन-दर-स्क्रीन मेन्यू चरण प्रकाशित नहीं हैं (केवल Circular 18_2025_ACNTS में "Green Pin at ATMs: NIL" दर्ज है)। किसी अनजान वेबसाइट या कॉल पर जानकारी न दें — PNB/BGB ATM पर स्क्रीन निर्देश देखें या अपनी BGB शाखा व टोल-फ्री 18001807777 से सहायता लें।',
+      },
+      {
+        q: 'यदि ATM से Green PIN न बने तो शाखा से PIN कैसे बनवाएँ और शुल्क कितना है?',
+        a: 'आधिकारिक Circular 18_2025_ACNTS (दिनांक 14.07.2025) के अनुसार "Duplicate PIN/ Regeneration of PIN through Branch" सुविधा उपलब्ध है, जिसका शुल्क ₹50/- है (Govt. Sponsored Scheme खातों के लिए शुल्क से छूट है)। अपनी BGB शाखा से संपर्क करें।',
+      },
+      {
+        q: 'क्या BGB mBanking App या SMS/IVR से Debit Card Green PIN बन सकता है?',
+        a: 'bgb.bank.in/mobile-banking पर BGB mBanking App की सूचीबद्ध सुविधाओं में Debit Card Green PIN generation शामिल नहीं है, और bgb.bank.in पर Green PIN OTP के लिए कोई SMS कीवर्ड या IVR नंबर प्रकाशित नहीं है। ताज़ा विकल्पों की पुष्टि 18001807777 या अपनी शाखा से करें।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Bihar Gramin Bank (BGB) ATM Green PIN और शाखा PIN regeneration का शुल्क कितना है?',
+        a: 'आधिकारिक सेवा शुल्क परिपत्र Circular 18_2025_ACNTS (दिनांक 14.07.2025, bgb.bank.in/services-charge) के अनुसार "Green Pin at ATMs" का शुल्क NIL (शून्य) है। शाखा से Duplicate PIN / PIN Regeneration का शुल्क ₹50/- है, जिसमें Govt. Sponsored Scheme के खातों को छूट दी गई है।',
+      },
+      {
+        q: 'क्या bgb.bank.in पर BGB ATM Green PIN के चरण, SMS कीवर्ड या IVR नंबर प्रकाशित हैं?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक bgb.bank.in पेजों पर ATM Green PIN के स्क्रीन-दर-स्क्रीन मेन्यू चरण तथा Green PIN OTP के लिए कोई SMS कीवर्ड या IVR नंबर प्रकाशित नहीं है। सटीक सहायता के लिए अपनी BGB शाखा या टोल-फ्री 18001807777 से संपर्क करें।',
+      },
+      {
+        q: 'क्या BGB mBanking App में Debit Card Green PIN generation सूचीबद्ध है?',
+        a: 'नहीं। bgb.bank.in/mobile-banking पर BGB mBanking App की सूचीबद्ध सुविधाओं में Balance enquiry, Mini Statement, Fund transfer (Self, Within bank, NEFT, IMPS), Mobile/DTH recharge, Cheque Status / Stop payment Request और Online registration / Password reset शामिल हैं — Debit Card Green PIN generation वहाँ सूचीबद्ध नहीं है।',
+      },
+      {
+        q: 'क्या पुराने DBGB और UBGB ग्राहक अब Bihar Gramin Bank का हिस्सा हैं और RuPay कार्ड किन ATM पर चलते हैं?',
+        a: 'bgb.bank.in/welcome/aboutus/1 के अनुसार 1 मई 2025 को Dakshin Bihar Gramin Bank (DBGB) और Uttar Bihar Gramin Bank (UBGB) के विलय से Bihar Gramin Bank की स्थापना हुई (प्रायोजक: Punjab National Bank, प्रधान कार्यालय: पटना, बिहार)। bgb.bank.in/pmjdy-debit-card के अनुसार BGB RuPay Debit Card, PNB ATM और भारत के किसी भी ATM पर काम करते हैं।',
+      },
+    ],
+    metaDescription:
+      'बिहार ग्रामीण बैंक (Bihar Gramin Bank) ATM PIN: Circular 18_2025_ACNTS में ATM Green PIN NIL, शाखा Duplicate PIN ₹50। टोल-फ्री 18001807777।',
+    contextNote: {
+      text: 'स्थापना और विलय संदर्भ: Bihar Gramin Bank की स्थापना 1 मई 2025 को Dakshin Bihar Gramin Bank (DBGB) और Uttar Bihar Gramin Bank (UBGB) के विलय से हुई (प्रायोजक बैंक: Punjab National Bank; प्रधान कार्यालय: पटना, बिहार)।',
+      sourceUrl: 'https://bgb.bank.in/welcome/aboutus/1',
+      checkedOn: '2026-12-13',
+    },
+  },
+
+  'haryana-gramin': {
+    slug: 'haryana-gramin',
+    channel: 'SMS Banking (+91-8750711119) व SHGB Mobile Banking App',
+    sectionHeading: '📌 आधिकारिक तरीका — Haryana Gramin Bank (SHGB) Green PIN (SMS + Mobile App)',
+    prerequisitesHeading: 'आधिकारिक स्रोतों में सत्यापित शर्तें और तथ्य (hgb.bank.in)',
+    summary:
+      'हरियाणा ग्रामीण बैंक (पूर्व में सर्व हरियाणा ग्रामीण बैंक / SHGB) के आधिकारिक SMS Banking परिपत्र (Circular 01/2023, दिनांक 03.01.2023) और Mobile Banking पेज के अनुसार डेबिट कार्ड Green PIN के लिए पंजीकृत मोबाइल से +91-8750711119 पर "DCPIN <space> DEBCARDNUMBER" SMS भेजकर OTP प्राप्त किया जाता है और उसके बाद SHGB Mobile Banking App में Green PIN प्रक्रिया पूरी की जाती है।',
+    officialEntry: {
+      label: 'Haryana Gramin Bank — आधिकारिक SMS Banking (Green PIN) पेज',
+      url: 'https://hgb.bank.in/e-services/sms-banking',
+    },
+    sourceUrl: 'https://hgb.bank.in/e-services/sms-banking',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Haryana Gramin Bank — SMS Banking (Circular 01/2023, 03.01.2023) व Mobile / WhatsApp Banking पेज',
+    additionalSources: [
+      {
+        label: 'HGB: आधिकारिक वेबसाइट — Haryana Gramin Bank (hgb.bank.in)',
+        url: 'https://hgb.bank.in/',
+      },
+      {
+        label: 'HGB: E-Services पोर्टल (hgb.bank.in/e-services)',
+        url: 'https://hgb.bank.in/e-services',
+      },
+      {
+        label: 'HGB: Mobile Banking — SHGB Mobile Banking App Android/iOS (hgb.bank.in/e-services/mobile-banking)',
+        url: 'https://hgb.bank.in/e-services/mobile-banking',
+      },
+      {
+        label: 'HGB: WhatsApp Banking — Circular 21/2024 (Green PIN WhatsApp पर उपलब्ध नहीं)',
+        url: 'https://hgb.bank.in/e-services/whatsapp-banking',
+      },
+      {
+        label: 'HGB: Contact Us — टोल-फ्री हेल्पलाइन 1800 180 7777 (hgb.bank.in/Contact/)',
+        url: 'https://hgb.bank.in/Contact/',
+      },
+    ],
+    prerequisites: [
+      'पंजीकृत मोबाइल नंबर: SMS बैंक में पंजीकृत मोबाइल नंबर से भेजना आवश्यक है। मोबाइल नंबर पंजीकृत करने या बदलने के लिए वैध KYC दस्तावेज़ों के साथ अपनी नजदीकी शाखा में जाएँ।',
+      'अलग SMS Banking पंजीकरण आवश्यक नहीं (Circular 01/2023, दिनांक 03.01.2023): hgb.bank.in/e-services/sms-banking के अनुसार इस SMS सेवा के लिए अलग से SMS banking registration कराने की आवश्यकता नहीं है।',
+      'SHGB Mobile Banking App (Android व iOS): OTP मिलने के बाद Green PIN बनाने की प्रक्रिया SHGB Mobile Banking App में पूरी करनी होती है। ऐप में डेबिट कार्ड block/unblock करने, ट्रांज़ैक्शन लिमिट सेट करने और कार्ड PIN बदलने की सुविधा भी दर्ज है।',
+      'WhatsApp Banking सीमा (Circular 21/2024, दिनांक 28.11.2024): यद्यपि WhatsApp Banking नंबर भी +91-8750711119 है, बैंक स्पष्ट करता है कि Green PIN, फंड ट्रांसफर और डेबिट कार्ड हॉटलिस्टिंग WhatsApp पर उपलब्ध नहीं हैं — ये SMS Banking की सुविधाएँ हैं।',
+      'आधिकारिक टोल-फ्री हेल्पलाइन (hgb.bank.in/Contact/): सहायता के लिए 1800 180 7777 (18001807777) पर कॉल करें।',
+    ],
+    steps: [
+      {
+        label: 'Green PIN OTP के लिए SMS भेजें',
+        detail:
+          'अपने खाते में पंजीकृत मोबाइल नंबर से +91-8750711119 पर "DCPIN <space> DEBCARDNUMBER" लिखकर SMS भेजें (Circular 01/2023 दिनांक 03.01.2023 के अनुसार अलग SMS banking registration आवश्यक नहीं है)।',
+      },
+      {
+        label: 'SHGB Mobile Banking App में Green PIN पूरा करें',
+        detail:
+          'OTP प्राप्त होने के बाद आधिकारिक SHGB Mobile Banking App (Android/iOS, hgb.bank.in/e-services/mobile-banking) में Green PIN बनाने की प्रक्रिया पूरी करें। OTP या PIN किसी को न बताएँ।',
+      },
+    ],
+    undocumented: [
+      'केवल ATM मशीन से Green PIN बनाने के स्क्रीन-दर-स्क्रीन मेन्यू चरण hgb.bank.in पर प्रकाशित नहीं हैं (/e-services/atm और /e-services/debit-card पेज HTTP 404 लौटाते हैं)।',
+      'IVR या कॉल-सेंटर से Green PIN बनाने की कोई प्रक्रिया hgb.bank.in पर प्रकाशित नहीं है।',
+      'शाखा से PIN regeneration या Green PIN से जुड़ा कोई शुल्क अनुसूची (fee schedule) hgb.bank.in पर प्रकाशित नहीं है।',
+    ],
+    troubleshooting: [
+      {
+        q: 'क्या +91-8750711119 पर WhatsApp संदेश भेजकर SHGB Green PIN बनाया जा सकता है?',
+        a: 'नहीं। Circular 21/2024 (दिनांक 28.11.2024, hgb.bank.in/e-services/whatsapp-banking) स्पष्ट करता है कि Green PIN, फंड ट्रांसफर और डेबिट कार्ड हॉटलिस्टिंग WhatsApp पर उपलब्ध नहीं हैं — ये केवल SMS Banking सुविधाएँ हैं। Green PIN के लिए WhatsApp नहीं, बल्कि साधारण SMS ("DCPIN <space> DEBCARDNUMBER") +91-8750711119 पर भेजें।',
+      },
+      {
+        q: 'मोबाइल नंबर पंजीकृत नहीं है या बदलना है तो क्या करें?',
+        a: 'आधिकारिक निर्देश के अनुसार मोबाइल नंबर पंजीकृत करने या बदलने के लिए वैध KYC दस्तावेज़ों के साथ अपनी नजदीकी Haryana Gramin Bank शाखा में जाएँ।',
+      },
+      {
+        q: 'SMS या SHGB Mobile Banking App में समस्या आने पर किस नंबर पर सहायता लें?',
+        a: 'सहायता के लिए hgb.bank.in/Contact/ पर प्रकाशित आधिकारिक टोल-फ्री हेल्पलाइन 1800 180 7777 (18001807777) पर कॉल करें या अपनी नजदीकी शाखा से संपर्क करें। कॉल पर कभी भी अपना OTP या PIN न बताएँ।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Haryana Gramin Bank (SHGB) ATM Green PIN बनाने का आधिकारिक तरीका क्या है?',
+        a: 'आधिकारिक Circular 01/2023 (03.01.2023, hgb.bank.in/e-services/sms-banking) के अनुसार पंजीकृत मोबाइल नंबर से +91-8750711119 पर "DCPIN <space> DEBCARDNUMBER" SMS भेजें (अलग SMS banking registration की ज़रूरत नहीं) और OTP मिलने के बाद SHGB Mobile Banking App (Android/iOS) में Green PIN प्रक्रिया पूरी करें।',
+      },
+      {
+        q: 'क्या WhatsApp Banking (+91-8750711119) से Haryana Gramin Bank Green PIN बन सकता है?',
+        a: 'नहीं। Circular 21/2024 (28.11.2024, hgb.bank.in/e-services/whatsapp-banking) के अनुसार Green PIN, फंड ट्रांसफर और डेबिट कार्ड हॉटलिस्टिंग WhatsApp पर उपलब्ध नहीं हैं — ये SMS Banking की सुविधाएँ हैं।',
+      },
+      {
+        q: 'SHGB Mobile Banking App में डेबिट कार्ड से जुड़ी और कौन-सी सुविधाएँ हैं?',
+        a: 'hgb.bank.in/e-services/mobile-banking के अनुसार SHGB Mobile Banking App (Android व iOS) में डेबिट कार्ड block/unblock करने, ट्रांज़ैक्शन लिमिट सेट करने और कार्ड PIN बदलने की सुविधाएँ उपलब्ध हैं।',
+      },
+      {
+        q: 'क्या hgb.bank.in पर ATM-only Green PIN चरण, IVR प्रक्रिया या शाखा PIN शुल्क प्रकाशित है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक पेजों पर ATM-only Green PIN मेन्यू चरण (/e-services/atm व /e-services/debit-card HTTP 404 लौटाते हैं), IVR/call-center Green PIN प्रक्रिया या शाखा PIN regeneration शुल्क सूची प्रकाशित नहीं है। सहायता के लिए टोल-फ्री 1800 180 7777 या अपनी शाखा से पुष्टि करें।',
+      },
+    ],
+    metaDescription:
+      'हरियाणा ग्रामीण बैंक (SHGB) ATM Green PIN: +91-8750711119 पर DCPIN SMS भेजें व SHGB Mobile Banking App से पूरा करें (Circular 01/2023)।',
+    contextNote: {
+      text: 'आधिकारिक ब्रांडिंग: Haryana Gramin Bank (IFSC: PUNB0HGB001, प्रधान कार्यालय: रोहतक; पूर्व में Sarva Haryana Gramin Bank / SHGB)।',
+      sourceUrl: 'https://hgb.bank.in/',
+      checkedOn: '2026-12-13',
+    },
+  },
 };
 
 /**

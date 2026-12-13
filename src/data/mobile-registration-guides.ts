@@ -26,6 +26,256 @@ interface MobileRegistrationGuide {
 }
 
 export function getMobileRegistrationGuide(bank: Bank): MobileRegistrationGuide | undefined {
+  if (bank.slug === 'chhattisgarh-rajya') {
+    // Official public sources verified 2026-12-13 (balcheck-wave4-verified-20261213.json):
+    // - https://www.cgb.bank.in/ (official domain; SBI-sponsored; customer care 1800-233-2300; ATM toll-free 1800 123 6230 / 1800 833 1004; email care@cgb.bank.in; WhatsApp Banking 9289221579)
+    // - https://www.cgb.bank.in/Home/Page/Download (Re-KYC Annexure 01 & 02 forms in Hindi & English; no standalone Mobile Number Change Form PDF)
+    // - https://cgb.bank.in/Home/Page/IT (CGB Mobile Banking 'M-Tej', Internet Banking, WhatsApp Banking — no self-service mobile number update flow)
+    // - https://www.cgb.bank.in/assets/sc.pdf (Service Charges w.e.f. 01/04/2025, item 24: SMS alert charges ₹0.25 per SMS on actual usage basis, waived for staff; no specific fee listed for mobile number update)
+    // Evidence limits:
+    // - NO online, Internet Banking, M-Tej mobile app, WhatsApp, SMS, or ATM self-service flow for mobile number registration or update is published on cgb.bank.in.
+    // - NO standalone 'Mobile Number Change Form' PDF is published on cgb.bank.in/Home/Page/Download (only Re-KYC Annexures 01 & 02).
+    // - NO specific fee for mobile number update is listed in https://www.cgb.bank.in/assets/sc.pdf (and no turnaround time is published).
+    const steps = [
+      {
+        name: 'KYC दस्तावेज़ों के साथ अपनी होम या नजदीकी CRGB शाखा जाएँ',
+        text: 'छत्तीसगढ़ राज्य ग्रामीण बैंक (SBI प्रायोजित, आधिकारिक डोमेन cgb.bank.in) पर ऑनलाइन, M-Tej ऐप, इंटरनेट बैंकिंग, WhatsApp या ATM से मोबाइल नंबर बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है। मोबाइल नंबर पंजीकरण या अपडेट के लिए KYC दस्तावेज़ों के साथ अपनी होम या नजदीकी शाखा में जाएँ।',
+      },
+      {
+        name: 'Download पेज पर उपलब्ध Re-KYC Annexure 01/02 फॉर्म देखें',
+        text: 'cgb.bank.in/Home/Page/Download पर कोई अलग "Mobile Number Change Form" PDF प्रकाशित नहीं है, लेकिन हिंदी और अंग्रेज़ी में Re-KYC Annexure 01 और Annexure 02 फॉर्म उपलब्ध हैं। अपनी स्थिति के अनुसार आवश्यक फॉर्म और दस्तावेज़ की पुष्टि शाखा काउंटर से करें।',
+      },
+      {
+        name: 'आधिकारिक CRGB हेल्पलाइन व SMS Alert शुल्क की जानकारी रखें',
+        text: 'मार्गदर्शन के लिए टोल-फ्री कस्टमर केयर 1800-233-2300 या ईमेल care@cgb.bank.in पर संपर्क करें (ATM टोल-फ्री: 1800 123 6230, 1800 833 1004)। आधिकारिक Service Charges (01/04/2025 से लागू, मद 24, cgb.bank.in/assets/sc.pdf) में SMS अलर्ट शुल्क वास्तविक उपयोग पर ₹0.25 प्रति SMS (स्टाफ के लिए माफ) दर्ज है, जबकि मोबाइल नंबर अपडेट का कोई अलग शुल्क सूचीबद्ध नहीं है।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Chhattisgarh Rajya Gramin Bank (CRGB) में मोबाइल नंबर कैसे रजिस्टर या अपडेट करें?',
+        a: '2026-12-13 को जांचे गए आधिकारिक cgb.bank.in पेजों के अनुसार मोबाइल नंबर पंजीकरण या बदलाव के लिए KYC दस्तावेज़ों के साथ अपनी होम या नजदीकी CRGB शाखा में जाना होता है। Download पेज (cgb.bank.in/Home/Page/Download) पर हिंदी व अंग्रेज़ी में Re-KYC Annexure 01/02 फॉर्म उपलब्ध हैं। सहायता के लिए 1800-233-2300 पर कॉल करें।',
+      },
+      {
+        q: 'क्या CRGB में ऑनलाइन, M-Tej ऐप, इंटरनेट बैंकिंग, WhatsApp या ATM से मोबाइल नंबर बदला जा सकता है?',
+        a: 'नहीं। cgb.bank.in और cgb.bank.in/Home/Page/IT पर CGB Mobile Banking (M-Tej), Internet Banking, WhatsApp Banking (9289221579), SMS या ATM के ज़रिए मोबाइल नंबर जोड़ने या बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है। इसके लिए शाखा से संपर्क करें।',
+      },
+      {
+        q: 'क्या cgb.bank.in पर अलग से Mobile Number Change Form PDF उपलब्ध है?',
+        a: 'नहीं। cgb.bank.in/Home/Page/Download पर कोई समर्पित "Mobile Number Change Form" PDF प्रकाशित नहीं है — वहाँ केवल हिंदी और अंग्रेज़ी में Re-KYC Annexures 01 व 02 उपलब्ध हैं। सही आवेदन फॉर्म की पुष्टि अपनी शाखा से करें।',
+      },
+      {
+        q: 'CRGB में मोबाइल नंबर अपडेट और SMS अलर्ट का शुल्क कितना है?',
+        a: 'आधिकारिक Service Charges PDF (01/04/2025 से लागू, cgb.bank.in/assets/sc.pdf) में मोबाइल नंबर अपडेट के लिए कोई अलग शुल्क सूचीबद्ध नहीं है। हालांकि इसी दस्तावेज़ की मद 24 में SMS अलर्ट शुल्क वास्तविक उपयोग के आधार पर ₹0.25 प्रति SMS (स्टाफ के लिए माफ) दर्ज है। लगने वाले समय (turnaround time) की कोई समय-सीमा प्रकाशित नहीं है।',
+      },
+      {
+        q: 'क्या 9289221579 WhatsApp Banking से CRGB खाते का मोबाइल नंबर अपडेट हो सकता है?',
+        a: 'नहीं। cgb.bank.in पर 9289221579 को WhatsApp Banking नंबर के रूप में दर्ज किया गया है, लेकिन WhatsApp के माध्यम से मोबाइल नंबर पंजीकरण या बदलाव की कोई self-service प्रक्रिया प्रकाशित नहीं है।',
+      },
+      {
+        q: 'Chhattisgarh Rajya Gramin Bank के आधिकारिक हेल्पलाइन नंबर और ईमेल क्या हैं?',
+        a: 'आधिकारिक वेबसाइट https://www.cgb.bank.in/ (SBI प्रायोजित) के अनुसार कस्टमर केयर 1800-233-2300, ATM टोल-फ्री 1800 123 6230 व 1800 833 1004, और ईमेल care@cgb.bank.in है। कभी भी किसी को OTP, PIN या पासवर्ड न बताएँ।',
+      },
+    ];
+    return {
+      description: 'छत्तीसगढ़ राज्य ग्रामीण बैंक (cgb.bank.in) में मोबाइल नंबर अपडेट के लिए KYC दस्तावेज़ों के साथ शाखा जाएँ। ऑनलाइन/ATM सुविधा प्रकाशित नहीं।',
+      quickAnswer: 'Chhattisgarh Rajya Gramin Bank (CRGB, SBI प्रायोजित, आधिकारिक डोमेन cgb.bank.in) पर ऑनलाइन, Internet Banking, M-Tej ऐप, WhatsApp Banking (9289221579), SMS या ATM से मोबाइल नंबर बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है। मोबाइल नंबर पंजीकरण या अपडेट के लिए KYC दस्तावेज़ों के साथ अपनी होम या नजदीकी शाखा जाएँ (Download पेज पर Re-KYC Annexure 01/02 उपलब्ध हैं)। कस्टमर केयर: 1800-233-2300।',
+      context: 'Chhattisgarh Rajya Gramin Bank की आधिकारिक वेबसाइट https://www.cgb.bank.in/ है (SBI प्रायोजित)। cgb.bank.in/Home/Page/IT पर M-Tej, Internet Banking और WhatsApp Banking दर्ज हैं, लेकिन इनमें मोबाइल नंबर अपडेट का विकल्प प्रकाशित नहीं है। 01/04/2025 से लागू Service Charges (sc.pdf, मद 24) में SMS अलर्ट ₹0.25 प्रति SMS है, और मोबाइल नंबर अपडेट के लिए कोई अलग शुल्क सूचीबद्ध नहीं है। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'खाते में सही मोबाइल नंबर दर्ज होने पर बैंक की SMS अलर्ट सेवा (₹0.25 प्रति SMS, sc.pdf मद 24) और डिजिटल सेवाओं की पात्रता के लिए शाखा से जानकारी मिल सकती है।',
+        'cgb.bank.in/Home/Page/Download पर हिंदी व अंग्रेज़ी में Re-KYC Annexure 01 और 02 फॉर्म उपलब्ध हैं।',
+      ],
+      evidenceDisclosure: 'cgb.bank.in पर ऑनलाइन, Internet Banking, M-Tej मोबाइल ऐप, WhatsApp Banking, SMS या ATM से मोबाइल नंबर पंजीकरण या अपडेट की कोई self-service प्रक्रिया प्रकाशित नहीं है। Download पेज पर कोई अलग "Mobile Number Change Form" PDF नहीं है (केवल Re-KYC Annexures 01 व 02 हैं), और sc.pdf में मोबाइल नंबर अपडेट का कोई अलग शुल्क या लगने वाला समय प्रकाशित नहीं है। OTP, PIN और password किसी को न बताएँ।',
+      evidenceScope: 'CRGB phone number record',
+      supportCard: {
+        heading: '🎧 आधिकारिक CRGB कस्टमर केयर व Download पेज (cgb.bank.in)',
+        primaryPhone: '1800-233-2300',
+        link: {
+          href: 'https://www.cgb.bank.in/Home/Page/Download',
+          label: 'cgb.bank.in/Home/Page/Download — Re-KYC Annexure 01/02 फॉर्म देखें',
+        },
+        note: 'कस्टमर केयर: 1800-233-2300 · ATM टोल-फ्री: 1800 123 6230, 1800 833 1004 · ईमेल: care@cgb.bank.in · WhatsApp Banking: 9289221579 (WhatsApp से मोबाइल नंबर बदलाव उपलब्ध नहीं)।',
+      },
+      sources: [
+        { href: 'https://www.cgb.bank.in/', label: 'CRGB: आधिकारिक वेबसाइट (cgb.bank.in)' },
+        { href: 'https://www.cgb.bank.in/Home/Page/Download', label: 'CRGB: Download पेज (Re-KYC Annexure 01 व 02 — हिंदी व अंग्रेज़ी)' },
+        { href: 'https://cgb.bank.in/Home/Page/IT', label: 'CRGB: IT व डिजिटल चैनल (M-Tej, Internet Banking, WhatsApp Banking)' },
+        { href: 'https://www.cgb.bank.in/assets/sc.pdf', label: 'CRGB: Service Charges w.e.f. 01/04/2025 (मद 24: ₹0.25 प्रति SMS)' },
+      ],
+    };
+  }
+
+  if (bank.slug === 'ubi') {
+    // Official public sources verified 2026-12-13 (balcheck-wave4-verified-20261213.json):
+    // - https://www.unionbankofindia.bank.in/en/common/services-available-at-non-home-branches ('Changes of address, mobile number etc. as per customer mandate')
+    // - https://www.unionbankofindia.bank.in/pdf/service%20request%20form%20(srf-1).pdf (SRF-1 — Section 2: 'Change of Contact Details: Mobile Number')
+    // - https://www.unionbankofindia.bank.in/pdf/service-charges-on-inland-services-other-than-advances-01apr2023.pdf (Free at account opening / first-time registration in legacy accounts & once per FY; subsequent changes ₹50.00 + 18% GST ₹9.00 = ₹59.00 for SB/CD/CC/OD w.e.f. 01.04.2023)
+    // - https://www.unionbankofindia.bank.in/en/details/self-atm-pin-generation-through-ivr (FAQ explicitly excludes phone number registration/updates from Self-IVR)
+    // - https://www.unionbankofindia.bank.in/en/listing/app-banking
+    // - https://www.unionbankofindia.bank.in/en/details/union-ease (Union ease rebranded from VYOM on 11 November 2025; no mobile number change published)
+    // - https://www.unionbankofindia.bank.in/en/details/call-center-24x7 (SMS Banking toll-free 1800 2333; 24x7 Call Center 1800 208 2244, 1800 425 1515, 1800 425 3555; Fraud 1800 2222 43; Charged/NRI 080-61817110; WhatsApp UVConn 9666606060)
+    // - https://ubicards.unionbankofindia.bank.in/access/securityMeasures!go.action (Intimation sent to both new and old mobile number)
+    // Evidence limits:
+    // - NO ATM self-service mobile number registration or change workflow is published on unionbankofindia.bank.in/en/details/atm-banking-faq.
+    // - NO Union ease (formerly Vyom) app or Retail Internet Banking (unionbankonline.bank.in) self-service mobile number change workflow is published on unionbankofindia.bank.in.
+    const steps = [
+      {
+        name: 'होम या नॉन-होम Union Bank शाखा में SRF-1 (Section 2) जमा करें',
+        text: 'आधिकारिक Non-Home Branches पेज (unionbankofindia.bank.in/en/common/services-available-at-non-home-branches) के अनुसार ग्राहक के मैंडेट पर पता और मोबाइल नंबर बदलवाने की सेवा होम शाखा के साथ नॉन-होम शाखाओं में भी उपलब्ध है। इसके लिए आधिकारिक Service Request Form (SRF-1) के Section 2 ("Change of Contact Details: Mobile Number") को भरकर जमा करें।',
+      },
+      {
+        name: 'लागू सेवा शुल्क और सुरक्षा सूचना नियम समझें',
+        text: '01.04.2023 से लागू आधिकारिक Service Charges अनुसूची के अनुसार खाता खोलते समय, पुराने (legacy) खाते में पहली बार पंजीकरण पर और एक वित्त वर्ष (Financial Year) में एक बार मोबाइल नंबर बदलवाना निशुल्क है; इसके बाद के बदलाव पर ₹50.00 + 18% GST (₹9.00) = ₹59.00 (SB/CD/CC/OD खातों के लिए) शुल्क लागू है। ubicards सुरक्षा निर्देश के अनुसार UBI मोबाइल नंबर अपडेट की सूचना नए और पुराने दोनों मोबाइल नंबरों पर भेजता है।',
+      },
+      {
+        name: 'Self-IVR, Union ease (पूर्व VYOM) और ATM की सीमाएँ ध्यान रखें',
+        text: 'Self ATM PIN Generation Through IVR FAQ स्पष्ट रूप से बताता है कि फोन नंबर पंजीकरण या अपडेट Self-IVR से नहीं होते — ये शाखा या निर्धारित चैनलों से ही होते हैं। Union ease (11 नवंबर 2025 को VYOM से रीब्रांड), Retail Internet Banking (unionbankonline.bank.in) या ATM पर मोबाइल नंबर बदलने की कोई self-service प्रक्रिया unionbankofindia.bank.in पर प्रकाशित नहीं है। सहायता के लिए 1800 2333 या 24×7 कॉल सेंटर 1800 208 2244 / 1800 425 1515 / 1800 425 3555 पर कॉल करें।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Union Bank of India (UBI) में मोबाइल नंबर कैसे रजिस्टर या अपडेट करें?',
+        a: 'आधिकारिक unionbankofindia.bank.in पेजों के अनुसार आप अपनी होम या नॉन-होम Union Bank शाखा में आधिकारिक Service Request Form (SRF-1) का Section 2 ("Change of Contact Details: Mobile Number") भरकर मोबाइल नंबर पंजीकृत या अपडेट करा सकते हैं। Non-Home Branches पेज पर मोबाइल नंबर बदलाव स्पष्ट रूप से सूचीबद्ध है।',
+      },
+      {
+        q: 'क्या Union Bank में Union ease (पूर्व VYOM) ऐप, Internet Banking, ATM या Self-IVR से मोबाइल नंबर बदल सकते हैं?',
+        a: 'नहीं। Self-IVR FAQ स्पष्ट रूप से कहता है कि फोन नंबर पंजीकरण या अपडेट IVR से नहीं होते बल्कि शाखा या निर्धारित चैनलों से होते हैं। इसके अलावा unionbankofindia.bank.in पर Union ease ऐप (11 नवंबर 2025 को VYOM से रीब्रांड), Retail Internet Banking (unionbankonline.bank.in) या ATM (atm-banking-faq) से मोबाइल नंबर बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है।',
+      },
+      {
+        q: 'Union Bank of India में मोबाइल नंबर बदलने का शुल्क कितना लगता है?',
+        a: '01.04.2023 से लागू आधिकारिक Service Charges अनुसूची के अनुसार खाता खोलते समय, पुराने खातों में पहली बार पंजीकरण पर और एक वित्त वर्ष (Financial Year) में एक बार बदलाव निशुल्क है। इसके बाद प्रत्येक बदलाव पर ₹50.00 + 18% GST (₹9.00) = ₹59.00 (SB/CD/CC/OD खातों के लिए) शुल्क लागू है।',
+      },
+      {
+        q: 'क्या Union Bank में मोबाइल नंबर अपडेट करने पर पुराने नंबर पर भी अलर्ट आता है?',
+        a: 'हाँ। आधिकारिक सुरक्षा दिशानिर्देश (ubicards.unionbankofindia.bank.in) के अनुसार Union Bank of India मोबाइल नंबर अपडेट/बदलाव की सूचना (intimation) नए और पुराने दोनों मोबाइल नंबरों पर भेजता है।',
+      },
+      {
+        q: 'क्या Union Bank की नॉन-होम शाखा (Non-Home Branch) से भी मोबाइल नंबर बदलवाया जा सकता है?',
+        a: 'हाँ। आधिकारिक unionbankofindia.bank.in/en/common/services-available-at-non-home-branches पेज पर स्पष्ट रूप से दर्ज है कि ग्राहक के मैंडेट के अनुसार पता और मोबाइल नंबर बदलवाने की सेवा नॉन-होम शाखाओं में भी उपलब्ध है।',
+      },
+      {
+        q: 'Union Bank of India के आधिकारिक हेल्पलाइन और WhatsApp नंबर क्या हैं?',
+        a: 'call-center-24x7 पेज के अनुसार SMS Banking टोल-फ्री 1800 2333, 24×7 कॉल सेंटर 1800 208 2244 / 1800 425 1515 / 1800 425 3555, फ्रॉड हेल्पलाइन 1800 2222 43, Charged/NRI नंबर 080-61817110 और WhatsApp UVConn 9666606060 प्रकाशित हैं। कॉल पर कभी भी OTP, PIN या पासवर्ड न बताएँ।',
+      },
+    ];
+    return {
+      description: 'यूनियन बैंक (UBI) में होम या नॉन-होम शाखा से SRF-1 (Section 2) द्वारा मोबाइल नंबर बदलवाएँ। शुल्क: पहली बार व वर्ष में एक बार निशुल्क, बाद में ₹59।',
+      quickAnswer: 'Union Bank of India (UBI) में मोबाइल नंबर पंजीकरण या बदलाव के लिए होम या नॉन-होम शाखा में आधिकारिक Service Request Form (SRF-1, Section 2: "Change of Contact Details: Mobile Number") जमा किया जाता है। Self-IVR फोन नंबर अपडेट का समर्थन नहीं करता, और Union ease (11 नवंबर 2025 को VYOM से रीब्रांड), Retail Internet Banking या ATM पर self-service प्रक्रिया प्रकाशित नहीं है। शुल्क: पहली बार व वित्त वर्ष में एक बार निशुल्क, इसके बाद ₹50 + 18% GST = ₹59।',
+      context: 'Union Bank of India के आधिकारिक Non-Home Branches पेज के अनुसार मोबाइल नंबर बदलाव होम व नॉन-होम दोनों शाखाओं में उपलब्ध है। बदलाव की सूचना नए और पुराने दोनों नंबरों पर भेजी जाती है। ध्यान दें: VYOM ऐप का नाम 11 नवंबर 2025 को बदलकर Union ease हो गया है, और इस पर या ATM/Internet Banking पर मोबाइल नंबर बदलाव की self-service प्रक्रिया प्रकाशित नहीं है। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'ubicards सुरक्षा नीति के अनुसार मोबाइल नंबर अपडेट होने पर बैंक नए और पुराने दोनों मोबाइल नंबरों पर सूचना (intimation) भेजता है।',
+        'आधिकारिक Service Charges (01.04.2023 से लागू) के अनुसार पहली बार पंजीकरण और वित्त वर्ष में एक बदलाव निशुल्क है (आगे बदलाव पर ₹50 + 18% GST = ₹59)।',
+      ],
+      evidenceDisclosure: 'unionbankofindia.bank.in/en/details/atm-banking-faq पर कोई ATM self-service मोबाइल नंबर पंजीकरण/बदलाव प्रक्रिया प्रकाशित नहीं है, और Union ease (पूर्व VYOM) ऐप या Retail Internet Banking (unionbankonline.bank.in) पर भी self-service मोबाइल नंबर बदलाव प्रक्रिया प्रकाशित नहीं है। Self-IVR FAQ स्पष्ट रूप से फोन नंबर अपडेट को IVR से बाहर रखता है। OTP, PIN और password किसी को न बताएँ।',
+      evidenceScope: 'UBI phone number record',
+      supportCard: {
+        heading: '🎧 आधिकारिक Union Bank हेल्पलाइन व SRF-1 फॉर्म (unionbankofindia.bank.in)',
+        primaryPhone: '1800-2333',
+        link: {
+          href: 'https://www.unionbankofindia.bank.in/pdf/service%20request%20form%20(srf-1).pdf',
+          label: 'Service Request Form (SRF-1) PDF डाउनलोड करें (Section 2: Mobile Number)',
+        },
+        note: 'SMS Banking टोल-फ्री: 1800 2333 · 24×7 कॉल सेंटर: 1800 208 2244, 1800 425 1515, 1800 425 3555 · फ्रॉड हेल्पलाइन: 1800 2222 43 · Charged/NRI: 080-61817110 · WhatsApp UVConn: 9666606060।',
+      },
+      sources: [
+        { href: 'https://www.unionbankofindia.bank.in/en/common/services-available-at-non-home-branches', label: 'UBI: Non-Home Branches सेवाएँ (मोबाइल नंबर व पता बदलाव)' },
+        { href: 'https://www.unionbankofindia.bank.in/pdf/service%20request%20form%20(srf-1).pdf', label: 'UBI: Service Request Form (SRF-1) PDF — Section 2' },
+        { href: 'https://www.unionbankofindia.bank.in/pdf/service-charges-on-inland-services-other-than-advances-01apr2023.pdf', label: 'UBI: Inland Service Charges (01.04.2023 — निशुल्क / ₹50 + 18% GST = ₹59)' },
+        { href: 'https://www.unionbankofindia.bank.in/en/details/self-atm-pin-generation-through-ivr', label: 'UBI: Self-IVR FAQ (फोन नंबर अपडेट IVR से बाहर)' },
+        { href: 'https://www.unionbankofindia.bank.in/en/listing/app-banking', label: 'UBI: App Banking सूची' },
+        { href: 'https://www.unionbankofindia.bank.in/en/details/union-ease', label: 'UBI: Union ease ऐप (11 नवंबर 2025 को VYOM से रीब्रांड)' },
+        { href: 'https://www.unionbankofindia.bank.in/en/details/call-center-24x7', label: 'UBI: 24×7 Call Centre व हेल्पलाइन नंबर' },
+        { href: 'https://ubicards.unionbankofindia.bank.in/access/securityMeasures!go.action', label: 'UBI: सुरक्षा दिशानिर्देश (नए व पुराने दोनों नंबर पर सूचना)' },
+      ],
+    };
+  }
+
+  if (bank.slug === 'jharkhand-gramin') {
+    // Official public sources verified 2026-12-13 (balcheck-wave4-verified-20261213.json):
+    // - https://jrgbank.bank.in/index (SBI-sponsored; Head Office: 3rd Floor, Zila Parishad Market Complex, Kutchery Road, Ranchi)
+    // - https://jrgbank.bank.in/faq (Exact FAQ text: "To update your personal information (address, phone number, email, etc.), you have visit your home branch.")
+    // - https://jrgbank.bank.in/complaint_form (Official toll-free helplines: 18005327444, 18008331004, 18001236230)
+    // - https://jrgbank.bank.in/administrative_offices
+    // - https://inb.jrgbank.bank.in/JRGBOnline/ (Internet Banking; also Jharkhand Rajya Mobile Banking app Android/iOS & Digital Account Opening via V-KYC)
+    // Evidence limits:
+    // - NO online, Internet Banking, Mobile Banking app, SMS, or ATM self-service flow for mobile number registration or update is published on jrgbank.bank.in.
+    // - NO downloadable mobile number or KYC update form PDF is published on jrgbank.bank.in.
+    // - NO service charge for mobile number update is published on jrgbank.bank.in (nor turnaround time).
+    // - NO separate missed-call balance enquiry number is published on jrgbank.bank.in (consistent with banks.ts).
+    const steps = [
+      {
+        name: 'आधिकारिक FAQ के अनुसार अपनी Home Branch में जाएँ',
+        text: 'Jharkhand Gramin Bank (SBI प्रायोजित) के आधिकारिक FAQ पेज (jrgbank.bank.in/faq) में स्पष्ट लिखा है: "To update your personal information (address, phone number, email, etc.), you have visit your home branch." इसलिए मोबाइल नंबर जोड़ने या बदलने के लिए अपनी होम शाखा (home branch) जाएँ।',
+      },
+      {
+        name: 'आवश्यक फॉर्म, दस्तावेज़, शुल्क और समय शाखा से पूछें',
+        text: 'jrgbank.bank.in पर कोई downloadable मोबाइल नंबर या KYC अपडेट फॉर्म PDF, मोबाइल नंबर अपडेट शुल्क या लगने वाला समय (turnaround time) प्रकाशित नहीं है। शाखा जाने से पहले या काउंटर पर अपनी स्थिति के अनुसार आवश्यक फॉर्म और दस्तावेज़ की पुष्टि करें।',
+      },
+      {
+        name: 'आधिकारिक टोल-फ्री हेल्पलाइन से मार्गदर्शन लें',
+        text: 'किसी भी प्रश्न के लिए आधिकारिक टोल-फ्री नंबर 18005327444, 18008331004 या 18001236230 (jrgbank.bank.in/complaint_form) पर संपर्क करें। ध्यान दें कि Internet Banking (inb.jrgbank.bank.in/JRGBOnline/) और Jharkhand Rajya Mobile Banking ऐप (Android/iOS) डिजिटल चैनल हैं, लेकिन इन पर मोबाइल नंबर खुद बदलने की कोई प्रक्रिया प्रकाशित नहीं है।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Jharkhand Gramin Bank (JRGB) में मोबाइल नंबर कैसे रजिस्टर या अपडेट करें?',
+        a: 'आधिकारिक FAQ (jrgbank.bank.in/faq) के अनुसार व्यक्तिगत विवरण (पता, फोन नंबर, ईमेल आदि) अपडेट करने के लिए ग्राहक को अपनी होम शाखा (home branch) जाना आवश्यक है। सहायता के लिए आधिकारिक टोल-फ्री 18005327444, 18008331004 या 18001236230 पर संपर्क करें।',
+      },
+      {
+        q: 'क्या Jharkhand Gramin Bank में ऑनलाइन, ऐप, SMS या ATM से मोबाइल नंबर बदला जा सकता है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक jrgbank.bank.in पेजों पर ऑनलाइन, Internet Banking (inb.jrgbank.bank.in/JRGBOnline/), Jharkhand Rajya Mobile Banking ऐप, SMS या ATM से मोबाइल नंबर खुद पंजीकृत करने या बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है। आधिकारिक FAQ सीधे होम शाखा जाने का निर्देश देता है।',
+      },
+      {
+        q: 'क्या jrgbank.bank.in पर मोबाइल नंबर या KYC अपडेट का कोई फॉर्म PDF डाउनलोड के लिए उपलब्ध है?',
+        a: 'नहीं। jrgbank.bank.in पर मोबाइल नंबर या KYC अपडेट का कोई downloadable फॉर्म PDF प्रकाशित नहीं है। आवश्यक आवेदन फॉर्म अपनी होम शाखा में ही प्राप्त करें।',
+      },
+      {
+        q: 'Jharkhand Gramin Bank में मोबाइल नंबर अपडेट का शुल्क और समय कितना है?',
+        a: 'jrgbank.bank.in पर मोबाइल नंबर अपडेट का कोई सेवा शुल्क या लगने वाला समय (turnaround time) प्रकाशित नहीं है। हम किसी शुल्क या अवधि का अनुमान नहीं लगाते — सही जानकारी अपनी होम शाखा या टोल-फ्री 18005327444 से पुष्टि करें।',
+      },
+      {
+        q: 'क्या Jharkhand Gramin Bank का कोई अलग मिस्ड कॉल बैलेंस नंबर प्रकाशित है?',
+        a: 'नहीं। jrgbank.bank.in पर कोई अलग मिस्ड कॉल बैलेंस पूछताछ नंबर प्रकाशित नहीं है। बैंक के आधिकारिक टोल-फ्री नंबर 18005327444, 18008331004 और 18001236230 हैं, तथा डिजिटल माध्यमों में Internet Banking (inb.jrgbank.bank.in/JRGBOnline/), Jharkhand Rajya Mobile Banking ऐप (Android/iOS) और V-KYC से डिजिटल खाता खोलना शामिल हैं।',
+      },
+      {
+        q: 'Jharkhand Gramin Bank का प्रधान कार्यालय और आधिकारिक हेल्पलाइन क्या हैं?',
+        a: 'Jharkhand Gramin Bank (प्रायोजक: State Bank of India) का प्रधान कार्यालय 3rd Floor, Zila Parishad Market Complex, Kutchery Road, Ranchi में स्थित है (jrgbank.bank.in/administrative_offices)। आधिकारिक टोल-फ्री हेल्पलाइन 18005327444, 18008331004 और 18001236230 हैं। कॉल पर OTP, PIN या पासवर्ड कभी न बताएँ।',
+      },
+    ];
+    return {
+      description: 'झारखंड ग्रामीण बैंक (jrgbank.bank.in/faq) में मोबाइल नंबर अपडेट के लिए होम शाखा जाना आवश्यक है। ऑनलाइन/ATM प्रक्रिया प्रकाशित नहीं।',
+      quickAnswer: 'Jharkhand Gramin Bank (SBI प्रायोजित) के आधिकारिक FAQ (jrgbank.bank.in/faq) के अनुसार फोन नंबर, पता या ईमेल अपडेट करने के लिए ग्राहक को अपनी होम शाखा (home branch) जाना आवश्यक है ("To update your personal information (address, phone number, email, etc.), you have visit your home branch.")। jrgbank.bank.in पर ऑनलाइन, ऐप, SMS या ATM से self-service बदलाव प्रकाशित नहीं है। टोल-फ्री: 18005327444।',
+      context: 'Jharkhand Gramin Bank (प्रायोजक: State Bank of India, प्रधान कार्यालय: Ranchi) की आधिकारिक वेबसाइट jrgbank.bank.in पर Internet Banking (inb.jrgbank.bank.in/JRGBOnline/), Jharkhand Rajya Mobile Banking ऐप (Android/iOS) और V-KYC से डिजिटल खाता खोलने की जानकारी है, लेकिन मोबाइल नंबर पंजीकरण/अपडेट के लिए कोई ऑनलाइन, ऐप, SMS या ATM self-service प्रक्रिया, फॉर्म PDF या शुल्क प्रकाशित नहीं है। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'jrgbank.bank.in/faq के अनुसार फोन नंबर, पता और ईमेल जैसे व्यक्तिगत विवरण अपनी होम शाखा (home branch) से अपडेट कराए जा सकते हैं।',
+        'आधिकारिक सहायता के लिए टोल-फ्री नंबर 18005327444, 18008331004 और 18001236230 प्रकाशित हैं।',
+      ],
+      evidenceDisclosure: 'jrgbank.bank.in पर ऑनलाइन, Internet Banking, Mobile Banking ऐप, SMS या ATM से मोबाइल नंबर पंजीकरण या अपडेट की कोई self-service प्रक्रिया, downloadable फॉर्म PDF, सेवा शुल्क, लगने वाला समय या अलग मिस्ड कॉल बैलेंस नंबर प्रकाशित नहीं है। OTP, PIN और password किसी को न बताएँ।',
+      evidenceScope: 'Jharkhand Gramin customer care record',
+      supportCard: {
+        heading: '🎧 आधिकारिक Jharkhand Gramin Bank हेल्पलाइन व FAQ (jrgbank.bank.in)',
+        primaryPhone: '18005327444',
+        link: {
+          href: 'https://jrgbank.bank.in/faq',
+          label: 'jrgbank.bank.in/faq — आधिकारिक FAQ (Home Branch निर्देश)',
+        },
+        note: 'आधिकारिक टोल-फ्री हेल्पलाइन: 18005327444, 18008331004, 18001236230 · प्रायोजक बैंक: SBI · प्रधान कार्यालय: 3rd Floor, Zila Parishad Market Complex, Kutchery Road, Ranchi।',
+      },
+      sources: [
+        { href: 'https://jrgbank.bank.in/index', label: 'JRGB: आधिकारिक वेबसाइट (jrgbank.bank.in)' },
+        { href: 'https://jrgbank.bank.in/faq', label: 'JRGB: आधिकारिक FAQ (Home Branch मोबाइल नंबर अपडेट निर्देश)' },
+        { href: 'https://jrgbank.bank.in/complaint_form', label: 'JRGB: Complaint Form व टोल-फ्री हेल्पलाइन (18005327444, 18008331004, 18001236230)' },
+        { href: 'https://jrgbank.bank.in/administrative_offices', label: 'JRGB: प्रशासनिक कार्यालय व प्रधान कार्यालय (Ranchi)' },
+        { href: 'https://inb.jrgbank.bank.in/JRGBOnline/', label: 'JRGB: Internet Banking पोर्टल (inb.jrgbank.bank.in/JRGBOnline/)' },
+      ],
+    };
+  }
+
   if (bank.slug === 'mp-gramin') {
     // Official public sources verified 2026-12-13 (balcheck-wave3-verified-20261213.json):
     // - https://mpgb.bank.in/

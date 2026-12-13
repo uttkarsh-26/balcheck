@@ -109,13 +109,19 @@ test.describe('single-source service-leaf index policy (dist + sitemap)', () => 
     expect(verifiedPaths).toContain('/mobile-number-registration/central-bank/');
     expect(verifiedPaths).toContain('/mobile-number-registration/mp-gramin/');
     expect(verifiedPaths).toContain('/mobile-number-registration/canara/');
+    expect(verifiedPaths).toContain('/mobile-number-registration/chhattisgarh-rajya/');
+    expect(verifiedPaths).toContain('/mobile-number-registration/ubi/');
+    expect(verifiedPaths).toContain('/mobile-number-registration/jharkhand-gramin/');
     expect(verifiedPaths).toContain('/mini-statement/boi/');
     expect(verifiedPaths).toContain('/mini-statement/up-gramin/');
     expect(verifiedPaths).toContain('/atm-pin/rajasthan-gramin/');
     expect(verifiedPaths).toContain('/atm-pin/up-gramin/');
+    expect(verifiedPaths).toContain('/atm-pin/bihar-gramin/');
+    expect(verifiedPaths).toContain('/atm-pin/haryana-gramin/');
+    expect(verifiedPaths).toContain('/balance-enquiry/baroda-up-gramin/');
     expect(verifiedPaths).toContain('/net-banking/bihar-gramin/');
     expect(verifiedPaths).toContain('/net-banking/mp-gramin/');
-    expect(verifiedPaths.length).toBe(27);
+    expect(verifiedPaths.length).toBe(33);
 
     for (const path of verifiedPaths) {
       expect(isPathIndexable(path), `${path} verified guide must stay indexable`).toBe(true);
@@ -169,8 +175,16 @@ test.describe('single-source service-leaf index policy (dist + sitemap)', () => 
   });
 });
 
-test.describe('honest /atm-pin/ fallback (all 70 unverified leaves + verified intact)', () => {
-  const VERIFIED_ATM_PIN_SLUGS = new Set(['psb', 'odisha-grameen', 'indian-bank', 'rajasthan-gramin', 'up-gramin']);
+test.describe('honest /atm-pin/ fallback (all 68 unverified leaves + verified intact)', () => {
+  const VERIFIED_ATM_PIN_SLUGS = new Set([
+    'psb',
+    'odisha-grameen',
+    'indian-bank',
+    'rajasthan-gramin',
+    'up-gramin',
+    'bihar-gramin',
+    'haryana-gramin',
+  ]);
   const FORBIDDEN_ATM_PIN_CLAIMS = [
     'Green PIN ऑनलाइन',
     '4 तरीके हैं',
@@ -186,7 +200,7 @@ test.describe('honest /atm-pin/ fallback (all 70 unverified leaves + verified in
 
   test('every unverified /atm-pin/<slug>/ in dist omits unsupported claims and fabricated HowTo', () => {
     const fallbackSlugs = banks.map((b) => b.slug).filter((s) => !VERIFIED_ATM_PIN_SLUGS.has(s));
-    expect(fallbackSlugs.length).toBe(70);
+    expect(fallbackSlugs.length).toBe(68);
 
     const failures: string[] = [];
     for (const slug of fallbackSlugs) {
@@ -416,6 +430,9 @@ test.describe('2026-12-10 template honesty regressions (dist + live)', () => {
       'central-bank',
       'mp-gramin',
       'canara',
+      'chhattisgarh-rajya',
+      'ubi',
+      'jharkhand-gramin',
     ]);
     const FORBIDDEN_MOBILE_REG_CLAIMS = [
       '24-48 घंटे',
@@ -432,7 +449,7 @@ test.describe('2026-12-10 template honesty regressions (dist + live)', () => {
       'SMS आता है → service registration active है',
     ];
     const fallbackSlugs = banks.map((b) => b.slug).filter((s) => !VERIFIED_MOBILE_REG_SLUGS.has(s));
-    expect(fallbackSlugs.length).toBe(65);
+    expect(fallbackSlugs.length).toBe(62);
 
     const failures: string[] = [];
     for (const slug of fallbackSlugs) {
@@ -1173,6 +1190,380 @@ test.describe('verified official-evidence upgrades wave 3 (top 6 fallback servic
       'PAN card',
     ]) {
       expect(combined, `canara mobile-reg must not claim "${forbidden}"`).not.toContain(forbidden);
+    }
+  });
+});
+
+test.describe('verified official-evidence upgrades wave 4 (next 6 highest-click fallback service leaves)', () => {
+  test('/balance-enquiry/baroda-up-gramin/ documents UPGB 2025-05-01 amalgamation, active 9986454440, official upgb.bank.in sources & honest limits', async ({ page }) => {
+    await gotoDom(page, '/balance-enquiry/baroda-up-gramin/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+
+    const notice = page.getByTestId('balance-enquiry-amalgamation-notice');
+    await expect(notice).toBeVisible();
+    const guide = page.getByTestId('verified-balance-enquiry-guide');
+    await expect(guide).toBeVisible();
+    await expect(page.getByTestId('balance-enquiry-evidence-limits')).toBeVisible();
+
+    const sourcesBox = page.getByTestId('balance-enquiry-official-sources');
+    for (const href of [
+      'https://upgb.bank.in/profile.php',
+      'https://upgb.bank.in/Miss-Call-Facility.php',
+      'https://upgb.bank.in/digital.php',
+      'https://upgb.bank.in/contact_upgb.php',
+      'https://ibanking.upgb.bank.in/',
+    ]) {
+      await expect(sourcesBox.locator(`a[href="${href}"]`)).toBeVisible();
+    }
+
+    const supportCard = page.getByTestId('balance-enquiry-support-card');
+    await expect(supportCard).toBeVisible();
+    await expect(supportCard.locator('a[href="tel:1800-180-0225"]')).toBeVisible();
+    await expect(page.locator('a[href="tel:9986454440"]').first()).toBeVisible();
+
+    const bodyText = await page.locator('main').innerText();
+    expect(bodyText).toContain('CG-DL-E-07042025-262329');
+    expect(bodyText).toContain('1 मई 2025');
+    expect(bodyText).toContain('Uttar Pradesh Gramin Bank');
+    expect(bodyText).toContain('Bank of Baroda');
+    expect(bodyText).toContain('9986454440');
+    expect(bodyText).toContain('CUST ID');
+    expect(bodyText).toContain('M-Tarang');
+    expect(bodyText).toContain('ibanking.upgb.bank.in');
+    expect(bodyText).toContain('1800-180-0225');
+    expect(bodyText).toContain('1800-102-0304');
+    expect(bodyText).toContain('1800-229-779');
+    expect(bodyText).toContain('+91 93239 90644');
+    expect(bodyText).toContain('1800-180-7700');
+    expect(bodyText).toContain('WhatsApp Banking');
+
+    const schemas = await getJsonLdScripts(page);
+    const howTo = findSchema(schemas, 'HowTo') as { step: { name: string; text: string }[] };
+    const faq = findSchema(schemas, 'FAQPage') as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(howTo?.step?.length).toBe(4);
+    expect(faq?.mainEntity?.length).toBe(6);
+    expect(findSchema(schemas, 'BreadcrumbList')).toBeTruthy();
+
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(description).toBeTruthy();
+    expect(description!.length).toBeLessThanOrEqual(165);
+
+    const combined = `${bodyText} ${JSON.stringify(schemas)} ${description}`;
+    for (const forbidden of [
+      'ATM से — card डालकर balance check करें',
+      'Passbook update — branch में passbook print कराएं',
+      '2-3 ring',
+      'कुछ ही सेकंड',
+      'DND सेवा बंद करें',
+    ]) {
+      expect(combined, `baroda-up-gramin balance-enquiry must not contain "${forbidden}"`).not.toContain(forbidden);
+    }
+  });
+
+  test('/atm-pin/bihar-gramin/ cites Circular 18_2025_ACNTS (ATM NIL, Branch Rs 50), bgb.bank.in sources & omits HowTo', async ({ page }) => {
+    await gotoDom(page, '/atm-pin/bihar-gramin/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+
+    const guide = page.getByTestId('atm-pin-guide');
+    await expect(guide).toBeVisible();
+    await expect(page.getByTestId('atm-pin-generic-guidance')).toHaveCount(0);
+    await expect(page.getByTestId('atm-pin-guide-steps')).toHaveCount(0);
+
+    for (const href of [
+      'https://bgb.bank.in/welcome/aboutus/1',
+      'https://bgb.bank.in/contact',
+      'https://bgb.bank.in/rupay-debit-card',
+      'https://bgb.bank.in/pmjdy-debit-card',
+      'https://bgb.bank.in/mobile-banking',
+      'https://bgb.bank.in/services-charge',
+      'https://bgb.bank.in/public/assets/assets_web/images/225131027Digital%20Banking%20Charges.pdf',
+    ]) {
+      await expect(guide.locator(`a[href="${href}"]`).first()).toBeVisible();
+    }
+
+    const bodyText = await page.locator('main').innerText();
+    expect(bodyText).toContain('18_2025_ACNTS');
+    expect(bodyText).toContain('Green Pin at ATMs: NIL');
+    expect(bodyText).toContain('₹50/-');
+    expect(bodyText).toContain('18001807777');
+    expect(bodyText).toContain('BGB mBanking App');
+    expect(bodyText).toContain('DBGB');
+    expect(bodyText).toContain('UBGB');
+    expect(bodyText).toContain('प्रकाशित नहीं');
+
+    const schemas = await getJsonLdScripts(page);
+    expect(findSchema(schemas, 'HowTo')).toBeFalsy();
+    const faq = findSchema(schemas, 'FAQPage') as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(faq?.mainEntity?.length).toBe(4);
+    expect(findSchema(schemas, 'BreadcrumbList')).toBeTruthy();
+
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(description).toBeTruthy();
+    expect(description!.length).toBeLessThanOrEqual(165);
+
+    const combined = `${bodyText} ${JSON.stringify(schemas)} ${description}`;
+    for (const forbidden of [
+      'Green PIN ऑनलाइन',
+      '4 तरीके हैं',
+      'सबसे आसान तरीका net banking है',
+      'Green PIN सेवा मुफ़्त है',
+      'यह सेवा मुफ़्त है',
+      'PIN generation मुफ़्त है',
+      'Net banking में login करें',
+      'call करके OTP लें',
+      '24-48 घंटे',
+    ]) {
+      expect(combined, `bihar-gramin atm-pin must not claim "${forbidden}"`).not.toContain(forbidden);
+    }
+  });
+
+  test('/mobile-number-registration/chhattisgarh-rajya/ cites cgb.bank.in, Re-KYC Annexures, Rs 0.25 SMS charge & no online/ATM self-service', async ({ page }) => {
+    await gotoDom(page, '/mobile-number-registration/chhattisgarh-rajya/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+
+    const guide = page.getByTestId('chhattisgarh-rajya-registration-guide');
+    await expect(guide).toBeVisible();
+    await expect(page.getByTestId('mobile-reg-generic-guidance')).toHaveCount(0);
+
+    for (const href of [
+      'https://www.cgb.bank.in/',
+      'https://www.cgb.bank.in/Home/Page/Download',
+      'https://cgb.bank.in/Home/Page/IT',
+      'https://www.cgb.bank.in/assets/sc.pdf',
+    ]) {
+      await expect(guide.locator(`a[href="${href}"]`)).toBeVisible();
+    }
+
+    const supportCard = page.getByTestId('mobile-reg-support-card');
+    await expect(supportCard).toBeVisible();
+    await expect(supportCard.locator('a[href="tel:1800-233-2300"]')).toBeVisible();
+
+    const bodyText = await page.locator('main').innerText();
+    expect(bodyText).toContain('Re-KYC');
+    expect(bodyText).toContain('Annexure 01');
+    expect(bodyText).toContain('M-Tej');
+    expect(bodyText).toContain('1800-233-2300');
+    expect(bodyText).toContain('1800 123 6230');
+    expect(bodyText).toContain('1800 833 1004');
+    expect(bodyText).toContain('care@cgb.bank.in');
+    expect(bodyText).toContain('9289221579');
+    expect(bodyText).toContain('₹0.25');
+    expect(bodyText).toContain('प्रकाशित नहीं है');
+
+    const schemas = await getJsonLdScripts(page);
+    const howTo = findSchema(schemas, 'HowTo') as { step: { name: string; text: string }[] };
+    const faq = findSchema(schemas, 'FAQPage') as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(howTo?.step?.length).toBe(3);
+    expect(faq?.mainEntity?.length).toBe(6);
+    expect(findSchema(schemas, 'BreadcrumbList')).toBeTruthy();
+
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(description).toBeTruthy();
+    expect(description!.length).toBeLessThanOrEqual(165);
+
+    const combined = `${bodyText} ${JSON.stringify(schemas)} ${description}`;
+    for (const forbidden of [
+      '24-48 घंटे',
+      '48 घंटे',
+      '5-7 दिन',
+      'यह सेवा मुफ़्त है',
+      'बिल्कुल मुफ़्त',
+      'KYC / Mobile Registration form मांगें',
+      '"Mobile Registration" option select करें',
+      'OTP आएगा — verify करें',
+      'Aadhaar card और passbook की copy',
+      'PAN card',
+    ]) {
+      expect(combined, `chhattisgarh-rajya mobile-reg must not claim "${forbidden}"`).not.toContain(forbidden);
+    }
+  });
+
+  test('/mobile-number-registration/ubi/ cites SRF-1, Non-Home branches, Union ease rebrand, Rs 59 fee & Self-IVR exclusion', async ({ page }) => {
+    await gotoDom(page, '/mobile-number-registration/ubi/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+
+    const guide = page.getByTestId('ubi-registration-guide');
+    await expect(guide).toBeVisible();
+    await expect(page.getByTestId('mobile-reg-generic-guidance')).toHaveCount(0);
+
+    for (const href of [
+      'https://www.unionbankofindia.bank.in/en/common/services-available-at-non-home-branches',
+      'https://www.unionbankofindia.bank.in/pdf/service%20request%20form%20(srf-1).pdf',
+      'https://www.unionbankofindia.bank.in/pdf/service-charges-on-inland-services-other-than-advances-01apr2023.pdf',
+      'https://www.unionbankofindia.bank.in/en/details/self-atm-pin-generation-through-ivr',
+      'https://www.unionbankofindia.bank.in/en/listing/app-banking',
+      'https://www.unionbankofindia.bank.in/en/details/union-ease',
+      'https://www.unionbankofindia.bank.in/en/details/call-center-24x7',
+      'https://ubicards.unionbankofindia.bank.in/access/securityMeasures!go.action',
+    ]) {
+      await expect(guide.locator(`a[href="${href}"]`)).toBeVisible();
+    }
+
+    const supportCard = page.getByTestId('mobile-reg-support-card');
+    await expect(supportCard).toBeVisible();
+    await expect(supportCard.locator('a[href="tel:1800-2333"]')).toBeVisible();
+
+    const bodyText = await page.locator('main').innerText();
+    expect(bodyText).toContain('SRF-1');
+    expect(bodyText).toContain('Section 2');
+    expect(bodyText).toContain('नॉन-होम');
+    expect(bodyText).toContain('Union ease');
+    expect(bodyText).toContain('VYOM');
+    expect(bodyText).toContain('11 नवंबर 2025');
+    expect(bodyText).toContain('₹50.00');
+    expect(bodyText).toContain('₹59.00');
+    expect(bodyText).toContain('Self-IVR');
+    expect(bodyText).toContain('1800 208 2244');
+    expect(bodyText).toContain('1800 2222 43');
+    expect(bodyText).toContain('080-61817110');
+    expect(bodyText).toContain('9666606060');
+    expect(bodyText).toContain('प्रकाशित नहीं है');
+
+    const schemas = await getJsonLdScripts(page);
+    const howTo = findSchema(schemas, 'HowTo') as { step: { name: string; text: string }[] };
+    const faq = findSchema(schemas, 'FAQPage') as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(howTo?.step?.length).toBe(3);
+    expect(faq?.mainEntity?.length).toBe(6);
+    expect(findSchema(schemas, 'BreadcrumbList')).toBeTruthy();
+
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(description).toBeTruthy();
+    expect(description!.length).toBeLessThanOrEqual(165);
+
+    const combined = `${bodyText} ${JSON.stringify(schemas)} ${description}`;
+    for (const forbidden of [
+      '24-48 घंटे',
+      '48 घंटे',
+      '5-7 दिन',
+      'यह सेवा मुफ़्त है',
+      'बिल्कुल मुफ़्त',
+      'KYC / Mobile Registration form मांगें',
+      '"Mobile Registration" option select करें',
+      'OTP आएगा — verify करें',
+      'Aadhaar card और passbook की copy',
+      'PAN card',
+    ]) {
+      expect(combined, `ubi mobile-reg must not claim "${forbidden}"`).not.toContain(forbidden);
+    }
+  });
+
+  test('/atm-pin/haryana-gramin/ cites Circular 01/2023 DCPIN SMS + SHGB Mobile App flow, WhatsApp exclusion & official hgb.bank.in sources', async ({ page }) => {
+    await gotoDom(page, '/atm-pin/haryana-gramin/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+
+    const guide = page.getByTestId('atm-pin-guide');
+    await expect(guide).toBeVisible();
+    await expect(page.getByTestId('atm-pin-generic-guidance')).toHaveCount(0);
+
+    const steps = guide.getByTestId('atm-pin-guide-steps').locator('li');
+    await expect(steps).toHaveCount(2);
+
+    for (const href of [
+      'https://hgb.bank.in/',
+      'https://hgb.bank.in/e-services',
+      'https://hgb.bank.in/e-services/sms-banking',
+      'https://hgb.bank.in/e-services/mobile-banking',
+      'https://hgb.bank.in/e-services/whatsapp-banking',
+      'https://hgb.bank.in/Contact/',
+    ]) {
+      await expect(guide.locator(`a[href="${href}"]`).first()).toBeVisible();
+    }
+
+    const bodyText = await page.locator('main').innerText();
+    expect(bodyText).toContain('Circular 01/2023');
+    expect(bodyText).toContain('DCPIN <space> DEBCARDNUMBER');
+    expect(bodyText).toContain('+91-8750711119');
+    expect(bodyText).toContain('SHGB Mobile Banking App');
+    expect(bodyText).toContain('Circular 21/2024');
+    expect(bodyText).toContain('PUNB0HGB001');
+    expect(bodyText).toContain('1800 180 7777');
+    expect(bodyText).toContain('404');
+    expect(bodyText).toContain('प्रकाशित नहीं');
+
+    const schemas = await getJsonLdScripts(page);
+    const howTo = findSchema(schemas, 'HowTo') as { step: { name: string; text: string }[] };
+    const faq = findSchema(schemas, 'FAQPage') as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(howTo?.step?.length).toBe(2);
+    expect(faq?.mainEntity?.length).toBe(4);
+    expect(findSchema(schemas, 'BreadcrumbList')).toBeTruthy();
+
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(description).toBeTruthy();
+    expect(description!.length).toBeLessThanOrEqual(165);
+
+    const combined = `${bodyText} ${JSON.stringify(schemas)} ${description}`;
+    for (const forbidden of [
+      'Green PIN ऑनलाइन',
+      '4 तरीके हैं',
+      'सबसे आसान तरीका net banking है',
+      'Green PIN सेवा मुफ़्त है',
+      'यह सेवा मुफ़्त है',
+      'PIN generation मुफ़्त है',
+      'Net banking में login करें',
+      'call करके OTP लें',
+      '24-48 घंटे',
+    ]) {
+      expect(combined, `haryana-gramin atm-pin must not claim "${forbidden}"`).not.toContain(forbidden);
+    }
+  });
+
+  test('/mobile-number-registration/jharkhand-gramin/ cites jrgbank.bank.in/faq home-branch rule, helplines & no online/ATM self-service', async ({ page }) => {
+    await gotoDom(page, '/mobile-number-registration/jharkhand-gramin/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+
+    const guide = page.getByTestId('jharkhand-gramin-registration-guide');
+    await expect(guide).toBeVisible();
+    await expect(page.getByTestId('mobile-reg-generic-guidance')).toHaveCount(0);
+
+    for (const href of [
+      'https://jrgbank.bank.in/index',
+      'https://jrgbank.bank.in/faq',
+      'https://jrgbank.bank.in/complaint_form',
+      'https://jrgbank.bank.in/administrative_offices',
+      'https://inb.jrgbank.bank.in/JRGBOnline/',
+    ]) {
+      await expect(guide.locator(`a[href="${href}"]`)).toBeVisible();
+    }
+
+    const supportCard = page.getByTestId('mobile-reg-support-card');
+    await expect(supportCard).toBeVisible();
+    await expect(supportCard.locator('a[href="tel:18005327444"]')).toBeVisible();
+
+    const bodyText = await page.locator('main').innerText();
+    expect(bodyText).toContain('home branch');
+    expect(bodyText).toContain('18005327444');
+    expect(bodyText).toContain('18008331004');
+    expect(bodyText).toContain('18001236230');
+    expect(bodyText).toContain('inb.jrgbank.bank.in/JRGBOnline/');
+    expect(bodyText).toContain('Jharkhand Rajya Mobile Banking');
+    expect(bodyText).toContain('Ranchi');
+    expect(bodyText).toContain('प्रकाशित नहीं है');
+
+    const schemas = await getJsonLdScripts(page);
+    const howTo = findSchema(schemas, 'HowTo') as { step: { name: string; text: string }[] };
+    const faq = findSchema(schemas, 'FAQPage') as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(howTo?.step?.length).toBe(3);
+    expect(faq?.mainEntity?.length).toBe(6);
+    expect(findSchema(schemas, 'BreadcrumbList')).toBeTruthy();
+
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(description).toBeTruthy();
+    expect(description!.length).toBeLessThanOrEqual(165);
+
+    const combined = `${bodyText} ${JSON.stringify(schemas)} ${description}`;
+    for (const forbidden of [
+      '24-48 घंटे',
+      '48 घंटे',
+      '5-7 दिन',
+      'यह सेवा मुफ़्त है',
+      'बिल्कुल मुफ़्त',
+      'KYC / Mobile Registration form मांगें',
+      '"Mobile Registration" option select करें',
+      'OTP आएगा — verify करें',
+      'Aadhaar card और passbook की copy',
+      'PAN card',
+    ]) {
+      expect(combined, `jharkhand-gramin mobile-reg must not claim "${forbidden}"`).not.toContain(forbidden);
     }
   });
 });

@@ -350,5 +350,5 @@ test('Odisha PIN guidance does not infer a linked mobile or legacy-customer elig
 });
 
 test('the ATM-PIN guide registry never grows silently past the verified banks', () => {
-  expect(Object.keys(ATM_PIN_GUIDES)).toHaveLength(4);
+  expect(Object.keys(ATM_PIN_GUIDES)).toHaveLength(6);
 });

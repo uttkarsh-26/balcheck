@@ -7,7 +7,7 @@
 // Source: GSC finalized 90-day window for sc-domain:balcheck.in, 2026-09-09..2026-12-07.
 // Generated: 2026-12-13
 // Scope: service leaves ONLY across the 10 service route families.
-// Criterion: keep indexable when clicks >= 50 OR URL is a verified bank-specific guide (27 service-leaf guides).
+// Criterion: keep indexable when clicks >= 50 OR URL is a verified bank-specific guide (33 service-leaf guides).
 //
 // Counts: 638 service-leaf URLs noindexed of 722 in the repo inventory (84 kept).
 // Per family (inventory/keep/noindex): atm-pin=75/20/55, toll-free-number=63/0/63, missed-call=59/2/57, balance-enquiry=75/4/71, customer-care=75/3/72, mini-statement=75/12/63, sms-banking=75/5/70, net-banking=75/6/69, aadhaar-link=75/4/71, mobile-number-registration=75/28/47.
@@ -59,14 +59,15 @@ export const indexPolicy = {
   },
   verifiedGuides: {
     'atm-pin': [
-      'indian-bank', 'odisha-grameen', 'psb', 'rajasthan-gramin', 'up-gramin'
+      'bihar-gramin', 'haryana-gramin', 'indian-bank', 'odisha-grameen', 'psb',
+      'rajasthan-gramin', 'up-gramin'
     ],
     'toll-free-number': [],
     'missed-call': [
       'ippb'
     ],
     'balance-enquiry': [
-      'up-gramin'
+      'baroda-up-gramin', 'up-gramin'
     ],
     'customer-care': [],
     'mini-statement': [
@@ -82,8 +83,9 @@ export const indexPolicy = {
       'rajasthan-gramin'
     ],
     'mobile-number-registration': [
-      'bihar-gramin', 'boi', 'canara', 'central-bank', 'indian-bank', 'maharashtra-gramin',
-      'mp-gramin', 'rajasthan-gramin', 'uco-bank', 'up-gramin'
+      'bihar-gramin', 'boi', 'canara', 'central-bank', 'chhattisgarh-rajya', 'indian-bank',
+      'jharkhand-gramin', 'maharashtra-gramin', 'mp-gramin', 'rajasthan-gramin', 'ubi',
+      'uco-bank', 'up-gramin'
     ],
   },
   keep: {

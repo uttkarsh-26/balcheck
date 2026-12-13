@@ -12,7 +12,14 @@ import { banks } from '../src/data/banks';
  * other bank keeps the generic template as its deterministic fallback.
  */
 const STEP_BY_STEP_SLUGS = ['odisha-grameen', 'psb'] as const;
-const GUIDE_SLUGS = ['odisha-grameen', 'psb', 'rajasthan-gramin', 'up-gramin'] as const;
+const GUIDE_SLUGS = [
+  'bihar-gramin',
+  'haryana-gramin',
+  'odisha-grameen',
+  'psb',
+  'rajasthan-gramin',
+  'up-gramin',
+] as const;
 
 /** Claims the audited template made that no cited source supports. */
 const UNSUPPORTED_CLAIMS = [
@@ -75,6 +82,31 @@ test('step-by-step pilot guides have contiguous, ordered, substantial steps whil
     'https://upgb.bank.in/mobile-banking.php',
     'https://upgb.bank.in/webdata/pdf/ATM%20Onboarding.pdf',
     'https://ibanking.upgb.bank.in/',
+  ]);
+
+  const bgb = getAtmPinGuide('bihar-gramin')!;
+  expect(bgb.steps).toEqual([]);
+  expect(bgb.additionalSources?.map((s) => s.url)).toEqual([
+    'https://bgb.bank.in/public/assets/assets_web/images/225131027Digital%20Banking%20Charges.pdf',
+    'https://bgb.bank.in/rupay-debit-card',
+    'https://bgb.bank.in/pmjdy-debit-card',
+    'https://bgb.bank.in/mobile-banking',
+    'https://bgb.bank.in/welcome/aboutus/1',
+    'https://bgb.bank.in/contact',
+  ]);
+
+  // haryana-gramin publishes a verified 2-step SMS + Mobile App Green PIN flow (Circular 01/2023).
+  const hgb = getAtmPinGuide('haryana-gramin')!;
+  expect(hgb.steps).toHaveLength(2);
+  expect(hgb.steps[0].detail).toContain('DCPIN <space> DEBCARDNUMBER');
+  expect(hgb.steps[0].detail).toContain('+91-8750711119');
+  expect(hgb.steps[1].detail).toContain('SHGB Mobile Banking App');
+  expect(hgb.additionalSources?.map((s) => s.url)).toEqual([
+    'https://hgb.bank.in/',
+    'https://hgb.bank.in/e-services',
+    'https://hgb.bank.in/e-services/mobile-banking',
+    'https://hgb.bank.in/e-services/whatsapp-banking',
+    'https://hgb.bank.in/Contact/',
   ]);
 });
 
