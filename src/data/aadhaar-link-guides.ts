@@ -280,9 +280,118 @@ const upGramin: AadhaarLinkGuide = {
   ],
 };
 
+// Official public sources verified 2026-12-13 (balcheck-final-b-20261213.json, item 17):
+// - Amalgamation: Per Gazette S.O. 1631(E) dated 05.04.2025, MGB and VKGB amalgamated into
+//   Maharashtra Gramin Bank w.e.f. 01.05.2025 under Bank of Maharashtra sponsorship.
+// - https://www.mahagramin.bank.in/dbt (Govt. DBT benefits via Aadhaar Payments Bridge System APBS are credited provided Aadhaar number is linked to accounts at MGB branches)
+// - https://www.mahagramin.bank.in/contact & https://www.mahagramin.bank.in/head-office (+91 0240-2590050, crm@mahagramin.bank.in, loan enquiry missed call 18002331765)
+// - https://www.mahagramin.bank.in/writereaddata/doclibrary/06980aa0-582b-48e1-9dcc-ed1d8ffd2d91.pdf
+// - https://www.mahagramin.bank.in/
+// - https://myaadhaar.uidai.gov.in/bank-seeding-status/en (official UIDAI/NPCI mapper status check)
+// Evidence limits:
+// - NO online, SMS, Mobile App, or ATM self-service Aadhaar seeding / NPCI DBT mapping instructions published on mahagramin.bank.in.
+// - NO toll-free 1800 general customer care number published on mahagramin.bank.in/contact or /head-office (only 0240-2590050 and crm@mahagramin.bank.in are published there).
+const maharashtraGramin: AadhaarLinkGuide = {
+  variant: 'verified-channels',
+  checkedOn: '2026-12-13',
+  description:
+    'महाराष्ट्र ग्रामीण बैंक (MGB, mahagramin.bank.in/dbt) Aadhaar seeding: शाखा में DBT/APBS लिंकिंग व myAadhaar स्थिति जांच। ऑनलाइन/SMS/ATM seeding प्रकाशित नहीं।',
+  introduction:
+    'Maharashtra Gramin Bank (MGB, आधिकारिक पोर्टल https://www.mahagramin.bank.in/) की आधिकारिक वेबसाइट पर ऑनलाइन, SMS, Mobile App या ATM से self-service Aadhaar seeding की कोई प्रक्रिया प्रकाशित नहीं है। आधिकारिक mahagramin.bank.in/dbt पेज के अनुसार सरकारी DBT लाभ (APBS) प्राप्त करने के लिए खाते में Aadhaar नंबर MGB शाखा में लिंक कराया जाता है।',
+  quickAnswer:
+    'Maharashtra Gramin Bank (mahagramin.bank.in/dbt) पर ऑनलाइन, SMS, Mobile App या ATM से self-service Aadhaar seeding / NPCI DBT मैपिंग निर्देश प्रकाशित नहीं हैं। आधिकारिक DBT पेज के अनुसार Aadhaar Payments Bridge System (APBS) से सरकारी DBT लाभ पाने के लिए अपना Aadhaar नंबर MGB शाखा में खाते से लिंक कराएँ। सीडिंग स्थिति जांचने के लिए UIDAI के myaadhaar.uidai.gov.in/bank-seeding-status/en का उपयोग करें। ग्राहक सहायता: +91 0240-2590050 / crm@mahagramin.bank.in।',
+  amalgamationNotice: {
+    heading: 'विलय संदर्भ (Gazette S.O. 1631(E) दिनांक 05.04.2025 — 1 मई 2025)',
+    body: 'भारत सरकार की राजपत्र अधिसूचना S.O. 1631(E) (दिनांक 05.04.2025) के अनुसार 01.05.2025 से Maharashtra Gramin Bank (MGB) और Vidharbha Konkan Gramin Bank (VKGB) का विलय होकर Bank of Maharashtra के प्रायोजन (sponsorship) में Maharashtra Gramin Bank बना है।',
+  },
+  channelsHeading: 'Maharashtra Gramin Bank (MGB) में Aadhaar / DBT सीडिंग के सत्यापित माध्यम (mahagramin.bank.in)',
+  channelsIntro:
+    '2026-12-13 को www.mahagramin.bank.in/dbt, /contact, /head-office और UIDAI पोर्टल से सत्यापित जानकारी:',
+  channels: [
+    {
+      title: '1. MGB शाखा में Aadhaar लिंकिंग (DBT / APBS हेतु — mahagramin.bank.in/dbt)',
+      detail:
+        'आधिकारिक www.mahagramin.bank.in/dbt के अनुसार सरकारी Direct Benefit Transfer (DBT) लाभ Aadhaar Payments Bridge System (APBS) के ज़रिए खाते में तभी जमा होते हैं जब Aadhaar नंबर MGB शाखा में खाते से लिंक किया गया हो। आवश्यक KYC दस्तावेज़, DBT सहमति फॉर्म और समय की पुष्टि अपनी नजदीकी MGB शाखा से करें।',
+      href: 'https://www.mahagramin.bank.in/dbt',
+      linkLabel: 'MGB आधिकारिक DBT पेज (mahagramin.bank.in/dbt) देखें',
+    },
+    {
+      title: '2. UIDAI / NPCI Bank Seeding Status जांच पोर्टल',
+      detail:
+        'NPCI मैपर में आपका Aadhaar किस बैंक से सीड है, यह ऑनलाइन जांचने के लिए आधिकारिक UIDAI पोर्टल https://myaadhaar.uidai.gov.in/bank-seeding-status/en का उपयोग करें। ध्यान दें: यह पोर्टल NPCI मैपर स्थिति दिखाता है; खाते के CBS/KYC रिकॉर्ड की पुष्टि अपनी MGB शाखा से करें।',
+      href: 'https://myaadhaar.uidai.gov.in/bank-seeding-status/en',
+      linkLabel: 'UIDAI Bank Seeding Status पोर्टल खोलें',
+    },
+    {
+      title: '3. आधिकारिक Head Office ग्राहक सहायता (+91 0240-2590050 / crm@mahagramin.bank.in)',
+      detail:
+        'www.mahagramin.bank.in/contact और /head-office पर ग्राहक सहायता के लिए लैंडलाइन +91 0240-2590050 और ईमेल crm@mahagramin.bank.in प्रकाशित हैं (18002331765 लोन पूछताछ मिस्ड-कॉल के लिए प्रकाशित है)। इन पेजों पर कोई अलग 1800 सामान्य कस्टमर केयर नंबर प्रकाशित नहीं है।',
+      href: 'https://www.mahagramin.bank.in/contact',
+      linkLabel: 'MGB Contact Us (mahagramin.bank.in/contact) देखें',
+    },
+  ],
+  distinctions: [
+    'बैंक का CBS/KYC रिकॉर्ड: सामान्य बैंक KYC के लिए Aadhaar देना स्वैच्छिक (voluntary) है; अन्य आधिकारिक वैध दस्तावेज़ (OVD) भी उपयोग किए जा सकते हैं। केवल Aadhaar अधिनियम की धारा 7 के तहत अधिसूचित सरकारी सब्सिडी या DBT लाभ के लिए Aadhaar देना आवश्यक होता है।',
+    'NPCI APBS / DBT मैपिंग अलग चरण है: बैंक के CBS/KYC रिकॉर्ड में Aadhaar जुड़ना और सरकारी सब्सिडी के लिए NPCI के APBS मैपर में सीडिंग (DBT mapping) दो अलग चरण हैं — दोनों की स्थिति अपनी MGB शाखा और myAadhaar पोर्टल से अलग-अलग जांचें।',
+    'UIDAI मोबाइल रिकॉर्ड अलग है: UIDAI में आधार से जुड़ा मोबाइल नंबर और MGB बैंक खाते में पंजीकृत मोबाइल नंबर अलग-अलग रिकॉर्ड हैं।',
+  ],
+  guidance: [
+    'NPCI मैपर में DBT बैंक सीडिंग स्थिति जांचने के लिए https://myaadhaar.uidai.gov.in/bank-seeding-status/en देखें और खाते के CBS/KYC रिकॉर्ड की पुष्टि सीधे अपनी MGB शाखा से करें।',
+    'शाखा जाने से पहले आवश्यक दस्तावेज़, DBT मैंडेट/सहमति फॉर्म और अपेक्षित समय की पुष्टि अपनी शाखा या Head Office ग्राहक सहायता +91 0240-2590050 / crm@mahagramin.bank.in से कर लें।',
+    'BalCheck पर या किसी अनजान कॉल, SMS लिंक या तीसरे पक्ष के साथ अपना Aadhaar नंबर, OTP, ATM PIN या बैंक खाता विवरण कभी साझा न करें।',
+  ],
+  evidenceLimits: [
+    'mahagramin.bank.in पर ऑनलाइन, SMS, Mobile App या ATM के ज़रिए self-service Aadhaar seeding / NPCI DBT मैपिंग के कोई निर्देश प्रकाशित नहीं हैं।',
+    'mahagramin.bank.in/contact या /head-office पर कोई टोल-फ्री 1800 सामान्य कस्टमर केयर नंबर प्रकाशित नहीं है — केवल +91 0240-2590050 और crm@mahagramin.bank.in प्रकाशित हैं (18002331765 लोन पूछताछ हेतु है)।',
+    'डेटासेट नोट: हमारे बेसलाइन रिकॉर्ड में 9549224443 दर्ज है, लेकिन जांचे गए mahagramin.bank.in/contact या /dbt पेजों पर यह नंबर सामान्य ग्राहक सहायता के रूप में प्रकाशित नहीं है।',
+    'mahagramin.bank.in/dbt पर Aadhaar seeding का कोई शुल्क (fee) या लगने वाला समय (turnaround time) प्रकाशित नहीं है।',
+  ],
+  sources: [
+    { label: 'MGB: Direct Benefit Transfer (DBT / APBS शाखा Aadhaar लिंकिंग — mahagramin.bank.in/dbt)', href: 'https://www.mahagramin.bank.in/dbt' },
+    { label: 'MGB: आधिकारिक वेबसाइट (www.mahagramin.bank.in)', href: 'https://www.mahagramin.bank.in/' },
+    { label: 'MGB: Contact Us (+91 0240-2590050, crm@mahagramin.bank.in)', href: 'https://www.mahagramin.bank.in/contact' },
+    { label: 'MGB: Head Office संपर्क विवरण (mahagramin.bank.in/head-office)', href: 'https://www.mahagramin.bank.in/head-office' },
+    { label: 'MGB: Amalgamation दस्तावेज़ PDF (Gazette S.O. 1631(E), MGB + VKGB विलय)', href: 'https://www.mahagramin.bank.in/writereaddata/doclibrary/06980aa0-582b-48e1-9dcc-ed1d8ffd2d91.pdf' },
+    { label: 'UIDAI: आधिकारिक Bank Seeding Status पोर्टल (myaadhaar.uidai.gov.in)', href: 'https://myaadhaar.uidai.gov.in/bank-seeding-status/en' },
+  ],
+  supportCard: {
+    heading: '🎧 आधिकारिक Maharashtra Gramin Bank (MGB) ग्राहक सहायता (mahagramin.bank.in/contact)',
+    primaryPhone: '0240-2590050',
+    note: 'Head Office Customer Support: +91 0240-2590050 · ईमेल: crm@mahagramin.bank.in · लोन पूछताछ मिस्ड कॉल: 18002331765 (इन पेजों पर कोई अलग 1800 सामान्य कस्टमर केयर नंबर प्रकाशित नहीं है)।',
+  },
+  evidenceScope: 'MGB phone number record — balance enquiry और customer care number',
+  faqs: [
+    {
+      q: 'Maharashtra Gramin Bank (MGB) खाते में DBT के लिए Aadhaar कैसे लिंक कराएँ?',
+      a: 'आधिकारिक www.mahagramin.bank.in/dbt के अनुसार Aadhaar Payments Bridge System (APBS) से सरकारी DBT लाभ पाने के लिए अपना Aadhaar नंबर MGB शाखा में खाते से लिंक कराना होता है। आवश्यक दस्तावेज़ और DBT सहमति फॉर्म की पुष्टि अपनी नजदीकी MGB शाखा से करें।',
+    },
+    {
+      q: 'क्या MGB में ऑनलाइन, SMS, Mobile App या ATM से Aadhaar seeding हो सकती है?',
+      a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक mahagramin.bank.in पेजों पर ऑनलाइन, SMS, Mobile App या ATM के ज़रिए self-service Aadhaar seeding या NPCI DBT मैपिंग की कोई प्रक्रिया प्रकाशित नहीं है।',
+    },
+    {
+      q: 'MGB में Aadhaar / DBT बैंक सीडिंग की स्थिति ऑनलाइन कैसे जांचें?',
+      a: 'NPCI मैपर में किस बैंक का नाम दर्ज है, यह देखने के लिए UIDAI के आधिकारिक पोर्टल https://myaadhaar.uidai.gov.in/bank-seeding-status/en पर "Bank Seeding Status" जांच सकते हैं। खाते के CBS/KYC रिकॉर्ड की पुष्टि अपनी MGB शाखा से करें।',
+    },
+    {
+      q: 'क्या VKGB का विलय Maharashtra Gramin Bank (MGB) में हो चुका है?',
+      a: 'हाँ। भारत सरकार की राजपत्र अधिसूचना S.O. 1631(E) (दिनांक 05.04.2025) के अनुसार 01.05.2025 से MGB और Vidharbha Konkan Gramin Bank (VKGB) का विलय Bank of Maharashtra के प्रायोजन में Maharashtra Gramin Bank में हो चुका है।',
+    },
+    {
+      q: 'क्या KYC के लिए Aadhaar अनिवार्य है और CBS/KYC व NPCI DBT मैपिंग में क्या अंतर है?',
+      a: 'सामान्य बैंक KYC के लिए Aadhaar देना स्वैच्छिक (voluntary) है; अन्य आधिकारिक वैध दस्तावेज़ (OVD) भी उपयोग किए जा सकते हैं। केवल Aadhaar अधिनियम की धारा 7 के तहत अधिसूचित सरकारी सब्सिडी/DBT के लिए Aadhaar देना आवश्यक होता है। बैंक का CBS/KYC रिकॉर्ड और NPCI APBS/DBT मैपर दो अलग चरण हैं।',
+    },
+    {
+      q: 'Maharashtra Gramin Bank (MGB) की आधिकारिक ग्राहक सहायता जानकारी क्या है?',
+      a: 'www.mahagramin.bank.in/contact और /head-office के अनुसार Head Office Customer Support लैंडलाइन +91 0240-2590050 और ईमेल crm@mahagramin.bank.in हैं (18002331765 लोन पूछताछ मिस्ड-कॉल हेतु है; कोई अलग 1800 सामान्य कस्टमर केयर नंबर वहाँ प्रकाशित नहीं है)।',
+    },
+  ],
+};
+
 export function getAadhaarLinkGuide(bank: Pick<Bank, 'slug'>): AadhaarLinkGuide | null {
   if (bank.slug === 'rajasthan-gramin') return rajasthan;
   if (bank.slug === 'bihar-gramin') return biharGramin;
   if (bank.slug === 'up-gramin') return upGramin;
+  if (bank.slug === 'maharashtra-gramin') return maharashtraGramin;
   return null;
 }

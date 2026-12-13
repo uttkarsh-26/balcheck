@@ -23,6 +23,285 @@ export interface MiniStatementGuide {
 }
 
 export function getMiniStatementGuide(bank: Bank): MiniStatementGuide | undefined {
+  if (bank.slug === 'baroda-up-gramin') {
+    // Official public sources verified 2026-12-13 (balcheck-final-b-20261213.json, item 15):
+    // - Amalgamation: Per Gazette of India Notification CG-DL-E-07042025-262329 dated 07.04.2025,
+    //   Baroda U.P. Bank, Aryavart Bank, and Prathama U.P. Gramin Bank amalgamated into
+    //   Uttar Pradesh Gramin Bank (UPGB) w.e.f. 01.05.2025.
+    // - https://upgb.bank.in/
+    // - https://ibanking.upgb.bank.in/ (Internet Banking explicitly lists Mini Statement & Account Statement; branch registration via internet-banking.php)
+    // - https://upgb.bank.in/internet-banking.php
+    // - https://upgb.bank.in/mobile-banking.php (UPGB M-Tarang app — branch registration + Google Play / App Store download)
+    // - https://upgb.bank.in/Miss-Call-Facility.php (9986454440 is explicitly balance-only: last four digits & current balance, NOT mini statement)
+    // - https://upgb.bank.in/debit-card.php
+    // - https://upgb.bank.in/contact_upgb.php (Toll-Free 1800-180-0225 / 1800-102-0304, 10:00 a.m. to 5:00 p.m. working days; 24x7 ATM block 1800-229-779 / +91 93239 90644 / 022-2676 3671; ibanking.ho@upgb.bank.in / HO@upgb.bank.in)
+    // Evidence limits:
+    // - NO WhatsApp Banking service or number published on upgb.bank.in.
+    // - NO dedicated mini-statement missed-call or SMS-pull number (9986454440 is balance-only).
+    // - NO standalone ATM or Passbook mini-statement guide page on upgb.bank.in.
+    // - Baseline drift: banks.ts lists legacy barodaupbank.in and 1800-180-7700; live post-amalgamation site is upgb.bank.in with 1800-180-0225 / 1800-102-0304.
+    return {
+      slug: 'baroda-up-gramin',
+      checkedOn: '2026-12-13',
+      description:
+        'Baroda UP Bank (अब UPGB, upgb.bank.in) Mini Statement: ibanking.upgb.bank.in व UPGB M-Tarang ऐप। 9986454440 केवल बैलेंस; WhatsApp Banking नहीं।',
+      quickAnswer: `Baroda UP Gramin Bank (बड़ौदा यूपी बैंक) 1 मई 2025 से Uttar Pradesh Gramin Bank (UPGB, राजपत्र अधिसूचना CG-DL-E-07042025-262329 दिनांक 07.04.2025) में विलय हो चुका है। UPGB की आधिकारिक वेबसाइट upgb.bank.in पर कोई dedicated mini-statement missed-call number verified नहीं है। Balance number ${bank.missedCall} को mini-statement number न मानें — आधिकारिक Miss-Call-Facility.php के अनुसार 9986454440 केवल खाते के अंतिम 4 अंक व वर्तमान बैलेंस बताता है, mini statement नहीं। सत्यापित आधिकारिक विकल्प: UPGB Internet Banking (ibanking.upgb.bank.in — Mini Statement व Account Statement) और UPGB M-Tarang मोबाइल बैंकिंग ऐप। WhatsApp Banking प्रकाशित नहीं है। टोल-फ्री हेल्पलाइन: 1800-180-0225 / 1800-102-0304 (कार्यदिवस 10:00 AM–5:00 PM)।`,
+      officialChannelsHeading: 'Baroda UP Bank / UPGB Mini Statement के सत्यापित आधिकारिक माध्यम (upgb.bank.in)',
+      officialChannelsIntro:
+        'राजपत्र अधिसूचना CG-DL-E-07042025-262329 (07.04.2025) के तहत Baroda U.P. Bank, Aryavart Bank और Prathama U.P. Gramin Bank 01.05.2025 से Uttar Pradesh Gramin Bank (UPGB) में विलय हो चुके हैं। 2026-12-13 को live upgb.bank.in से सत्यापित माध्यम:',
+      officialChannels: [
+        {
+          title: 'UPGB Internet Banking (ibanking.upgb.bank.in — Mini Statement व Account Statement)',
+          detail:
+            'आधिकारिक पोर्टल https://ibanking.upgb.bank.in/ की सुविधाओं में Mini Statement और Account Statement स्पष्ट रूप से शामिल हैं। upgb.bank.in/internet-banking.php के अनुसार इंटरनेट बैंकिंग पंजीकरण अपनी UPGB शाखा के माध्यम से कराना होता है। तकनीकी सहायता ईमेल: ibanking.ho@upgb.bank.in।',
+          href: 'https://ibanking.upgb.bank.in/',
+          linkLabel: 'UPGB Internet Banking पोर्टल (ibanking.upgb.bank.in) खोलें',
+        },
+        {
+          title: 'UPGB M-Tarang Mobile Banking App',
+          detail:
+            'upgb.bank.in/mobile-banking.php के अनुसार आधिकारिक मोबाइल बैंकिंग ऐप "UPGB M-Tarang" है, जो Google Play Store और Apple App Store पर उपलब्ध है और इसके लिए शाखा पंजीकरण आवश्यक है।',
+          href: 'https://upgb.bank.in/mobile-banking.php',
+          linkLabel: 'UPGB M-Tarang Mobile Banking पेज देखें',
+        },
+        {
+          title: 'Missed Call 9986454440 (केवल बैलेंस) और आधिकारिक UPGB हेल्पलाइन',
+          detail:
+            'upgb.bank.in/Miss-Call-Facility.php स्पष्ट करता है कि 9986454440 पर मिस्ड कॉल से केवल खाते के अंतिम 4 अंक और वर्तमान बैलेंस का SMS मिलता है, mini statement नहीं। लाइव contact_upgb.php पर टोल-फ्री हेल्पलाइन 1800-180-0225 व 1800-102-0304 (कार्यदिवस 10:00 AM से 5:00 PM), 24×7 ATM ब्लॉक 1800-229-779 / +91 93239 90644 / 022-2676 3671 और ईमेल HO@upgb.bank.in प्रकाशित हैं।',
+          href: 'https://upgb.bank.in/contact_upgb.php',
+          linkLabel: 'UPGB Contact Us (upgb.bank.in/contact_upgb.php) देखें',
+        },
+      ],
+      accessSteps: [
+        `Balance number ${bank.missedCall} को mini-statement number न मानें: upgb.bank.in/Miss-Call-Facility.php के अनुसार 9986454440 केवल balance-only सुविधा के लिए है।`,
+        'ऑनलाइन Mini Statement और Account Statement के लिए अपनी UPGB शाखा में Internet Banking पंजीकरण कराएँ (upgb.bank.in/internet-banking.php) और आधिकारिक पोर्टल ibanking.upgb.bank.in में लॉगिन करें।',
+        'मोबाइल से खाता विवरण देखने के लिए शाखा पंजीकरण के बाद Google Play Store या App Store से आधिकारिक UPGB M-Tarang ऐप (upgb.bank.in/mobile-banking.php) सक्रिय करें।',
+        'WhatsApp Banking या अनजान SMS कीवर्ड पर निर्भर न रहें (upgb.bank.in पर कोई WhatsApp Banking या SMS-pull mini statement प्रकाशित नहीं है)। सहायता के लिए UPGB टोल-फ्री 1800-180-0225 / 1800-102-0304 (10:00 AM–5:00 PM कार्यदिवस) पर संपर्क करें।',
+      ],
+      evidenceLimits: [
+        'upgb.bank.in पर कोई WhatsApp Banking सेवा या नंबर प्रकाशित नहीं है।',
+        'Mini Statement के लिए कोई समर्पित missed-call या SMS-pull नंबर प्रकाशित नहीं है — 9986454440 केवल बैलेंस पूछताछ के लिए है।',
+        'upgb.bank.in पर ATM या शाखा Passbook से mini statement निकालने का कोई अलग गाइड पेज प्रकाशित नहीं है।',
+        `डेटासेट नोट: हमारे पुराने रिकॉर्ड में पूर्व-विलय वेबसाइट ${bank.website} और हेल्पलाइन ${bank.customerCare} दर्ज हैं, जबकि 1 मई 2025 के विलय के बाद लाइव आधिकारिक वेबसाइट https://upgb.bank.in/ और टोल-फ्री नंबर 1800-180-0225 / 1800-102-0304 हैं।`,
+      ],
+      sources: [
+        { href: 'https://upgb.bank.in/', label: 'UPGB: आधिकारिक वेबसाइट (upgb.bank.in — पूर्व Baroda UP Bank)' },
+        { href: 'https://ibanking.upgb.bank.in/', label: 'UPGB: Internet Banking पोर्टल (Mini Statement व Account Statement)' },
+        { href: 'https://upgb.bank.in/internet-banking.php', label: 'UPGB: Internet Banking शाखा पंजीकरण जानकारी' },
+        { href: 'https://upgb.bank.in/mobile-banking.php', label: 'UPGB: M-Tarang Mobile Banking App' },
+        { href: 'https://upgb.bank.in/Miss-Call-Facility.php', label: 'UPGB: Miss Call Facility (9986454440 — केवल Balance)' },
+        { href: 'https://upgb.bank.in/debit-card.php', label: 'UPGB: Debit Card सेवाएँ (upgb.bank.in/debit-card.php)' },
+        { href: 'https://upgb.bank.in/contact_upgb.php', label: 'UPGB: Contact Us (1800-180-0225, 1800-102-0304, 24×7 ATM ब्लॉक)' },
+      ],
+      faqs: [
+        {
+          q: 'क्या Baroda UP Gramin Bank अब UPGB बन चुका है और mini statement कैसे देखें?',
+          a: 'हाँ। भारत सरकार की राजपत्र अधिसूचना CG-DL-E-07042025-262329 (07.04.2025) के अनुसार 01.05.2025 से Baroda U.P. Bank, Aryavart Bank और Prathama U.P. Gramin Bank का विलय होकर Uttar Pradesh Gramin Bank (UPGB, upgb.bank.in) बन गया है। Mini statement के लिए आधिकारिक UPGB Internet Banking (ibanking.upgb.bank.in) और UPGB M-Tarang मोबाइल बैंकिंग ऐप सत्यापित माध्यम हैं।',
+        },
+        {
+          q: 'क्या 9986454440 पर मिस्ड कॉल देने से Baroda UP / UPGB का mini statement मिलता है?',
+          a: 'नहीं। आधिकारिक upgb.bank.in/Miss-Call-Facility.php स्पष्ट करता है कि 9986454440 केवल वर्तमान खाता बैलेंस और खाते के अंतिम 4 अंक जानने के लिए है, mini statement के लिए नहीं।',
+        },
+        {
+          q: 'क्या UPGB (पूर्व Baroda UP Bank) में WhatsApp Banking या SMS से mini statement उपलब्ध है?',
+          a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक upgb.bank.in पेजों पर कोई WhatsApp Banking सेवा/नंबर और कोई pull-based SMS mini statement कीवर्ड प्रकाशित नहीं है।',
+        },
+        {
+          q: 'UPGB Internet Banking और UPGB M-Tarang ऐप कैसे शुरू करें?',
+          a: 'upgb.bank.in/internet-banking.php और mobile-banking.php के अनुसार दोनों सेवाओं के लिए अपनी UPGB शाखा में पंजीकरण कराना होता है; इसके बाद ibanking.upgb.bank.in या Google Play / App Store से UPGB M-Tarang ऐप का उपयोग किया जा सकता है।',
+        },
+        {
+          q: 'Baroda UP Bank / UPGB की वर्तमान आधिकारिक हेल्पलाइन क्या है?',
+          a: 'लाइव upgb.bank.in/contact_upgb.php के अनुसार टोल-फ्री हेल्पलाइन 1800-180-0225 और 1800-102-0304 (कार्यदिवस सुबह 10:00 से शाम 5:00 बजे), 24×7 ATM ब्लॉक नंबर 1800-229-779 / +91 93239 90644 / 022-2676 3671 और ईमेल ibanking.ho@upgb.bank.in / HO@upgb.bank.in हैं (पुराने रिकॉर्ड में दर्ज 1800-180-7700 व barodaupbank.in विलय-पूर्व विवरण हैं)।',
+        },
+      ],
+    };
+  }
+
+  if (bank.slug === 'bihar-gramin') {
+    // Official public sources verified 2026-12-13 (balcheck-final-c-20261213.json, item 24):
+    // - https://bgb.bank.in/mobile-banking (BGB mBanking App explicitly lists Mini Statement & Balance enquiry; branch registration or self-registration via Debit Card after activating SMS Alert; passbook CUSTOMER_ID is User ID)
+    // - https://bgb.bank.in/rupay-debit-card & https://bgb.bank.in/pmjdy-debit-card (RuPay Classic & PMJDY Debit Cards work at any ATM incl. PNB ATMs)
+    // - https://bgb.bank.in/saving-deposit (Passbook facility at base branch)
+    // - https://bgb.bank.in/contact (Toll-Free 18001807777; banks.ts uses 1800-180-7777 for both missedCall & customerCare so balanceMode = 'customer-care')
+    // Evidence limits:
+    // - NO dedicated missed-call mini statement number or SMS keyword/shortcode published on bgb.bank.in.
+    return {
+      slug: 'bihar-gramin',
+      checkedOn: '2026-12-13',
+      description:
+        'Bihar Gramin Bank (BGB, bgb.bank.in) Mini Statement: BGB mBanking App, RuPay/PMJDY ATM (PNB ATM सहित) व पासबुक। कोई मिस्ड-कॉल/SMS नंबर प्रकाशित नहीं।',
+      quickAnswer: `Bihar Gramin Bank (BGB, bgb.bank.in) के लिए कोई dedicated mini-statement missed-call number verified नहीं है। Balance number ${bank.missedCall} को mini-statement number न मानें — 1800-180-7777 (18001807777) आधिकारिक टोल-फ्री कस्टमर केयर हेल्पलाइन है, समर्पित मिस्ड-कॉल या SMS mini-statement नंबर नहीं। सत्यापित आधिकारिक विकल्प: (1) BGB mBanking App (Mini Statement व Balance enquiry स्पष्ट सूचीबद्ध), (2) RuPay Classic / PMJDY Debit Card से किसी भी ATM (PNB ATMs सहित) पर, और (3) अपनी बेस शाखा में Passbook।`,
+      officialChannelsHeading: 'Bihar Gramin Bank (BGB) Mini Statement के सत्यापित आधिकारिक तरीके (bgb.bank.in)',
+      officialChannelsIntro:
+        '2026-12-13 को live bgb.bank.in पेजों से सत्यापित mini statement व हाल के लेन-देन देखने के माध्यम:',
+      officialChannels: [
+        {
+          title: 'BGB mBanking App (Mini Statement व Balance Enquiry)',
+          detail:
+            'bgb.bank.in/mobile-banking पर BGB mBanking App की सुविधाओं में "Mini Statement" और "Balance enquiry" स्पष्ट रूप से सूचीबद्ध हैं। पंजीकरण शाखा से या खाते में SMS Alert सक्रिय कराने के बाद Debit Card के ज़रिए self-registration से होता है (पासबुक पर छपा CUSTOMER_ID ही आपका User ID है)।',
+          href: 'https://bgb.bank.in/mobile-banking',
+          linkLabel: 'BGB Mobile Banking पेज (bgb.bank.in/mobile-banking) देखें',
+        },
+        {
+          title: 'RuPay Classic / PMJDY Debit Card (किसी भी ATM व PNB ATMs पर)',
+          detail:
+            'bgb.bank.in/rupay-debit-card और bgb.bank.in/pmjdy-debit-card के अनुसार BGB के RuPay Classic और PMJDY Debit Cards का उपयोग किसी भी ATM (प्रायोजक बैंक PNB ATMs सहित) पर ATM लेनदेन व पूछताछ के लिए किया जा सकता है।',
+          href: 'https://bgb.bank.in/rupay-debit-card',
+          linkLabel: 'BGB RuPay Debit Card जानकारी देखें',
+        },
+        {
+          title: 'बेस शाखा में Passbook व टोल-फ्री हेल्पलाइन 18001807777',
+          detail:
+            'bgb.bank.in/saving-deposit के अनुसार खाताधारकों को बेस शाखा पर Passbook सुविधा मिलती है (शाखा निकासी पर्ची के लिए भी पासबुक आवश्यक है)। सामान्य सहायता के लिए आधिकारिक टोल-फ्री हेल्पलाइन 18001807777 (1800-180-7777) उपलब्ध है।',
+          href: 'https://bgb.bank.in/saving-deposit',
+          linkLabel: 'BGB Saving Deposit व Passbook विवरण देखें',
+        },
+      ],
+      accessSteps: [
+        `Balance number ${bank.missedCall} को mini-statement number न मानें: bgb.bank.in पर कोई समर्पित मिस्ड-कॉल या SMS mini-statement नंबर प्रकाशित नहीं है — 18001807777 टोल-फ्री हेल्पलाइन है।`,
+        'मोबाइल पर Mini Statement देखने के लिए खाते में SMS Alert सक्रिय कराएँ और शाखा या Debit Card self-registration से BGB mBanking App (User ID = पासबुक का CUSTOMER_ID) सक्रिय करें।',
+        'यदि मोबाइल ऐप उपलब्ध नहीं है, तो अपने RuPay Classic या PMJDY Debit Card से नजदीकी ATM (PNB ATM सहित) पर जाएं या अपनी बेस BGB शाखा में Passbook अपडेट कराएँ।',
+        'सहायता के लिए आधिकारिक टोल-फ्री 18001807777 पर कॉल करें; कभी भी OTP, PIN, MPIN या पासवर्ड किसी से साझा न करें।',
+      ],
+      evidenceLimits: [
+        'bgb.bank.in पर Mini Statement के लिए कोई समर्पित missed-call नंबर या SMS कीवर्ड/शॉर्टकोड प्रकाशित नहीं है।',
+        '1800-180-7777 (18001807777) आधिकारिक टोल-फ्री कस्टमर केयर नंबर है — इसे मिस्ड-कॉल mini statement नंबर के रूप में लेबल नहीं किया गया है।',
+        'BGB mBanking App या ATM mini statement में दिखने वाले सटीक लेनदेन की संख्या (exact transaction count) या WhatsApp Banking bgb.bank.in पर प्रकाशित नहीं है।',
+      ],
+      sources: [
+        { href: 'https://bgb.bank.in/mobile-banking', label: 'BGB: Mobile Banking — BGB mBanking App (Mini Statement व Balance Enquiry)' },
+        { href: 'https://bgb.bank.in/rupay-debit-card', label: 'BGB: RuPay Classic Debit Card (ATMs व PNB ATMs)' },
+        { href: 'https://bgb.bank.in/pmjdy-debit-card', label: 'BGB: PMJDY Debit Card' },
+        { href: 'https://bgb.bank.in/saving-deposit', label: 'BGB: Saving Deposit व बेस शाखा Passbook सुविधा' },
+        { href: 'https://bgb.bank.in/contact', label: 'BGB: Contact Us (Toll-Free 18001807777)' },
+      ],
+      faqs: [
+        {
+          q: 'Bihar Gramin Bank (BGB) का mini statement देखने के सत्यापित तरीके कौन-से हैं?',
+          a: '2026-12-13 को जांचे गए आधिकारिक bgb.bank.in पेजों के अनुसार तीन माध्यम सत्यापित हैं: (1) BGB mBanking App (bgb.bank.in/mobile-banking में Mini Statement स्पष्ट सूचीबद्ध), (2) RuPay Classic या PMJDY Debit Card से किसी भी ATM (PNB ATMs सहित) पर, और (3) अपनी बेस BGB शाखा में Passbook अपडेट कराकर।',
+        },
+        {
+          q: 'क्या Bihar Gramin Bank में मिस्ड कॉल या SMS कीवर्ड से mini statement मिलता है?',
+          a: 'नहीं। bgb.bank.in पर Mini Statement के लिए कोई समर्पित missed-call नंबर या SMS कीवर्ड/शॉर्टकोड प्रकाशित नहीं है। 18001807777 (1800-180-7777) बैंक की टोल-फ्री कस्टमर केयर हेल्पलाइन है।',
+        },
+        {
+          q: 'BGB mBanking App में mini statement देखने के लिए पंजीकरण कैसे करें?',
+          a: 'bgb.bank.in/mobile-banking के अनुसार आप अपनी शाखा से पंजीकरण करा सकते हैं या खाते में SMS Alert सक्रिय कराने के बाद Debit Card से स्वयं पंजीकरण (self-registration) कर सकते हैं। पासबुक पर छपा CUSTOMER_ID ही आपका User ID होता है।',
+        },
+        {
+          q: 'क्या BGB का RuPay या PMJDY डेबिट कार्ड PNB ATM पर चलता है?',
+          a: 'हाँ। bgb.bank.in/rupay-debit-card और pmjdy-debit-card के अनुसार BGB के RuPay Classic और PMJDY Debit Cards किसी भी ATM (PNB ATMs सहित) पर काम करते हैं।',
+        },
+        {
+          q: 'Bihar Gramin Bank की आधिकारिक टोल-फ्री हेल्पलाइन क्या है?',
+          a: 'bgb.bank.in/contact के अनुसार आधिकारिक टोल-फ्री हेल्पलाइन 18001807777 (1800-180-7777) है। कभी भी कॉल या SMS पर OTP, PIN या पासवर्ड साझा न करें।',
+        },
+      ],
+    };
+  }
+
+  if (bank.slug === 'airtel-payments') {
+    // Official public sources verified 2026-12-13 (balcheck-final-c-20261213.json, item 25):
+    // - https://www.airtelpayments.bank.in/static/mobile-banking-policy (Airtel Thanks App / My Airtel App, USSD, SMS banking scope: View Account Balance/Statements — Mini statements, Period based, download statements)
+    // - https://www.airtelpayments.bank.in/static/terms-conditions/transit-card (Thanks App transaction history + ATM/mATM Mini Statement for Full-KYC Debit Cardholders; other-bank ATM balance enquiry/mini-statement fee Rs 9 + GST after 3 metro / 5 non-metro free txns)
+    // - https://www.airtelpayments.bank.in/frequently-asked-questions/aeps (AePS Mini Statement at authorized Business Correspondent BC agents)
+    // - https://www.airtelpayments.bank.in/frequently-asked-questions/savings-account (Missed Call balance check 9971199711 returning SMS)
+    // - https://www.airtelpayments.bank.in/frequently-asked-questions/customer-care (Toll-Free 1800-23400, email wecare@airtelbank.com)
+    // - https://www.airtel.in/bank/bankoffers/apb_faq/questions.html (USSD *400# from registered mobile; legacy IVR 400 for Airtel users / 8800688006 for all customers)
+    // Evidence limits:
+    // - NO specific SMS-keyword format or shortcode published for requesting mini statement via SMS (Mobile Banking Policy includes SMS banking in scope without syntax).
+    // - Baseline drift: banks.ts stores missedCall='8800688006' (legacy IVR for non-Airtel users vs live missed-call balance 9971199711), customerCare='1800-103-4400' (unpublished on airtelpayments.bank.in vs live 1800-23400), and website='https://www.airtel.in/bank' (vs live https://www.airtelpayments.bank.in).
+    return {
+      slug: 'airtel-payments',
+      checkedOn: '2026-12-13',
+      description:
+        'Airtel Payments Bank (airtelpayments.bank.in) Mini Statement: Airtel Thanks App, USSD *400#, AePS BC व ATM/mATM। Missed call 9971199711; टोल-फ्री 1800-23400।',
+      quickAnswer: `Airtel Payments Bank (आधिकारिक डोमेन https://www.airtelpayments.bank.in) के लिए कोई dedicated mini-statement missed-call number verified नहीं है। Balance number ${bank.missedCall} को mini-statement number न मानें — 8800688006 पुरानी FAQ में सभी ग्राहकों के लिए IVR/कस्टमर केयर नंबर है, जबकि लाइव savings-account FAQ पर मिस्ड-कॉल बैलेंस चेक नंबर 9971199711 (केवल बैलेंस SMS) प्रकाशित है। Mini Statement के सत्यापित आधिकारिक तरीके: (1) Airtel Thanks App, (2) USSD *400#, (3) अधिकृत BC एजेंट्स पर AePS Mini Statement, और (4) Full-KYC Debit Cardधारकों के लिए ATM/mATM। लाइव टोल-फ्री हेल्पलाइन: 1800-23400 (IVR 400 / 8800688006)।`,
+      officialChannelsHeading: 'Airtel Payments Bank Mini Statement के सत्यापित आधिकारिक तरीके (airtelpayments.bank.in)',
+      officialChannelsIntro:
+        '2026-12-13 को airtelpayments.bank.in (और airtel.in/bank FAQ) के आधिकारिक नीति व FAQ पेजों से सत्यापित mini statement माध्यम:',
+      officialChannels: [
+        {
+          title: 'Airtel Thanks App / My Airtel App (Mini Statement व Period-based Download)',
+          detail:
+            'airtelpayments.bank.in/static/mobile-banking-policy में "View Account Balance/Statements (Mini statements, Period based etc., download statements)" स्पष्ट रूप से सूचीबद्ध है। Transit Card T&C भी Airtel Thanks App में लेनदेन इतिहास (transaction history) देखने की पुष्टि करता है।',
+          href: 'https://www.airtelpayments.bank.in/static/mobile-banking-policy',
+          linkLabel: 'Airtel Payments Bank Mobile Banking Policy देखें',
+        },
+        {
+          title: 'USSD (*400#) — बिना इंटरनेट पंजीकृत मोबाइल से',
+          detail:
+            'Mobile Banking Policy में non-financial सेवाओं (Balance/Mini Statement) के दायरे में USSD शामिल है, और airtel.in/bank की आधिकारिक FAQ पंजीकृत मोबाइल नंबर से *400# डायल कर सेवा उपयोग करने की पुष्टि करती है।',
+          href: 'https://www.airtel.in/bank/bankoffers/apb_faq/questions.html',
+          linkLabel: 'Airtel Payments Bank USSD (*400#) व IVR FAQ देखें',
+        },
+        {
+          title: 'अधिकृत BC एजेंट्स पर AePS Mini Statement',
+          detail:
+            'airtelpayments.bank.in/frequently-asked-questions/aeps पर अधिकृत Business Correspondent (BC) एजेंट्स के माध्यम से मिलने वाली AePS सेवाओं में Balance Enquiry, Cash Withdrawal और Cash Deposit के साथ "Mini Statement" स्पष्ट रूप से सूचीबद्ध है।',
+          href: 'https://www.airtelpayments.bank.in/frequently-asked-questions/aeps',
+          linkLabel: 'Airtel Payments Bank AePS Mini Statement FAQ देखें',
+        },
+        {
+          title: 'ATM / micro-ATM (mATM) — Full-KYC Savings Account Debit Card धारकों हेतु',
+          detail:
+            'Transit Card T&C में Full-KYC Savings Account ग्राहकों के लिए Non-financial Transactions के अंतर्गत "Mini Statement (ATM/mATM)" सूचीबद्ध है। अन्य-बैंक ATM पर 3 मेट्रो / 5 गैर-मेट्रो निशुल्क लेनदेन के बाद बैलेंस पूछताछ/मिनी स्टेटमेंट शुल्क ₹9 + GST लागू है।',
+          href: 'https://www.airtelpayments.bank.in/static/terms-conditions/transit-card',
+          linkLabel: 'Airtel Payments Bank Transit Card T&C (ATM/mATM शुल्क) देखें',
+        },
+        {
+          title: 'बैलेंस मिस्ड कॉल (9971199711) व लाइव कस्टमर केयर (1800-23400 / 400 / 8800688006)',
+          detail:
+            'savings-account FAQ के अनुसार 9971199711 पर मिस्ड कॉल से बैलेंस SMS मिलता है (यह बैलेंस जांच है, mini statement नहीं)। customer-care FAQ पर लाइव टोल-फ्री नंबर 1800-23400 और ईमेल wecare@airtelbank.com प्रकाशित हैं, जबकि पुरानी FAQ में Airtel ग्राहकों के लिए IVR 400 और सभी ग्राहकों के लिए 8800688006 सूचीबद्ध है।',
+          href: 'https://www.airtelpayments.bank.in/frequently-asked-questions/customer-care',
+          linkLabel: 'Airtel Payments Bank Customer Care FAQ देखें',
+        },
+      ],
+      accessSteps: [
+        `Balance number ${bank.missedCall} को mini-statement number न मानें: 8800688006 पुरानी FAQ में सभी ग्राहकों का IVR नंबर है, और 9971199711 केवल missed-call balance SMS के लिए है।`,
+        'तुरंत Mini Statement या अवधि-आधारित (period-based) स्टेटमेंट डाउनलोड करने के लिए Airtel Thanks App में लॉगिन करके अपने Savings Account का transaction history / statement अनुभाग खोलें।',
+        'बिना इंटरनेट मिनी स्टेटमेंट विकल्प के लिए पंजीकृत मोबाइल से *400# (USSD) डायल करें, या नजदीकी अधिकृत Airtel Payments Bank BC एजेंट के पास AePS Mini Statement प्राप्त करें।',
+        'Full-KYC Debit Card होने पर ATM / mATM से भी Mini Statement देखा जा सकता है (अन्य-बैंक ATM सीमा के बाद ₹9 + GST)। सहायता के लिए लाइव टोल-फ्री 1800-23400 या wecare@airtelbank.com पर संपर्क करें।',
+      ],
+      evidenceLimits: [
+        'SMS के माध्यम से mini statement मंगवाने का कोई विशिष्ट SMS-keyword प्रारूप या शॉर्टकोड प्रकाशित नहीं है (Mobile Banking Policy केवल सामान्य दायरे में SMS banking का उल्लेख करती है, सिंटैक्स नहीं)।',
+        '9971199711 आधिकारिक savings-account FAQ में केवल बैलेंस पूछताछ मिस्ड-कॉल नंबर के रूप में दर्ज है, mini statement के लिए नहीं।',
+        `डेटासेट नोट: हमारे बेसलाइन रिकॉर्ड में missedCall=${bank.missedCall} (जो पुरानी FAQ में गैर-Airtel ग्राहकों का IVR नंबर है, जबकि लाइव मिस्ड-कॉल बैलेंस 9971199711 है), customerCare=${bank.customerCare} (जो airtelpayments.bank.in पर प्रकाशित नहीं है; लाइव टोल-फ्री 1800-23400 है) और पुराना डोमेन ${bank.website} दर्ज हैं (वर्तमान लाइव साइट https://www.airtelpayments.bank.in है)।`,
+      ],
+      sources: [
+        { href: 'https://www.airtelpayments.bank.in/static/mobile-banking-policy', label: 'Airtel Payments Bank: Mobile Banking Policy (Thanks App, USSD व Mini Statements)' },
+        { href: 'https://www.airtelpayments.bank.in/static/terms-conditions/transit-card', label: 'Airtel Payments Bank: Transit Card T&C (ATM/mATM Mini Statement व ₹9+GST शुल्क)' },
+        { href: 'https://www.airtelpayments.bank.in/frequently-asked-questions/aeps', label: 'Airtel Payments Bank: AePS FAQ (BC एजेंट पर Mini Statement)' },
+        { href: 'https://www.airtelpayments.bank.in/frequently-asked-questions/savings-account', label: 'Airtel Payments Bank: Savings Account FAQ (Missed Call Balance 9971199711)' },
+        { href: 'https://www.airtelpayments.bank.in/frequently-asked-questions/customer-care', label: 'Airtel Payments Bank: Customer Care FAQ (Toll-Free 1800-23400, wecare@airtelbank.com)' },
+        { href: 'https://www.airtel.in/bank/bankoffers/apb_faq/questions.html', label: 'Airtel Payments Bank: Legacy FAQ (USSD *400#, IVR 400 व 8800688006)' },
+      ],
+      faqs: [
+        {
+          q: 'Airtel Payments Bank का mini statement देखने के सत्यापित आधिकारिक तरीके क्या हैं?',
+          a: '2026-12-13 को जांचे गए airtelpayments.bank.in स्रोतों के अनुसार आप (1) Airtel Thanks App (Mini statements व period-based download), (2) USSD *400#, (3) अधिकृत BC एजेंट्स पर AePS Mini Statement, और (4) Full-KYC Debit Card से ATM / mATM के माध्यम से mini statement देख सकते हैं।',
+        },
+        {
+          q: 'क्या Airtel Payments Bank में ATM/mATM से mini statement निकालने पर कोई शुल्क लगता है?',
+          a: 'Transit Card T&C के अनुसार Full-KYC Savings Account Debit Cardधारकों के लिए अन्य-बैंक ATM पर 3 मेट्रो / 5 गैर-मेट्रो निशुल्क लेनदेन के बाद balance enquiry / mini statement पर ₹9 + GST शुल्क लागू होता है।',
+        },
+        {
+          q: 'क्या 8800688006 या 9971199711 से Airtel Payments Bank का mini statement मिलता है?',
+          a: 'नहीं। savings-account FAQ के अनुसार 9971199711 मिस्ड-कॉल से बैलेंस SMS जांचने के लिए है, जबकि 8800688006 पुरानी FAQ में सभी ग्राहकों के लिए IVR/कस्टमर केयर नंबर है (Airtel यूज़र्स के लिए 400)। Mini statement के लिए कोई समर्पित मिस्ड-कॉल नंबर या SMS कीवर्ड सिंटैक्स प्रकाशित नहीं है।',
+        },
+        {
+          q: 'क्या Airtel Payments Bank के BC एजेंट पर AePS से mini statement निकलता है?',
+          a: 'हाँ। airtelpayments.bank.in/frequently-asked-questions/aeps स्पष्ट रूप से अधिकृत Business Correspondent (BC) एजेंट्स पर उपलब्ध AePS सेवाओं में Mini Statement को सूचीबद्ध करता है।',
+        },
+        {
+          q: 'Airtel Payments Bank का वर्तमान आधिकारिक टोल-फ्री नंबर और ईमेल क्या है?',
+          a: 'airtelpayments.bank.in/frequently-asked-questions/customer-care पर लाइव टोल-फ्री नंबर 1800-23400 और ईमेल wecare@airtelbank.com प्रकाशित हैं (डेटासेट का पुराना नंबर 1800-103-4400 लाइव साइट पर प्रकाशित नहीं है)। कभी भी OTP, mPIN या पासवर्ड साझा न करें।',
+        },
+      ],
+    };
+  }
+
   if (bank.slug === 'andhra-pradesh-grameena') {
     // Official public sources verified 2026-12-13 (balcheck-wave6a-verified-20261213.json):
     // - https://apgb.bank.in/

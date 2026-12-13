@@ -26,6 +26,168 @@ interface MobileRegistrationGuide {
 }
 
 export function getMobileRegistrationGuide(bank: Bank): MobileRegistrationGuide | undefined {
+  if (bank.slug === 'ippb') {
+    // Official public sources verified 2026-12-13 (balcheck-final-b-20261213.json, item 18):
+    // - https://ippbonline.bank.in/ (650 IPPB Branches & 1,36,000+ Post Office Customer Access Points)
+    // - https://ippbonline.bank.in/web/ippb/doorstep-banking (Doorstep Banking via Postman / Gramin Dak Sevaks GDS — book via 155299 / 033-22029000 or ad-hoc request, T+2 to T+10, 11:00 AM–4:00 PM)
+    // - https://ippbonline.bank.in/web/ippb/tnc/mb & IPPB Final Terms & Conditions 09.04.2026 (§4.16, §4.23: Mobile number can be updated/modified in an account once per quarter and thrice in a calendar year; for DGSB accounts primary mobile must match Aadhaar)
+    // - https://ippbonline.bank.in/web/ippb/celc-service (Separate UIDAI Child Enrolment Lite Client CELC service for Aadhaar mobile update via selected Post Offices / Access Points & Postman / GDS at doorstep — Rs. 75 incl. taxes)
+    // - https://ippbonline.bank.in/web/ippb/phone-banking1 & Revised VDC TnC 1.5 Dec 2025 (Toll-Free 155299, alternate 033-22029000, Virtual Debit Card toll-free 1800 8899 860, email contact@ippbonline.in)
+    // Evidence limits:
+    // - NO self-service online or mobile-app mobile number change for an IPPB bank account published on ippbonline.bank.in (updates are assisted via Branch / Post Office Access Point / Doorstep Banking).
+    // - Baseline drift: banks.ts lists legacy 1800-425-8900 (verified:false) & ippbonline.com; live ippbonline.bank.in publishes 155299 / 033-22029000 (and 1800 8899 860 in VDC T&C).
+    const steps = [
+      {
+        name: 'IPPB शाखा (650 शाखाएँ) या 1,36,000+ Post Office Customer Access Points पर जाएँ',
+        text: 'आधिकारिक ippbonline.bank.in के अनुसार IPPB बैंक खाते का मोबाइल नंबर अपडेट कराने के लिए अपनी नजदीकी IPPB शाखा या 1,36,000+ Post Office Customer Access Points में से किसी भी केंद्र पर सहायता लें।',
+      },
+      {
+        name: 'Doorstep Banking (Postman / GDS) बुक करें — T&C §4.16 व §4.23 सीमा ध्यान रखें',
+        text: 'ippbonline.bank.in/web/ippb/doorstep-banking के अनुसार Postman या Gramin Dak Sevak (GDS) से घर पर सेवा (Doorstep Banking) के लिए 155299 / 033-22029000 पर कॉल कर या ad-hoc अनुरोध से स्लॉट (T+2 से T+10, सुबह 11:00 से शाम 4:00 बजे) बुक किया जा सकता है। IPPB T&C (§4.16, §4.23) के अनुसार खाते में मोबाइल नंबर तिमाही में एक बार (once per quarter) और कैलेंडर वर्ष में अधिकतम तीन बार (thrice in a calendar year) ही अपडेट किया जा सकता है; DGSB खातों में प्राथमिक मोबाइल नंबर आधार से मेल खाना आवश्यक है।',
+      },
+      {
+        name: 'अलग सेवा: UIDAI CELC के ज़रिए Aadhaar में मोबाइल अपडेट (शुल्क ₹75)',
+        text: 'यदि आपको अपने IPPB बैंक खाते के बजाय UIDAI Aadhaar कार्ड में मोबाइल नंबर अपडेट कराना है, तो ippbonline.bank.in/web/ippb/celc-service के अनुसार चुनिंदा पोस्ट ऑफिस / Access Points और Postman / GDS के माध्यम से UIDAI Child Enrolment Lite Client (CELC) सेवा उपलब्ध है जिसका शुल्क ₹75 (लागू कर सहित) है। ध्यान दें कि Aadhaar मोबाइल अपडेट और IPPB बैंक खाता मोबाइल अपडेट दो अलग प्रक्रियाएँ हैं।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'India Post Payments Bank (IPPB) खाते में मोबाइल नंबर कैसे अपडेट करें?',
+        a: 'आधिकारिक ippbonline.bank.in के अनुसार आप 650 IPPB शाखाओं, 1,36,000+ Post Office Customer Access Points या Postman/GDS के माध्यम से Doorstep Banking (बुकिंग: 155299 / 033-22029000, T+2 से T+10, 11:00 AM–4:00 PM) द्वारा अपने IPPB खाते का मोबाइल नंबर अपडेट करा सकते हैं।',
+      },
+      {
+        q: 'क्या IPPB बैंक खाते का मोबाइल नंबर ऐप या वेबसाइट से खुद ऑनलाइन बदला जा सकता है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक ippbonline.bank.in पेजों पर IPPB बैंक खाते के मोबाइल नंबर को खुद ऑनलाइन या मोबाइल ऐप से बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है — अपडेट शाखा, पोस्ट ऑफिस Access Point या Doorstep Banking के माध्यम से सहायता प्राप्त (assisted) होता है।',
+      },
+      {
+        q: 'IPPB खाते में मोबाइल नंबर कितनी बार बदला जा सकता है (T&C §4.16 व §4.23)?',
+        a: 'आधिकारिक IPPB Terms & Conditions (tnc/mb व 09.04.2026 फाइनल T&C PDF §4.16, §4.23) के अनुसार खाते में मोबाइल नंबर एक तिमाही में एक बार (once per quarter) और एक कैलेंडर वर्ष में अधिकतम तीन बार (thrice in a calendar year) बदला जा सकता है। DGSB खातों में प्राथमिक मोबाइल नंबर आधार से मेल खाना चाहिए।',
+      },
+      {
+        q: 'IPPB की UIDAI CELC Aadhaar मोबाइल अपडेट सेवा और बैंक खाता मोबाइल अपडेट में क्या अंतर है?',
+        a: 'ippbonline.bank.in/web/ippb/celc-service के तहत चुनिंदा पोस्ट ऑफिस व Postman/GDS के ज़रिए UIDAI CELC सेवा आपके Aadhaar रिकॉर्ड में मोबाइल नंबर अपडेट करती है (शुल्क: ₹75 लागू कर सहित)। यह आपके IPPB बैंक खाते के पंजीकृत मोबाइल नंबर अपडेट से अलग सेवा है।',
+      },
+      {
+        q: 'IPPB का वर्तमान आधिकारिक कस्टमर केयर नंबर क्या है (155299 बनाम 1800-425-8900)?',
+        a: 'लाइव ippbonline.bank.in पर आधिकारिक टोल-फ्री हेल्पलाइन 155299, वैकल्पिक फोन 033-22029000, Virtual Debit Card टोल-फ्री 1800 8899 860 और ईमेल contact@ippbonline.in प्रकाशित हैं। हमारे पुराने अपुष्ट डेटासेट में दर्ज 1800-425-8900 और ippbonline.com के बजाय लाइव ippbonline.bank.in और 155299 उपयोग करें।',
+      },
+    ];
+    return {
+      description:
+        'IPPB (ippbonline.bank.in) मोबाइल नंबर अपडेट: शाखा, 1.36L+ Post Office Access Points व Doorstep Banking (T&C §4.23: 1/तिमाही, 3/वर्ष)। CELC Aadhaar ₹75; 155299।',
+      quickAnswer:
+        'India Post Payments Bank (IPPB, ippbonline.bank.in) खाते का मोबाइल नंबर 650 IPPB शाखाओं, 1,36,000+ post-office branch / Access Points या Postman/GDS के ज़रिए Doorstep Banking (155299 / 033-22029000) से अपडेट कराया जाता है — हम self-service online बदलाव का दावा नहीं करते। T&C (§4.16, §4.23) के अनुसार खाते में मोबाइल अपडेट तिमाही में 1 बार व वर्ष में 3 बार तक सीमित है। अलग UIDAI CELC Aadhaar मोबाइल अपडेट का शुल्क ₹75 है।',
+      context:
+        'India Post Payments Bank (IPPB) एक payments bank है जिसका वर्तमान आधिकारिक डोमेन https://ippbonline.bank.in/ है (650 IPPB शाखाएँ और 1,36,000+ Post Office Customer Access Points)। बैंक खाते का मोबाइल अपडेट (T&C §4.16 व §4.23) और UIDAI CELC के ज़रिए Aadhaar में मोबाइल अपडेट (₹75) दो अलग सेवाएँ हैं। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        '650 IPPB शाखाओं और 1,36,000+ Post Office Access Points के अलावा Postman / GDS से Doorstep Banking (T+2 से T+10, 11:00 AM–4:00 PM) उपलब्ध है।',
+        'IPPB T&C (§4.16, §4.23) के अनुसार मोबाइल नंबर तिमाही में 1 बार व कैलेंडर वर्ष में अधिकतम 3 बार अपडेट किया जा सकता है; DGSB खातों में प्राथमिक नंबर आधार से मेल खाना चाहिए।',
+        'अलग UIDAI CELC सेवा (₹75 कर सहित) के माध्यम से चुनिंदा पोस्ट ऑफिस व Postman/GDS द्वारा Aadhaar में मोबाइल अपडेट भी कराया जा सकता है।',
+      ],
+      evidenceDisclosure:
+        'ippbonline.bank.in पर IPPB बैंक खाते का मोबाइल नंबर खुद ऑनलाइन या मोबाइल ऐप से बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है (अपडेट शाखा / Access Point / Doorstep Banking से सहायता प्राप्त होता है)। डेटासेट नोट: हमारे पुराने अपुष्ट रिकॉर्ड में 1800-425-8900 और ippbonline.com दर्ज हैं, जबकि लाइव ippbonline.bank.in पर 155299, 033-22029000 और Virtual Debit Card हेतु 1800 8899 860 प्रकाशित हैं। OTP, PIN या पासवर्ड किसी से साझा न करें।',
+      supportCard: {
+        heading: '🎧 आधिकारिक India Post Payments Bank (IPPB) संपर्क (ippbonline.bank.in)',
+        primaryPhone: '155299',
+        note: 'टोल-फ्री हेल्पलाइन: 155299 · वैकल्पिक फोन: 033-22029000 · Virtual Debit Card टोल-फ्री: 1800 8899 860 · ईमेल: contact@ippbonline.in। (नोट: डेटासेट का पुराना अपुष्ट नंबर 1800-425-8900 लाइव ippbonline.bank.in पर प्रकाशित नहीं है।)',
+      },
+      evidenceScope: 'IPPB phone number record',
+      sources: [
+        { href: 'https://ippbonline.bank.in/', label: 'IPPB: आधिकारिक वेबसाइट (650 शाखाएँ व 1,36,000+ Post Office Access Points)' },
+        { href: 'https://ippbonline.bank.in/web/ippb/doorstep-banking', label: 'IPPB: Doorstep Banking (Postman/GDS, T+2 से T+10, 11:00 AM–4:00 PM)' },
+        { href: 'https://ippbonline.bank.in/web/ippb/tnc/mb', label: 'IPPB: Mobile Banking व Account T&C (§4.16 व §4.23 अपडेट सीमा)' },
+        { href: 'https://ippbonline.bank.in/web/ippb/celc-service', label: 'IPPB: UIDAI CELC Aadhaar मोबाइल अपडेट सेवा (₹75 कर सहित)' },
+        { href: 'https://ippbonline.bank.in/web/ippb/phone-banking1', label: 'IPPB: Phone Banking व संपर्क (155299 / 033-22029000)' },
+        { href: 'https://ippbonline.bank.in/documents/31498/28894360/IPPB+Final+Terms++Conditions_09042026.pdf/2a2acf44-87c3-5c69-43a4-aae9122ad940?t=1775835306090', label: 'IPPB: Final Terms & Conditions PDF (09.04.2026 — §4.16, §4.23)' },
+        { href: 'https://ippbonline.bank.in/documents/31498/62730028/Final+--+Revised+VDC+TnC+-+1.5+--+December+2025.pdf/e6f28279-c504-d84e-7bb9-fe09cfb886ca?t=1766752664569', label: 'IPPB: Revised Virtual Debit Card T&C v1.5 PDF (1800 8899 860)' },
+      ],
+    };
+  }
+
+  if (bank.slug === 'idbi') {
+    // Official public sources verified 2026-12-13 (balcheck-final-c-20261213.json, item 19):
+    // - https://www.idbi.bank.in/how-do-i.aspx, idbi-bank-mobile-banking-faq.aspx, credit-card-faq.aspx
+    //   (Resident/General: Visit nearest IDBI Bank branch, submit Miscellaneous Request Form with latest mobile bill [postpaid] or copy of identity proof [prepaid]; also required before re-activating Go Mobile+)
+    // - https://www.idbi.bank.in/pdf/Insta-Request-Internet.pdf
+    //   (NRI Customers Only: NRI Insta Online Service Request at https://nri.idbibank.co.in/instaonline/nricustomer with Customer ID + OTP + upload signed Request Form & self-attested ID proof PDF max 5 MB)
+    // - https://www.idbi.bank.in/pdf/Mobile-banking-manual.pdf
+    //   (Go Mobile+ / SMS 'MBREG <Cust ID>' to 9560853000 / ATM / Net Banking register Mobile Banking on an ALREADY-REGISTERED mobile number only; do NOT change account mobile number)
+    // - https://www.idbi.bank.in/idbi-bank-customer-care-services.aspx
+    //   (Phone Banking IVR 1800-209-4324 / 022-67719100 supports Email ID & PAN updation only, NOT mobile number change; 24x7 Toll-Free 1800-209-4324 / 1800-22-1070, overseas +91-22-67719100, card block 1800-22-6999 / SMS 5676777, Missed Call Green PIN 18008431144, email customercare@idbi.co.in)
+    // Evidence limits:
+    // - NO ATM-based, Retail Internet Banking-based, or Go Mobile+ self-service facility published for changing a resident customer's registered account mobile number.
+    // - Baseline drift: banks.ts stores customerCare='1800-209-4321' (vs live 1800-209-4324 / 1800-22-1070), missedCall='18008431122' (not found on idbi.bank.in; 18008431144 is Missed Call Green PIN), website='https://www.idbibank.in' (vs live https://www.idbi.bank.in).
+    const steps = [
+      {
+        name: 'निवासी ग्राहक (Resident): नजदीकी IDBI Bank शाखा में Miscellaneous Request Form जमा करें',
+        text: 'आधिकारिक idbi.bank.in/how-do-i.aspx, mobile-banking-faq.aspx और credit-card-faq.aspx के अनुसार किसी भी नजदीकी IDBI Bank शाखा में जाकर भरा हुआ "Miscellaneous Request Form" जमा करें और साथ में नवीनतम मोबाइल बिल (postpaid) या पहचान प्रमाण की प्रति (prepaid) लेकर जाएँ। मोबाइल नंबर बदलने के बाद Go Mobile+ को पुनः सक्रिय करने से पहले भी शाखा अपडेट आवश्यक है।',
+      },
+      {
+        name: 'केवल NRI ग्राहकों के लिए: NRI Insta Online पोर्टल से ऑनलाइन अनुरोध',
+        text: 'आधिकारिक idbi.bank.in/pdf/Insta-Request-Internet.pdf के अनुसार NRI ग्राहक https://nri.idbibank.co.in/instaonline/nricustomer पर Customer ID व OTP से प्रमाणित कर हस्ताक्षरित Request Form और स्व-सत्यापित पहचान प्रमाण (PDF, अधिकतम 5 MB) अपलोड करके मोबाइल नंबर / ईमेल अपडेट अनुरोध जमा कर सकते हैं।',
+      },
+      {
+        name: 'Go Mobile+ / MBREG SMS (9560853000) व Phone Banking IVR का अंतर समझें',
+        text: 'Net Banking, ATM, SMS ("MBREG <Cust ID>" → 9560853000) और Channel Registration Form केवल पहले से पंजीकृत मोबाइल नंबर पर Go Mobile+ (Mobile Banking) सक्रिय करते हैं — इनसे खाते का मोबाइल नंबर नहीं बदलता। इसी प्रकार Phone Banking IVR (1800-209-4324 / 022-67719100) केवल Email ID और PAN अपडेट करता है, मोबाइल नंबर नहीं।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'IDBI Bank में निवासी (Resident) ग्राहक अपना मोबाइल नंबर कैसे रजिस्टर या बदलें?',
+        a: 'आधिकारिक idbi.bank.in/how-do-i.aspx के अनुसार नजदीकी IDBI Bank शाखा में जाकर "Miscellaneous Request Form" जमा करें और पोस्टपेड के लिए नवीनतम मोबाइल बिल या प्रीपेड के लिए पहचान प्रमाण (identity proof) की प्रति साथ रखें।',
+      },
+      {
+        q: 'क्या IDBI Bank के निवासी ग्राहक ATM, Internet Banking या Go Mobile+ से खुद मोबाइल नंबर बदल सकते हैं?',
+        a: 'नहीं। 2026-12-13 को जांचे गए idbi.bank.in पेजों पर निवासी ग्राहकों के लिए ATM, Retail Internet Banking या Go Mobile+ से खाते का मोबाइल नंबर बदलने की कोई self-service सुविधा प्रकाशित नहीं है। ऑनलाइन NRI Insta Online (nri.idbibank.co.in/instaonline/nricustomer) केवल NRI ग्राहकों के लिए है।',
+      },
+      {
+        q: 'क्या 9560853000 पर "MBREG <Cust ID>" SMS भेजने या Phone Banking (1800-209-4324) से मोबाइल नंबर बदलता है?',
+        a: 'नहीं। idbi.bank.in/pdf/Mobile-banking-manual.pdf के अनुसार "MBREG <Cust ID>" (9560853000), ATM या Net Banking केवल पहले से पंजीकृत मोबाइल नंबर पर Go Mobile+ सक्रिय करते हैं। वहीं Phone Banking IVR (1800-209-4324 / 022-67719100) केवल Email ID और PAN अपडेट करता है, मोबाइल नंबर नहीं।',
+      },
+      {
+        q: 'NRI ग्राहक IDBI Bank में ऑनलाइन मोबाइल नंबर अपडेट कैसे करें?',
+        a: 'idbi.bank.in/pdf/Insta-Request-Internet.pdf के अनुसार NRI ग्राहक https://nri.idbibank.co.in/instaonline/nricustomer पर Customer ID + OTP से लॉगिन करके हस्ताक्षरित Request Form और स्व-सत्यापित पहचान प्रमाण (PDF, अधिकतम 5 MB) अपलोड कर सकते हैं।',
+      },
+      {
+        q: 'IDBI Bank के वर्तमान लाइव कस्टमर केयर और कार्ड ब्लॉकिंग नंबर क्या हैं?',
+        a: 'लाइव www.idbi.bank.in पर 24×7 टोल-फ्री 1800-209-4324 व 1800-22-1070, गैर-टोल-फ्री/विदेश +91-22-67719100, डेबिट/क्रेडिट कार्ड ब्लॉकिंग 1800-22-6999 (SMS: 5676777), Missed Call Green PIN 18008431144 और ईमेल customercare@idbi.co.in प्रकाशित हैं (डेटासेट के पुराने नंबर 1800-209-4321 व 18008431122 लाइव idbi.bank.in पर नहीं मिले)।',
+      },
+    ];
+    return {
+      description:
+        'IDBI Bank (idbi.bank.in) मोबाइल नंबर अपडेट: निवासी हेतु शाखा Miscellaneous Request Form, NRI हेतु Insta Online। 1800-209-4324 / 1800-22-1070; ATM/Go Mobile+ बदलाव नहीं।',
+      quickAnswer:
+        'IDBI Bank (आधिकारिक पोर्टल https://www.idbi.bank.in) में निवासी (Resident) ग्राहकों के लिए मोबाइल नंबर अपडेट करने का सत्यापित तरीका नजदीकी IDBI शाखा में Miscellaneous Request Form जमा करना है (नवीनतम पोस्टपेड बिल या प्रीपेड हेतु पहचान प्रमाण सहित)। NRI ग्राहक NRI Insta Online पोर्टल (nri.idbibank.co.in/instaonline/nricustomer) से ऑनलाइन अनुरोध कर सकते हैं। ATM, Net Banking, Go Mobile+ / MBREG SMS (9560853000) केवल मौजूदा नंबर पर Mobile Banking रजिस्टर करते हैं, और Phone Banking (1800-209-4324) केवल Email/PAN अपडेट करता है।',
+      context:
+        'IDBI Bank की वर्तमान आधिकारिक वेबसाइट https://www.idbi.bank.in है। बैंक के how-do-i.aspx, Mobile Banking FAQ और NRI Insta Request PDF में खाते का मोबाइल नंबर बदलने और Go Mobile+ पंजीकरण के बीच स्पष्ट अंतर बताया गया है। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'निवासी ग्राहक किसी भी नजदीकी IDBI Bank शाखा में Miscellaneous Request Form देकर मोबाइल नंबर अपडेट करा सकते हैं।',
+        'NRI ग्राहकों के लिए https://nri.idbibank.co.in/instaonline/nricustomer पर Customer ID + OTP और PDF अपलोड (अधिकतम 5 MB) से ऑनलाइन अनुरोध उपलब्ध है।',
+        'खाते का मोबाइल नंबर अपडेट होने के बाद Go Mobile+ ऐप, SMS (MBREG → 9560853000) और Phone Banking सेवाएँ सुरक्षित रूप से सक्रिय की जा सकती हैं।',
+      ],
+      evidenceDisclosure:
+        'www.idbi.bank.in पर निवासी (Resident) ग्राहकों के लिए ATM, Retail Internet Banking या Go Mobile+ से खुद मोबाइल नंबर बदलने की कोई self-service सुविधा प्रकाशित नहीं है; Phone Banking IVR केवल Email ID व PAN अपडेट करता है। डेटासेट नोट: हमारे पुराने रिकॉर्ड में customerCare=1800-209-4321, missedCall=18008431122 और पुराना डोमेन idbibank.in दर्ज हैं, जबकि लाइव idbi.bank.in पर टोल-फ्री 1800-209-4324 / 1800-22-1070 और Missed Call Green PIN 18008431144 प्रकाशित हैं। OTP, PIN या पासवर्ड किसी से साझा न करें।',
+      supportCard: {
+        heading: '🎧 आधिकारिक IDBI Bank संपर्क (www.idbi.bank.in)',
+        primaryPhone: '1800-209-4324',
+        note: '24×7 टोल-फ्री: 1800-209-4324, 1800-22-1070 · गैर-टोल-फ्री / विदेश: +91-22-67719100 · कार्ड ब्लॉक: 1800-22-6999 (SMS: 5676777) · ईमेल: customercare@idbi.co.in। (नोट: डेटासेट का पुराना 1800-209-4321 लाइव idbi.bank.in पर प्रकाशित नहीं है।)',
+      },
+      evidenceScope: 'IDBI Bank phone number record',
+      sources: [
+        { href: 'https://www.idbi.bank.in/how-do-i.aspx', label: 'IDBI Bank: How Do I (शाखा Miscellaneous Request Form व Phone Banking Email/PAN सीमा)' },
+        { href: 'https://www.idbi.bank.in/idbi-bank-mobile-banking-faq.aspx', label: 'IDBI Bank: Mobile Banking (Go Mobile+) FAQ' },
+        { href: 'https://www.idbi.bank.in/credit-card-faq.aspx', label: 'IDBI Bank: Credit Card FAQ (मोबाइल नंबर अपडेट)' },
+        { href: 'https://www.idbi.bank.in/pdf/Insta-Request-Internet.pdf', label: 'IDBI Bank: NRI Insta Online Request PDF (nri.idbibank.co.in)' },
+        { href: 'https://www.idbi.bank.in/pdf/Mobile-banking-manual.pdf', label: 'IDBI Bank: Mobile Banking Manual PDF (MBREG → 9560853000)' },
+        { href: 'https://www.idbi.bank.in/idbi-bank-customer-care-services.aspx', label: 'IDBI Bank: Customer Care Services (1800-209-4324, 1800-22-1070, 022-67719100)' },
+      ],
+    };
+  }
+
   if (bank.slug === 'haryana-gramin') {
     // Official public sources verified 2026-12-13 (balcheck-final-a-20261213.json):
     // - https://hgb.bank.in/e-services/sms-banking (Branch visit with valid KYC documents to register/change mobile number; SMS Banking on +91-8750711119 requires no separate registration once registered, Circular No. 01/2023 dated 03.01.2023)

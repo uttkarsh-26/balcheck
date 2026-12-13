@@ -15,7 +15,9 @@ for (const bank of cases) {
     );
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toContainText(bank.shortName);
-    await expect(page.locator(`a[href="tel:${bank.customerCare}"]`).first()).toBeVisible();
+    const guide = getMobileRegistrationGuide(bank);
+    const expectedPhone = guide?.supportCard?.primaryPhone ?? bank.customerCare;
+    await expect(page.locator(`a[href="tel:${expectedPhone}"]`).first()).toBeVisible();
     await expect(page.locator('[data-testid="quick-answer"]')).toBeVisible();
 
     const body = ((await page.locator('body').textContent()) ?? '').replace(/\s+/g, ' ');
@@ -184,12 +186,11 @@ test('UCO guide scopes official FAQ and app feature and matches rendered schemas
 });
 
 test('IPPB targets online-link intent without claiming online completion', async ({ page }) => {
-  const bank = banks.find(item => item.slug === 'ippb')!;
   await gotoDom(page, '/mobile-number-registration/ippb/');
   await expect(page).toHaveTitle(/IPPB Mobile Number Link Online/);
   await expect(page.locator('h1')).toContainText('IPPB Mobile Number Link Online');
   const answer = page.locator('[data-testid="quick-answer"]');
-  await expect(answer).toContainText(bank.customerCare);
+  await expect(answer).toContainText('155299');
   await expect(answer).toContainText(/post-office branch/i);
   await expect(answer).toContainText('दावा नहीं करते');
 });

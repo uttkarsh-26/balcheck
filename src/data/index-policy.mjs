@@ -7,7 +7,7 @@
 // Source: GSC finalized 90-day window for sc-domain:balcheck.in, 2026-09-09..2026-12-07.
 // Generated: 2026-12-13
 // Scope: service leaves ONLY across the 10 service route families.
-// Criterion: keep indexable when clicks >= 50 OR URL is a verified bank-specific guide (71 service-leaf guides).
+// Criterion: keep indexable when clicks >= 50 OR URL is a verified bank-specific guide (84 service-leaf guides).
 //
 // Counts: 638 service-leaf URLs noindexed of 722 in the repo inventory (84 kept).
 // Per family (inventory/keep/noindex): atm-pin=75/20/55, toll-free-number=63/0/63, missed-call=59/2/57, balance-enquiry=75/4/71, customer-care=75/3/72, mini-statement=75/12/63, sms-banking=75/5/70, net-banking=75/6/69, aadhaar-link=75/4/71, mobile-number-registration=75/28/47.
@@ -59,37 +59,39 @@ export const indexPolicy = {
   },
   verifiedGuides: {
     'atm-pin': [
-      'assam-gramin', 'bihar-gramin', 'chhattisgarh-rajya', 'gujarat-gramin', 'haryana-gramin',
-      'himachal-pradesh-gramin', 'indian-bank', 'iob', 'jio-payments', 'jk-bank', 'mp-gramin',
-      'nainital', 'odisha-grameen', 'psb', 'rajasthan-gramin', 'up-gramin', 'uttarakhand-gramin'
+      'assam-gramin', 'baroda-up-gramin', 'bihar-gramin', 'chhattisgarh-rajya', 'gujarat-gramin',
+      'haryana-gramin', 'himachal-pradesh-gramin', 'indian-bank', 'iob', 'jio-payments',
+      'jk-bank', 'maharashtra-gramin', 'mp-gramin', 'nainital', 'odisha-grameen', 'psb',
+      'punjab-gramin', 'rajasthan-gramin', 'up-gramin', 'uttarakhand-gramin'
     ],
     'toll-free-number': [],
     'missed-call': [
       'boi', 'ippb'
     ],
     'balance-enquiry': [
-      'baroda-up-gramin', 'bihar-gramin', 'up-gramin'
+      'baroda-up-gramin', 'bihar-gramin', 'mp-gramin', 'up-gramin'
     ],
     'customer-care': [
-      'rajasthan-gramin', 'up-gramin'
+      'bihar-gramin', 'rajasthan-gramin', 'up-gramin'
     ],
     'mini-statement': [
-      'andhra-pradesh-grameena', 'bob', 'boi', 'canara', 'gujarat-gramin', 'jio-payments',
-      'karnataka-grameena', 'kvb', 'up-gramin'
+      'airtel-payments', 'andhra-pradesh-grameena', 'baroda-up-gramin', 'bihar-gramin', 'bob',
+      'boi', 'canara', 'gujarat-gramin', 'jio-payments', 'karnataka-grameena', 'kvb',
+      'up-gramin'
     ],
     'sms-banking': [
-      'canara', 'chhattisgarh-rajya', 'punjab-gramin'
+      'canara', 'chhattisgarh-rajya', 'mp-gramin', 'punjab-gramin', 'rajasthan-gramin'
     ],
     'net-banking': [
       'bihar-gramin', 'boi', 'cosmos', 'mp-gramin', 'odisha-grameen', 'uttarakhand-gramin'
     ],
     'aadhaar-link': [
-      'bihar-gramin', 'rajasthan-gramin', 'up-gramin'
+      'bihar-gramin', 'maharashtra-gramin', 'rajasthan-gramin', 'up-gramin'
     ],
     'mobile-number-registration': [
       'assam-gramin', 'baroda-up-gramin', 'bihar-gramin', 'bob', 'boi', 'canara', 'central-bank',
-      'chhattisgarh-rajya', 'gujarat-gramin', 'haryana-gramin', 'indian-bank', 'iob',
-      'jharkhand-gramin', 'jk-bank', 'maharashtra', 'maharashtra-gramin', 'mp-gramin',
+      'chhattisgarh-rajya', 'gujarat-gramin', 'haryana-gramin', 'idbi', 'indian-bank', 'iob',
+      'ippb', 'jharkhand-gramin', 'jk-bank', 'maharashtra', 'maharashtra-gramin', 'mp-gramin',
       'odisha-grameen', 'pnb', 'psb', 'rajasthan-gramin', 'sbi', 'ubi', 'uco-bank', 'up-gramin',
       'uttarakhand-gramin'
     ],

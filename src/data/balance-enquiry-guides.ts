@@ -271,5 +271,114 @@ export function getBalanceEnquiryGuide(bank: Bank): BalanceEnquiryGuide | undefi
     };
   }
 
+  if (bank.slug === 'mp-gramin') {
+    // Official public sources verified 2026-12-13 (balcheck-final-c-20261213.json, item 21):
+    // - https://mpgb.bank.in/index.php ('MISSED CALL FACILITY HAS BEEN LAUNCHED..(Dial 8010968293)')
+    // - https://mpgb.bank.in/inner-pages/activate_deaf_acc.pdf (confirms balance check via missed call on 8010968293 when linked with a valid mobile number)
+    // - https://mpgbib.mpgb.bank.in/ (live Retail Internet Banking portal; branch registration via Retail e-Banking Form)
+    // - https://mpgb.bank.in/downloads/Retail%20e-Banking%20Form.pdf
+    // - https://mpgb.bank.in/downloads/Citizen_Charter_File_30-05-2026.pdf (lists Internet Banking / Mobile Banking, RuPay ATM Debit Card, and branch Passbook update 5-15 minutes)
+    // - https://mpgb.bank.in/cards.php (confirms RuPay ATM/Debit Card)
+    // - https://mpgb.bank.in/contactus.php (24x7 Toll-Free 1800 233 6295, Head Office 0731-2445333, Digital Payments Toll-Free 1800 123 3313, Debit Card Hotlisting 1800 425 1112, emails helpline@mpgb.bank.in / ho.ctd@mpgb.bank.in / ho.pgcell@mpgb.bank.in)
+    // Evidence limits:
+    // - NO specific mobile app name or store link published for MPGB mBanking on mpgb.bank.in (Citizen Charter refers to 'Mobile Banking' generically).
+    // - NO SMS-keyword balance enquiry shortcode published on mpgb.bank.in.
+    // - Baseline drift: banks.ts stores customerCare='8010968293' (same as missedCall), whereas mpgb.bank.in/contactus.php publishes 1800 233 6295, 0731-2445333, and 1800 123 3313.
+    return {
+      slug: 'mp-gramin',
+      checkedOn: '2026-12-13',
+      description: 'मध्य प्रदेश ग्रामीण बैंक (MPGB, mpgb.bank.in) बैलेंस चेक मिस्ड कॉल नंबर 8010968293। Retail IB mpgbib.mpgb.bank.in, RuPay ATM, Passbook व 1800 233 6295।',
+      ctaLead: 'आधिकारिक mpgb.bank.in होमपेज और activate_deaf_acc.pdf के अनुसार Madhya Pradesh Gramin Bank (MPGB) खाते का बैलेंस जानने के लिए खाते में लिंक वैध मोबाइल नंबर से 8010968293 पर मिस्ड कॉल दें। कस्टमर केयर सहायता के लिए 1800 233 6295 / 1800 123 3313 उपयोग करें।',
+      sectionHeading: 'Madhya Pradesh Gramin Bank (MPGB) Balance Enquiry: सत्यापित आधिकारिक माध्यम',
+      summary: '2026-12-13 को जांचे गए आधिकारिक mpgb.bank.in पेजों, Citizen Charter (30-05-2026) और Retail Internet Banking पोर्टल के अनुसार MPGB में बैलेंस पूछताछ के सत्यापित तरीके व सीमाएँ नीचे दी गई हैं:',
+      eligibilityHeading: 'mpgb.bank.in पर सत्यापित मुख्य शर्तें व तथ्य',
+      eligibilityPoints: [
+        'मिस्ड कॉल सुविधा (8010968293): mpgb.bank.in/index.php ("MISSED CALL FACILITY HAS BEEN LAUNCHED..(Dial 8010968293)") और activate_deaf_acc.pdf पुष्टि करते हैं कि खाते में वैध मोबाइल नंबर लिंक होने पर 8010968293 पर मिस्ड कॉल से बैलेंस जाना जा सकता है।',
+        'रिटेल इंटरनेट बैंकिंग (mpgbib.mpgb.bank.in): mpgb.bank.in होमपेज से जुड़ा लाइव Retail Internet Banking पोर्टल सक्रिय है (पंजीकरण शाखा में Retail e-Banking Form जमा करके होता है)।',
+        'Citizen Charter (30-05-2026) व cards.php: Internet Banking / Mobile Banking, RuPay ATM Debit Card और शाखा में Passbook अपडेट (5–15 मिनट का मानक समय) सूचीबद्ध हैं।',
+        'कस्टमर केयर अंतर: mpgb.bank.in/contactus.php पर 24×7 टोल-फ्री हेल्पलाइन 1800 233 6295, Head Office 0731-2445333, Digital Payments टोल-फ्री 1800 123 3313 और Debit Card Hotlisting 1800 425 1112 प्रकाशित हैं।',
+      ],
+      stepsHeading: '📝 MPGB में बैलेंस चेक करने के सत्यापित तरीके',
+      steps: [
+        {
+          name: 'खाते में लिंक मोबाइल से 8010968293 पर मिस्ड कॉल दें',
+          text: 'आधिकारिक mpgb.bank.in/index.php और activate_deaf_acc.pdf के अनुसार अपने MPGB खाते से जुड़े वैध (registered) मोबाइल नंबर से 8010968293 पर मिस्ड कॉल दें और बैलेंस संदेश की प्रतीक्षा करें।',
+        },
+        {
+          name: 'Retail Internet Banking (mpgbib.mpgb.bank.in) से ऑनलाइन देखें',
+          text: 'यदि आपने शाखा में Retail e-Banking Form जमा कर इंटरनेट बैंकिंग सक्रिय कराई है, तो आधिकारिक पोर्टल https://mpgbib.mpgb.bank.in/ पर लॉगिन करके खाता बैलेंस देख सकते हैं।',
+        },
+        {
+          name: 'RuPay ATM Debit Card, Mobile Banking या शाखा Passbook का उपयोग करें',
+          text: 'MPGB Citizen Charter (30-05-2026) और cards.php के अनुसार सक्रिय RuPay ATM Debit Card से ATM पर, Mobile Banking से, या अपनी MPGB शाखा में Passbook अपडेट (5–15 मिनट) कराकर बैलेंस देखें।',
+        },
+        {
+          name: 'समस्या आने पर आधिकारिक MPGB हेल्पलाइन पर संपर्क करें',
+          text: 'मिस्ड कॉल या डिजिटल चैनल में दिक्कत आने पर 24×7 टोल-फ्री 1800 233 6295, Head Office 0731-2445333 या Digital Payments हेल्पलाइन 1800 123 3313 (ईमेल: helpline@mpgb.bank.in) से सहायता लें।',
+        },
+      ],
+      channelsHeading: 'MPGB के सत्यापित बैलेंस पूछताछ चैनल (mpgb.bank.in)',
+      channels: [
+        {
+          title: '1. Missed Call Facility — 8010968293',
+          detail: 'mpgb.bank.in/index.php होमपेज घोषणा ("MISSED CALL FACILITY HAS BEEN LAUNCHED..(Dial 8010968293)") और activate_deaf_acc.pdf पुष्टि करते हैं कि खाते से जुड़े वैध मोबाइल नंबर से 8010968293 पर मिस्ड कॉल देकर खाता बैलेंस जाना जा सकता है।',
+          href: 'https://mpgb.bank.in/inner-pages/activate_deaf_acc.pdf',
+          linkLabel: 'MPGB Missed Call 8010968293 आधिकारिक PDF देखें',
+        },
+        {
+          title: '2. Retail Internet Banking (net banking — mpgbib.mpgb.bank.in)',
+          detail: 'लाइव Retail Internet Banking पोर्टल https://mpgbib.mpgb.bank.in/ (mpgb.bank.in होमपेज से लिंक) पर ऑनलाइन खाता बैलेंस देखा जा सकता है। पंजीकरण के लिए शाखा में Retail e-Banking Form जमा करना होता है।',
+          href: 'https://mpgbib.mpgb.bank.in/',
+          linkLabel: 'MPGB Retail Internet Banking (mpgbib.mpgb.bank.in) खोलें',
+        },
+        {
+          title: '3. Mobile Banking, RuPay ATM Debit Card और Passbook',
+          detail: 'Citizen Charter (30-05-2026) में Internet Banking / Mobile Banking, RuPay ATM Debit Card (cards.php) और शाखा में Passbook अपडेट (5–15 मिनट) आधिकारिक रूप से सूचीबद्ध हैं।',
+          href: 'https://mpgb.bank.in/downloads/Citizen_Charter_File_30-05-2026.pdf',
+          linkLabel: 'MPGB Citizen Charter PDF (30-05-2026) देखें',
+        },
+      ],
+      evidenceLimits: [
+        'mpgb.bank.in पर MPGB मोबाइल बैंकिंग ऐप का कोई विशिष्ट नाम या Play Store / App Store लिंक प्रकाशित नहीं है (Citizen Charter केवल सामान्य रूप से "Mobile Banking" का उल्लेख करता है)।',
+        'mpgb.bank.in पर बैलेंस पूछताछ के लिए कोई SMS-keyword या शॉर्टकोड प्रकाशित नहीं है।',
+        'डेटासेट नोट: हमारे पुराने रिकॉर्ड में customerCare के स्थान पर भी 8010968293 दर्ज है (जो वास्तव में मिस्ड-कॉल बैलेंस नंबर है), जबकि लाइव mpgb.bank.in/contactus.php पर आधिकारिक कस्टमर केयर हेल्पलाइन 1800 233 6295, 0731-2445333 और 1800 123 3313 प्रकाशित हैं।',
+      ],
+      sources: [
+        { href: 'https://mpgb.bank.in/', label: 'MPGB: आधिकारिक वेबसाइट (mpgb.bank.in)' },
+        { href: 'https://mpgb.bank.in/index.php', label: 'MPGB: होमपेज घोषणा — Missed Call Facility 8010968293' },
+        { href: 'https://mpgb.bank.in/inner-pages/activate_deaf_acc.pdf', label: 'MPGB: Missed Call Balance 8010968293 पुष्टि PDF' },
+        { href: 'https://mpgbib.mpgb.bank.in/', label: 'MPGB: Retail Internet Banking पोर्टल (mpgbib.mpgb.bank.in)' },
+        { href: 'https://mpgb.bank.in/downloads/Retail%20e-Banking%20Form.pdf', label: 'MPGB: Retail e-Banking पंजीकरण फॉर्म PDF' },
+        { href: 'https://mpgb.bank.in/downloads/Citizen_Charter_File_30-05-2026.pdf', label: 'MPGB: Citizen Charter PDF (30-05-2026 — Passbook 5–15 मिनट व डिजिटल चैनल)' },
+        { href: 'https://mpgb.bank.in/cards.php', label: 'MPGB: RuPay ATM / Debit Card जानकारी' },
+        { href: 'https://mpgb.bank.in/contactus.php', label: 'MPGB: Contact Us (1800 233 6295, 0731-2445333, 1800 123 3313, 1800 425 1112)' },
+      ],
+      supportCard: {
+        heading: '🎧 आधिकारिक MPGB हेल्पलाइन (mpgb.bank.in/contactus.php)',
+        primaryPhone: '1800-233-6295',
+        note: '24×7 टोल-फ्री: 1800 233 6295 · Head Office: 0731-2445333 · Digital Payments टोल-फ्री: 1800 123 3313 · Debit Card Hotlisting: 1800 425 1112 · ईमेल: helpline@mpgb.bank.in, ho.ctd@mpgb.bank.in, ho.pgcell@mpgb.bank.in। (नोट: 8010968293 मिस्ड-कॉल बैलेंस नंबर है।)',
+      },
+      evidenceScope: 'MPGB missed-call & helpline record',
+      faqs: [
+        {
+          q: 'Madhya Pradesh Gramin Bank (MPGB) का मिस्ड कॉल बैलेंस चेक नंबर क्या है?',
+          a: 'आधिकारिक mpgb.bank.in/index.php और activate_deaf_acc.pdf के अनुसार MPGB का मिस्ड कॉल बैलेंस नंबर 8010968293 है। खाते से जुड़े वैध मोबाइल नंबर से 8010968293 पर मिस्ड कॉल देकर खाता बैलेंस जाना जा सकता है।',
+        },
+        {
+          q: 'MPGB में मिस्ड कॉल के अलावा बैलेंस देखने के आधिकारिक माध्यम कौन-से हैं?',
+          a: 'mpgb.bank.in और Citizen Charter (30-05-2026) के अनुसार आप Retail Internet Banking (https://mpgbib.mpgb.bank.in/, शाखा में Retail e-Banking Form से पंजीकरण), Mobile Banking, RuPay ATM Debit Card (cards.php) और शाखा में Passbook अपडेट (5–15 मिनट) से बैलेंस देख सकते हैं।',
+        },
+        {
+          q: 'क्या mpgb.bank.in पर कोई SMS कीवर्ड बैलेंस चेक या मोबाइल ऐप लिंक प्रकाशित है?',
+          a: 'नहीं। 2026-12-13 की जांच में mpgb.bank.in पर कोई SMS-keyword बैलेंस शॉर्टकोड और मोबाइल बैंकिंग ऐप का कोई विशिष्ट नाम या Play Store/App Store लिंक प्रकाशित नहीं मिला (Citizen Charter केवल सामान्य रूप से "Mobile Banking" लिखता है)।',
+        },
+        {
+          q: 'MPGB के आधिकारिक कस्टमर केयर और कार्ड हॉटलिस्टिंग नंबर क्या हैं?',
+          a: 'mpgb.bank.in/contactus.php के अनुसार 24×7 टोल-फ्री 1800 233 6295, Head Office 0731-2445333, Digital Payments टोल-फ्री 1800 123 3313, Debit Card Hotlisting 1800 425 1112 और ईमेल helpline@mpgb.bank.in, ho.ctd@mpgb.bank.in व ho.pgcell@mpgb.bank.in हैं। (8010968293 मिस्ड-कॉल बैलेंस नंबर है, कस्टमर केयर नहीं।)',
+        },
+      ],
+    };
+  }
+
   return undefined;
 }

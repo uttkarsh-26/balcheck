@@ -262,5 +262,108 @@ export function getCustomerCareGuide(bank: Bank): CustomerCareGuide | undefined 
     };
   }
 
+  if (bank.slug === 'bihar-gramin') {
+    // Official public sources verified 2026-12-13 (balcheck-final-c-20261213.json, item 23):
+    // - https://bgb.bank.in/contact (TOLL FREE NO 18001807777, Cyber Crime Helpline 1930, Complaints@bgb.bank.in, HO emails hoops@bgb.bank.in, hoitd@bgb.bank.in, hocompliance@bgb.bank.in, chairman@bgb.bank.in, ciso@bgb.bank.in; Head Office Patna-800030)
+    // - https://bgb.bank.in/complain & https://bgb.bank.in/complaint-status (online complaint lodging & status tracking)
+    // - https://bgb.bank.in/public/uploads/all/179006409139.1032227366IMG_8085.png (Customer Complaint Handling Flow Chart: Level 1 Branch/RO/HO 7 days -> Level 2 Grievance Redressal Officer / Nodal Officer -> RBI Integrated Ombudsman Scheme https://cms.rbi.org.in, crps@rbi.org.in)
+    // Evidence limits:
+    // - Named Grievance Redressal Officer / Nodal Officer individual name and direct phone/email are NOT published (flowchart lists only the role).
+    // - Standard branch / call center working hours / timings are NOT published on bgb.bank.in.
+    return {
+      slug: 'bihar-gramin',
+      checkedOn: '2026-12-13',
+      description:
+        'बिहार ग्रामीण बैंक (BGB, bgb.bank.in) कस्टमर केयर: टोल-फ्री 18001807777, ऑनलाइन शिकायत bgb.bank.in/complain, Complaints@bgb.bank.in व 2-स्तरीय एस्केलेशन।',
+      quickAnswer:
+        'Bihar Gramin Bank (BGB, आधिकारिक पोर्टल https://bgb.bank.in) का आधिकारिक टोल-फ्री कस्टमर केयर व कॉल सेंटर नंबर 18001807777 (1800-180-7777) है। ऑनलाइन शिकायत दर्ज करने के लिए https://bgb.bank.in/complain, स्थिति ट्रैक करने के लिए https://bgb.bank.in/complaint-status और ईमेल Complaints@bgb.bank.in प्रकाशित हैं। 2-स्तरीय आंतरिक एस्केलेशन (स्तर 1: 7 दिनों में समाधान → स्तर 2: GRO/Nodal Officer) के बाद RBI Integrated Ombudsman (https://cms.rbi.org.in) में अपील की जा सकती है।',
+      helplinesHeading: 'Bihar Gramin Bank (BGB) के सत्यापित आधिकारिक संपर्क नंबर (bgb.bank.in)',
+      helplinesIntro:
+        '2026-12-13 को live bgb.bank.in/contact और Customer Complaint Handling Flow Chart से सत्यापित संपर्क नंबर:',
+      helplines: [
+        {
+          label: 'Toll-Free Customer Care & Call Center (bgb.bank.in/contact)',
+          numbers: ['18001807777'],
+          note: 'bgb.bank.in/contact और आधिकारिक शिकायत प्रवाह चार्ट पर प्रकाशित मुख्य टोल-फ्री कस्टमर केयर नंबर (हमारे रिकॉर्ड के 1800-180-7777 से मेल खाता है)।',
+          sourceUrl: 'https://bgb.bank.in/contact',
+        },
+        {
+          label: 'National Cyber Crime Helpline (bgb.bank.in/contact)',
+          numbers: ['1930'],
+          note: 'ऑनलाइन बैंकिंग या डिजिटल भुगतान संबंधी साइबर धोखाधड़ी की तुरंत रिपोर्टिंग के लिए आधिकारिक पेज पर सूचीबद्ध राष्ट्रीय हेल्पलाइन।',
+          sourceUrl: 'https://bgb.bank.in/contact',
+        },
+      ],
+      escalationHeading: 'BGB ऑनलाइन शिकायत पोर्टल व 2-स्तरीय एस्केलेशन प्रक्रिया (bgb.bank.in)',
+      escalationIntro:
+        'आधिकारिक bgb.bank.in/complain, /complaint-status और Customer Complaint Handling Flow Chart के अनुसार शिकायत दर्ज व एस्केलेट करने का क्रम:',
+      escalation: [
+        {
+          title: 'ऑनलाइन शिकायत पोर्टल व ईमेल (Complaints@bgb.bank.in)',
+          detail:
+            'आप https://bgb.bank.in/complain पर ऑनलाइन शिकायत दर्ज कर सकते हैं, https://bgb.bank.in/complaint-status पर स्थिति ट्रैक कर सकते हैं, या Complaints@bgb.bank.in पर ईमेल भेज सकते हैं। अन्य प्रकाशित HO ईमेल: hoops@bgb.bank.in, hoitd@bgb.bank.in, hocompliance@bgb.bank.in, chairman@bgb.bank.in और ciso@bgb.bank.in।',
+          href: 'https://bgb.bank.in/complain',
+          linkLabel: 'BGB ऑनलाइन शिकायत पोर्टल (bgb.bank.in/complain) खोलें',
+        },
+        {
+          title: 'स्तर 1 (Level 1 — 7 दिन): Branch / Regional Office / Head Office',
+          detail:
+            'आधिकारिक Customer Complaint Handling Flow Chart के अनुसार स्तर 1 पर Branch Manager, Regional Office या Head Office शिकायत की समीक्षा कर 7 दिनों के भीतर समाधान करते हैं।',
+          href: 'https://bgb.bank.in/complaint-status',
+          linkLabel: 'BGB शिकायत स्थिति ट्रैक करें (bgb.bank.in/complaint-status)',
+        },
+        {
+          title: 'स्तर 2 (Level 2 — अंतिम आंतरिक एस्केलेशन): Grievance Redressal Officer / Nodal Officer',
+          detail:
+            'यदि स्तर 1 से संतोषजनक समाधान न मिले, तो मामला Grievance Redressal Officer / Nodal Officer के पास स्वतंत्र समीक्षा और अंतिम आंतरिक निस्तारण के लिए जाता है। (नोट: चार्ट में केवल पदनाम प्रकाशित है, किसी व्यक्ति का नाम या सीधा फोन/ईमेल नहीं।)',
+          href: 'https://bgb.bank.in/public/uploads/all/179006409139.1032227366IMG_8085.png',
+          linkLabel: 'BGB Customer Complaint Handling Flow Chart देखें',
+        },
+        {
+          title: 'बाहरी एस्केलेशन: RBI Integrated Ombudsman Scheme',
+          detail:
+            'बैंक से संतोषजनक समाधान न मिलने पर RBI Integrated Ombudsman Scheme के तहत आधिकारिक पोर्टल https://cms.rbi.org.in या ईमेल crps@rbi.org.in पर शिकायत दर्ज की जा सकती है।',
+          href: 'https://cms.rbi.org.in',
+          linkLabel: 'RBI CMS पोर्टल (cms.rbi.org.in) खोलें',
+        },
+      ],
+      headOfficeNote:
+        'BGB Head Office पता: Shri Vishnu Commercial Complex, NH-30, New Bypass, Near BP Highway Services Petrol Pump, Asochak, Patna-800030, Bihar · शिकायत ईमेल: Complaints@bgb.bank.in · अन्य HO ईमेल: hoops@bgb.bank.in, hoitd@bgb.bank.in, hocompliance@bgb.bank.in, chairman@bgb.bank.in, ciso@bgb.bank.in।',
+      evidenceLimits: [
+        'bgb.bank.in और शिकायत प्रवाह चार्ट में Grievance Redressal Officer / Nodal Officer का व्यक्तिगत नाम और सीधा फोन या अलग ईमेल प्रकाशित नहीं है (केवल पद की भूमिका दर्ज है)।',
+        'bgb.bank.in पर मानक शाखा या कॉल सेंटर के कार्य समय (working hours / timings) प्रकाशित नहीं हैं।',
+      ],
+      sources: [
+        { href: 'https://bgb.bank.in/contact', label: 'BGB: Contact Us (Toll-Free 18001807777, 1930, Patna Head Office व HO ईमेल)' },
+        { href: 'https://bgb.bank.in/complain', label: 'BGB: Online Complaint Portal (bgb.bank.in/complain)' },
+        { href: 'https://bgb.bank.in/complaint-status', label: 'BGB: Track Complaint Status (bgb.bank.in/complaint-status)' },
+        { href: 'https://bgb.bank.in/public/uploads/all/179006409139.1032227366IMG_8085.png', label: 'BGB: Customer Complaint Handling Flow Chart (Level 1 -> Level 2 -> RBI Ombudsman)' },
+        { href: 'https://cms.rbi.org.in', label: 'RBI: Integrated Ombudsman Scheme CMS पोर्टल (cms.rbi.org.in)' },
+      ],
+      faqs: [
+        {
+          q: 'Bihar Gramin Bank (BGB) का आधिकारिक टोल-फ्री कस्टमर केयर नंबर क्या है?',
+          a: 'bgb.bank.in/contact और Customer Complaint Handling Flow Chart के अनुसार Bihar Gramin Bank का आधिकारिक टोल-फ्री नंबर 18001807777 (1800-180-7777) है। साइबर धोखाधड़ी की रिपोर्टिंग के लिए राष्ट्रीय हेल्पलाइन 1930 सूचीबद्ध है।',
+        },
+        {
+          q: 'Bihar Gramin Bank में ऑनलाइन शिकायत कैसे दर्ज और ट्रैक करें?',
+          a: 'आप आधिकारिक पोर्टल https://bgb.bank.in/complain पर ऑनलाइन शिकायत दर्ज कर सकते हैं, https://bgb.bank.in/complaint-status पर स्थिति जांच सकते हैं या Complaints@bgb.bank.in पर ईमेल भेज सकते हैं।',
+        },
+        {
+          q: 'BGB में शिकायत एस्केलेशन के स्तर और समय-सीमा क्या हैं?',
+          a: 'आधिकारिक Customer Complaint Handling Flow Chart के अनुसार स्तर 1 (Branch Manager / Regional Office / Head Office) पर 7 दिनों में समाधान का लक्ष्य है। स्तर 2 पर Grievance Redressal Officer / Nodal Officer अंतिम आंतरिक समीक्षा करते हैं, और उसके बाद RBI Integrated Ombudsman (https://cms.rbi.org.in, crps@rbi.org.in) में अपील की जा सकती है।',
+        },
+        {
+          q: 'Bihar Gramin Bank का प्रधान कार्यालय (Head Office) पता और ईमेल पते क्या हैं?',
+          a: 'bgb.bank.in/contact के अनुसार Head Office पता है: Shri Vishnu Commercial Complex, NH-30, New Bypass, Near BP Highway Services Petrol Pump, Asochak, Patna-800030, Bihar। शिकायत ईमेल Complaints@bgb.bank.in तथा अन्य HO ईमेल hoops@bgb.bank.in, hoitd@bgb.bank.in, hocompliance@bgb.bank.in, chairman@bgb.bank.in और ciso@bgb.bank.in हैं।',
+        },
+        {
+          q: 'क्या bgb.bank.in पर Nodal Officer का नाम या कॉल सेंटर के कार्य समय प्रकाशित हैं?',
+          a: 'नहीं। 2026-12-13 की जांच में bgb.bank.in पर Grievance Redressal Officer / Nodal Officer का व्यक्तिगत नाम व सीधा संपर्क और मानक शाखा/कॉल सेंटर कार्य समय प्रकाशित नहीं मिले।',
+        },
+      ],
+    };
+  }
+
   return undefined;
 }

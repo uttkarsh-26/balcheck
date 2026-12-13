@@ -1598,6 +1598,277 @@ export const ATM_PIN_GUIDES: Record<string, AtmPinGuide> = {
     metaDescription:
       'Madhya Pradesh Gramin Bank (MPGB, mpgb.bank.in) ATM PIN: आधिकारिक Green PIN चरण प्रकाशित नहीं; 24×7 हेल्पलाइन 1800 233 6295, कार्ड ब्लॉक 1800 425 1112।',
   },
+
+  'punjab-gramin': {
+    // Official public sources verified 2026-12-13 (balcheck-final-b-20261213.json, item 16):
+    // - https://mbs.pgb.bank.in/ (directly readable official subdomain; PGB Mobile Banking App -> Debit Card -> Generate Green PIN)
+    // - https://pgb.bank.in/e-services/green-pin & https://pgb.bank.in/greenpin/ (CrowdSec bot-protected on direct fetch; verified via Exa-indexed official pgb.bank.in pages:
+    //   Step 1 OTP Generation [72h validity]: SMS 'DCPIN <16-digit Debit Card Number>' from registered mobile to 8512011115 OR PNB ATM Generate PIN -> OTP Generation;
+    //   Step 2 Set 4-digit PIN: PNB ATM Generate PIN -> OTP Validation OR PGB Mobile Banking App Debit Card -> Generate Green PIN)
+    // - https://pgb.bank.in/e-services/sms-banking
+    // - https://pgb.bank.in/support & https://pgb.bank.in/customer-care/ (24x7 Toll-Free 1800-180-7777, Direct 01822-230237, WhatsApp Banking +91 85120 11115, email pgb@pgb.bank.in)
+    // Evidence limits:
+    // - Internet Banking Green PIN generation is NOT listed on pgb.bank.in/e-services/green-pin (only SMS + PNB ATM + PGB Mobile Banking App are published).
+    // - pgb.bank.in enforces CrowdSec bot protection (verified via Exa-indexed official pgb.bank.in pages; mbs.pgb.bank.in is directly readable).
+    slug: 'punjab-gramin',
+    channel: 'SMS (8512011115), PNB ATM और PGB Mobile Banking App (Green PIN)',
+    sectionHeading: '📌 आधिकारिक तरीका — Punjab Gramin Bank (PGB) Green PIN',
+    prerequisitesHeading: 'आधिकारिक pgb.bank.in व mbs.pgb.bank.in पर सत्यापित शर्तें व संपर्क',
+    summary:
+      'आधिकारिक pgb.bank.in/e-services/green-pin और mbs.pgb.bank.in के अनुसार Punjab Gramin Bank (PGB) डेबिट कार्ड का Green PIN दो चरणों में बनता है: चरण 1 में पंजीकृत मोबाइल से 8512011115 पर "DCPIN <16-digit Debit Card Number>" SMS भेजकर या प्रायोजक बैंक (PNB) ATM से 6-अंकीय OTP (72 घंटे मान्य) प्राप्त करें, और चरण 2 में PNB ATM (OTP Validation) या PGB Mobile Banking App (mbs.pgb.bank.in) से नया 4-अंकीय PIN सेट करें।',
+    officialEntry: {
+      label: 'PGB — आधिकारिक Mobile Banking पोर्टल (mbs.pgb.bank.in)',
+      url: 'https://mbs.pgb.bank.in/',
+    },
+    sourceUrl: 'https://pgb.bank.in/e-services/green-pin',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Punjab Gramin Bank — Green PIN निर्देश (pgb.bank.in/e-services/green-pin व mbs.pgb.bank.in)',
+    additionalSources: [
+      {
+        label: 'PGB: आधिकारिक Mobile Banking पोर्टल (mbs.pgb.bank.in)',
+        url: 'https://mbs.pgb.bank.in/',
+      },
+      {
+        label: 'PGB: Green PIN जानकारी पेज (pgb.bank.in/greenpin/)',
+        url: 'https://pgb.bank.in/greenpin/',
+      },
+      {
+        label: 'PGB: SMS Banking सेवाएँ (pgb.bank.in/e-services/sms-banking)',
+        url: 'https://pgb.bank.in/e-services/sms-banking',
+      },
+      {
+        label: 'PGB: Support पेज (pgb.bank.in/support)',
+        url: 'https://pgb.bank.in/support',
+      },
+      {
+        label: 'PGB: Customer Care (1800-180-7777, 01822-230237, pgb@pgb.bank.in)',
+        url: 'https://pgb.bank.in/customer-care/',
+      },
+    ],
+    prerequisites: [
+      'सक्रिय PGB 16-अंकीय Debit Card और बैंक खाते में पंजीकृत मोबाइल नंबर (6-अंकीय OTP प्राप्त करने के लिए)।',
+      'चरण 1 (OTP जनरेशन — 72 घंटे वैधता): पंजीकृत मोबाइल से 8512011115 पर SMS भेजें "DCPIN <16-digit Debit Card Number>" या किसी प्रायोजक बैंक (PNB) ATM पर Generate PIN → OTP Generation चुनें।',
+      'चरण 2 (PIN सेट करना): 72 घंटे के भीतर किसी PNB ATM पर OTP Validation से या PGB Mobile Banking App (mbs.pgb.bank.in) में Debit Card → Generate Green PIN से नया 4-अंकीय PIN सेट करें।',
+      'आधिकारिक सहायता (pgb.bank.in/customer-care/): 24×7 टोल-फ्री 1800-180-7777 · सीधी लाइन 01822-230237 · WhatsApp Banking +91 85120 11115 · ईमेल pgb@pgb.bank.in।',
+    ],
+    steps: [
+      {
+        label: 'चरण 1 — 6-अंकीय Green PIN OTP प्राप्त करें (72 घंटे मान्य)',
+        detail:
+          'अपने पंजीकृत मोबाइल नंबर से 8512011115 पर "DCPIN <16-digit Debit Card Number>" SMS भेजें, अथवा किसी प्रायोजक बैंक (PNB) ATM में PGB Debit Card डालें → भाषा चुनें → "Generate PIN" → "OTP Generation" चुनें। पंजीकृत मोबाइल पर 6-अंकीय OTP आएगा जो 72 घंटे तक मान्य रहता है।',
+      },
+      {
+        label: 'चरण 2 — PNB ATM या PGB Mobile Banking App से 4-अंकीय PIN सेट करें',
+        detail:
+          'PNB ATM विकल्प: कार्ड डालें → भाषा चुनें → "Generate PIN" → "OTP Validation" → 6-अंकीय OTP दर्ज करें → "Yes" चुनें → नया 4-अंकीय PIN दर्ज व कन्फ़र्म करें। अथवा PGB Mobile Banking App (mbs.pgb.bank.in) में लॉगिन करें → "Debit Card" → "Generate Green PIN" → खाता चुनें → कार्ड नंबर, एक्सपायरी माह/वर्ष और 6-अंकीय OTP दर्ज करें → नया 4-अंकीय PIN दर्ज व कन्फ़र्म कर Submit करें।',
+      },
+    ],
+    undocumented: [
+      'pgb.bank.in/e-services/green-pin पर Internet Banking के माध्यम से Green PIN जनरेट करने की सुविधा सूचीबद्ध नहीं है — केवल SMS (8512011115), PNB ATM और PGB Mobile Banking App प्रकाशित हैं।',
+      'pgb.bank.in मुख्य वेबसाइट पर CrowdSec बॉट सुरक्षा लागू है (उपर्युक्त आधिकारिक pgb.bank.in पेज इंडेक्स्ड आधिकारिक स्रोतों से और mbs.pgb.bank.in सीधे सत्यापित किए गए हैं)।',
+      'Green PIN या डुप्लिकेट PIN के किसी शुल्क या दैनिक प्रयास सीमा का विवरण इन पेजों पर प्रकाशित नहीं है।',
+    ],
+    troubleshooting: [
+      {
+        q: '8512011115 पर DCPIN SMS भेजने पर 6-अंकीय OTP नहीं आ रहा तो क्या करें?',
+        a: 'सुनिश्चित करें कि SMS उसी मोबाइल नंबर से भेजा गया है जो PGB खाते में पंजीकृत है और प्रारूप सही है ("DCPIN <16-digit Debit Card Number>")। विकल्प के रूप में PNB ATM पर Generate PIN → OTP Generation आज़माएँ या 1800-180-7777 / अपनी PGB शाखा से मोबाइल नंबर पंजीकरण जांचें।',
+      },
+      {
+        q: '72 घंटे के भीतर Green PIN OTP इस्तेमाल नहीं कर पाए तो क्या करें?',
+        a: '6-अंकीय OTP की वैधता 72 घंटे है। समय समाप्त होने पर चरण 1 (8512011115 पर DCPIN SMS या PNB ATM पर OTP Generation) दोहराकर नया OTP प्राप्त करें।',
+      },
+      {
+        q: 'PGB Debit Card PIN सहायता के आधिकारिक संपर्क नंबर क्या हैं?',
+        a: '24×7 टोल-फ्री 1800-180-7777, सीधी लाइन 01822-230237, WhatsApp Banking +91 85120 11115 या ईमेल pgb@pgb.bank.in पर संपर्क करें। कभी भी OTP या PIN किसी से साझा न करें।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Punjab Gramin Bank (PGB) Green PIN के लिए SMS कैसे भेजें और OTP कितने समय तक मान्य रहता है?',
+        a: 'आधिकारिक pgb.bank.in/e-services/green-pin के अनुसार अपने पंजीकृत मोबाइल नंबर से 8512011115 पर "DCPIN <16-digit Debit Card Number>" SMS भेजें (या PNB ATM पर Generate PIN → OTP Generation चुनें)। प्राप्त 6-अंकीय OTP 72 घंटे तक मान्य रहता है।',
+      },
+      {
+        q: 'OTP मिलने के बाद PGB डेबिट कार्ड का 4-अंकीय PIN कैसे सेट करें?',
+        a: 'दो सत्यापित तरीके हैं: (1) PNB ATM में कार्ड डालकर भाषा → Generate PIN → OTP Validation → 6-अंकीय OTP → Yes → नया 4-अंकीय PIN सेट करें, या (2) PGB Mobile Banking App (mbs.pgb.bank.in) में Debit Card → Generate Green PIN में खाता, कार्ड नंबर, एक्सपायरी व OTP डालकर नया PIN सबमिट करें।',
+      },
+      {
+        q: 'क्या Punjab Gramin Bank में Internet Banking से Green PIN बनाया जा सकता है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक pgb.bank.in/e-services/green-pin पर Internet Banking Green PIN सूचीबद्ध नहीं है — केवल SMS (8512011115), प्रायोजक बैंक PNB ATM और PGB Mobile Banking App प्रकाशित हैं।',
+      },
+      {
+        q: 'Punjab Gramin Bank के आधिकारिक कस्टमर केयर और सहायता संपर्क क्या हैं?',
+        a: 'pgb.bank.in/customer-care/ के अनुसार 24×7 टोल-फ्री हेल्पलाइन 1800-180-7777, सीधी लाइन 01822-230237, WhatsApp Banking +91 85120 11115 और ईमेल pgb@pgb.bank.in हैं।',
+      },
+    ],
+    metaDescription:
+      'Punjab Gramin Bank (PGB, pgb.bank.in) ATM Green PIN: SMS "DCPIN <Card>" → 8512011115 (72h OTP) या PNB ATM, फिर PNB ATM / PGB App से PIN सेट करें। 1800-180-7777।',
+  },
+
+  'baroda-up-gramin': {
+    // Official public sources verified 2026-12-13 (balcheck-final-c-20261213.json, item 26):
+    // - Amalgamation: Baroda UP Bank amalgamated with Aryavart Bank and Prathama UP Gramin Bank into
+    //   Uttar Pradesh Gramin Bank (UPGB) w.e.f. 2025-05-01 per Gazette CG-DL-E-07042025-262329 (sponsored by Bank of Baroda, IFSC BARB0BUPGBX; confirmed on upgb.bank.in/faq.php Q2).
+    // - https://upgb.bank.in/faq.php (Q12 'How can I generate or reset ATM PIN?': ATM machine, Mobile banking, Branch assistance; Q15 official app UPGB M-Tarang)
+    // - https://upgb.bank.in/debit-card.php (advises changing branch-issued ATM PIN at nearest ATM)
+    // - https://upgb.bank.in/mobile-banking.php (UPGB M-Tarang app: registration via base branch + Google Play / App Store)
+    // - https://upgb.bank.in/ (Toll-Free 1800-180-0225 / 1800-102-0304, non-toll-free 0120-682-5325, 24x7 card blocking 1800-229-779 / 09323990644 / 022-26776701 / 022-26776702 / 022-26763671, Missed Call 9986454440, HO@upgb.bank.in)
+    // Evidence limits:
+    // - NO SMS-based or IVR-based Green PIN generation flow published on upgb.bank.in (Q12 lists only ATM machine, Mobile banking, and Branch assistance).
+    // - NO screen-by-screen ATM/app menu steps published on upgb.bank.in/faq.php (steps kept empty so no fabricated HowTo is emitted).
+    // - Baseline drift: banks.ts lists legacy name 'Baroda UP Gramin Bank', legacy website https://www.barodaupbank.in (now https://upgb.bank.in), and customerCare 1800-180-7700 (vs live UPGB 1800-180-0225 / 1800-102-0304).
+    slug: 'baroda-up-gramin',
+    channel: 'ATM मशीन, UPGB M-Tarang ऐप व शाखा (upgb.bank.in/faq.php Q12)',
+    sectionHeading: '📌 आधिकारिक जानकारी — Baroda UP Bank / UPGB ATM PIN Generate व Reset',
+    prerequisitesHeading: 'आधिकारिक upgb.bank.in/faq.php (Q12) पर सत्यापित चैनल व संपर्क',
+    summary:
+      '1 मई 2025 से Baroda UP Bank का विलय Uttar Pradesh Gramin Bank (UPGB) में हो चुका है। आधिकारिक upgb.bank.in/faq.php (Q12: "How can I generate or reset ATM PIN?") के अनुसार ATM PIN जनरेट या रीसेट करने के तीन प्रकाशित माध्यम हैं: (1) ATM मशीन (debit-card.php शाखा-जारी PIN को नजदीकी ATM पर बदलने का निर्देश देता है), (2) UPGB M-Tarang मोबाइल बैंकिंग ऐप (Q15), और (3) शाखा सहायता (Branch assistance)। चूंकि स्क्रीन-दर-स्क्रीन ATM/ऐप चरण या SMS/IVR Green PIN प्रवाह प्रकाशित नहीं हैं, हम कोई काल्पनिक चरण नहीं देते।',
+    officialEntry: {
+      label: 'UPGB — आधिकारिक FAQ पेज (upgb.bank.in/faq.php)',
+      url: 'https://upgb.bank.in/faq.php',
+    },
+    contextNote: {
+      text: 'विलय सूचना (upgb.bank.in/faq.php Q2): भारत सरकार की राजपत्र अधिसूचना CG-DL-E-07042025-262329 के अनुसार 01.05.2025 से Baroda UP Bank, Aryavart Bank और Prathama UP Gramin Bank का विलय होकर Bank of Baroda के प्रायोजन में Uttar Pradesh Gramin Bank (UPGB, IFSC: BARB0BUPGBX) बन गया है। पुरानी साइट barodaupbank.in के बजाय वर्तमान आधिकारिक वेबसाइट https://upgb.bank.in है।',
+      sourceUrl: 'https://upgb.bank.in/faq.php',
+      checkedOn: '2026-12-13',
+    },
+    sourceUrl: 'https://upgb.bank.in/faq.php',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Uttar Pradesh Gramin Bank (UPGB) — आधिकारिक FAQ Q2/Q12/Q15 (upgb.bank.in/faq.php)',
+    additionalSources: [
+      {
+        label: 'UPGB: Debit Card निर्देश (upgb.bank.in/debit-card.php)',
+        url: 'https://upgb.bank.in/debit-card.php',
+      },
+      {
+        label: 'UPGB: M-Tarang Mobile Banking (upgb.bank.in/mobile-banking.php)',
+        url: 'https://upgb.bank.in/mobile-banking.php',
+      },
+      {
+        label: 'UPGB: आधिकारिक वेबसाइट व हेल्पलाइन (upgb.bank.in)',
+        url: 'https://upgb.bank.in/',
+      },
+    ],
+    prerequisites: [
+      'ATM मशीन (upgb.bank.in/faq.php Q12 व debit-card.php): ATM PIN जनरेट या रीसेट के लिए ATM मशीन प्रमुख प्रकाशित माध्यम है; debit-card.php शाखा द्वारा जारी PIN को नजदीकी ATM पर बदलने की सलाह देता है।',
+      'UPGB M-Tarang Mobile Banking App (Q12 व Q15): आधिकारिक मोबाइल बैंकिंग ऐप "UPGB M-Tarang" है (बेस शाखा से पंजीकरण + Google Play / App Store से डाउनलोड) जिसे Q12 में PIN जनरेशन/रीसेट चैनल के रूप में सूचीबद्ध किया गया है।',
+      'शाखा सहायता (Branch assistance — Q12): यदि डिजिटल या ATM विकल्प में दिक्कत हो तो अपनी UPGB शाखा से PIN जनरेशन/रीसेट सहायता लें।',
+      'आधिकारिक UPGB हेल्पलाइन (upgb.bank.in): टोल-फ्री 1800-180-0225 / 1800-102-0304 · गैर-टोल-फ्री 0120-682-5325 · 24×7 कार्ड ब्लॉक 1800-229-779, 09323990644, 022-26776701, 022-26776702, 022-26763671 · ईमेल HO@upgb.bank.in · मिस्ड कॉल बैलेंस 9986454440।',
+    ],
+    steps: [],
+    undocumented: [
+      'upgb.bank.in पर SMS-आधारित या IVR-आधारित Green PIN जनरेशन प्रवाह प्रकाशित नहीं है (Q12 केवल ATM मशीन, Mobile banking और Branch assistance सूचीबद्ध करता है)।',
+      'upgb.bank.in/faq.php या debit-card.php पर ATM स्क्रीन के मेन्यू-दर-मेन्यू चरण, OTP वैधता अवधि या डुप्लिकेट PIN शुल्क प्रकाशित नहीं हैं।',
+      'डेटासेट नोट: हमारे बेसलाइन रिकॉर्ड में पुराना नाम "Baroda UP Gramin Bank", पुरानी वेबसाइट https://www.barodaupbank.in और पुराना नंबर 1800-180-7700 दर्ज हैं, जबकि विलय के बाद लाइव UPGB वेबसाइट https://upgb.bank.in और टोल-फ्री नंबर 1800-180-0225 / 1800-102-0304 हैं।',
+    ],
+    troubleshooting: [
+      {
+        q: 'क्या Baroda UP Bank के पुराने ग्राहक UPGB चैनलों से ATM PIN रीसेट कर सकते हैं?',
+        a: 'हाँ। 01.05.2025 के विलय (Gazette CG-DL-E-07042025-262329, IFSC BARB0BUPGBX) के बाद Baroda UP Bank अब UPGB (upgb.bank.in) है। Q12 के अनुसार ATM मशीन, UPGB M-Tarang ऐप या अपनी शाखा से PIN जनरेट/रीसेट किया जाता है; सहायता के लिए 1800-180-0225 / 1800-102-0304 पर संपर्क करें।',
+      },
+      {
+        q: 'क्या Baroda UP / UPGB में SMS या IVR से ATM Green PIN जनरेट होता है?',
+        a: 'नहीं। 2026-12-13 की जांच में upgb.bank.in पर कोई SMS या IVR Green PIN प्रवाह प्रकाशित नहीं मिला (Q12 में केवल ATM मशीन, Mobile banking और Branch assistance दर्ज हैं)।',
+      },
+      {
+        q: 'UPGB / पूर्व Baroda UP डेबिट कार्ड गुम या चोरी होने पर तुरंत कहाँ कॉल करें?',
+        a: '24×7 डेबिट कार्ड ब्लॉकिंग के लिए आधिकारिक UPGB नंबर 1800-229-779, 09323990644, 022-26776701, 022-26776702 या 022-26763671 पर तुरंत कॉल करें। कभी भी OTP या PIN साझा न करें।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Baroda UP Bank (अब UPGB) का ATM PIN जनरेट या रीसेट करने के आधिकारिक तरीके क्या हैं?',
+        a: 'आधिकारिक upgb.bank.in/faq.php (Q12) के अनुसार ATM PIN जनरेट या रीसेट करने के तीन माध्यम प्रकाशित हैं: (1) ATM मशीन (debit-card.php शाखा-जारी PIN को नजदीकी ATM पर बदलने का निर्देश देता है), (2) UPGB M-Tarang मोबाइल बैंकिंग ऐप (Q15), और (3) शाखा सहायता (Branch assistance)।',
+      },
+      {
+        q: 'Baroda UP Bank का UPGB में विलय कब हुआ और नया IFSC / वेबसाइट क्या है?',
+        a: 'राजपत्र अधिसूचना CG-DL-E-07042025-262329 के अनुसार 01.05.2025 से Baroda UP Bank, Aryavart Bank और Prathama UP Gramin Bank का विलय होकर Bank of Baroda के प्रायोजन में Uttar Pradesh Gramin Bank (UPGB, IFSC: BARB0BUPGBX) बना है और आधिकारिक वेबसाइट https://upgb.bank.in है।',
+      },
+      {
+        q: 'क्या UPGB में SMS या IVR से Green PIN बनाने की प्रक्रिया upgb.bank.in पर प्रकाशित है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक upgb.bank.in/faq.php (Q12) में कोई SMS या IVR Green PIN प्रवाह प्रकाशित नहीं है — केवल ATM मशीन, UPGB M-Tarang ऐप और शाखा सहायता सूचीबद्ध हैं।',
+      },
+      {
+        q: 'UPGB की वर्तमान आधिकारिक हेल्पलाइन और कार्ड ब्लॉकिंग नंबर क्या हैं?',
+        a: 'upgb.bank.in के अनुसार लाइव टोल-फ्री नंबर 1800-180-0225 और 1800-102-0304 (तथा 0120-682-5325), 24×7 कार्ड ब्लॉक नंबर 1800-229-779 / 09323990644 / 022-26776701 / 022-26776702 / 022-26763671 और ईमेल HO@upgb.bank.in हैं (पुराना 1800-180-7700 विलय-पूर्व रिकॉर्ड है)।',
+      },
+    ],
+    metaDescription:
+      'Baroda UP Bank (अब UPGB, upgb.bank.in/faq.php Q12) ATM PIN: ATM मशीन, UPGB M-Tarang ऐप व शाखा सहायता। SMS/IVR Green PIN प्रकाशित नहीं; 1800-180-0225।',
+  },
+
+  'maharashtra-gramin': {
+    // Official public sources verified 2026-12-13 (balcheck-final-c-20261213.json, item 27):
+    // - https://www.mahagramin.bank.in/rupay-debit-cards ('First Time Activation': visit any ATM in RuPay network to activate Debit Card & change the PIN received from the Bank; FAQ: 3 successive incorrect PINs -> card auto-unblocks next day; forgotten PIN -> approach Branch)
+    // - https://www.mahagramin.bank.in/ (Debit card hotlist toll-free: 18005327444, 18008331004, 18001236230; amalgamation toll-free 18002331765; customer support landline +91 0240-2590050; email crm@mahagramin.bank.in)
+    // Evidence limits:
+    // - NO OTP-based Green PIN facility (via ATM, SMS, IVR, Mobile Banking, or Internet Banking) published on mahagramin.bank.in (published process uses bank-provided PIN changed at any RuPay ATM, and branch visit for forgotten PIN).
+    // - Baseline drift: banks.ts stores missedCall='9549224443' & customerCare='9549224443', neither of which appears on the inspected mahagramin.bank.in pages.
+    slug: 'maharashtra-gramin',
+    channel: 'RuPay ATM (बैंक-प्रदत्त PIN बदलें) व शाखा विज़िट (mahagramin.bank.in)',
+    sectionHeading: '📌 आधिकारिक जानकारी — Maharashtra Gramin Bank (MGB) RuPay ATM PIN',
+    prerequisitesHeading: 'आधिकारिक mahagramin.bank.in/rupay-debit-cards पर सत्यापित नियम व संपर्क',
+    summary:
+      'आधिकारिक www.mahagramin.bank.in/rupay-debit-cards के अनुसार Maharashtra Gramin Bank (MGB) में OTP-आधारित Green PIN सुविधा प्रकाशित नहीं है। प्रकाशित आधिकारिक प्रक्रिया के तहत: (1) पहली बार कार्ड सक्रिय करने व PIN बदलने के लिए बैंक से प्राप्त PIN लेकर किसी भी RuPay नेटवर्क ATM पर जाएँ, और (2) यदि आप PIN भूल गए हैं तो अपनी होम / नजदीकी MGB शाखा जाएँ। (लगातार 3 बार गलत PIN डालने पर कार्ड अगले दिन अपने-आप अनब्लॉक हो जाता है।)',
+    officialEntry: {
+      label: 'MGB — आधिकारिक RuPay Debit Cards पेज (mahagramin.bank.in)',
+      url: 'https://www.mahagramin.bank.in/rupay-debit-cards',
+    },
+    sourceUrl: 'https://www.mahagramin.bank.in/rupay-debit-cards',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Maharashtra Gramin Bank — RuPay Debit Cards व FAQ (www.mahagramin.bank.in/rupay-debit-cards)',
+    additionalSources: [
+      {
+        label: 'MGB: आधिकारिक वेबसाइट व संपर्क (www.mahagramin.bank.in)',
+        url: 'https://www.mahagramin.bank.in/',
+      },
+    ],
+    prerequisites: [
+      'पहली बार सक्रियण व PIN परिवर्तन (First Time Activation): www.mahagramin.bank.in/rupay-debit-cards के अनुसार कार्ड सक्रिय करने और बैंक से प्राप्त प्रारंभिक PIN बदलने के लिए RuPay नेटवर्क के किसी भी ATM पर जाएँ।',
+      'PIN भूल जाने पर (Forgotten PIN): आधिकारिक FAQ के अनुसार यदि आप अपना ATM PIN भूल गए हैं, तो अपनी होम / नजदीकी MGB शाखा (Branch) से संपर्क करें।',
+      '3 बार गलत PIN पर नियम: आधिकारिक FAQ स्पष्ट करता है कि लगातार 3 बार गलत PIN डालने पर कार्ड ब्लॉक हो जाता है और अगले दिन (next day) अपने-आप अनब्लॉक हो जाता है।',
+      'आधिकारिक कार्ड हॉटलिस्टिंग व सहायता: Debit Card Hotlist टोल-फ्री 18005327444, 18008331004, 18001236230 · Amalgamation टोल-फ्री 18002331765 · ग्राहक सहायता लैंडलाइन +91 0240-2590050 · ईमेल crm@mahagramin.bank.in।',
+    ],
+    steps: [],
+    undocumented: [
+      'www.mahagramin.bank.in पर ATM, SMS, IVR, Mobile Banking या Internet Banking के ज़रिए कोई OTP-आधारित Green PIN सुविधा प्रकाशित नहीं है (प्रकाशित तरीका बैंक-प्रदत्त PIN को RuPay ATM पर बदलना और PIN भूलने पर शाखा जाना है)।',
+      'डुप्लिकेट PIN रीइश्यू का शुल्क या शाखा में नया PIN मिलने का सटीक समय (TAT) rupay-debit-cards पेज पर प्रकाशित नहीं है।',
+      'डेटासेट नोट: हमारे बेसलाइन रिकॉर्ड में 9549224443 दर्ज है, लेकिन जांचे गए mahagramin.bank.in पेजों पर यह नंबर प्रकाशित नहीं है — कार्ड हॉटलिस्टिंग के लिए 18005327444 / 18008331004 / 18001236230 और ग्राहक सहायता के लिए +91 0240-2590050 / crm@mahagramin.bank.in प्रकाशित हैं।',
+    ],
+    troubleshooting: [
+      {
+        q: 'MGB RuPay Debit Card का PIN भूल गए हैं तो क्या करें?',
+        a: 'आधिकारिक www.mahagramin.bank.in/rupay-debit-cards FAQ के अनुसार यदि आप PIN भूल गए हैं, तो अपनी MGB शाखा (Branch) जाएँ। वेबसाइट पर कोई OTP-आधारित ऑनलाइन या SMS Green PIN रीसेट सुविधा प्रकाशित नहीं है।',
+      },
+      {
+        q: 'लगातार 3 बार गलत ATM PIN डालने से MGB कार्ड ब्लॉक हो गया हो तो क्या करें?',
+        a: 'rupay-debit-cards FAQ के अनुसार लगातार 3 बार गलत PIN डालने पर कार्ड ब्लॉक हो जाता है और अगले दिन अपने-आप अनब्लॉक (auto-unblocks the next day) हो जाता है।',
+      },
+      {
+        q: 'MGB RuPay डेबिट कार्ड गुम या चोरी होने पर तुरंत कहाँ कॉल करें?',
+        a: 'डेबिट कार्ड हॉटलिस्ट करने के लिए आधिकारिक टोल-फ्री नंबर 18005327444, 18008331004 या 18001236230 पर तुरंत कॉल करें। सामान्य सहायता के लिए +91 0240-2590050 या crm@mahagramin.bank.in पर संपर्क करें।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'क्या Maharashtra Gramin Bank (MGB) में OTP-आधारित Green PIN सुविधा प्रकाशित है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए www.mahagramin.bank.in/rupay-debit-cards पर ATM, SMS, IVR, Mobile Banking या Internet Banking के ज़रिए कोई OTP-आधारित Green PIN सुविधा प्रकाशित नहीं है। प्रकाशित प्रक्रिया बैंक से प्राप्त PIN को किसी भी RuPay ATM पर बदलने की है।',
+      },
+      {
+        q: 'नए MGB RuPay Debit Card का पहली बार PIN कैसे सक्रिय करें और बदलें?',
+        a: 'www.mahagramin.bank.in/rupay-debit-cards ("First Time Activation") के अनुसार अपने नए डेबिट कार्ड को सक्रिय करने और बैंक से प्राप्त प्रारंभिक PIN को बदलने के लिए RuPay नेटवर्क के किसी भी ATM पर जाएँ।',
+      },
+      {
+        q: 'MGB ATM PIN भूल जाने या 3 बार गलत PIN डालने पर क्या होता है?',
+        a: 'आधिकारिक rupay-debit-cards FAQ के अनुसार यदि लगातार 3 बार गलत PIN डालने से कार्ड ब्लॉक हो जाए, तो वह अगले दिन अपने-आप अनब्लॉक हो जाता है। यदि आप अपना PIN भूल गए हैं, तो अपनी MGB शाखा से संपर्क करें।',
+      },
+      {
+        q: 'MGB डेबिट कार्ड हॉटलिस्टिंग और ग्राहक सहायता के आधिकारिक नंबर क्या हैं?',
+        a: 'mahagramin.bank.in के अनुसार डेबिट कार्ड हॉटलिस्टिंग टोल-फ्री नंबर 18005327444, 18008331004 व 18001236230, Amalgamation टोल-फ्री 18002331765, ग्राहक सहायता लैंडलाइन +91 0240-2590050 और ईमेल crm@mahagramin.bank.in हैं (डेटासेट का 9549224443 जांचे गए पेजों पर प्रकाशित नहीं है)।',
+      },
+    ],
+    metaDescription:
+      'Maharashtra Gramin Bank (MGB, mahagramin.bank.in) ATM PIN: RuPay ATM पर बैंक-प्रदत्त PIN बदलें; PIN भूलने पर शाखा जाएँ। OTP Green PIN प्रकाशित नहीं; हॉटलिस्ट 18005327444।',
+  },
 };
 
 /**

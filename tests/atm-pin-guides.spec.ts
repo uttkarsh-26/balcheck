@@ -14,6 +14,7 @@ import { banks } from '../src/data/banks';
 const STEP_BY_STEP_SLUGS = ['odisha-grameen', 'psb'] as const;
 const GUIDE_SLUGS = [
   'assam-gramin',
+  'baroda-up-gramin',
   'bihar-gramin',
   'chhattisgarh-rajya',
   'gujarat-gramin',
@@ -22,10 +23,12 @@ const GUIDE_SLUGS = [
   'iob',
   'jio-payments',
   'jk-bank',
+  'maharashtra-gramin',
   'mp-gramin',
   'nainital',
   'odisha-grameen',
   'psb',
+  'punjab-gramin',
   'rajasthan-gramin',
   'up-gramin',
   'uttarakhand-gramin',
@@ -219,6 +222,36 @@ test('step-by-step pilot guides have contiguous, ordered, substantial steps whil
     'https://mpgb.bank.in/contactus.php',
     'https://mpgb.bank.in/index.php?amg=1',
     'https://mpgb.bank.in/downloads/MPGB_ATM.pdf',
+  ]);
+
+  // Wave 8 ATM PIN guides: punjab-gramin publishes a verified 2-step SMS/PNB ATM + PNB ATM/PGB App flow;
+  // baroda-up-gramin and maharashtra-gramin keep steps empty.
+  const pgb = getAtmPinGuide('punjab-gramin')!;
+  expect(pgb.steps).toHaveLength(2);
+  expect(pgb.steps[0].detail).toContain('DCPIN');
+  expect(pgb.steps[0].detail).toContain('8512011115');
+  expect(pgb.steps[1].detail).toContain('mbs.pgb.bank.in');
+  expect(pgb.additionalSources?.map((s) => s.url)).toEqual([
+    'https://mbs.pgb.bank.in/',
+    'https://pgb.bank.in/greenpin/',
+    'https://pgb.bank.in/e-services/sms-banking',
+    'https://pgb.bank.in/support',
+    'https://pgb.bank.in/customer-care/',
+  ]);
+
+  const bupgb = getAtmPinGuide('baroda-up-gramin')!;
+  expect(bupgb.steps).toEqual([]);
+  expect(bupgb.contextNote?.text).toContain('CG-DL-E-07042025-262329');
+  expect(bupgb.additionalSources?.map((s) => s.url)).toEqual([
+    'https://upgb.bank.in/debit-card.php',
+    'https://upgb.bank.in/mobile-banking.php',
+    'https://upgb.bank.in/',
+  ]);
+
+  const mgb = getAtmPinGuide('maharashtra-gramin')!;
+  expect(mgb.steps).toEqual([]);
+  expect(mgb.additionalSources?.map((s) => s.url)).toEqual([
+    'https://www.mahagramin.bank.in/',
   ]);
 });
 
