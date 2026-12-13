@@ -105,8 +105,11 @@ test.describe('single-source service-leaf index policy (dist + sitemap)', () => 
 
     expect(verifiedPaths).toContain('/mobile-number-registration/bihar-gramin/');
     expect(verifiedPaths).toContain('/mobile-number-registration/rajasthan-gramin/');
+    expect(verifiedPaths).toContain('/mobile-number-registration/maharashtra-gramin/');
+    expect(verifiedPaths).toContain('/mobile-number-registration/central-bank/');
+    expect(verifiedPaths).toContain('/mini-statement/boi/');
     expect(verifiedPaths).toContain('/atm-pin/rajasthan-gramin/');
-    expect(verifiedPaths.length).toBe(18);
+    expect(verifiedPaths.length).toBe(21);
 
     for (const path of verifiedPaths) {
       expect(isPathIndexable(path), `${path} verified guide must stay indexable`).toBe(true);
@@ -401,6 +404,8 @@ test.describe('2026-12-10 template honesty regressions (dist + live)', () => {
       'boi',
       'bihar-gramin',
       'rajasthan-gramin',
+      'maharashtra-gramin',
+      'central-bank',
     ]);
     const FORBIDDEN_MOBILE_REG_CLAIMS = [
       '24-48 घंटे',
@@ -417,7 +422,7 @@ test.describe('2026-12-10 template honesty regressions (dist + live)', () => {
       'SMS आता है → service registration active है',
     ];
     const fallbackSlugs = banks.map((b) => b.slug).filter((s) => !VERIFIED_MOBILE_REG_SLUGS.has(s));
-    expect(fallbackSlugs.length).toBe(69);
+    expect(fallbackSlugs.length).toBe(67);
 
     const failures: string[] = [];
     for (const slug of fallbackSlugs) {
@@ -602,6 +607,194 @@ test.describe('verified official-evidence upgrades (bihar-gramin & rajasthan-gra
       '48 घंटे',
     ]) {
       expect(combined, `rajasthan-gramin atm-pin must not claim "${forbidden}"`).not.toContain(forbidden);
+    }
+  });
+});
+
+test.describe('verified official-evidence upgrades wave 2 (maharashtra-gramin, central-bank, boi mini-statement)', () => {
+  test('/mobile-number-registration/maharashtra-gramin/ cites official MGB sources, omits 9549224443 as customer care, and blocks fabricated claims', async ({ page }) => {
+    await gotoDom(page, '/mobile-number-registration/maharashtra-gramin/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+
+    const guide = page.getByTestId('maharashtra-gramin-registration-guide');
+    await expect(guide).toBeVisible();
+    await expect(page.getByTestId('mobile-reg-generic-guidance')).toHaveCount(0);
+
+    for (const href of [
+      'https://mahagramin.bank.in/sms-alerts',
+      'https://mahagramin.bank.in/mobile-banking',
+      'https://mahagramin.bank.in/email-alerts',
+      'https://mahagramin.bank.in/locate-us',
+    ]) {
+      await expect(guide.locator(`a[href="${href}"]`)).toBeVisible();
+    }
+
+    // 9549224443 is loan-enquiry only on mahagramin.bank.in — must NEVER be rendered as callable customer care
+    await expect(page.locator('a[href="tel:9549224443"]')).toHaveCount(0);
+    const supportCard = page.getByTestId('mobile-reg-support-card');
+    await expect(supportCard).toBeVisible();
+    await expect(supportCard.locator('a[href="https://mahagramin.bank.in/locate-us"]')).toBeVisible();
+    await expect(supportCard).toContainText('For any loan enquiry');
+
+    const bodyText = await page.locator('main').innerText();
+    expect(bodyText).toContain('748');
+    expect(bodyText).toContain('खाता खोलते समय');
+    expect(bodyText).toContain('online, ATM या SMS');
+    expect(bodyText).toContain('प्रकाशित नहीं है');
+
+    const schemas = await getJsonLdScripts(page);
+    const howTo = findSchema(schemas, 'HowTo') as { step: { name: string; text: string }[] };
+    const faq = findSchema(schemas, 'FAQPage') as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(howTo?.step?.length).toBe(3);
+    expect(faq?.mainEntity?.length).toBe(6);
+    expect(findSchema(schemas, 'BreadcrumbList')).toBeTruthy();
+
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(description).toBeTruthy();
+    expect(description!.length).toBeLessThanOrEqual(165);
+
+    const combined = `${bodyText} ${JSON.stringify(schemas)} ${description}`;
+    for (const forbidden of [
+      '24-48 घंटे',
+      '48 घंटे',
+      '5-7 दिन',
+      'यह सेवा मुफ़्त है',
+      'बिल्कुल मुफ़्त',
+      'मुफ़्त है',
+      'KYC / Mobile Registration form मांगें',
+      '"Mobile Registration" option select करें',
+      'OTP आएगा — verify करें',
+      'Aadhaar card और passbook की copy',
+      'PAN card',
+      'सहायता के लिए Customer Care',
+    ]) {
+      expect(combined, `maharashtra-gramin mobile-reg must not claim "${forbidden}"`).not.toContain(forbidden);
+    }
+  });
+
+  test('/mobile-number-registration/central-bank/ cites official Central Bank sources and blocks fabricated claims', async ({ page }) => {
+    await gotoDom(page, '/mobile-number-registration/central-bank/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+
+    const guide = page.getByTestId('central-bank-registration-guide');
+    await expect(guide).toBeVisible();
+    await expect(page.getByTestId('mobile-reg-generic-guidance')).toHaveCount(0);
+
+    for (const href of [
+      'https://www.centralbank.bank.in/en/facilities-available',
+      'https://centralbank.bank.in/sites/default/files/PUBLIC-NOTICE-18.03.2024.pdf',
+      'https://www.centralbank.bank.in/en/customer_care',
+      'https://www.centralbank.bank.in/en/missed-call-facility',
+    ]) {
+      await expect(guide.locator(`a[href="${href}"]`)).toBeVisible();
+    }
+
+    const supportCard = page.getByTestId('mobile-reg-support-card');
+    await expect(supportCard).toBeVisible();
+    await expect(supportCard.locator('a[href="tel:1800-3030"]')).toBeVisible();
+
+    const bodyText = await page.locator('main').innerText();
+    expect(bodyText).toContain('Home Branch');
+    expect(bodyText).toContain('ID / Address proof');
+    expect(bodyText).toContain('Cent Mobile');
+    expect(bodyText).toContain('auto-SMS');
+    expect(bodyText).toContain('1800 3030');
+    expect(bodyText).toContain('1800 203 1911');
+    expect(bodyText).toContain('6364861866');
+    expect(bodyText).toContain('95552 44442');
+    expect(bodyText).toContain('95551 44441');
+    expect(bodyText).toContain('ATM या online');
+    expect(bodyText).toContain('प्रकाशित नहीं है');
+
+    const schemas = await getJsonLdScripts(page);
+    const howTo = findSchema(schemas, 'HowTo') as { step: { name: string; text: string }[] };
+    const faq = findSchema(schemas, 'FAQPage') as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(howTo?.step?.length).toBe(3);
+    expect(faq?.mainEntity?.length).toBe(6);
+    expect(findSchema(schemas, 'BreadcrumbList')).toBeTruthy();
+
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(description).toBeTruthy();
+    expect(description!.length).toBeLessThanOrEqual(165);
+
+    const combined = `${bodyText} ${JSON.stringify(schemas)} ${description}`;
+    for (const forbidden of [
+      '24-48 घंटे',
+      '48 घंटे',
+      '5-7 दिन',
+      'यह सेवा मुफ़्त है',
+      'बिल्कुल मुफ़्त',
+      'KYC / Mobile Registration form मांगें',
+      '"Mobile Registration" option select करें',
+      'OTP आएगा — verify करें',
+      'Aadhaar card और passbook की copy',
+    ]) {
+      expect(combined, `central-bank mobile-reg must not claim "${forbidden}"`).not.toContain(forbidden);
+    }
+  });
+
+  test('/mini-statement/boi/ publishes verified BOI official channels, discloses 404 missed-call/SMS limits, and blocks unverified codes', async ({ page }) => {
+    await gotoDom(page, '/mini-statement/boi/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+
+    const guide = page.getByTestId('verified-mini-statement-guide');
+    await expect(guide).toBeVisible();
+    await expect(page.getByTestId('mini-statement-evidence-limits')).toBeVisible();
+    await expect(page.getByTestId('unverified-alt-number-note')).toBeVisible();
+
+    const sourcesBox = page.getByTestId('mini-statement-official-sources');
+    for (const href of [
+      'https://bankofindia.bank.in/',
+      'https://bankofindia.bank.in/boi-mobile-omni-neo-bank-app',
+      'https://bankofindia.bank.in/documents/20121/1725409/BOI-Mobile-Banking-Pre-login-FAQs.pdf/4ab8481e-3127-149f-438d-f8a3bad18493?t=1670403462333',
+      'https://bankofindia.bank.in/documents/20121/1725409/BOI-Mobile-Banking-Post-Login-FAQs.pdf/209b6e00-3da8-953f-5fb1-3fdeca40f013?t=1670403461472',
+      'https://bankofindia.bank.in/customer-care',
+      'https://uaibconnect.bankofindia.bank.in/omnineo',
+      'https://www.bseindia.com/xml-data/corpfiling/AttachHis/09147b0a-b389-4f9b-a994-384a7df0fc1f.pdf',
+    ]) {
+      await expect(sourcesBox.locator(`a[href="${href}"]`)).toBeVisible();
+    }
+
+    await expect(page.locator('a[href="tel:9811255450"]')).toHaveCount(0);
+    await expect(page.locator('a[href="tel:1800-220-229"]').first()).toBeVisible();
+
+    const bodyText = await page.locator('main').innerText();
+    expect(bodyText).toContain('BOI Mobile Omni Neo Bank App');
+    expect(bodyText).toContain('mPASSBOOK');
+    expect(bodyText).toContain('View User');
+    expect(bodyText).toContain('+91 7997987601');
+    expect(bodyText).toContain('1800 220 229');
+    expect(bodyText).toContain('1800 103 1906');
+    expect(bodyText).toContain('(022) - 40919191');
+    expect(bodyText).toContain('/missed-call-facility');
+    expect(bodyText).toContain('/sms-banking');
+    expect(bodyText).toContain('404');
+
+    const schemas = await getJsonLdScripts(page);
+    expect(findSchema(schemas, 'HowTo')).toBeFalsy();
+    const faq = findSchema(schemas, 'FAQPage') as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(faq?.mainEntity?.length).toBe(6);
+    expect(findSchema(schemas, 'BreadcrumbList')).toBeTruthy();
+
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(description).toBeTruthy();
+    expect(description!.length).toBeLessThanOrEqual(165);
+
+    const combined = `${bodyText} ${JSON.stringify(schemas)} ${description}`;
+    for (const forbidden of [
+      '9810558585',
+      '8376006006',
+      '09015135135',
+      '09266135135',
+      'last 5 transactions',
+      '24-48 घंटे',
+      '48 घंटे',
+      '5-7 दिन',
+      'यह सेवा मुफ़्त है',
+      'बिल्कुल मुफ़्त',
+      'ATM का “Mini Statement” option चुनें',
+    ]) {
+      expect(combined, `boi mini-statement must not claim "${forbidden}"`).not.toContain(forbidden);
     }
   });
 });

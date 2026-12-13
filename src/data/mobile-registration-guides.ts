@@ -15,9 +15,165 @@ interface MobileRegistrationGuide {
   sources: { href: string; label: string }[];
   benefits?: string[];
   showMoreServices?: boolean;
+  evidenceDisclosure?: string;
+  evidenceScope?: string;
+  supportCard?: {
+    heading: string;
+    primaryPhone?: string;
+    note?: string;
+    link?: { href: string; label: string };
+  };
 }
 
 export function getMobileRegistrationGuide(bank: Bank): MobileRegistrationGuide | undefined {
+  if (bank.slug === 'maharashtra-gramin') {
+    // Official public sources verified 2026-12-12 (wave2-official-sources-20261212.json):
+    // - https://mahagramin.bank.in/sms-alerts (enroll at account opening or existing customers register by submitting application to the branch)
+    // - https://mahagramin.bank.in/mobile-banking (MGB Mobile Banking App on Google Play & Apple App Store)
+    // - https://mahagramin.bank.in/email-alerts (registration at account opening or by submitting application to the branch)
+    // - https://mahagramin.bank.in/locate-us (official branch locator listing 748 entries)
+    // Evidence limits:
+    // - NO online, ATM, or SMS self-registration workflow, fee, or turnaround time is published on mahagramin.bank.in.
+    // - 9549224443 on www.mahagramin.bank.in/ is explicitly labeled "For any loan enquiry" only — NOT general customer care or mobile registration.
+    const steps = [
+      {
+        name: 'खाता खोलते समय या अपनी MGB शाखा में आवेदन दें',
+        text: 'आधिकारिक SMS Alerts पेज (mahagramin.bank.in/sms-alerts) के अनुसार नए ग्राहक खाता खोलते समय SMS Alerts के लिए नामांकन कर सकते हैं, और मौजूदा ग्राहक अपनी शाखा (branch) में आवेदन जमा करके पंजीकरण करा सकते हैं। नजदीकी शाखा का पता और कोड देखने के लिए आधिकारिक Branch Locator (mahagramin.bank.in/locate-us, 748 शाखाएँ) का उपयोग करें।',
+      },
+      {
+        name: 'दस्तावेज़, शुल्क और समय की पुष्टि शाखा से करें',
+        text: 'mahagramin.bank.in पर खाते का मोबाइल नंबर जोड़ने या बदलने के लिए कोई online, ATM या SMS self-registration प्रक्रिया, दस्तावेज़ सूची, शुल्क (fee) या लगने वाला समय (turnaround time) प्रकाशित नहीं है। अपनी स्थिति के अनुसार आवश्यक फॉर्म, पहचान विवरण, शुल्क और अपेक्षित समय सीधे शाखा से पूछें।',
+      },
+      {
+        name: 'Mobile Banking App व Email Alerts सेवाएँ अलग से जांचें',
+        text: 'mahagramin.bank.in/mobile-banking पर MGB Mobile Banking App (Google Play Store व Apple App Store) की जानकारी दी गई है, और mahagramin.bank.in/email-alerts पर Email Alerts/Statements के लिए भी खाता खोलते समय या शाखा में आवेदन देने का निर्देश है। खाते में मोबाइल नंबर अपडेट होने के बाद इन सेवाओं की सक्रियता शाखा से पुष्टि करें। OTP, PIN या password किसी को न बताएं।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Maharashtra Gramin Bank (MGB) में मोबाइल नंबर कैसे रजिस्टर या अपडेट करें?',
+        a: 'आधिकारिक SMS Alerts पेज (mahagramin.bank.in/sms-alerts) के अनुसार नए ग्राहक खाता खोलते समय पंजीकरण कर सकते हैं और मौजूदा ग्राहक अपनी शाखा में आवेदन (application) जमा करके सुविधा के लिए पंजीकरण करा सकते हैं। नजदीकी शाखा खोजने के लिए mahagramin.bank.in/locate-us (748 शाखाएँ) देखें।',
+      },
+      {
+        q: 'क्या MGB में online, ATM या SMS से मोबाइल नंबर खुद रजिस्टर या अपडेट हो सकता है?',
+        a: 'नहीं, mahagramin.bank.in पर खाते का मोबाइल नंबर online, ATM या SMS से खुद पंजीकृत या अपडेट करने की कोई self-registration प्रक्रिया प्रकाशित नहीं है। मोबाइल नंबर पंजीकरण या बदलाव के लिए अपनी MGB शाखा में आवेदन दें।',
+      },
+      {
+        q: 'MGB मोबाइल नंबर registration या update में कितना शुल्क और समय लगता है?',
+        a: 'mahagramin.bank.in पर मोबाइल नंबर पंजीकरण या अपडेट के लिए कोई शुल्क (fee) या लगने वाला समय (turnaround time) प्रकाशित नहीं है। हम किसी तय समय-सीमा या शुल्क का दावा नहीं करते — सटीक जानकारी अपनी शाखा से पूछें।',
+      },
+      {
+        q: 'क्या 9549224443 Maharashtra Gramin Bank का सामान्य customer care नंबर है?',
+        a: 'नहीं। आधिकारिक होमपेज (www.mahagramin.bank.in/) पर 9549224443 को स्पष्ट रूप से केवल लोन पूछताछ ("For any loan enquiry") के लिए टोल-फ्री मिस्ड कॉल नंबर बताया गया है। इसे सामान्य customer care या मोबाइल नंबर registration हेल्पलाइन न मानें — मोबाइल नंबर अपडेट के लिए अपनी शाखा (mahagramin.bank.in/locate-us) से संपर्क करें।',
+      },
+      {
+        q: 'क्या MGB Mobile Banking App से खाते का मोबाइल नंबर बदल सकते हैं?',
+        a: 'mahagramin.bank.in/mobile-banking पर MGB Mobile Banking App (Google Play Store व Apple App Store) की उपलब्धता बताई गई है, लेकिन खाते में नया मोबाइल नंबर जोड़ने या बदलने की कोई app प्रक्रिया प्रकाशित नहीं है। इसके लिए शाखा में आवेदन दें।',
+      },
+      {
+        q: 'MGB Email Alerts / Statements के लिए पंजीकरण कैसे होता है?',
+        a: 'mahagramin.bank.in/email-alerts के अनुसार Email Alerts/Statements के लिए भी खाता खोलते समय या अपनी शाखा में आवेदन देकर पंजीकरण किया जा सकता है। मोबाइल नंबर और ईमेल अपडेट दोनों की स्थिति शाखा से अलग-अलग पुष्टि करें।',
+      },
+    ];
+    return {
+      description: 'महाराष्ट्र ग्रामीण बैंक (MGB) में मोबाइल नंबर रजिस्टर या अपडेट करने के लिए शाखा में आवेदन दें। आधिकारिक स्रोत व शाखा लोकेटर जानकारी।',
+      quickAnswer: 'Maharashtra Gramin Bank (MGB) के आधिकारिक SMS Alerts पेज (mahagramin.bank.in/sms-alerts) के अनुसार मौजूदा ग्राहक अपनी शाखा (branch) में आवेदन जमा करके या नए ग्राहक खाता खोलते समय पंजीकरण करा सकते हैं। mahagramin.bank.in पर कोई online, ATM या SMS self-registration प्रक्रिया, शुल्क या लगने वाला समय प्रकाशित नहीं है।',
+      context: 'Maharashtra Gramin Bank में केवल शाखा-आधारित पंजीकरण (खाता खोलते समय या शाखा में आवेदन देकर) mahagramin.bank.in/sms-alerts और mahagramin.bank.in/email-alerts पर आधिकारिक रूप से दर्ज है। www.mahagramin.bank.in/ पर दिया नंबर 9549224443 केवल लोन पूछताछ ("For any loan enquiry") के लिए लेबल है — इसे सामान्य customer care न मानें। स्रोत जांचे गए: 2026-12-12।',
+      steps,
+      faqs,
+      benefits: [
+        'mahagramin.bank.in/sms-alerts के अनुसार SMS Alerts के लिए खाता खोलते समय या शाखा में आवेदन देकर पंजीकरण किया जाता है।',
+        'नजदीकी शाखा खोजने के लिए mahagramin.bank.in/locate-us पर 748 शाखाओं की आधिकारिक सूची उपलब्ध है।',
+      ],
+      evidenceDisclosure: 'mahagramin.bank.in पर online, ATM या SMS से मोबाइल नंबर self-registration/update की कोई प्रक्रिया, शुल्क (fee) या लगने वाला समय (turnaround time) प्रकाशित नहीं है। www.mahagramin.bank.in/ का 9549224443 नंबर केवल loan enquiry के लिए है, सामान्य customer care नहीं। OTP, PIN और password किसी को न बताएं।',
+      evidenceScope: 'MGB mobile registration',
+      supportCard: {
+        heading: '🏦 आधिकारिक Branch Locator (मोबाइल नंबर अपडेट के लिए शाखा संपर्क)',
+        link: {
+          href: 'https://mahagramin.bank.in/locate-us',
+          label: 'mahagramin.bank.in/locate-us — 748 MGB शाखाएँ खोजें',
+        },
+        note: 'महत्वपूर्ण नोट: www.mahagramin.bank.in/ पर दिया 9549224443 केवल "For any loan enquiry" के लिए लेबल किया गया है — इसे सामान्य customer care या mobile number registration के लिए न मानें।',
+      },
+      sources: [
+        { href: 'https://mahagramin.bank.in/sms-alerts', label: 'MGB: SMS Alerts (शाखा आवेदन / खाता खोलते समय पंजीकरण)' },
+        { href: 'https://mahagramin.bank.in/mobile-banking', label: 'MGB: Mobile Banking App (Play Store / App Store)' },
+        { href: 'https://mahagramin.bank.in/email-alerts', label: 'MGB: Email Alerts / Statements पंजीकरण' },
+        { href: 'https://mahagramin.bank.in/locate-us', label: 'MGB: आधिकारिक Branch Locator (748 शाखाएँ)' },
+      ],
+    };
+  }
+  if (bank.slug === 'central-bank') {
+    // Official public sources verified 2026-12-12 (wave2-official-sources-20261212.json):
+    // - https://www.centralbank.bank.in/en/facilities-available (Cent Mobile requires bank-registered SIM in handset, mobile data ON, Wi-Fi OFF, active SMS for auto-SMS verification)
+    // - https://centralbank.bank.in/sites/default/files/PUBLIC-NOTICE-18.03.2024.pdf (submit updated profile/mobile number to Home Branch with ID / Address proof)
+    // - https://www.centralbank.bank.in/en/customer_care (24x7 toll-free 1800 3030, Pensioner 1800 203 1911, Complaints/Grievances WhatsApp 6364861866)
+    // - https://www.centralbank.bank.in/en/missed-call-facility (Balance Enquiry 95552 44442, Mini Statement 95551 44441 from registered mobile)
+    // Evidence limits: NO self-service ATM or online mobile-number update workflow, fee, or turnaround time is published on centralbank.bank.in.
+    const steps = [
+      {
+        name: 'ID और Address proof के साथ Home Branch में अनुरोध दें',
+        text: 'आधिकारिक Public Notice (दिनांक 18.03.2024, centralbank.bank.in) के अनुसार ग्राहक अपना अपडेटेड प्रोफाइल विवरण व मोबाइल नंबर पहचान और पते के प्रमाण (ID / Address proof) दस्तावेज़ों के साथ अपनी Home Branch में जमा करें। मार्गदर्शन के लिए 24×7 टोल-फ्री 1800 3030 (पेंशनर: 1800 203 1911) पर संपर्क करें।',
+      },
+      {
+        name: 'शुल्क, समय और उपलब्ध विकल्प Home Branch से पुष्टि करें',
+        text: 'centralbank.bank.in पर ATM या online के ज़रिए खुद मोबाइल नंबर जोड़ने या बदलने की कोई self-service प्रक्रिया, शुल्क (fee) या लगने वाला समय (turnaround time) प्रकाशित नहीं है। अनुरोध जमा करते समय अपेक्षित समय और जरूरी शर्तें सीधे अपनी Home Branch से पूछें।',
+      },
+      {
+        name: 'पंजीकरण के बाद Cent Mobile और Missed Call सेवाओं का उपयोग करें',
+        text: 'centralbank.bank.in/en/facilities-available के अनुसार Cent Mobile ऐप रजिस्ट्रेशन के लिए बैंक में पहले से पंजीकृत मोबाइल SIM फोन में होना चाहिए (Mobile data चालू, Wi-Fi बंद और SMS सक्रिय, ताकि auto-SMS सत्यापन पूरा हो)। नंबर पंजीकृत होने के बाद Missed Call से Balance Enquiry (95552 44442) और Mini Statement (95551 44441) का उपयोग किया जा सकता है। OTP, PIN या password किसी को न बताएं।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Central Bank of India में मोबाइल नंबर कैसे रजिस्टर या अपडेट करें?',
+        a: 'आधिकारिक Public Notice (18.03.2024, centralbank.bank.in) के अनुसार अपने अपडेटेड प्रोफाइल विवरण/मोबाइल नंबर को ID और Address proof दस्तावेज़ों के साथ अपनी Home Branch में जमा करें। सहायता के लिए 24×7 टोल-फ्री 1800 3030 या पेंशनर हेल्पलाइन 1800 203 1911 पर कॉल करें।',
+      },
+      {
+        q: 'क्या Central Bank में ATM या online से मोबाइल नंबर खुद अपडेट कर सकते हैं?',
+        a: 'नहीं, centralbank.bank.in पर ATM या online से खुद मोबाइल नंबर जोड़ने या बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है। मोबाइल नंबर पंजीकरण या बदलाव के लिए अपनी Home Branch से संपर्क करें।',
+      },
+      {
+        q: 'क्या Cent Mobile App से नया या अपंजीकृत मोबाइल नंबर रजिस्टर किया जा सकता है?',
+        a: 'नहीं। centralbank.bank.in/en/facilities-available के अनुसार Cent Mobile ऐप रजिस्ट्रेशन के दौरान बैंक में पहले से पंजीकृत मोबाइल नंबर का SIM फोन में होना जरूरी है (Mobile data चालू, Wi-Fi बंद और SMS सेवा सक्रिय) क्योंकि ऐप auto-SMS सत्यापन भेजता है। इसलिए अपंजीकृत नंबर पहले Home Branch में अपडेट कराएं।',
+      },
+      {
+        q: 'Central Bank मोबाइल नंबर अपडेट में कितना शुल्क और समय लगता है?',
+        a: 'centralbank.bank.in पर मोबाइल नंबर अपडेट करने का कोई शुल्क (fee) या लगने वाला समय (turnaround time) प्रकाशित नहीं है। हम किसी तय समय-सीमा या मुफ़्त सेवा का दावा नहीं करते — सही जानकारी अपनी Home Branch से पुष्टि करें।',
+      },
+      {
+        q: 'Central Bank of India के आधिकारिक Customer Care और WhatsApp नंबर क्या हैं?',
+        a: 'centralbank.bank.in/en/customer_care के अनुसार Integrated Customer Call Center (24×7) टोल-फ्री नंबर 1800 3030, पेंशनर के लिए टोल-फ्री 1800 203 1911 और शिकायतों/Grievances के लिए WhatsApp नंबर 6364861866 प्रकाशित है। कॉल या चैट पर कभी भी OTP, PIN या password साझा न करें।',
+      },
+      {
+        q: 'मोबाइल नंबर रजिस्टर होने के बाद Central Bank के Missed Call नंबर कौन-से हैं?',
+        a: 'centralbank.bank.in/en/missed-call-facility के अनुसार पंजीकृत मोबाइल नंबर से Balance Enquiry के लिए 95552 44442 और Mini Statement के लिए 95551 44441 पर मिस्ड कॉल दिया जा सकता है।',
+      },
+    ];
+    return {
+      description: 'सेंट्रल बैंक ऑफ इंडिया में मोबाइल नंबर अपडेट करने के लिए ID व Address proof के साथ Home Branch जाएं। टोल-फ्री 1800 3030 व आधिकारिक स्रोत।',
+      quickAnswer: 'Central Bank of India के आधिकारिक Public Notice (18.03.2024, centralbank.bank.in) के अनुसार अपडेटेड मोबाइल नंबर/प्रोफाइल विवरण ID व Address proof दस्तावेज़ों के साथ अपनी Home Branch में जमा करें। centralbank.bank.in पर कोई self-service ATM या online मोबाइल-नंबर अपडेट प्रक्रिया, शुल्क या समय प्रकाशित नहीं है। 24×7 टोल-फ्री सहायता: 1800 3030।',
+      context: 'Central Bank of India की लाइव आधिकारिक वेबसाइट centralbank.bank.in है। Public Notice 18.03.2024 में Home Branch में ID/Address proof के साथ प्रोफाइल/मोबाइल अपडेट करने को कहा गया है, जबकि Cent Mobile ऐप रजिस्ट्रेशन के लिए पहले से पंजीकृत SIM फोन में होना जरूरी है (auto-SMS सत्यापन)। स्रोत जांचे गए: 2026-12-12।',
+      steps,
+      faqs,
+      benefits: [
+        'centralbank.bank.in/en/facilities-available के अनुसार Cent Mobile ऐप रजिस्ट्रेशन के लिए बैंक में पंजीकृत SIM (active SMS व mobile data) आवश्यक है।',
+        'centralbank.bank.in/en/missed-call-facility के अनुसार पंजीकृत मोबाइल से Balance Enquiry (95552 44442) और Mini Statement (95551 44441) की सुविधा उपलब्ध है।',
+      ],
+      evidenceDisclosure: 'centralbank.bank.in पर ATM या online से खुद मोबाइल नंबर जोड़ने/बदलने की कोई self-service प्रक्रिया, शुल्क (fee) या लगने वाला समय (turnaround time) प्रकाशित नहीं है। Cent Mobile ऐप पंजीकरण पहले से पंजीकृत SIM पर निर्भर करता है, इसलिए नया/बदला नंबर पहले Home Branch में अपडेट कराएं। OTP, PIN और password किसी को न बताएं।',
+      supportCard: {
+        heading: '🎧 आधिकारिक Customer Care (centralbank.bank.in/en/customer_care)',
+        primaryPhone: '1800-3030',
+        note: '24×7 टोल-फ्री: 1800 3030 · पेंशनर टोल-फ्री: 1800 203 1911 · शिकायत/Grievance WhatsApp: 6364861866।',
+      },
+      sources: [
+        { href: 'https://www.centralbank.bank.in/en/facilities-available', label: 'Central Bank: Facilities Available (Cent Mobile SIM व auto-SMS शर्तें)' },
+        { href: 'https://centralbank.bank.in/sites/default/files/PUBLIC-NOTICE-18.03.2024.pdf', label: 'Central Bank: Public Notice 18.03.2024 (Home Branch प्रोफाइल/मोबाइल अपडेट PDF)' },
+        { href: 'https://www.centralbank.bank.in/en/customer_care', label: 'Central Bank: Customer Care (1800 3030, पेंशनर 1800 203 1911, WhatsApp 6364861866)' },
+        { href: 'https://www.centralbank.bank.in/en/missed-call-facility', label: 'Central Bank: Missed Call Facility (Balance 95552 44442, Mini Statement 95551 44441)' },
+      ],
+    };
+  }
   if (bank.slug === 'bihar-gramin') {
     // Official public sources verified 2026-12-12:
     // - https://bgb.bank.in/mobile-banking (BGB mBanking App: branch contact or self-register via debit card after SMS Alert activation; passbook CUSTOMER_ID = USER ID)

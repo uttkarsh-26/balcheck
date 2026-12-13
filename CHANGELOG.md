@@ -2,6 +2,16 @@
 
 All notable changes to this repository are recorded here, newest first.
 
+## [2026-12-12]
+
+### Wave 2 verified official-evidence upgrades (3 top generic-fallback earners)
+- **2 verified mobile-registration guides (`src/data/mobile-registration-guides.ts`, `src/pages/mobile-number-registration/[slug].astro`)**:
+  - `/mobile-number-registration/maharashtra-gramin/`: cites `mahagramin.bank.in/sms-alerts` (enrollment at account opening or branch application for existing customers), `mahagramin.bank.in/mobile-banking`, `mahagramin.bank.in/email-alerts`, and `mahagramin.bank.in/locate-us` (748 branches); explicitly discloses that no online, ATM, or SMS self-registration workflow, fee, or turnaround is published on `mahagramin.bank.in`, and removes `9549224443` as a callable customer-care CTA (disclosing that `www.mahagramin.bank.in/` labels it for loan enquiry only).
+  - `/mobile-number-registration/central-bank/`: cites `centralbank.bank.in/en/facilities-available` (Cent Mobile requires already-registered SIM in handset for auto-SMS), `PUBLIC-NOTICE-18.03.2024.pdf` (Home Branch profile/mobile update with ID & Address proof), `centralbank.bank.in/en/customer_care` (toll-free `1800 3030`, Pensioner `1800 203 1911`, WhatsApp `6364861866`), and `centralbank.bank.in/en/missed-call-facility` (Balance `95552 44442`, Mini Statement `95551 44441`); explicitly discloses that no self-service ATM/online mobile update workflow, fee, or turnaround is published on `centralbank.bank.in`.
+- **1 verified mini-statement guide (`src/data/mini-statement-guides.ts`, `src/pages/mini-statement/[slug].astro`)**:
+  - Added shared `getMiniStatementGuide(bank)` registry (zero template forks for non-guided banks) with a verified entry for `/mini-statement/boi/` grounded in `bankofindia.bank.in/` (`.bank.in` RBI migration), BOI Mobile Omni Neo Bank App + Pre/Post-Login Mobile Banking FAQs PDFs (View User Mini Statement & mPASSBOOK PDF/email), BOI Q3 FY26 BSE Investor Presentation (`+91 7997987601` WhatsApp Banking, 26 services), `bankofindia.bank.in/customer-care` (`1800 220 229` / `1800 103 1906`, `(022) - 40919191`), and `uaibconnect.bankofindia.bank.in/omnineo`; explicitly discloses that live `/missed-call-facility`, `/missed-call-service`, `/sms-banking`, and `/whatsapp-banking` return 404 so unverified third-party missed-call/SMS `TRANS` numbers are never presented as official steps, and withholds fabricated `HowTo` JSON-LD.
+- **Index policy & regression coverage**: updated `~/.hermes/workspace/balcheck-index-prune/generate_policy.py` to probe `getMiniStatementGuide(bank)` and regenerated `src/data/index-policy.mjs` (21 verified service-leaf guides; sitemap stays at 212 URLs, 84 kept / 638 noindex leaves). Added deterministic visible-copy, JSON-LD, and negative-claim assertions in `tests/index-policy-and-fallbacks.spec.ts`.
+
 ## [2026-12-10]
 
 > Note: These changes are recorded as separate, dated site-hygiene interventions rather than attributed as causes of or recovery levers for the Dec 8–9, 2026 traffic drop (finalized GSC data for that window was not yet settled when the pre-incident 90-day policy was generated).

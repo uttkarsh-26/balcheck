@@ -208,7 +208,7 @@ const schema = {
       <ol class="space-y-3 text-sm text-gray-700" data-testid={`${bank.slug}-registration-steps`}>
         {guide.steps.map(step => <li><strong>{step.name}:</strong> <span>{step.text}</span></li>)}
       </ol>
-      <p class="mt-4 text-sm text-gray-700">ATM या online से खाते का नंबर जोड़ने या बदलने के क्रम की पुष्टि इन स्रोतों से नहीं हुई। बैंक से मौजूदा विकल्प पूछें; यह दूसरे विकल्पों के न होने का दावा नहीं है। App registration, खाते के नंबर में बदलाव और SMS या missed-call service activation अलग बातें हैं। OTP, PIN और password किसी को न बताएं।</p>
+      <p class="mt-4 text-sm text-gray-700">{guide.evidenceDisclosure ?? 'ATM या online से खाते का नंबर जोड़ने या बदलने के क्रम की पुष्टि इन स्रोतों से नहीं हुई। बैंक से मौजूदा विकल्प पूछें; यह दूसरे विकल्पों के न होने का दावा नहीं है। App registration, खाते के नंबर में बदलाव और SMS या missed-call service activation अलग बातें हैं। OTP, PIN और password किसी को न बताएं।'}</p>
       <p class="mt-3 text-sm text-gray-700">स्रोत:</p>
       <ul class="text-sm">{guide.sources.map(source => <li><a href={source.href} target="_blank" rel="noopener noreferrer" class="text-brand-700 underline">{source.label}</a></li>)}</ul>
     </div>
@@ -270,16 +270,33 @@ const schema = {
       </a>
     </div>
 
-    <!-- Customer Care -->
-    <div class="bg-white rounded-xl border border-gray-200 p-4">
-      <p class="text-xs text-gray-500 font-medium mb-1">🎧 सहायता के लिए Customer Care</p>
-      <a href={`tel:${bank.customerCare}`}><PhoneNumber variant="inline" number={bank.customerCare} /></a>
-    </div>
+    <!-- Customer Care / Official Support -->
+    {guide?.supportCard ? (
+      <div class="bg-white rounded-xl border border-gray-200 p-4" data-testid="mobile-reg-support-card">
+        <p class="text-xs text-gray-500 font-medium mb-1">{guide.supportCard.heading}</p>
+        {guide.supportCard.primaryPhone && (
+          <a href={`tel:${guide.supportCard.primaryPhone}`}><PhoneNumber variant="inline" number={guide.supportCard.primaryPhone} /></a>
+        )}
+        {guide.supportCard.link && (
+          <p class="text-sm mt-1">
+            <a href={guide.supportCard.link.href} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">{guide.supportCard.link.label}</a>
+          </p>
+        )}
+        {guide.supportCard.note && (
+          <p class="text-xs text-gray-600 leading-relaxed mt-2">{guide.supportCard.note}</p>
+        )}
+      </div>
+    ) : (
+      <div class="bg-white rounded-xl border border-gray-200 p-4">
+        <p class="text-xs text-gray-500 font-medium mb-1">🎧 सहायता के लिए Customer Care</p>
+        <a href={`tel:${bank.customerCare}`}><PhoneNumber variant="inline" number={bank.customerCare} /></a>
+      </div>
+    )}
 
     <RecordEvidence
       source={bank.verificationSource}
       lastVerified={bank.lastVerified}
-      scope={`${bank.shortName} customer care`}
+      scope={guide?.evidenceScope ?? `${bank.shortName} customer care`}
     />
 
     {guide?.showMoreServices !== false && <MoreServices bank={bank} />}
