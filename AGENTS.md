@@ -94,3 +94,8 @@ landmine above before flipping one.
 
 ## Local Testing
 Playwright's `webServer` reuses an existing server on port 4321 (`reuseExistingServer: !CI`): a manually started `serve dist` makes a local test run skip `npm run build` and assert against a stale `dist/`. Stop the manual server (or rebuild `dist/`) before running `npx playwright test` locally.
+
+## Anti-Spam & Indexability Invariants
+- **Generated index policy:** `src/data/index-policy.mjs` (`clicks >= 50` or verified `.bank.in` guide) is generated code — never weaken it back to `clicks >= 3`, and never delete/301-redirect noindexed service leaves (keep them HTTP 200 `noindex, follow`).
+- **Zero-fallback & no matrix cloning:** Never index new generic fallback service pages or add `verified: false` banks with `missedCall = customerCare` fallbacks; expand only with live-verified official `.bank.in` / RBI / NPCI guides.
+- **No Google Indexing API:** `balcheck.in` has zero `JobPosting`/`BroadcastEvent` schema — use `sitemap-index.xml` + IndexNow only. Keep `/editorial-policy/` live and linked in `SiteFooter.astro`.
