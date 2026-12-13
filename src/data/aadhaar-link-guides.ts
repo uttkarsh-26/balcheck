@@ -174,8 +174,115 @@ const biharGramin: AadhaarLinkGuide = {
   ],
 };
 
+// Official public sources verified 2026-12-13 (balcheck-wave6a-verified-20261213.json):
+// - https://upgb.bank.in/base.php (NPCI BASE portal https://npci.org.in -> Consumer Tab -> Bharat Aadhaar Seeding Enabler: status check & mapping history; seeding/de-seeding/bank-to-bank move noted as 'to be enabled')
+// - https://upgb.bank.in/customer.php (Account Opening, Re-KYC, CKYC consent forms; new savings accounts via Video KYC use Aadhaar & PAN; NO downloadable Aadhaar Seeding / DBT Consent Form PDF)
+// - https://upgb.bank.in/AEPS.php & https://upgb.bank.in/BHIM-AADHAAR-PAY.php (active at BC Customer Access Points via Micro ATM for already Aadhaar-linked accounts; does NOT state BCs perform new Aadhaar-NPCI DBT seeding)
+// - https://upgb.bank.in/contact_upgb.php (Toll-Free 1800-180-0225 / 1800-102-0304, 10:00 AM–5:00 PM working days; 24x7 ATM block 1800-229-779 / +91 93239 90644)
+// - https://upgb.bank.in/digital.php, https://upgb.bank.in/Term-Conditions.php, https://upgb.bank.in/
+// Evidence limits:
+// - NO downloadable Aadhaar Seeding / DBT Consent Form PDF on upgb.bank.in/customer.php.
+// - NO self-service online Aadhaar seeding portal on upgb.bank.in or ibanking.upgb.bank.in.
+// - NO SMS-based or ATM-based Aadhaar seeding procedure published on upgb.bank.in.
+// - NO explicit statement on upgb.bank.in/AEPS.php that BC points perform new Aadhaar-NPCI DBT seeding.
+const upGramin: AadhaarLinkGuide = {
+  variant: 'verified-channels',
+  checkedOn: '2026-12-13',
+  description:
+    'उत्तर प्रदेश ग्रामीण बैंक (upgb.bank.in) Aadhaar लिंक: NPCI BASE से स्थिति जांच, शाखा KYC फॉर्म व BC AEPS। ऑनलाइन/SMS/ATM seeding प्रकाशित नहीं।',
+  introduction:
+    'Uttar Pradesh Gramin Bank (UPGB) की आधिकारिक वेबसाइट upgb.bank.in या ibanking.upgb.bank.in पर कोई self-service ऑनलाइन, SMS या ATM-आधारित Aadhaar seeding प्रक्रिया प्रकाशित नहीं है। आधिकारिक upgb.bank.in/base.php पेज NPCI BASE के माध्यम से Aadhaar seeding status जांचने का लिंक देता है और upgb.bank.in/customer.php पर शाखा KYC/खाता फॉर्म उपलब्ध हैं।',
+  quickAnswer:
+    'Uttar Pradesh Gramin Bank (upgb.bank.in) पर कोई ऑनलाइन, SMS या ATM self-service Aadhaar seeding पोर्टल प्रकाशित नहीं है। आधिकारिक upgb.bank.in/base.php पेज npci.org.in (Consumer Tab → Bharat Aadhaar Seeding Enabler — BASE) से Aadhaar seeding status व mapping history जांचने की जानकारी देता है (सीडिंग/डी-सीडिंग "to be enabled" दर्ज है)। खाते में Aadhaar/KYC अपडेट के लिए अपनी UPGB शाखा से संपर्क करें; हेल्पलाइन: 1800-180-0225 / 1800-102-0304 (10:00 AM–5:00 PM कार्यदिवस)।',
+  channelsHeading: 'Uttar Pradesh Gramin Bank में Aadhaar लिंक व जांच के सत्यापित तथ्य (upgb.bank.in)',
+  channelsIntro:
+    '2026-12-13 को upgb.bank.in के आधिकारिक पेजों से सत्यापित चैनल, स्थिति जांच और स्पष्ट सीमाएँ:',
+  channels: [
+    {
+      title: '1. NPCI BASE से Aadhaar Seeding Status जांच (upgb.bank.in/base.php)',
+      detail:
+        'UPGB का आधिकारिक base.php पेज ग्राहकों को npci.org.in → Consumer Tab → Bharat Aadhaar Seeding Enabler (BASE) पर जाकर Aadhaar seeding status और mapping history जांचने का निर्देश देता है। पेज यह भी स्पष्ट करता है कि BASE के माध्यम से Aadhaar seeding, de-seeding और bank-to-bank move फिलहाल "to be enabled" श्रेणी में हैं।',
+      href: 'https://upgb.bank.in/base.php',
+      linkLabel: 'UPGB आधिकारिक NPCI BASE पेज (upgb.bank.in/base.php) देखें',
+    },
+    {
+      title: '2. UPGB शाखा व KYC फॉर्म (upgb.bank.in/customer.php)',
+      detail:
+        'upgb.bank.in/customer.php पर Account Opening, Re-KYC और CKYC consent फॉर्म उपलब्ध हैं, तथा नए बचत खातों के लिए Video KYC में Aadhaar व PAN उपयोग होता है। चूंकि अलग से डाउनलोड करने योग्य Aadhaar Seeding / DBT Consent Form PDF यहाँ उपलब्ध नहीं है, मौजूदा खाते में Aadhaar/DBT सीडिंग के लिए अपनी UPGB शाखा से फॉर्म, दस्तावेज़ व प्रक्रिया की पुष्टि करें।',
+      href: 'https://upgb.bank.in/customer.php',
+      linkLabel: 'UPGB Customer Forms (upgb.bank.in/customer.php) देखें',
+    },
+    {
+      title: '3. BC Micro ATMs पर AEPS व BHIM Aadhaar Pay (पहले से Aadhaar-लिंक्ड खातों हेतु)',
+      detail:
+        'upgb.bank.in/AEPS.php और BHIM-AADHAAR-PAY.php के अनुसार BC Customer Access Points पर Micro ATM उपकरणों से Aadhaar नंबर व बायोमेट्रिक प्रमाणीकरण द्वारा AEPS और BHIM Aadhaar Pay सेवाएँ सक्रिय हैं (इसके लिए खाता पहले से Aadhaar-लिंक्ड होना चाहिए)। ध्यान दें: AEPS.php पर यह स्पष्ट उल्लेख नहीं है कि BC पॉइंट नए Aadhaar-NPCI DBT seeding करते हैं।',
+      href: 'https://upgb.bank.in/AEPS.php',
+      linkLabel: 'UPGB AEPS जानकारी (upgb.bank.in/AEPS.php) देखें',
+    },
+  ],
+  distinctions: [
+    'बैंक का CBS/KYC रिकॉर्ड: सामान्य बैंक KYC के लिए Aadhaar देना स्वैच्छिक (voluntary) है; लागू KYC के लिए अन्य आधिकारिक वैध दस्तावेज़ (OVD) भी उपयोग किए जा सकते हैं। केवल Aadhaar अधिनियम की धारा 7 के तहत अधिसूचित सरकारी सब्सिडी या DBT लाभ के लिए Aadhaar देना आवश्यक होता है।',
+    'NPCI APBS / DBT मैपिंग अलग चरण है: बैंक के CBS/KYC रिकॉर्ड में Aadhaar जुड़ना और सरकारी सब्सिडी हेतु NPCI APBS मैपर में सीडिंग (DBT mapping) दो अलग चरण हैं — दोनों की स्थिति अपनी UPGB शाखा व NPCI BASE से अलग-अलग जांचें।',
+    'UIDAI मोबाइल रिकॉर्ड अलग है: UIDAI में आधार से जुड़ा मोबाइल नंबर और UPGB बैंक खाते में पंजीकृत मोबाइल नंबर अलग-अलग रिकॉर्ड हैं।',
+  ],
+  guidance: [
+    'NPCI मैपर में Aadhaar seeding status व mapping history देखने के लिए upgb.bank.in/base.php के निर्देशानुसार npci.org.in (Consumer Tab → BASE) या UIDAI के myaadhaar.uidai.gov.in पर Bank Seeding Status देखें; खाते के CBS/KYC रिकॉर्ड की पुष्टि अपनी UPGB शाखा से करें।',
+    'शाखा जाने से पहले आवश्यक दस्तावेज़, DBT सहमति फॉर्म और अपेक्षित समय की पुष्टि अपनी शाखा या आधिकारिक टोल-फ्री 1800-180-0225 / 1800-102-0304 (कार्यदिवस 10:00 AM से 5:00 PM) से कर लें।',
+    'BalCheck पर या किसी अनजान कॉल, SMS लिंक या तीसरे पक्ष के साथ अपना Aadhaar नंबर, OTP, ATM PIN या बैंक खाता विवरण कभी साझा न करें।',
+  ],
+  evidenceLimits: [
+    'upgb.bank.in/customer.php पर डाउनलोड करने योग्य Aadhaar Seeding / DBT Consent Form PDF प्रकाशित नहीं है।',
+    'upgb.bank.in या ibanking.upgb.bank.in पर कोई self-service ऑनलाइन Aadhaar seeding पोर्टल प्रकाशित नहीं है (और base.php पर NPCI BASE की seeding/de-seeding/move सेवाएँ "to be enabled" दर्ज हैं)।',
+    'upgb.bank.in पर SMS-आधारित या ATM-आधारित Aadhaar seeding प्रक्रिया प्रकाशित नहीं है।',
+    'upgb.bank.in/AEPS.php पर यह स्पष्ट उल्लेख नहीं है कि BC पॉइंट नए Aadhaar-NPCI DBT seeding करते हैं, और न ही कोई शुल्क या लगने वाला समय (turnaround time) प्रकाशित है।',
+  ],
+  sources: [
+    { label: 'UPGB: NPCI BASE Aadhaar Seeding Status जानकारी (upgb.bank.in/base.php)', href: 'https://upgb.bank.in/base.php' },
+    { label: 'UPGB: Customer Forms — Account Opening, Re-KYC व CKYC (upgb.bank.in/customer.php)', href: 'https://upgb.bank.in/customer.php' },
+    { label: 'UPGB: AEPS सेवाएँ — BC Micro ATM (upgb.bank.in/AEPS.php)', href: 'https://upgb.bank.in/AEPS.php' },
+    { label: 'UPGB: BHIM Aadhaar Pay (upgb.bank.in/BHIM-AADHAAR-PAY.php)', href: 'https://upgb.bank.in/BHIM-AADHAAR-PAY.php' },
+    { label: 'UPGB: Digital Banking सेवाएँ (upgb.bank.in/digital.php)', href: 'https://upgb.bank.in/digital.php' },
+    { label: 'UPGB: Contact Us — 1800-180-0225 / 1800-102-0304 (upgb.bank.in/contact_upgb.php)', href: 'https://upgb.bank.in/contact_upgb.php' },
+    { label: 'UPGB: Terms & Conditions (upgb.bank.in/Term-Conditions.php)', href: 'https://upgb.bank.in/Term-Conditions.php' },
+    { label: 'UPGB: आधिकारिक वेबसाइट (upgb.bank.in)', href: 'https://upgb.bank.in/' },
+  ],
+  supportCard: {
+    heading: '🎧 आधिकारिक Uttar Pradesh Gramin Bank संपर्क (upgb.bank.in/contact_upgb.php)',
+    primaryPhone: '1800-180-0225',
+    note: 'टोल-फ्री: 1800-180-0225 / 1800-102-0304 (कार्यदिवस 10:00 AM से 5:00 PM) · 24×7 ATM ब्लॉक: 1800-229-779 / +91 93239 90644।',
+  },
+  evidenceScope: 'UPGB phone number record — balance enquiry और customer care number',
+  faqs: [
+    {
+      q: 'Uttar Pradesh Gramin Bank (UPGB) खाते में Aadhaar लिंक कैसे कराएँ?',
+      a: 'upgb.bank.in पर कोई ऑनलाइन, SMS या ATM self-service Aadhaar seeding पोर्टल प्रकाशित नहीं है। अपने मौजूदा UPGB खाते में Aadhaar/KYC और DBT सीडिंग के लिए अपनी UPGB शाखा में जाकर आवश्यक फॉर्म व दस्तावेज़ों की पुष्टि करें (customer.php पर Account Opening, Re-KYC व CKYC फॉर्म उपलब्ध हैं)।',
+    },
+    {
+      q: 'UPGB में Aadhaar seeding status कैसे जांचें?',
+      a: 'आधिकारिक upgb.bank.in/base.php पेज के अनुसार आप npci.org.in → Consumer Tab → Bharat Aadhaar Seeding Enabler (BASE) पर जाकर Aadhaar seeding status और mapping history देख सकते हैं (या UIDAI के myaadhaar.uidai.gov.in पर Bank Seeding Status देखें)।',
+    },
+    {
+      q: 'क्या UPGB में ऑनलाइन, SMS, ATM या NPCI BASE से नई Aadhaar seeding हो सकती है?',
+      a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक स्रोतों के अनुसार upgb.bank.in या ibanking.upgb.bank.in पर कोई ऑनलाइन, SMS या ATM Aadhaar seeding पोर्टल प्रकाशित नहीं है, और upgb.bank.in/base.php पर NPCI BASE की seeding/de-seeding/bank-to-bank move सुविधा "to be enabled" बताई गई है।',
+    },
+    {
+      q: 'क्या UPGB के BC (Micro ATM) पॉइंट पर नई Aadhaar-NPCI DBT seeding होती है?',
+      a: 'upgb.bank.in/AEPS.php व BHIM-AADHAAR-PAY.php बताते हैं कि BC Customer Access Points पर Micro ATM द्वारा पहले से Aadhaar-लिंक्ड खातों के लिए AEPS और BHIM Aadhaar Pay सेवाएँ सक्रिय हैं, लेकिन यह स्पष्ट नहीं लिखा है कि BC पॉइंट नई Aadhaar-NPCI DBT seeding करते हैं — इसकी पुष्टि अपनी शाखा से करें।',
+    },
+    {
+      q: 'क्या KYC के लिए Aadhaar अनिवार्य है और CBS/KYC व NPCI DBT मैपिंग में क्या अंतर है?',
+      a: 'सामान्य बैंक KYC के लिए Aadhaar देना स्वैच्छिक (voluntary) है और अन्य आधिकारिक वैध दस्तावेज़ (OVD) भी उपयोग किए जा सकते हैं। केवल Aadhaar अधिनियम की धारा 7 के तहत अधिसूचित सरकारी सब्सिडी/DBT लाभ हेतु Aadhaar देना आवश्यक होता है। बैंक का CBS/KYC रिकॉर्ड और NPCI APBS/DBT मैपर दो अलग चरण हैं।',
+    },
+    {
+      q: 'UPGB के आधिकारिक टोल-फ्री हेल्पलाइन नंबर और समय क्या हैं?',
+      a: 'upgb.bank.in/contact_upgb.php के अनुसार टोल-फ्री हेल्पलाइन 1800-180-0225 और 1800-102-0304 कार्यदिवसों में सुबह 10:00 बजे से शाम 5:00 बजे तक उपलब्ध हैं, तथा 24×7 ATM कार्ड ब्लॉकिंग के लिए 1800-229-779 और +91 93239 90644 प्रकाशित हैं।',
+    },
+  ],
+};
+
 export function getAadhaarLinkGuide(bank: Pick<Bank, 'slug'>): AadhaarLinkGuide | null {
   if (bank.slug === 'rajasthan-gramin') return rajasthan;
   if (bank.slug === 'bihar-gramin') return biharGramin;
+  if (bank.slug === 'up-gramin') return upGramin;
   return null;
 }

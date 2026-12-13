@@ -26,6 +26,238 @@ interface MobileRegistrationGuide {
 }
 
 export function getMobileRegistrationGuide(bank: Bank): MobileRegistrationGuide | undefined {
+  if (bank.slug === 'pnb') {
+    // Official public sources verified 2026-12-13 (balcheck-wave6b-verified-20261213.json):
+    // - https://www.pnb.bank.in/SMS-banking.html & https://pnb.bank.in/Missed-Call.html & https://pnb.bank.in/mobile-banking.html (FAQ #17)
+    // - https://pnb.bank.in/downloadprocess.aspx?fid=4l%2Frim85j9BWKMRx0GaPPQ%3D%3D (Customer Request Form Item 10: 'Change mobile number to: ___')
+    // - https://pnb.bank.in/downloadprocess.aspx?fid=rB4+Pk%2Fq0neMqkSYHMEU2Q%3D%3D (Q4 FY'26 Press Release 05.05.2026: 'Mobile Number Change through PNB One' listed under new initiatives, while FAQ #17 still instructs nearest branch first)
+    // - https://pnb.bank.in/retail-Internet-banking.html (IBS VAS lists 'View registered Mobile Number' only)
+    // - https://pnb.bank.in/pnb-cash-acceptor-cum-atm.html (does not list mobile registration/update)
+    // - https://pnb.bank.in/contact-centre.html (IVRS lists Debit Card Royalty Program only; 24x7 toll-free 1800 1800 / 1800 2021, tolled +91 120-2490000, care@pnb.bank.in)
+    const steps = [
+      {
+        name: 'होम या नजदीकी PNB शाखा में Customer Request Form (Item 10) जमा करें',
+        text: 'आधिकारिक pnb.bank.in पेजों (SMS-banking.html, Missed-Call.html, mobile-banking.html FAQ #17) के अनुसार खाते का मोबाइल नंबर पंजीकृत करने या बदलने के लिए अपनी होम या नजदीकी PNB शाखा में Customer Request Form (Item 10: "Change mobile number to: ___") जमा करना होता है। यही CBS अपडेट SMS Alerts, Missed Call और PNB ONE के लिए आवश्यक है।',
+      },
+      {
+        name: 'PNB ONE ऐप अपडेट व पुनः सक्रियण की वर्तमान स्थिति समझें',
+        text: 'PNB की Q4 FY\'26 प्रेस विज्ञप्ति (05.05.2026) में "Mobile Number Change through PNB One" को नई पहल के रूप में सूचीबद्ध किया गया है, लेकिन live mobile-banking.html (FAQ #17) अभी भी पहले नजदीकी शाखा में अनुरोध जमा करने, फिर प्री-लॉगिन स्क्रीन पर "Not You" से मोबाइल बैंकिंग डीएक्टिवेट करके नए पंजीकृत नंबर पर SIM सत्यापन से पुनः सक्रिय करने का निर्देश देता है।',
+      },
+      {
+        name: 'Retail Internet Banking (IBS), ATM व IVRS की सीमाएँ जानें',
+        text: 'pnb.bank.in के अनुसार Retail Internet Banking (IBS) केवल "View registered Mobile Number" (देखने तक सीमित) देता है; PNB ATM / Cash Acceptor पेज पर मोबाइल नंबर बदलाव सूचीबद्ध नहीं है; और Contact Centre IVRS केवल "Debit Card Royalty Program" हेतु मोबाइल पंजीकरण दर्शाता है, खाते के मोबाइल बदलाव हेतु नहीं।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Punjab National Bank (PNB) में मोबाइल नंबर कैसे रजिस्टर या बदलें?',
+        a: 'आधिकारिक pnb.bank.in (SMS-banking.html, Missed-Call.html, mobile-banking.html FAQ #17) के अनुसार अपनी होम या नजदीकी PNB शाखा में Customer Request Form (Item 10: "Change mobile number to: ___") जमा करके खाते के CBS रिकॉर्ड में मोबाइल नंबर पंजीकृत या अपडेट कराएँ।',
+      },
+      {
+        q: 'क्या PNB ONE ऐप से मोबाइल नंबर बदला जा सकता है?',
+        a: 'PNB की Q4 FY\'26 प्रेस विज्ञप्ति (05.05.2026) में "Mobile Number Change through PNB One" को नई पहल बताया गया है, हालांकि live mobile-banking.html (FAQ #17) में अभी भी पहले नजदीकी शाखा जाने, फिर "Not You" से डीएक्टिवेट कर नए नंबर से SIM वेरिफिकेशन करने का निर्देश है — PNB ONE के सटीक इन-ऐप चरण वेबसाइट पर प्रकाशित नहीं हैं।',
+      },
+      {
+        q: 'क्या PNB Internet Banking (IBS), ATM या IVRS से खाते का मोबाइल नंबर बदल सकते हैं?',
+        a: 'नहीं। retail-Internet-banking.html में केवल "View registered Mobile Number" सूचीबद्ध है; pnb-cash-acceptor-cum-atm.html पर मोबाइल नंबर बदलाव नहीं है; और contact-centre.html का IVRS विकल्प केवल Debit Card Royalty Program के लिए है, खाते के मोबाइल अपडेट के लिए नहीं।',
+      },
+      {
+        q: 'PNB में शाखा से मोबाइल नंबर बदलने का शुल्क और समय कितना है?',
+        a: '2026-12-13 को जांचे गए आधिकारिक pnb.bank.in पेजों और Customer Request Form पर मोबाइल नंबर पंजीकरण/बदलाव के लिए कोई तय समय-सीमा (turnaround time) या शुल्क प्रकाशित नहीं है। सटीक जानकारी अपनी शाखा या 1800 1800 / 1800 2021 से पूछें।',
+      },
+      {
+        q: 'PNB के आधिकारिक Customer Care, Missed Call और SMS Banking नंबर क्या हैं?',
+        a: 'pnb.bank.in/contact-centre.html के अनुसार 24×7 टोल-फ्री Customer Care नंबर 1800 1800 और 1800 2021 (वैश्विक टोल नंबर +91 120-2490000; ईमेल care@pnb.bank.in) हैं। Missed Call Balance नंबर 1800 180 2223 / 0120-2303090 और SMS/WhatsApp Banking नंबर 9264092640 / 5607040 हैं।',
+      },
+      {
+        q: 'पुराने डेटासेट में दिखने वाले 1800-180-2223 और 9264092640 का सही उपयोग क्या है?',
+        a: 'लाइव pnb.bank.in पर 1800 180 2223 Missed Call Balance नंबर (Missed-Call.html) के रूप में और 9264092640 SMS/WhatsApp Banking नंबर (SMS-banking.html) के रूप में दर्ज है, जबकि Customer Care टोल-फ्री 1800 1800 व 1800 2021 हैं। वर्तमान आधिकारिक पोर्टल https://pnb.bank.in है।',
+      },
+    ];
+    return {
+      description: 'पंजाब नेशनल बैंक (PNB) मोबाइल नंबर रजिस्ट्रेशन: शाखा Customer Request Form (Item 10); IBS केवल View, ATM/IVRS नहीं। टोल-फ्री 1800 1800 / 1800 2021।',
+      quickAnswer: 'Punjab National Bank (PNB, pnb.bank.in) में खाते का मोबाइल नंबर जोड़ने/बदलने के लिए होम या नजदीकी शाखा में Customer Request Form (Item 10: "Change mobile number to: ___") जमा करना प्रमाणित प्रक्रिया है। Q4 FY\'26 प्रेस विज्ञप्ति (05.05.2026) में PNB One पहल का उल्लेख है पर FAQ #17 अभी भी पहले शाखा जाने को कहता है; IBS केवल view-only है और ATM/IVRS में खाता मोबाइल बदलाव नहीं है। Customer Care: 1800 1800 / 1800 2021।',
+      context: 'Punjab National Bank एक public sector bank है (वर्तमान लाइव डोमेन https://pnb.bank.in)। pnb.bank.in/contact-centre.html के अनुसार 24×7 कस्टमर केयर 1800 1800 / 1800 2021 (+91 120-2490000) है, जबकि 1800 180 2223 मिस्ड-कॉल बैलेंस और 9264092640 SMS/WhatsApp बैंकिंग नंबर है। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'pnb.bank.in के अनुसार CBS में पंजीकृत मोबाइल नंबर होने पर ही SMS Banking (9264092640 / 5607040), Missed Call Balance (1800 180 2223 / 0120-2303090) और SMS Alerts सक्रिय होते हैं।',
+        'PNB ONE ऐप में नए मोबाइल नंबर से पुनः सक्रियण (SIM verification) के लिए पहले CBS रिकॉर्ड अपडेट होना आवश्यक है।',
+      ],
+      evidenceDisclosure: 'pnb.bank.in पर Q4 FY\'26 प्रेस विज्ञप्ति में उल्लिखित "Mobile Number Change through PNB One" के सटीक UI चरण/पात्रता, कोई ATM या IBS self-service खाता मोबाइल बदलाव सुविधा, तथा शाखा अपडेट का शुल्क या turnaround time प्रकाशित नहीं है। OTP, PIN और password किसी को न बताएं।',
+      supportCard: {
+        heading: '🎧 आधिकारिक Punjab National Bank संपर्क (pnb.bank.in/contact-centre.html)',
+        primaryPhone: '1800-1800',
+        note: '24×7 टोल-फ्री: 1800 1800 / 1800 2021 · ग्लोबल टोल: +91 120-2490000 · ईमेल: care@pnb.bank.in · Missed Call Balance: 1800 180 2223 / 0120-2303090 · SMS/WhatsApp: 9264092640 / 5607040।',
+      },
+      evidenceScope: 'PNB phone number record',
+      sources: [
+        { href: 'https://www.pnb.bank.in/SMS-banking.html', label: 'PNB: SMS Banking (शाखा पंजीकरण व 9264092640 / 5607040)' },
+        { href: 'https://pnb.bank.in/Missed-Call.html', label: 'PNB: Missed Call Banking (1800 180 2223 / 0120-2303090)' },
+        { href: 'https://pnb.bank.in/mobile-banking.html', label: 'PNB: PNB ONE Mobile Banking (FAQ #17 शाखा अपडेट व Not You री-एक्टिवेशन)' },
+        { href: 'https://pnb.bank.in/downloadprocess.aspx?fid=4l%2Frim85j9BWKMRx0GaPPQ%3D%3D', label: 'PNB: Customer Request Form PDF (Item 10: Change mobile number)' },
+        { href: 'https://pnb.bank.in/downloadprocess.aspx?fid=rB4+Pk%2Fq0neMqkSYHMEU2Q%3D%3D', label: 'PNB: Q4 FY\'26 Press Release (05.05.2026 — PNB One पहल उल्लेख)' },
+        { href: 'https://pnb.bank.in/retail-Internet-banking.html', label: 'PNB: Retail Internet Banking (केवल View registered Mobile Number)' },
+        { href: 'https://pnb.bank.in/pnb-cash-acceptor-cum-atm.html', label: 'PNB: Cash Acceptor cum ATM (मोबाइल बदलाव सूचीबद्ध नहीं)' },
+        { href: 'https://pnb.bank.in/contact-centre.html', label: 'PNB: Contact Centre (1800 1800 / 1800 2021 / +91 120-2490000)' },
+      ],
+    };
+  }
+
+  if (bank.slug === 'gujarat-gramin') {
+    // Official public sources verified 2026-12-13 (balcheck-wave6b-verified-20261213.json):
+    // - https://www.ggb.bank.in/miss-call-facility.php (explicitly directs customers to base branch for registration/deletion/change)
+    // - https://www.ggb.bank.in/sms-alert.php (customer to inform base Branch for mobile number change)
+    // - https://www.ggb.bank.in/mconnect.php & https://www.ggb.bank.in/e-banking.php (no self-service mobile update)
+    // - https://www.ggb.bank.in/download-form.php & https://www.ggb.bank.in/webdata/pdf/MULTIPURPOSE%20APPLICATION%20FORM.pdf (addressed to Branch Manager, KYC note + Others field)
+    // - Helplines: Call Centre 07968271260; business hours 07968271260 / 0265-2361210
+    const steps = [
+      {
+        name: 'अपनी Gujarat Gramin Bank (GGB) बेस शाखा में जाएँ (अनिवार्य)',
+        text: 'आधिकारिक www.ggb.bank.in/miss-call-facility.php और sms-alert.php पेज स्पष्ट निर्देश देते हैं कि खाते में मोबाइल नंबर पंजीकृत कराने, गुम/चोरी होने पर हटाने या बदलने के लिए अपनी बेस शाखा (base branch) से संपर्क करना आवश्यक है।',
+      },
+      {
+        name: 'MULTIPURPOSE APPLICATION FORM.pdf भरें व वैध KYC संलग्न करें',
+        text: 'www.ggb.bank.in/download-form.php पर उपलब्ध "MULTIPURPOSE APPLICATION FORM.pdf" (Branch Manager को संबोधित; जिसमें "Others" फ़ील्ड तथा आधार/पैन/वोटर आईडी/डीएल/यूटिलिटी बिल जैसे KYC दस्तावेज़ नोट दर्ज हैं) भरकर अपनी बेस शाखा में जमा करें।',
+      },
+      {
+        name: 'ऑनलाइन/ATM/ऐप/IVR विकल्पों की अनुपस्थिति और समय की पुष्टि समझें',
+        text: 'ggb.bank.in पर ATM, GGB MConnect, GGB Connect (e-banking.php) या IVR के माध्यम से कोई self-service मोबाइल नंबर पंजीकरण/बदलाव उपलब्ध नहीं है, और न ही शुल्क या अपडेट समय प्रकाशित है — शाखा से अपेक्षित समय पूछें।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Gujarat Gramin Bank (GGB) में मोबाइल नंबर कैसे रजिस्टर या बदलें?',
+        a: 'आधिकारिक miss-call-facility.php और sms-alert.php पेजों के अनुसार खाते में मोबाइल नंबर पहली बार पंजीकृत कराने या बदलने के लिए अपनी GGB बेस शाखा (base branch) से संपर्क करना आवश्यक है। आप download-form.php से MULTIPURPOSE APPLICATION FORM.pdf डाउनलोड कर वैध KYC के साथ जमा कर सकते हैं।',
+      },
+      {
+        q: 'क्या GGB में ऑनलाइन, ATM, GGB MConnect, GGB Connect या IVR से मोबाइल नंबर बदल सकते हैं?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक ggb.bank.in पेजों (miss-call-facility.php, sms-alert.php, mconnect.php, e-banking.php) पर कोई ऑनलाइन, ATM, मोबाइल ऐप, नेट बैंकिंग या IVR self-service मोबाइल अपडेट सुविधा प्रकाशित नहीं है — सभी पेज बेस शाखा जाने को कहते हैं।',
+      },
+      {
+        q: 'क्या ggb.bank.in पर मोबाइल नंबर अपडेट के लिए कोई अलग PDF फॉर्म उपलब्ध है?',
+        a: 'अलग से समर्पित मोबाइल-नंबर-अपडेट फॉर्म PDF सूचीबद्ध नहीं है; www.ggb.bank.in/download-form.php पर "MULTIPURPOSE APPLICATION FORM.pdf" उपलब्ध है, जिसमें Branch Manager के नाम अनुरोध व "Others" फ़ील्ड और KYC दस्तावेज़ नोट दिया गया है।',
+      },
+      {
+        q: 'GGB में मोबाइल नंबर अपडेट होने में कितना समय लगता है और क्या कोई शुल्क है?',
+        a: 'ggb.bank.in पर मोबाइल नंबर पंजीकरण या बदलाव के लिए कोई निश्चित समय-सीमा (turnaround time) या शुल्क (fee) प्रकाशित नहीं है। हम किसी तय समय का अनुमान नहीं लगाते — अपनी बेस शाखा या 07968271260 से पुष्टि करें।',
+      },
+      {
+        q: 'मोबाइल गुम या चोरी हो जाने पर GGB के नियम क्या कहते हैं?',
+        a: 'www.ggb.bank.in/miss-call-facility.php के अनुसार मोबाइल नंबर गुम, चोरी, सरेंडर या बदलने की स्थिति में तुरंत अपनी बेस शाखा से संपर्क करके पुराना नंबर हटवाएँ या नया नंबर अपडेट कराएँ।',
+      },
+      {
+        q: 'Gujarat Gramin Bank के आधिकारिक हेल्पलाइन नंबर क्या हैं?',
+        a: 'ggb.bank.in के अनुसार GGB कॉल सेंटर नंबर 07968271260 है और कार्य-समय हेल्पलाइन 07968271260 व 0265-2361210 है। कॉल पर कभी भी OTP, ATM PIN, mPIN या पासवर्ड साझा न करें।',
+      },
+    ];
+    return {
+      description: 'गुजरात ग्रामीण बैंक (ggb.bank.in) मोबाइल नंबर रजिस्ट्रेशन: केवल बेस शाखा प्रक्रिया, MULTIPURPOSE APPLICATION FORM.pdf व KYC। कॉल सेंटर 07968271260।',
+      quickAnswer: 'Gujarat Gramin Bank (GGB) के आधिकारिक miss-call-facility.php और sms-alert.php पेजों के अनुसार खाते में मोबाइल नंबर जोड़ने, हटाने या बदलने के लिए अपनी बेस शाखा (base branch) जाना अनिवार्य है। download-form.php पर MULTIPURPOSE APPLICATION FORM.pdf उपलब्ध है। कोई ऑनलाइन, ATM, GGB MConnect, GGB Connect या IVR self-service विकल्प प्रकाशित नहीं है। कॉल सेंटर: 07968271260।',
+      context: 'Gujarat Gramin Bank एक regional rural bank है (आधिकारिक वेबसाइट https://ggb.bank.in)। बैंक के सभी प्रकाशित डिजिटल सेवा पेज (Missed Call 7829977711, SMS Alert, GGB MConnect, GGB Connect) मोबाइल नंबर पंजीकरण व बदलाव के लिए सीधे बेस शाखा जाने का निर्देश देते हैं। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'बेस शाखा में मोबाइल नंबर पंजीकृत होने के बाद आप Missed Call Balance (7829977711), Push SMS Alerts और GGB MConnect / GGB Connect सक्रिय कर सकते हैं।',
+        'नंबर गुम/चोरी या बदलने पर बेस शाखा को तुरंत सूचित करने से खाते के अलर्ट और सुरक्षा नियंत्रित रहते हैं।',
+      ],
+      evidenceDisclosure: 'ggb.bank.in पर कोई ऑनलाइन, ATM, Mobile Banking (GGB MConnect), Internet Banking (GGB Connect) या IVR self-service मोबाइल अपडेट चैनल, अलग मोबाइल-चेंज PDF फॉर्म (केवल MULTIPURPOSE APPLICATION FORM.pdf उपलब्ध), शुल्क (fee) या turnaround time प्रकाशित नहीं है। OTP, PIN और password किसी को न बताएं।',
+      supportCard: {
+        heading: '🎧 आधिकारिक Gujarat Gramin Bank संपर्क (ggb.bank.in)',
+        primaryPhone: '07968271260',
+        note: 'कॉल सेंटर: 07968271260 · कार्य-समय हेल्पलाइन: 07968271260 / 0265-2361210 · फॉर्म पेज: www.ggb.bank.in/download-form.php।',
+      },
+      evidenceScope: 'GGB phone number record',
+      sources: [
+        { href: 'https://www.ggb.bank.in/miss-call-facility.php', label: 'GGB: Miss Call Facility (बेस शाखा मोबाइल पंजीकरण/बदलाव निर्देश)' },
+        { href: 'https://www.ggb.bank.in/sms-alert.php', label: 'GGB: SMS Alert (बेस शाखा मोबाइल बदलाव निर्देश)' },
+        { href: 'https://www.ggb.bank.in/mconnect.php', label: 'GGB: GGB MConnect Mobile Banking' },
+        { href: 'https://www.ggb.bank.in/e-banking.php', label: 'GGB: GGB Connect Internet Banking' },
+        { href: 'https://www.ggb.bank.in/download-form.php', label: 'GGB: Download Forms पेज' },
+        { href: 'https://www.ggb.bank.in/webdata/pdf/MULTIPURPOSE%20APPLICATION%20FORM.pdf', label: 'GGB: MULTIPURPOSE APPLICATION FORM.pdf (KYC नोट व Others फ़ील्ड)' },
+      ],
+    };
+  }
+
+  if (bank.slug === 'iob') {
+    // Official public sources verified 2026-12-13 (balcheck-wave6b-verified-20261213.json):
+    // - https://www.iob.bank.in/documents/d/guest/customer-request-form (Item 10: 'Change mobile number to: ___'; processed within 2 working days)
+    // - https://netbanking.iob.bank.in/ibanking/login.do (advises registering mobile number for SMS alerts with the Branch)
+    // - https://www.iob.bank.in/en/faq-on-upi (CBS vs ATM Switch mismatch rectified via branch HPSM / atmcard@iob.in)
+    // - https://www.iob.bank.in/en/contact-centre-information (updated Sep 30, 2026: IVRS Sr. No. 14 Mobile Number Registration, Sr. No. 15 Mobile Number Updation on 1800 890 4445 / 1800 425 4445 — IVRS only, not Agent)
+    // - https://www.iob.bank.in/en/ATMs-And-PBKs (no mobile number registration/updation listed)
+    // - https://www.iob.bank.in/en/faq-on-internet-banking (no mobile number registration/updation listed)
+    // - https://www.iob.bank.in/en/IOB-Mobile-Banking & https://www.iob.bank.in/en/faq-on-mobile-banking (requires already-registered mobile SIM verification)
+    const steps = [
+      {
+        name: 'IOB शाखा में Customer Request Form (Item 10) जमा करें (2 कार्य दिवस)',
+        text: 'आधिकारिक iob.bank.in Customer Request Form (Item 10: "Change mobile number to: ___") भरकर अपनी IOB शाखा में जमा करें — आधिकारिक फॉर्म के अनुसार अनुरोध 2 कार्य दिवसों (2 working days) में प्रोसेस किया जाता है। NetBanking लॉगिन पेज भी SMS अलर्ट हेतु शाखा में मोबाइल पंजीकृत कराने की सलाह देता है।',
+      },
+      {
+        name: 'IOB Contact Centre IVRS विकल्प (Sr. No. 14 व 15) जांचें',
+        text: 'iob.bank.in/en/contact-centre-information (अद्यतन 30 सितंबर 2026) की आधिकारिक सेवा तालिका में टोल-फ्री नंबर 1800 890 4445 / 1800 425 4445 पर IVRS (एजेंट नहीं) के माध्यम से "Mobile Number Registration" (Sr. No. 14) और "Mobile Number Updation" (Sr. No. 15) सूचीबद्ध हैं। चूंकि सटीक IVRS मेन्यू चरण प्रकाशित नहीं हैं, कॉल पर निर्देश सुनें।',
+      },
+      {
+        name: 'ATM, Net Banking व IOB Mobile (IOB CONNECT) की सीमाएँ व CBS/Switch सिंक जानें',
+        text: 'iob.bank.in के अनुसार IOB ATM/Cash Recycler, Internet Banking और IOB Mobile Banking (IOB CONNECT — पहले से पंजीकृत SIM सत्यापन आवश्यक) में खाते का मोबाइल नंबर पंजीकृत/अपडेट करने की सुविधा सूचीबद्ध नहीं है। UPI FAQ के अनुसार CBS और ATM Switch में नंबर अंतर होने पर शाखा HPSM शिकायत या atmcard@iob.in से सुधार होता है।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Indian Overseas Bank (IOB) में मोबाइल नंबर कैसे रजिस्टर या अपडेट करें?',
+        a: 'आधिकारिक iob.bank.in के अनुसार दो सत्यापित माध्यम हैं: (1) अपनी IOB शाखा में Customer Request Form (Item 10: "Change mobile number to: ___") जमा करें (फॉर्म के अनुसार 2 working days में प्रोसेस होता है), और (2) टोल-फ्री 1800 890 4445 / 1800 425 4445 पर Contact Centre IVRS (Sr. No. 14 Registration, Sr. No. 15 Updation)।',
+      },
+      {
+        q: 'IOB शाखा में Customer Request Form जमा करने के बाद कितना समय लगता है?',
+        a: 'आधिकारिक IOB Customer Request Form (iob.bank.in/documents/d/guest/customer-request-form) पर स्पष्ट उल्लेख है: "Your request will be processed within 2 working days" (2 कार्य दिवस)। फॉर्म के अतिरिक्त विशिष्ट KYC दस्तावेज़ों की पुष्टि अपनी शाखा से करें।',
+      },
+      {
+        q: 'क्या IOB Contact Centre IVRS से मोबाइल नंबर रजिस्टर या अपडेट हो सकता है?',
+        a: 'हाँ, iob.bank.in/en/contact-centre-information (30 सितंबर 2026 को अद्यतन) की तालिका में टोल-फ्री 1800 890 4445 / 1800 425 4445 पर केवल IVRS (एजेंट नहीं) द्वारा Sr. No. 14 (Mobile Number Registration) और Sr. No. 15 (Mobile Number Updation) सूचीबद्ध हैं। हालांकि सटीक IVRS मेन्यू क्रम व पात्रता वेबसाइट पर प्रकाशित नहीं है।',
+      },
+      {
+        q: 'क्या IOB ATM, Internet Banking या IOB Mobile App (IOB CONNECT) से मोबाइल नंबर बदला जा सकता है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक पेजों (ATMs-And-PBKs, faq-on-internet-banking, IOB-Mobile-Banking, faq-on-mobile-banking) में इनमें से किसी भी चैनल पर खाते का मोबाइल नंबर पंजीकृत या अपडेट करने की self-service सुविधा सूचीबद्ध नहीं है।',
+      },
+      {
+        q: 'यदि मोबाइल नंबर अपडेट होने के बाद भी UPI या ATM में न चले तो क्या करें?',
+        a: 'आधिकारिक iob.bank.in/en/faq-on-upi के अनुसार यदि बैंक के CBS और ATM Switch में मोबाइल नंबर का अंतर (mismatch) हो, तो इसे शाखा के HPSM शिकायत सिस्टम या atmcard@iob.in के माध्यम से ठीक कराया जा सकता है।',
+      },
+      {
+        q: 'Indian Overseas Bank के आधिकारिक टोल-फ्री व हेल्पलाइन नंबर क्या हैं?',
+        a: 'iob.bank.in के अनुसार टोल-फ्री नंबर 1800 890 4445 और 1800 425 4445 हैं, डिजिटल शिकायत 044-24371120 है, Overseas 24×7 नंबर +91-44-35000124 / +91-44-24371140 / +91-040-35293602 / +91-040-24787010 हैं और मिस्ड-कॉल बैलेंस 9210622122 / 9289222029 है। वर्तमान आधिकारिक वेबसाइट https://www.iob.bank.in है।',
+      },
+    ];
+    return {
+      description: 'इंडियन ओवरसीज बैंक (iob.bank.in) मोबाइल नंबर रजिस्ट्रेशन: शाखा Customer Request Form Item 10 (2 कार्य दिवस) व IVRS Sr. 14/15। 1800 425 4445।',
+      quickAnswer: 'Indian Overseas Bank (IOB, iob.bank.in) में मोबाइल नंबर जोड़ने या बदलने के दो आधिकारिक माध्यम दर्ज हैं: (1) शाखा में Customer Request Form Item 10 जमा करना (फॉर्म के अनुसार 2 working days में प्रोसेस), और (2) Contact Centre IVRS (1800 890 4445 / 1800 425 4445 पर Sr. No. 14 Registration / Sr. No. 15 Updation)। ATM, Internet Banking या IOB Mobile App में self-service बदलाव प्रकाशित नहीं है।',
+      context: 'Indian Overseas Bank एक public sector bank है (वर्तमान लाइव वेबसाइट https://www.iob.bank.in)। IOB Customer Request Form Item 10 पर 2 कार्य दिवसों में प्रोसेसिंग दर्ज है और Contact Centre Information पेज (30 सितंबर 2026) पर IVRS Sr. No. 14/15 सूचीबद्ध हैं। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'खाते में मोबाइल नंबर पंजीकृत होने पर IOB SMS Alerts, Missed Call Balance (9210622122 / 9289222029) और UPI सक्रिय होते हैं।',
+        'IOB Mobile Banking (IOB CONNECT) में self-registration के लिए पहले से पंजीकृत मोबाइल नंबर का SIM सत्यापन आवश्यक है।',
+      ],
+      evidenceDisclosure: 'iob.bank.in पर Contact Centre IVRS (Sr. No. 14 व 15) का चरण-दर-चरण मेन्यू पथ/पात्रता/प्रमाणीकरण, कोई ATM/Internet Banking/IOB Mobile self-service मोबाइल बदलाव सुविधा, और Customer Request Form के अलावा विशिष्ट शाखा KYC दस्तावेज़ सूची प्रकाशित नहीं है। OTP, PIN और password किसी को न बताएं।',
+      supportCard: {
+        heading: '🎧 आधिकारिक Indian Overseas Bank संपर्क (iob.bank.in/en/contact-centre-information)',
+        primaryPhone: '1800-425-4445',
+        note: 'टोल-फ्री IVRS: 1800 890 4445 / 1800 425 4445 (Sr. 14/15) · डिजिटल शिकायत: 044-24371120 · CBS/ATM Switch ईमेल: atmcard@iob.in · Overseas 24×7: +91-44-35000124 / +91-44-24371140।',
+      },
+      evidenceScope: 'IOB phone number record',
+      sources: [
+        { href: 'https://www.iob.bank.in/documents/d/guest/customer-request-form', label: 'IOB: Customer Request Form PDF (Item 10, 2 working days)' },
+        { href: 'https://www.iob.bank.in/en/contact-centre-information', label: 'IOB: Contact Centre Information (IVRS Sr. 14/15, 1800 890 4445 / 1800 425 4445)' },
+        { href: 'https://netbanking.iob.bank.in/ibanking/login.do', label: 'IOB: NetBanking लॉगिन पेज (शाखा SMS अलर्ट मोबाइल पंजीकरण सलाह)' },
+        { href: 'https://www.iob.bank.in/en/faq-on-upi', label: 'IOB: FAQ on UPI (CBS बनाम ATM Switch सुधार / atmcard@iob.in)' },
+        { href: 'https://www.iob.bank.in/en/ATMs-And-PBKs', label: 'IOB: ATMs And PBKs (मोबाइल बदलाव सूचीबद्ध नहीं)' },
+        { href: 'https://www.iob.bank.in/en/faq-on-internet-banking', label: 'IOB: FAQ on Internet Banking (मोबाइल बदलाव सूचीबद्ध नहीं)' },
+        { href: 'https://www.iob.bank.in/en/IOB-Mobile-Banking', label: 'IOB: IOB Mobile Banking / IOB CONNECT (पंजीकृत SIM शर्त)' },
+        { href: 'https://www.iob.bank.in/en/faq-on-mobile-banking', label: 'IOB: FAQ on Mobile Banking' },
+      ],
+    };
+  }
+
   if (bank.slug === 'bob') {
     // Official public sources verified 2026-12-13 (balcheck-wave5a-verified-20261213.json):
     // - https://bankofbaroda.bank.in/banking-mantra/savings/articles/how-to-link-mobile-number-with-bank-account

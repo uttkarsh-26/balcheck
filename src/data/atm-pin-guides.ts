@@ -848,6 +848,404 @@ export const ATM_PIN_GUIDES: Record<string, AtmPinGuide> = {
       checkedOn: '2026-12-13',
     },
   },
+
+  'assam-gramin': {
+    // Official public sources verified 2026-12-13 (balcheck-wave6a-verified-20261213.json):
+    // - https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/mobile-banking (Android/iOS app: Debit Card Hotlist / PIN Generation / Set Limit)
+    // - https://agvb.bank.in/menu-content/get-content/services/atm (RuPay ATM cum Debit Card at any NFS ATM in India; Change of PIN)
+    // - https://mbs.agvb.bank.in/ (branch form or onscreen/device-binding registration)
+    // - https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/sms-banking (9278365450 lists BAL, MINSTMT, HOT only — no PIN keyword)
+    // - https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/missed-call-banking (1800-202-3006)
+    // - https://agvb.bank.in/menu-content/get-content/others/important-forms (EMV ATM Application Form)
+    // - https://agvb.bank.in/ (Toll-Free 1800-180-7777, Mobile Banking support 9957183639 / mbanking@agvb.co.in, hoagb@agvb.bank.in)
+    slug: 'assam-gramin',
+    channel: 'AGVB Mobile Banking App (PIN Generation) व NFS ATM (PIN Change)',
+    sectionHeading: '📌 आधिकारिक जानकारी — Assam Gramin Vikash Bank (AGVB) ATM / Debit Card PIN',
+    prerequisitesHeading: 'आधिकारिक agvb.bank.in पर सत्यापित माध्यम और तथ्य',
+    summary:
+      'Assam Gramin Vikash Bank (AGVB) की आधिकारिक वेबसाइट agvb.bank.in के Mobile Banking पेज पर Android और iOS ऐप की सुविधाओं में "Debit Card Hotlist / PIN Generation / Set Limit" सूचीबद्ध है, और ATM सेवा पेज पर भारत के किसी भी NFS नेटवर्क ATM पर "Change of PIN" की सुविधा दर्ज है। हालांकि agvb.bank.in पर कोई SMS/IVR Green PIN प्रक्रिया या स्क्रीन-दर-स्क्रीन OTP चरण प्रकाशित नहीं हैं — इसलिए हम कोई काल्पनिक चरण नहीं देते।',
+    officialEntry: {
+      label: 'Assam Gramin Vikash Bank — Mobile Banking व PIN Generation पेज',
+      url: 'https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/mobile-banking',
+    },
+    sourceUrl: 'https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/mobile-banking',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Assam Gramin Vikash Bank — Mobile Banking व ATM सेवा पेज (agvb.bank.in)',
+    additionalSources: [
+      {
+        label: 'AGVB: ATM सेवाएँ — NFS नेटवर्क ATM व Change of PIN (agvb.bank.in)',
+        url: 'https://agvb.bank.in/menu-content/get-content/services/atm',
+      },
+      {
+        label: 'AGVB: Mobile Banking पंजीकरण पोर्टल (mbs.agvb.bank.in)',
+        url: 'https://mbs.agvb.bank.in/',
+      },
+      {
+        label: 'AGVB: SMS Banking — 9278365450 पर केवल BAL, MINSTMT, HOT (agvb.bank.in)',
+        url: 'https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/sms-banking',
+      },
+      {
+        label: 'AGVB: Important Forms — EMV ATM Application Form (agvb.bank.in)',
+        url: 'https://agvb.bank.in/menu-content/get-content/others/important-forms',
+      },
+      {
+        label: 'AGVB: आधिकारिक वेबसाइट व टोल-फ्री हेल्पलाइन 1800-180-7777 (agvb.bank.in)',
+        url: 'https://agvb.bank.in/',
+      },
+    ],
+    prerequisites: [
+      'AGVB Mobile Banking App (Android — Google Play Store व iOS — App Store): आधिकारिक mobile-banking पेज पर "Debit Card Hotlist / PIN Generation / Set Limit" सुविधा सूचीबद्ध है। ATM कार्ड धारक ऑन-स्क्रीन निर्देशों व डिवाइस बाइंडिंग (या mbs.agvb.bank.in के अनुसार शाखा फॉर्म) से ऐप पंजीकृत कर सकते हैं।',
+      'NFS नेटवर्क ATM (agvb.bank.in/menu-content/get-content/services/atm): AGVB का RuPay ATM cum Debit Card भारत में किसी भी NFS नेटवर्क ATM पर काम करता है और ATM पर "Change of PIN" सुविधा समर्थित है।',
+      'शाखा फॉर्म (important-forms): नए/संबंधित ATM कार्ड अनुरोध के लिए वेबसाइट पर "EMV ATM Application Form" उपलब्ध है।',
+      'आधिकारिक AGVB हेल्पलाइन: टोल-फ्री 1800-180-7777 · मोबाइल बैंकिंग सहायता 9957183639 / mbanking@agvb.co.in · हेड ऑफिस ईमेल hoagb@agvb.bank.in · मिस्ड-कॉल बैलेंस 1800-202-3006।',
+    ],
+    steps: [],
+    undocumented: [
+      'agvb.bank.in पर "Green PIN" नाम से या OTP-आधारित ATM मशीन Green PIN के चरण-दर-स्क्रीन निर्देश प्रकाशित नहीं हैं।',
+      'SMS के ज़रिए ATM PIN बनाने का कोई कीवर्ड प्रकाशित नहीं है — agvb.bank.in के SMS Banking पेज (9278365450) पर केवल BAL, MINSTMT और HOT कमांड सूचीबद्ध हैं।',
+      'टोल-फ्री 1800-180-7777 पर कोई IVR-आधारित ATM PIN जनरेशन मेन्यू प्रकाशित नहीं है।',
+      'mobile-banking उप-पेज पर AGVB Mobile Banking ऐप का सटीक ब्रांड नाम, इन-ऐप क्लिक क्रम या PIN जनरेशन शुल्क/OTP वैधता प्रकाशित नहीं है।',
+    ],
+    troubleshooting: [
+      {
+        q: 'AGVB Mobile Banking ऐप में Debit Card PIN Generation कैसे सक्रिय करें?',
+        a: 'agvb.bank.in और mbs.agvb.bank.in के अनुसार ATM कार्ड धारक ऑन-स्क्रीन निर्देशों व डिवाइस बाइंडिंग अथवा शाखा फॉर्म द्वारा Mobile Banking पंजीकृत कर सकते हैं। तकनीकी सहायता के लिए 9957183639 या mbanking@agvb.co.in पर संपर्क करें।',
+      },
+      {
+        q: 'क्या AGVB में SMS या IVR से Green PIN बनाया जा सकता है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए agvb.bank.in पेजों पर कोई SMS PIN कीवर्ड (9278365450 पर केवल BAL, MINSTMT और HOT हैं) या 1800-180-7777 पर IVR Green PIN मेन्यू प्रकाशित नहीं है।',
+      },
+      {
+        q: 'नए कार्ड का PIN न बन पाए तो कहाँ संपर्क करें?',
+        a: 'अपनी AGVB शाखा में संपर्क करें या आधिकारिक टोल-फ्री हेल्पलाइन 1800-180-7777 (या मोबाइल बैंकिंग सहायता 9957183639 / mbanking@agvb.co.in) से मार्गदर्शन लें। कभी भी OTP या PIN किसी को न बताएँ।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Assam Gramin Vikash Bank (AGVB) Debit Card PIN बनाने या बदलने के आधिकारिक माध्यम क्या हैं?',
+        a: '2026-12-13 को जांचे गए आधिकारिक agvb.bank.in पेजों के अनुसार AGVB Mobile Banking ऐप (Android व iOS) में "Debit Card Hotlist / PIN Generation / Set Limit" सुविधा सूचीबद्ध है, और भारत के किसी भी NFS नेटवर्क ATM पर RuPay Debit Card के लिए "Change of PIN" उपलब्ध है।',
+      },
+      {
+        q: 'क्या agvb.bank.in पर SMS या IVR से Green PIN बनाने की प्रक्रिया दी गई है?',
+        a: 'नहीं। AGVB के SMS Banking पेज (9278365450) पर केवल BAL, MINSTMT और HOT कमांड दर्ज हैं — कोई PIN जनरेशन SMS कीवर्ड या 1800-180-7777 पर IVR Green PIN मेन्यू प्रकाशित नहीं है।',
+      },
+      {
+        q: 'क्या AGVB के ATM पेज पर OTP-आधारित ATM Green PIN के चरण प्रकाशित हैं?',
+        a: 'नहीं। agvb.bank.in/menu-content/get-content/services/atm पर NFS नेटवर्क ATM पर Change of PIN का उल्लेख है, लेकिन स्क्रीन-दर-स्क्रीन OTP Green PIN चरण प्रकाशित नहीं हैं। सटीक सहायता के लिए अपनी शाखा या 1800-180-7777 से पूछें।',
+      },
+      {
+        q: 'AGVB ATM/Debit Card और Mobile Banking सहायता के आधिकारिक नंबर क्या हैं?',
+        a: 'agvb.bank.in के अनुसार टोल-फ्री हेल्पलाइन 1800-180-7777, मोबाइल बैंकिंग सहायता 9957183639 / mbanking@agvb.co.in और हेड ऑफिस ईमेल hoagb@agvb.bank.in है (मिस्ड-कॉल बैलेंस: 1800-202-3006)। कॉल या ईमेल पर कभी OTP या PIN न बताएँ।',
+      },
+    ],
+    metaDescription:
+      'असम ग्रामीण विकाश बैंक (AGVB) ATM PIN: Mobile Banking ऐप में PIN Generation व NFS ATM पर PIN Change। SMS/IVR Green PIN प्रकाशित नहीं; 1800-180-7777।',
+  },
+
+  nainital: {
+    // Official public sources verified 2026-12-13 (balcheck-wave6a-verified-20261213.json):
+    // - https://nainitalbank.bank.in/en/debit-card (Official Green PIN via Sarvatra CardSafe app Android/iOS; 24x7 helpline 1800 180 4031 / 05946 250152 / atmhelpdesk@nainitalbank.co.in)
+    // - https://www.nainitalbank.bank.in/ (General queries 8069840140, 10 AM - 6 PM)
+    // - https://nainitalbank.bank.in/en/pages/faq (NAINI NEO mobile banking app does not list Debit Card PIN generation)
+    slug: 'nainital',
+    channel: 'Sarvatra CardSafe App (Android / iOS) — Green PIN',
+    sectionHeading: '📌 आधिकारिक तरीका — Nainital Bank Green PIN (Sarvatra CardSafe App)',
+    prerequisitesHeading: 'आधिकारिक nainitalbank.bank.in पर सत्यापित शर्तें व नियंत्रण',
+    summary:
+      'Nainital Bank के आधिकारिक Debit Card पेज (nainitalbank.bank.in/en/debit-card) के अनुसार Debit Card का Green PIN "Sarvatra CardSafe" मोबाइल ऐप (Google Play Store व App Store) के माध्यम से सेट किया जाता है। नीचे आधिकारिक 11-चरणीय प्रक्रिया और 24×7 डेबिट कार्ड हेल्पलाइन विवरण दिया गया है। ATM मशीन, SMS या IVR से Green PIN की प्रक्रिया आधिकारिक पेज पर प्रकाशित नहीं है।',
+    officialEntry: {
+      label: 'Nainital Bank — आधिकारिक Debit Card व Green PIN पेज (nainitalbank.bank.in)',
+      url: 'https://nainitalbank.bank.in/en/debit-card',
+    },
+    sourceUrl: 'https://nainitalbank.bank.in/en/debit-card',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Nainital Bank — Debit Card & Green PIN (Sarvatra CardSafe) गाइड (nainitalbank.bank.in/en/debit-card)',
+    additionalSources: [
+      {
+        label: 'Nainital Bank: आधिकारिक वेबसाइट व संपर्क (www.nainitalbank.bank.in)',
+        url: 'https://www.nainitalbank.bank.in/',
+      },
+      {
+        label: 'Nainital Bank: आधिकारिक FAQs — NAINI NEO ऐप विवरण (nainitalbank.bank.in/en/pages/faq)',
+        url: 'https://nainitalbank.bank.in/en/pages/faq',
+      },
+    ],
+    prerequisites: [
+      'Sarvatra CardSafe ऐप (Google Play Store Android / App Store iOS): Nainital Bank का आधिकारिक Debit Card Green PIN इसी ऐप से सेट होता है।',
+      'आवश्यक विवरण: बैंक खाते में पंजीकृत मोबाइल नंबर (OTP हेतु), सक्रिय Nainital Bank डेबिट कार्ड (अंतिम 4 अंक, एक्सपायरी MM/YYYY, CVV) और खाता संख्या (Account Number)।',
+      'Sarvatra CardSafe में अतिरिक्त कार्ड नियंत्रण: इस ऐप से ATM, POS और ECOM चैनल चालू/बंद (enable/disable) करना, चैनल-वार दैनिक लेनदेन सीमा तय करना और कार्ड block/unblock करना भी उपलब्ध है।',
+      '24×7 डेबिट कार्ड व ATM हेल्पलाइन (nainitalbank.bank.in/en/debit-card): टोल-फ्री 1800 180 4031, लैंडलाइन 05946 250152 और ईमेल atmhelpdesk@nainitalbank.co.in। सामान्य पूछताछ: 8069840140 (0 या +91 जोड़ें; सुबह 10 से शाम 6 बजे; 2रे/4थे शनिवार, रविवार व बैंक अवकाश को बंद)।',
+    ],
+    steps: [
+      {
+        label: 'Sarvatra CardSafe ऐप डाउनलोड करें',
+        detail: 'Google Play Store (Android) या App Store (iOS) से आधिकारिक "Sarvatra CardSafe" मोबाइल ऐप डाउनलोड व इंस्टॉल करें।',
+      },
+      {
+        label: 'पंजीकृत मोबाइल नंबर से लॉगिन शुरू करें',
+        detail: 'Sarvatra CardSafe ऐप खोलें और अपने Nainital Bank खाते में पंजीकृत मोबाइल नंबर से लॉगिन शुरू करें।',
+      },
+      {
+        label: 'लॉगिन OTP सत्यापित करें',
+        detail: 'पंजीकृत मोबाइल नंबर पर प्राप्त OTP को ऐप में दर्ज करके मोबाइल नंबर सत्यापित करें।',
+      },
+      {
+        label: '4-अंकीय ऐप पासवर्ड सेट करें',
+        detail: 'Sarvatra CardSafe ऐप को सुरक्षित रखने के लिए अपना 4-अंकीय ऐप लॉगिन पासवर्ड सेट करें।',
+      },
+      {
+        label: 'डेबिट कार्ड के अंतिम 4 अंक सत्यापित करें',
+        detail: 'ऐप में दिखने वाले अपने Nainital Bank डेबिट कार्ड के अंतिम 4 अंक (last 4 digits) जांचकर सत्यापित करें।',
+      },
+      {
+        label: '"Set PIN" विकल्प पर क्लिक करें',
+        detail: 'अपना कार्ड चुनने के बाद स्क्रीन पर दिए "Set PIN" विकल्प पर क्लिक करें।',
+      },
+      {
+        label: 'खाता संख्या, एक्सपायरी व CVV भरें',
+        detail: 'मांगे गए विवरण — अपना Account Number, कार्ड की Expiry Date (MM/YYYY) और 3-अंकीय CVV — केवल आधिकारिक Sarvatra CardSafe ऐप में दर्ज करें।',
+      },
+      {
+        label: '"Generate OTP" पर टैप करें',
+        detail: 'कार्ड विवरण भरने के बाद PIN सेटअप की पुष्टि के लिए "Generate OTP" विकल्प चुनें।',
+      },
+      {
+        label: 'प्राप्त OTP दर्ज करें',
+        detail: 'आपके पंजीकृत मोबाइल नंबर पर प्राप्त Green PIN OTP को ऐप में सावधानी से दर्ज करें।',
+      },
+      {
+        label: 'पसंदीदा Debit Card PIN दर्ज करें',
+        detail: 'अपने Nainital Bank डेबिट कार्ड के लिए अपनी पसंद का नया ATM / Debit Card PIN दर्ज करें।',
+      },
+      {
+        label: 'PIN पुष्टि कर सेटअप पूरा करें',
+        detail: 'नए PIN की पुष्टि कर सबमिट करें; प्रक्रिया पूरी होते ही आप Sarvatra CardSafe से ATM/POS/ECOM सीमाएँ भी नियंत्रित कर सकते हैं।',
+      },
+    ],
+    undocumented: [
+      'nainitalbank.bank.in/en/debit-card पर ATM मशीन से Green PIN बनाने के चरण प्रकाशित नहीं हैं।',
+      'SMS या IVR के माध्यम से Green PIN जनरेट करने की कोई प्रक्रिया आधिकारिक साइट पर प्रकाशित नहीं है।',
+      'NAINI NEO मोबाइल बैंकिंग ऐप (nainitalbank.bank.in/en/pages/faq) की सुविधाओं में Debit Card PIN जनरेशन सूचीबद्ध नहीं है — इसके लिए Sarvatra CardSafe ऐप ही प्रकाशित है।',
+      'हमारे डेटासेट में दर्ज 1800-345-4500 वर्तमान nainitalbank.bank.in फ़ुटर पर नहीं दिखता (लाइव साइट पर 24×7 डेबिट कार्ड टोल-फ्री 1800 180 4031, 05946 250152 व atmhelpdesk@nainitalbank.co.in प्रकाशित हैं)। PIN शुल्क व OTP वैधता भी इस पेज पर निर्दिष्ट नहीं है।',
+    ],
+    troubleshooting: [
+      {
+        q: 'क्या NAINI NEO ऐप से Nainital Bank ATM PIN बनाया जा सकता है?',
+        a: 'nainitalbank.bank.in/en/pages/faq में NAINI NEO मोबाइल बैंकिंग ऐप के अंतर्गत Debit Card PIN जनरेशन सूचीबद्ध नहीं है। आधिकारिक debit-card पेज के अनुसार Green PIN के लिए Sarvatra CardSafe ऐप का उपयोग किया जाता है।',
+      },
+      {
+        q: 'Sarvatra CardSafe में OTP न आए या कार्ड न दिखे तो क्या करें?',
+        a: 'सुनिश्चित करें कि आप बैंक खाते में पंजीकृत मोबाइल नंबर का ही उपयोग कर रहे हैं। समस्या होने पर 24×7 डेबिट कार्ड हेल्पलाइन 1800 180 4031, 05946 250152 या ईमेल atmhelpdesk@nainitalbank.co.in पर संपर्क करें।',
+      },
+      {
+        q: 'क्या Nainital Bank ATM मशीन, SMS या IVR से Green PIN की सुविधा है?',
+        a: '2026-12-13 को जांचे गए nainitalbank.bank.in/en/debit-card पेज पर ATM मशीन, SMS या IVR से Green PIN बनाने के चरण प्रकाशित नहीं हैं — केवल Sarvatra CardSafe ऐप की प्रक्रिया प्रकाशित है।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Nainital Bank Debit Card का Green PIN कैसे बनाएं?',
+        a: 'nainitalbank.bank.in/en/debit-card के अनुसार Sarvatra CardSafe ऐप (Android/iOS) डाउनलोड करें → पंजीकृत मोबाइल + OTP से लॉगिन करें → 4-अंकीय ऐप पासवर्ड सेट करें → कार्ड के अंतिम 4 अंक सत्यापित करें → "Set PIN" पर क्लिक करें → खाता नंबर, एक्सपायरी (MM/YYYY) व CVV भरें → Generate OTP → OTP दर्ज करें → नया Debit Card PIN सेट करें।',
+      },
+      {
+        q: 'क्या Nainital Bank में ATM मशीन, SMS या IVR से Green PIN बनाने के चरण प्रकाशित हैं?',
+        a: 'नहीं। nainitalbank.bank.in/en/debit-card पर ATM मशीन, SMS या IVR Green PIN प्रक्रिया प्रकाशित नहीं है और न ही NAINI NEO ऐप के FAQ में यह सूचीबद्ध है — आधिकारिक प्रक्रिया Sarvatra CardSafe ऐप के माध्यम से है।',
+      },
+      {
+        q: 'Sarvatra CardSafe ऐप में PIN सेट करने के अलावा और क्या सुविधाएँ हैं?',
+        a: 'आधिकारिक debit-card पेज के अनुसार Sarvatra CardSafe ऐप से आप ATM, POS और ECOM चैनलों को चालू/बंद (enable/disable) कर सकते हैं, चैनल-वार दैनिक लेनदेन सीमा तय कर सकते हैं और कार्ड को block/unblock कर सकते हैं।',
+      },
+      {
+        q: 'Nainital Bank की 24×7 डेबिट कार्ड हेल्पलाइन और आधिकारिक वेबसाइट क्या है?',
+        a: 'वर्तमान आधिकारिक वेबसाइट https://www.nainitalbank.bank.in/ है। 24×7 डेबिट कार्ड/ATM सहायता के लिए टोल-फ्री 1800 180 4031, लैंडलाइन 05946 250152 और ईमेल atmhelpdesk@nainitalbank.co.in प्रकाशित हैं (सामान्य पूछताछ: 8069840140, सुबह 10 से शाम 6 बजे)। 1800-345-4500 वर्तमान साइट फ़ुटर पर नहीं दिखता।',
+      },
+    ],
+    metaDescription:
+      'नैनीताल बैंक (Nainital Bank) ATM Green PIN: Sarvatra CardSafe ऐप की आधिकारिक 11-चरणीय प्रक्रिया व 24×7 हेल्पलाइन 1800 180 4031।',
+    contextNote: {
+      text: 'आधिकारिक डोमेन व हेल्पलाइन स्पष्टीकरण: लाइव वेबसाइट https://www.nainitalbank.bank.in/ पर 24×7 डेबिट कार्ड टोल-फ्री 1800 180 4031, 05946 250152 और atmhelpdesk@nainitalbank.co.in प्रकाशित हैं (पुराना 1800-345-4500 वर्तमान फ़ुटर पर नहीं दिखता)।',
+      sourceUrl: 'https://nainitalbank.bank.in/en/debit-card',
+      checkedOn: '2026-12-13',
+    },
+  },
+
+  'himachal-pradesh-gramin': {
+    // Official public sources verified 2026-12-13 (balcheck-wave6b-verified-20261213.json):
+    // - https://ibanking.hpgb.bank.in/ret/AuthenticationController?ACTION.LOAD=Y&AuthenticationFG.LOGIN_FLAG=1&BANK_ID=HPGB&FORMSGROUP_ID__=AuthenticationFG&__FG_BUTTONS__=LOAD&__START_TRAN_FLAG__=Y
+    //   (Pre-login link: "Generate Debit Card PIN (existing card holders only)" with Green PIN icon, plus "Debit Card Enable/ Disable")
+    // - https://ibanking.hpgb.bank.in/ & https://www.hpgb.bank.in/ (HPGB M-Banking lists "Debit card management", Android com.HPGBGBMobileBankingApp / iOS id1449110914; Toll-Free 1800-180-7777, contacthpgb@hpgb.bank.in)
+    // - http://hpgb.bank.in/assets/uploads/Non-Credit_Service_Charges.pdf (Rs. 25/- duplicate PIN; nil if unused due to printing error)
+    slug: 'himachal-pradesh-gramin',
+    channel: 'HPGB Internet Banking Pre-Login Green PIN लिंक (ibanking.hpgb.bank.in)',
+    sectionHeading: '📌 आधिकारिक जानकारी — Himachal Pradesh Gramin Bank (HPGB) ATM / Green PIN',
+    prerequisitesHeading: 'आधिकारिक hpgb.bank.in व ibanking.hpgb.bank.in पर सत्यापित तथ्य',
+    summary:
+      'Himachal Pradesh Gramin Bank (HPGB) के आधिकारिक Retail Internet Banking लॉगिन पेज (ibanking.hpgb.bank.in) पर प्री-लॉगिन विकल्प "Generate Debit Card PIN (existing card holders only)" (Green PIN आइकन सहित) प्रकाशित है। हालांकि hpgb.bank.in पर इस लिंक के भीतर के चरण, कोई SMS DCPIN कीवर्ड या ATM-कियोस्क मेन्यू चरण प्रकाशित नहीं हैं — इसलिए हम कोई काल्पनिक चरण नहीं देते।',
+    officialEntry: {
+      label: 'HPGB Retail Internet Banking — Generate Debit Card PIN (Pre-Login)',
+      url: 'https://ibanking.hpgb.bank.in/ret/AuthenticationController?ACTION.LOAD=Y&AuthenticationFG.LOGIN_FLAG=1&BANK_ID=HPGB&FORMSGROUP_ID__=AuthenticationFG&__FG_BUTTONS__=LOAD&__START_TRAN_FLAG__=Y',
+    },
+    sourceUrl: 'https://ibanking.hpgb.bank.in/ret/AuthenticationController?ACTION.LOAD=Y&AuthenticationFG.LOGIN_FLAG=1&BANK_ID=HPGB&FORMSGROUP_ID__=AuthenticationFG&__FG_BUTTONS__=LOAD&__START_TRAN_FLAG__=Y',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Himachal Pradesh Gramin Bank — Retail Internet Banking Pre-Login (Generate Debit Card PIN) व hpgb.bank.in',
+    additionalSources: [
+      {
+        label: 'HPGB: e-Banking व M-Banking लैंडिंग पेज (ibanking.hpgb.bank.in)',
+        url: 'https://ibanking.hpgb.bank.in/',
+      },
+      {
+        label: 'HPGB: आधिकारिक वेबसाइट व टोल-फ्री हेल्पलाइन 1800-180-7777 (www.hpgb.bank.in)',
+        url: 'https://www.hpgb.bank.in/',
+      },
+      {
+        label: 'HPGB: Non-Credit Service Charges PDF (Duplicate PIN ₹25/-)',
+        url: 'http://hpgb.bank.in/assets/uploads/Non-Credit_Service_Charges.pdf',
+      },
+    ],
+    prerequisites: [
+      'HPGB Retail Internet Banking प्री-लॉगिन Green PIN लिंक (ibanking.hpgb.bank.in): आधिकारिक लॉगिन पेज पर मौजूदा कार्डधारकों के लिए "Generate Debit Card PIN (existing card holders only)" (Green PIN आइकन) और "Debit Card Enable/ Disable" विकल्प प्रकाशित हैं।',
+      'HPGB M-Banking App (Android: com.HPGBGBMobileBankingApp, iOS: id1449110914): ibanking.hpgb.bank.in पर ऐप सुविधाओं में "Debit card management" सूचीबद्ध है, पर Green PIN चरण अलग से निर्दिष्ट नहीं हैं।',
+      'Duplicate PIN शुल्क संदर्भ (Non-Credit_Service_Charges.pdf): पुराने सेवा शुल्क दस्तावेज़ में "issue of duplicate PIN" का शुल्क ₹25/- दर्ज है (PIN printing error के कारण कार्ड एक भी बार उपयोग न होने पर कोई शुल्क नहीं)।',
+      'आधिकारिक HPGB हेल्पलाइन: टोल-फ्री 1800-180-7777 (डेबिट कार्ड शिकायत सहित) और ईमेल contacthpgb@hpgb.bank.in।',
+    ],
+    steps: [],
+    undocumented: [
+      'www.hpgb.bank.in पर कोई समर्पित Green PIN या ATM PIN चरण-दर-चरण गाइड पेज प्रकाशित नहीं है।',
+      'ibanking.hpgb.bank.in पर "Generate Debit Card PIN (existing card holders only)" लिंक के अंदर के स्क्रीन-दर-स्क्रीन चरण सार्वजनिक रूप से प्रकाशित नहीं हैं।',
+      'HPGB के लिए कोई SMS DCPIN कीवर्ड या शॉर्टकोड/मोबाइल नंबर तथा ATM-कियोस्क Green PIN मेन्यू चरण hpgb.bank.in पर प्रकाशित नहीं हैं।',
+      'क्या HPGB M-Banking ऐप के "Debit card management" में Green PIN जनरेशन समर्थित है, यह आधिकारिक लैंडिंग पेज पर स्पष्ट नहीं है।',
+    ],
+    troubleshooting: [
+      {
+        q: 'ibanking.hpgb.bank.in पर Generate Debit Card PIN लिंक का उपयोग कैसे करें?',
+        a: 'आधिकारिक Retail Internet Banking लॉगिन पेज खोलें और प्री-लॉगिन विकल्प "Generate Debit Card PIN (existing card holders only)" चुनकर केवल बैंक के आधिकारिक पोर्टल पर दिखने वाले निर्देशों का पालन करें। BalCheck पर कोई फॉर्म नहीं है।',
+      },
+      {
+        q: 'क्या HPGB में SMS (DCPIN) या ATM मशीन के Green PIN चरण वेबसाइट पर उपलब्ध हैं?',
+        a: 'नहीं। 2026-12-13 को जांचे गए hpgb.bank.in पेजों पर कोई SMS DCPIN कीवर्ड/नंबर या ATM-कियोस्क Green PIN मेन्यू चरण प्रकाशित नहीं हैं। सटीक सहायता के लिए टोल-फ्री 1800-180-7777 या अपनी शाखा से पूछें।',
+      },
+      {
+        q: 'डेबिट कार्ड PIN समस्या या शिकायत के लिए HPGB से कैसे संपर्क करें?',
+        a: 'आधिकारिक टोल-फ्री हेल्पलाइन 1800-180-7777 पर कॉल करें या contacthpgb@hpgb.bank.in पर ईमेल करें। कॉल या ईमेल पर कभी OTP, PIN या CVV साझा न करें।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Himachal Pradesh Gramin Bank (HPGB) Debit Card PIN बनाने का सत्यापित आधिकारिक विकल्प क्या है?',
+        a: 'HPGB के आधिकारिक Retail Internet Banking लॉगिन पेज (ibanking.hpgb.bank.in) पर मौजूदा कार्डधारकों के लिए प्री-लॉगिन लिंक "Generate Debit Card PIN (existing card holders only)" (Green PIN आइकन सहित) प्रकाशित है।',
+      },
+      {
+        q: 'क्या hpgb.bank.in पर SMS DCPIN कीवर्ड या ATM-कियोस्क Green PIN के चरण प्रकाशित हैं?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक hpgb.bank.in स्रोतों में कोई SMS DCPIN कीवर्ड/शॉर्टकोड, ATM-कियोस्क मेन्यू चरण या प्री-लॉगिन लिंक के अंदर के चरण प्रकाशित नहीं हैं। सहायता के लिए 1800-180-7777 या अपनी शाखा से संपर्क करें।',
+      },
+      {
+        q: 'क्या HPGB M-Banking ऐप से Debit Card Green PIN बनाया जा सकता है?',
+        a: 'ibanking.hpgb.bank.in पर HPGB M-Banking ऐप (Android/iOS) की सुविधाओं में "Debit card management" सूचीबद्ध है, लेकिन इसमें Green PIN जनरेशन समर्थित है या नहीं, यह आधिकारिक पेज पर स्पष्ट नहीं किया गया है।',
+      },
+      {
+        q: 'HPGB में Duplicate PIN शुल्क और आधिकारिक हेल्पलाइन नंबर क्या है?',
+        a: 'HPGB की Non-Credit Service Charges PDF में Duplicate PIN जारी करने का शुल्क ₹25/- दर्ज है (PIN printing error के कारण कार्ड एक भी बार उपयोग न होने पर कोई शुल्क नहीं)। आधिकारिक टोल-फ्री हेल्पलाइन 1800-180-7777 और ईमेल contacthpgb@hpgb.bank.in है।',
+      },
+    ],
+    metaDescription:
+      'हिमाचल प्रदेश ग्रामीण बैंक (HPGB) ATM PIN: ibanking.hpgb.bank.in पर प्री-लॉगिन Generate Debit Card PIN। SMS/ATM चरण प्रकाशित नहीं; 1800-180-7777।',
+  },
+
+  'gujarat-gramin': {
+    // Official public sources verified 2026-12-13 (balcheck-wave6b-verified-20261213.json):
+    // - https://www.ggb.bank.in/webdata/pdf/FAQ%20for%20Customers%2029-09-2025_Final.pdf (Q22b & Q23: e-SGB active debit cards continue, reset PIN via BOB ATM, Mobile Banking or Internet Banking; Q46: Call Centre 07968271260)
+    // - https://www.ggb.bank.in/rupay-card.php (RuPay Debit Card, card block toll-free 1800229779, SMS BLOCK ALL to 7397288242)
+    // - https://www.ggb.bank.in/download-form.php
+    // - https://www.ggb.bank.in/webdata/pdf/ATM%20CARD%20REQUEST%20FORM%20GGB.pdf
+    // - https://www.ggb.bank.in/webdata/pdf/MULTIPURPOSE%20APPLICATION%20FORM.pdf
+    // - https://ggb.bank.in/
+    slug: 'gujarat-gramin',
+    channel: 'BOB ATM, Mobile Banking या Internet Banking (विलय FAQ Q22b/Q23)',
+    sectionHeading: '📌 आधिकारिक जानकारी — Gujarat Gramin Bank (GGB) ATM / Debit Card PIN',
+    prerequisitesHeading: 'आधिकारिक ggb.bank.in व विलय FAQ (29-09-2025) में सत्यापित तथ्य',
+    summary:
+      'Gujarat Gramin Bank के आधिकारिक Customer Amalgamation FAQ (29-09-2025, Q22b व Q23) में पूर्व Saurashtra Gramin Bank (e-SGB) ग्राहकों के लिए पुष्टि है कि सक्रिय डेबिट कार्ड चलते रहेंगे और ग्राहक अपना PIN "BOB ATM, Mobile Banking or Internet banking" से रीसेट कर सकते हैं। हालांकि ggb.bank.in पर स्क्रीन-दर-स्क्रीन Green PIN मेन्यू चरण, SMS कीवर्ड या IVR विकल्प प्रकाशित नहीं हैं — इसलिए हम कोई काल्पनिक चरण नहीं देते।',
+    officialEntry: {
+      label: 'Gujarat Gramin Bank — Customer Amalgamation FAQ PDF (29-09-2025)',
+      url: 'https://www.ggb.bank.in/webdata/pdf/FAQ%20for%20Customers%2029-09-2025_Final.pdf',
+    },
+    sourceUrl: 'https://www.ggb.bank.in/webdata/pdf/FAQ%20for%20Customers%2029-09-2025_Final.pdf',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Gujarat Gramin Bank — Customer Amalgamation FAQ (29-09-2025, Q22b/Q23/Q46) व RuPay Card पेज (ggb.bank.in)',
+    additionalSources: [
+      {
+        label: 'GGB: RuPay Debit Card जानकारी (www.ggb.bank.in/rupay-card.php)',
+        url: 'https://www.ggb.bank.in/rupay-card.php',
+      },
+      {
+        label: 'GGB: Download Forms — ATM Card व Multipurpose Form (www.ggb.bank.in/download-form.php)',
+        url: 'https://www.ggb.bank.in/download-form.php',
+      },
+      {
+        label: 'GGB: ATM Card Request Form PDF (ATM CARD REQUEST FORM GGB.pdf)',
+        url: 'https://www.ggb.bank.in/webdata/pdf/ATM%20CARD%20REQUEST%20FORM%20GGB.pdf',
+      },
+      {
+        label: 'GGB: Multipurpose Application Form PDF (कार्ड/PIN ब्लॉकिंग सहित)',
+        url: 'https://www.ggb.bank.in/webdata/pdf/MULTIPURPOSE%20APPLICATION%20FORM.pdf',
+      },
+      {
+        label: 'GGB: आधिकारिक वेबसाइट (ggb.bank.in)',
+        url: 'https://ggb.bank.in/',
+      },
+    ],
+    prerequisites: [
+      'विलय FAQ (29-09-2025, Q22b व Q23 — e-SGB PIN रीसेट): आधिकारिक FAQ स्पष्ट करता है कि पूर्व Saurashtra Gramin Bank (e-SGB) के सक्रिय डेबिट कार्ड काम करते रहेंगे, तथा ग्राहक BOB ATM, Mobile Banking या Internet Banking के माध्यम से अपना PIN रीसेट कर सकते हैं।',
+      'शाखा फॉर्म (download-form.php): नए RuPay डेबिट कार्ड अनुरोध के लिए "ATM CARD REQUEST FORM GGB.pdf" और गुम/खोए डेबिट कार्ड या PIN ब्लॉकिंग के लिए "MULTIPURPOSE APPLICATION FORM.pdf" उपलब्ध हैं।',
+      'आधिकारिक कार्ड ब्लॉक व कॉल सेंटर नंबर: कार्ड ब्लॉक करने के लिए टोल-फ्री 1800229779 या पंजीकृत मोबाइल से 7397288242 पर "BLOCK ALL" SMS; सामान्य ग्राहक सहायता के लिए GGB कॉल सेंटर 07968271260 (Amalgamation FAQ Q46)।',
+    ],
+    steps: [],
+    undocumented: [
+      'rupay-card.php, mconnect.php या e-banking.php पर Debit Card Green PIN / ATM PIN बनाने के चरण-दर-चरण निर्देश प्रकाशित नहीं हैं।',
+      'BOB ATM, GGB MConnect मोबाइल ऐप या GGB Connect Internet Banking के भीतर सटीक PIN सेट/रीसेट मेन्यू पथ प्रकाशित नहीं है।',
+      'Debit Card Green PIN जनरेट करने के लिए कोई SMS कीवर्ड/शॉर्टकोड या IVR विकल्प प्रकाशित नहीं है (7397288242 पर "BLOCK ALL" केवल कार्ड ब्लॉक करने के लिए है)।',
+      'क्या e-BGGB डेबिट कार्डधारकों के लिए भी वही BOB ATM / Mobile / Internet Banking PIN रीसेट प्रक्रिया लागू है, तथा PIN शुल्क/OTP वैधता, आधिकारिक पेजों पर स्पष्ट नहीं है।',
+    ],
+    troubleshooting: [
+      {
+        q: 'BOB ATM, Mobile Banking या Internet Banking में सटीक मेन्यू न दिखे तो क्या करें?',
+        a: 'चूंकि ggb.bank.in पर स्क्रीन-दर-स्क्रीन मेन्यू चरण प्रकाशित नहीं हैं, किसी अनजान वेबसाइट या कॉल पर जानकारी न दें। अपनी बेस शाखा या आधिकारिक GGB कॉल सेंटर 07968271260 से ताज़ा प्रक्रिया पूछें।',
+      },
+      {
+        q: 'GGB डेबिट कार्ड गुम या चोरी होने पर तुरंत कैसे ब्लॉक करें?',
+        a: 'आधिकारिक स्रोतों के अनुसार तुरंत टोल-फ्री 1800229779 पर कॉल करें या पंजीकृत मोबाइल नंबर से 7397288242 पर "BLOCK ALL" SMS भेजें, अथवा बेस शाखा में MULTIPURPOSE APPLICATION FORM.pdf जमा करें।',
+      },
+      {
+        q: 'क्या GGB में SMS या IVR से नया ATM Green PIN बनाया जा सकता है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए ggb.bank.in स्रोतों में Green PIN के लिए कोई SMS कीवर्ड या IVR विकल्प प्रकाशित नहीं है।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Gujarat Gramin Bank (GGB) Debit Card PIN रीसेट के किन माध्यमों की पुष्टि विलय FAQ में है?',
+        a: '29-09-2025 के आधिकारिक Customer Amalgamation FAQ (Q22b व Q23) के अनुसार पूर्व Saurashtra Gramin Bank (e-SGB) के सक्रिय डेबिट कार्ड काम करते रहेंगे और ग्राहक BOB ATM, Mobile Banking या Internet Banking से अपना PIN रीसेट कर सकते हैं।',
+      },
+      {
+        q: 'क्या ggb.bank.in पर ATM Green PIN के स्क्रीन-दर-स्क्रीन चरण, SMS या IVR प्रक्रिया प्रकाशित है?',
+        a: 'नहीं। rupay-card.php, mconnect.php और e-banking.php पर स्क्रीन-दर-स्क्रीन Green PIN मेन्यू चरण, SMS कीवर्ड या IVR विकल्प प्रकाशित नहीं हैं। सटीक मार्गदर्शन के लिए अपनी बेस शाखा या कॉल सेंटर 07968271260 से संपर्क करें।',
+      },
+      {
+        q: 'GGB डेबिट कार्ड ब्लॉक करने और कॉल सेंटर के आधिकारिक नंबर क्या हैं?',
+        a: 'कार्ड ब्लॉक करने के लिए टोल-फ्री नंबर 1800229779 या पंजीकृत मोबाइल से 7397288242 पर "BLOCK ALL" SMS है। Amalgamation FAQ Q46 के अनुसार GGB कॉल सेंटर नंबर 07968271260 है। (पुराने e-SGB फॉर्म के नंबरों के बजाय वर्तमान कॉल सेंटर 07968271260 उपयोग करें।)',
+      },
+      {
+        q: 'नए GGB RuPay डेबिट कार्ड के लिए कौन-सा फॉर्म डाउनलोड किया जा सकता है?',
+        a: 'www.ggb.bank.in/download-form.php पर नए RuPay डेबिट कार्ड हेतु "ATM CARD REQUEST FORM GGB.pdf" और कार्ड/PIN ब्लॉकिंग हेतु "MULTIPURPOSE APPLICATION FORM.pdf" उपलब्ध हैं।',
+      },
+    ],
+    metaDescription:
+      'गुजरात ग्रामीण बैंक (GGB) ATM PIN: विलय FAQ Q22b/Q23 में BOB ATM/MB/IB से PIN रीसेट; कार्ड ब्लॉक 1800229779; कॉल सेंटर 07968271260।',
+    contextNote: {
+      text: 'विलय संदर्भ (29-09-2025 FAQ Q22b/Q23 व Q46): e-SGB सक्रिय डेबिट कार्ड चलते रहेंगे और ग्राहक BOB ATM, Mobile Banking या Internet Banking से PIN रीसेट कर सकते हैं; वर्तमान कॉल सेंटर 07968271260 है।',
+      sourceUrl: 'https://www.ggb.bank.in/webdata/pdf/FAQ%20for%20Customers%2029-09-2025_Final.pdf',
+      checkedOn: '2026-12-13',
+    },
+  },
 };
 
 /**

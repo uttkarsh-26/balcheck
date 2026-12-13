@@ -13,10 +13,14 @@ import { banks } from '../src/data/banks';
  */
 const STEP_BY_STEP_SLUGS = ['odisha-grameen', 'psb'] as const;
 const GUIDE_SLUGS = [
+  'assam-gramin',
   'bihar-gramin',
+  'gujarat-gramin',
   'haryana-gramin',
+  'himachal-pradesh-gramin',
   'iob',
   'jio-payments',
+  'nainital',
   'odisha-grameen',
   'psb',
   'rajasthan-gramin',
@@ -133,6 +137,46 @@ test('step-by-step pilot guides have contiguous, ordered, substantial steps whil
     'https://www.jiopayments.bank.in/faqs/',
     'https://www.jiopayments.bank.in/contact-us/',
     'https://www.jiopayments.bank.in/grievance-redressal/',
+  ]);
+
+  // Wave 6 ATM PIN guides: nainital publishes an 11-step Sarvatra CardSafe flow;
+  // assam-gramin, himachal-pradesh-gramin and gujarat-gramin keep steps empty.
+  const nainital = getAtmPinGuide('nainital')!;
+  expect(nainital.steps).toHaveLength(11);
+  expect(nainital.steps[0].detail).toContain('Sarvatra CardSafe');
+  expect(nainital.steps[5].detail).toContain('Set PIN');
+  expect(nainital.steps[7].detail).toContain('Generate OTP');
+  expect(nainital.additionalSources?.map((s) => s.url)).toEqual([
+    'https://www.nainitalbank.bank.in/',
+    'https://nainitalbank.bank.in/en/pages/faq',
+  ]);
+
+  const agvb = getAtmPinGuide('assam-gramin')!;
+  expect(agvb.steps).toEqual([]);
+  expect(agvb.additionalSources?.map((s) => s.url)).toEqual([
+    'https://agvb.bank.in/menu-content/get-content/services/atm',
+    'https://mbs.agvb.bank.in/',
+    'https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/sms-banking',
+    'https://agvb.bank.in/menu-content/get-content/others/important-forms',
+    'https://agvb.bank.in/',
+  ]);
+
+  const hpgb = getAtmPinGuide('himachal-pradesh-gramin')!;
+  expect(hpgb.steps).toEqual([]);
+  expect(hpgb.additionalSources?.map((s) => s.url)).toEqual([
+    'https://ibanking.hpgb.bank.in/',
+    'https://www.hpgb.bank.in/',
+    'http://hpgb.bank.in/assets/uploads/Non-Credit_Service_Charges.pdf',
+  ]);
+
+  const ggb = getAtmPinGuide('gujarat-gramin')!;
+  expect(ggb.steps).toEqual([]);
+  expect(ggb.additionalSources?.map((s) => s.url)).toEqual([
+    'https://www.ggb.bank.in/rupay-card.php',
+    'https://www.ggb.bank.in/download-form.php',
+    'https://www.ggb.bank.in/webdata/pdf/ATM%20CARD%20REQUEST%20FORM%20GGB.pdf',
+    'https://www.ggb.bank.in/webdata/pdf/MULTIPURPOSE%20APPLICATION%20FORM.pdf',
+    'https://ggb.bank.in/',
   ]);
 });
 
