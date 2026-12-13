@@ -23,6 +23,104 @@ export interface MiniStatementGuide {
 }
 
 export function getMiniStatementGuide(bank: Bank): MiniStatementGuide | undefined {
+  if (bank.slug === 'up-gramin') {
+    // Official public sources verified 2026-12-13 (balcheck-wave3-verified-20261213.json):
+    // - https://upgb.bank.in/internet-banking.php ('Mini Statement' and 'Account Statement' explicitly listed)
+    // - https://ibanking.upgb.bank.in/ (UPGB Internet Banking portal)
+    // - https://upgb.bank.in/mobile-banking.php (UPGB M-Tarang Mobile Banking)
+    // - https://upgb.bank.in/faq.php (Q14: M-Tarang 'balance check, mini statement, etc.'; Q30: passbook/ATM)
+    // - https://upgb.bank.in/Miss-Call-Facility.php (9986454440 is balance-only: last 4 digits + current balance, NOT mini statement)
+    // - https://upgb.bank.in/sms-alert.php (transaction SMS alerts only, NOT pull-based SMS mini statement commands)
+    // - https://upgb.bank.in/ATM.php (UPGB ATMs)
+    // - https://upgb.bank.in/contact_upgb.php (Toll-Free 1800-180-0225 / 1800-102-0304)
+    // Critical evidence limits:
+    // - NO dedicated missed-call number for Mini Statement (9986454440 is balance-only).
+    // - NO SMS keyword/shortcode for Mini Statement.
+    // - WhatsApp Banking is NOT available (confirmed absent across upgb.bank.in).
+    // - Exact number of transactions shown in M-Tarang / Internet Banking mini statement is NOT published.
+    return {
+      slug: 'up-gramin',
+      checkedOn: '2026-12-13',
+      description:
+        'UPGB Mini Statement: आधिकारिक Internet Banking (ibanking.upgb.bank.in), M-Tarang ऐप व ATM/Passbook। 9986454440 केवल बैलेंस के लिए है।',
+      quickAnswer: `Uttar Pradesh Gramin Bank (UPGB) के लिए upgb.bank.in पर कोई dedicated mini-statement missed-call number verified नहीं है। Balance number ${bank.missedCall} को mini-statement number न मानें — आधिकारिक Miss-Call-Facility.php पेज के अनुसार 9986454440 केवल Account Balance (खाते के अंतिम 4 अंक व वर्तमान बैलेंस) बताता है, mini statement नहीं। सत्यापित आधिकारिक विकल्प: UPGB Internet Banking (ibanking.upgb.bank.in), UPGB M-Tarang Mobile Banking और UPGB ATM / Passbook। UPGB में WhatsApp Banking उपलब्ध नहीं है।`,
+      officialChannelsHeading: 'UPGB Mini Statement के सत्यापित आधिकारिक तरीके (upgb.bank.in)',
+      officialChannelsIntro:
+        '2026-12-13 को upgb.bank.in और ibanking.upgb.bank.in के आधिकारिक पेजों से सत्यापित mini statement माध्यम:',
+      officialChannels: [
+        {
+          title: 'UPGB Internet Banking (ibanking.upgb.bank.in)',
+          detail:
+            'आधिकारिक Internet Banking जानकारी पेज (upgb.bank.in/internet-banking.php) पर "Mini Statement" और "Account Statement" सेवाएँ स्पष्ट रूप से सूचीबद्ध हैं। पंजीकृत ग्राहक आधिकारिक पोर्टल ibanking.upgb.bank.in पर लॉगिन करके mini statement देख सकते हैं।',
+          href: 'https://ibanking.upgb.bank.in/',
+          linkLabel: 'UPGB Internet Banking पोर्टल (ibanking.upgb.bank.in) खोलें',
+        },
+        {
+          title: 'UPGB M-Tarang Mobile Banking ऐप',
+          detail:
+            'आधिकारिक FAQ (upgb.bank.in/faq.php, Q14) में UPGB M-Tarang मोबाइल बैंकिंग ऐप की सुविधाओं में "balance check, mini statement, etc." स्पष्ट रूप से दर्ज है। ऐप विवरण व पंजीकरण जानकारी upgb.bank.in/mobile-banking.php पर देखें।',
+          href: 'https://upgb.bank.in/mobile-banking.php',
+          linkLabel: 'UPGB M-Tarang Mobile Banking पेज देखें',
+        },
+        {
+          title: 'UPGB ATM और Passbook',
+          detail:
+            'upgb.bank.in/ATM.php पर UPGB ATM नेटवर्क की जानकारी है और आधिकारिक FAQ (upgb.bank.in/faq.php, Q30) में लेनदेन विवरण देखने के लिए ATM व Passbook का उल्लेख किया गया है। सहायता के लिए टोल-फ्री 1800-180-0225 या 1800-102-0304 पर संपर्क करें।',
+          href: 'https://upgb.bank.in/ATM.php',
+          linkLabel: 'UPGB ATM जानकारी पेज देखें',
+        },
+      ],
+      accessSteps: [
+        `Balance number ${bank.missedCall} को mini-statement number न मानें: upgb.bank.in/Miss-Call-Facility.php के अनुसार 9986454440 केवल खाते के अंतिम 4 अंक व वर्तमान बैलेंस बताता है, mini statement नहीं। किसी तीसरे पक्ष के SMS कीवर्ड या फर्जी WhatsApp नंबर का उपयोग न करें।`,
+        'ऑनलाइन mini statement या account statement देखने के लिए आधिकारिक UPGB Internet Banking पोर्टल (ibanking.upgb.bank.in) में लॉगिन करें (upgb.bank.in/internet-banking.php पर Mini Statement व Account Statement सूचीबद्ध हैं)।',
+        'मोबाइल से mini statement देखने के लिए आधिकारिक UPGB M-Tarang ऐप (upgb.bank.in/mobile-banking.php; faq.php Q14) का उपयोग करें, या ऑफलाइन विकल्प के लिए नजदीकी UPGB ATM / शाखा Passbook (upgb.bank.in/ATM.php; faq.php Q30) का उपयोग करें।',
+        'यदि Internet Banking या M-Tarang सक्रिय नहीं है, तो अपनी शाखा या आधिकारिक टोल-फ्री हेल्पलाइन 1800-180-0225 / 1800-102-0304 (upgb.bank.in/contact_upgb.php) से सहायता लें। OTP, PIN, CVV या पासवर्ड किसी से साझा न करें।',
+      ],
+      evidenceLimits: [
+        'Mini Statement के लिए कोई समर्पित missed-call नंबर प्रकाशित नहीं है — upgb.bank.in/Miss-Call-Facility.php पर 9986454440 केवल Account Balance (खाते के अंतिम 4 अंक व वर्तमान बैलेंस) के लिए दर्ज है।',
+        'Mini Statement के लिए कोई SMS कीवर्ड या शॉर्टकोड प्रकाशित नहीं है — upgb.bank.in/sms-alert.php केवल लेनदेन के SMS अलर्ट के बारे में है, pull-based SMS mini statement कमांड के बारे में नहीं।',
+        'UPGB का कोई आधिकारिक WhatsApp Banking चैनल उपलब्ध नहीं है (upgb.bank.in के सभी पेजों पर अनुपस्थित पाया गया)।',
+        'UPGB M-Tarang या Internet Banking के mini statement में दिखने वाले लेनदेन की सटीक संख्या (exact transaction count) आधिकारिक स्रोतों में प्रकाशित नहीं है।',
+      ],
+      sources: [
+        { href: 'https://upgb.bank.in/internet-banking.php', label: 'UPGB: Internet Banking (Mini Statement व Account Statement सूची)' },
+        { href: 'https://ibanking.upgb.bank.in/', label: 'UPGB: आधिकारिक Internet Banking पोर्टल (ibanking.upgb.bank.in)' },
+        { href: 'https://upgb.bank.in/mobile-banking.php', label: 'UPGB: M-Tarang Mobile Banking पेज' },
+        { href: 'https://upgb.bank.in/faq.php', label: 'UPGB: आधिकारिक FAQ (Q14 M-Tarang Mini Statement, Q30 ATM/Passbook)' },
+        { href: 'https://upgb.bank.in/Miss-Call-Facility.php', label: 'UPGB: Miss Call Facility (9986454440 — केवल Account Balance)' },
+        { href: 'https://upgb.bank.in/sms-alert.php', label: 'UPGB: SMS Alert सेवा (केवल ट्रांज़ैक्शन अलर्ट)' },
+        { href: 'https://upgb.bank.in/ATM.php', label: 'UPGB: ATM जानकारी पेज' },
+        { href: 'https://upgb.bank.in/contact_upgb.php', label: 'UPGB: Contact Us (टोल-फ्री 1800-180-0225 / 1800-102-0304)' },
+      ],
+      faqs: [
+        {
+          q: 'Uttar Pradesh Gramin Bank (UPGB) mini statement देखने के आधिकारिक सत्यापित तरीके क्या हैं?',
+          a: '2026-12-13 को जांचे गए आधिकारिक स्रोतों के अनुसार UPGB mini statement तीन सत्यापित तरीकों से देखा जा सकता है: (1) UPGB Internet Banking (ibanking.upgb.bank.in; upgb.bank.in/internet-banking.php पर Mini Statement व Account Statement दर्ज), (2) UPGB M-Tarang Mobile Banking ऐप (faq.php Q14), और (3) UPGB ATM व Passbook (ATM.php व faq.php Q30)।',
+        },
+        {
+          q: 'क्या 9986454440 पर मिस्ड कॉल देकर UPGB का mini statement मिलता है?',
+          a: 'नहीं। upgb.bank.in/Miss-Call-Facility.php के अनुसार 9986454440 केवल Account Balance (खाते के अंतिम 4 अंक व वर्तमान बैलेंस) जानने के लिए है, mini statement के लिए नहीं। UPGB का कोई समर्पित mini-statement missed-call नंबर प्रकाशित नहीं है।',
+        },
+        {
+          q: 'क्या UPGB में SMS कीवर्ड या WhatsApp Banking से mini statement मिलता है?',
+          a: 'नहीं। upgb.bank.in/sms-alert.php केवल लेनदेन के SMS अलर्ट के लिए है — mini statement के लिए कोई SMS कीवर्ड या शॉर्टकोड प्रकाशित नहीं है। साथ ही upgb.bank.in पर कोई आधिकारिक WhatsApp Banking चैनल उपलब्ध नहीं है।',
+        },
+        {
+          q: 'UPGB M-Tarang या Internet Banking mini statement में कितने लेनदेन दिखते हैं?',
+          a: 'जांचे गए आधिकारिक UPGB स्रोतों (internet-banking.php, mobile-banking.php, faq.php) में mini statement में दिखने वाले लेनदेन की सटीक संख्या प्रकाशित नहीं है। हम किसी तय संख्या का अनुमान नहीं लगाते — पूरा विवरण देखने के लिए Internet Banking में Account Statement या शाखा Passbook देखें।',
+        },
+        {
+          q: 'UPGB Internet Banking और M-Tarang में mini statement न दिखे तो क्या करें?',
+          a: 'सुनिश्चित करें कि आपकी Internet Banking या M-Tarang सेवा खाते में सक्रिय है। किसी भी तकनीकी समस्या या सेवा सक्रियण के लिए अपनी UPGB शाखा या आधिकारिक टोल-फ्री हेल्पलाइन 1800-180-0225 / 1800-102-0304 (upgb.bank.in/contact_upgb.php) से संपर्क करें।',
+        },
+        {
+          q: 'UPGB के आधिकारिक टोल-फ्री Customer Care नंबर क्या हैं?',
+          a: 'upgb.bank.in/contact_upgb.php के अनुसार UPGB के आधिकारिक टोल-फ्री हेल्पलाइन नंबर 1800-180-0225 और 1800-102-0304 हैं। कॉल पर कभी भी OTP, ATM PIN, MPIN या पासवर्ड साझा न करें।',
+        },
+      ],
+    };
+  }
+
   if (bank.slug !== 'boi') return undefined;
 
   // Official public sources verified 2026-12-12 (wave2-official-sources-20261212.json):

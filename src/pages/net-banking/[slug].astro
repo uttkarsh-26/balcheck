@@ -5,6 +5,7 @@ import MoreServices from '../../components/MoreServices.astro';
 import RecordEvidence from '../../components/RecordEvidence.astro';
 import { banks } from '../../data/banks';
 import type { Bank } from '../../data/banks';
+import { getNetBankingGuide } from '../../data/net-banking-guides';
 import { composeDescription, composeTitle } from '../../lib/seo';
 import VideoHeroBanner from '../../components/VideoHeroBanner.astro';
 
@@ -25,6 +26,7 @@ const canonicalUrl = `${siteUrl}/net-banking/${bank.slug}/`;
 // The public bank site failed local TLS validation; this is not evidence that
 // retail banking is unavailable. Do not treat its card portal as retail login.
 const odishaUnverified = bank.slug === 'odisha-grameen';
+const verifiedGuide = getNetBankingGuide(bank);
 
 // GSC-driven overrides for high-impression net-banking pages.
 // Demand signal (28d GSC): SIB 151 imp (sib login, sibnet banking),
@@ -79,7 +81,8 @@ const title = override?.title
   ?? composeTitle([`${bank.shortName} Net Banking Login`, `${bank.nameHindi} Online Banking`], 'BalCheck');
 const description = composeDescription(odishaUnverified
   ? 'Odisha Grameen net banking login के लिए बैंक से प्रमाणित जानकारी लें। Certificate warning पर credentials न डालें; card portal अलग है।'
-  : override?.description
+  : verifiedGuide?.description
+  ?? override?.description
   ?? `${bank.nameHindi} (${bank.name}) net banking login के लिए आधिकारिक वेबसाइट ${bank.website} देखें। उपलब्ध सेवाएं, पंजीकरण प्रक्रिया और सहायता ${bank.customerCare} से जांचें।`);
 
 const faqs = odishaUnverified ? [
@@ -95,7 +98,7 @@ const faqs = odishaUnverified ? [
     q: 'Browser certificate या privacy warning दिखे तो क्या करें?',
     a: 'Warning को bypass न करें और उस पेज पर user ID, password, OTP या card details न डालें। पेज बंद करके बैंक की शाखा से संपर्क करें।',
   },
-] : [
+] : verifiedGuide ? verifiedGuide.faqs : [
   {
     q: `${bank.shortName} की आधिकारिक वेबसाइट और net banking जानकारी कहाँ देखें?`,
     a: `${bank.name} की आधिकारिक वेबसाइट ${bank.website} है। Retail या corporate net banking का सही login विकल्प, उपलब्धता और शर्तें सीधे बैंक की वेबसाइट पर जांचें।`,
@@ -170,9 +173,9 @@ const schema = {
     <VideoHeroBanner
       src="/videos/balcheck-netbanking-hero.mp4"
       poster="/videos/balcheck-poster.webp"
-      title={odishaUnverified ? 'Net Banking जानकारी' : 'Net Banking Login'}
-      subtitle={odishaUnverified ? 'सही retail login की जानकारी बैंक से लें' : 'आधिकारिक बैंक वेबसाइट और ऑनलाइन बैंकिंग सुरक्षा जानकारी'}
-      ctaText={odishaUnverified ? 'जानकारी देखें' : 'Login Now'}
+      title={odishaUnverified ? 'Net Banking जानकारी' : verifiedGuide?.heroTitle ?? 'Net Banking Login'}
+      subtitle={odishaUnverified ? 'सही retail login की जानकारी बैंक से लें' : verifiedGuide?.heroSubtitle ?? 'आधिकारिक बैंक वेबसाइट और ऑनलाइन बैंकिंग सुरक्षा जानकारी'}
+      ctaText={odishaUnverified ? 'जानकारी देखें' : verifiedGuide?.heroCtaText ?? 'Login Now'}
       ctaHref="#netbanking-content"
       headingLevel={2}
     />
@@ -180,7 +183,7 @@ const schema = {
     <!-- Header -->
     <div id="netbanking-content" class="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-6 text-white mb-6">
       <h1 class="text-h1 font-bold mb-1">{bank.shortName} Net Banking</h1>
-      <p class="text-white text-sm">{bank.nameHindi} — इंटरनेट बैंकिंग जानकारी</p>
+      <p class="text-white text-sm">{verifiedGuide?.subtitleHindi ?? `${bank.nameHindi} — इंटरनेट बैंकिंग जानकारी`}</p>
     </div>
 
     {odishaUnverified ? (
@@ -190,7 +193,83 @@ const schema = {
       <p class="text-sm text-amber-900 mb-3">Card Services portal को retail net banking login न मानें; दोनों अलग कामों के लिए हो सकते हैं।</p>
       <p class="text-sm font-semibold text-amber-900">Browser में certificate या privacy warning दिखे तो उसे bypass न करें। उस पेज पर user ID, password, OTP या card details न डालें; पेज बंद करके शाखा से संपर्क करें।</p>
     </div>
-    ) : (<>
+    ) : verifiedGuide ? (<>
+    <!-- Quick Answer -->
+    <section class="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-6" data-testid="net-banking-quick-answer">
+      <h2 class="text-h2 font-semibold text-blue-950 mb-2">सीधा जवाब</h2>
+      <p class="text-sm text-blue-900 leading-relaxed">{verifiedGuide.quickAnswer}</p>
+    </section>
+
+    <!-- Official Portal CTA -->
+    <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6" data-testid="net-banking-official-portal">
+      <h2 class="text-h2 font-semibold text-gray-900 mb-3">{verifiedGuide.officialEntry.heading}</h2>
+      <p class="text-gray-700 text-sm mb-4 leading-relaxed">{verifiedGuide.officialEntry.intro}</p>
+      <a href={verifiedGuide.officialEntry.url}
+         target="_blank"
+         rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 bg-brand-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-brand-700 transition-colors">
+        <span>{verifiedGuide.officialEntry.label}</span>
+        <span>↗</span>
+      </a>
+      <p class="text-xs text-gray-600 mt-2 leading-relaxed">{verifiedGuide.officialEntry.note}</p>
+    </div>
+
+    <!-- Verified Guide Details -->
+    <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6" data-testid="verified-net-banking-guide">
+      <h2 class="text-h2 font-semibold text-gray-900 mb-2">{verifiedGuide.channelsHeading}</h2>
+      <p class="text-gray-700 text-sm leading-relaxed mb-4">{verifiedGuide.channelsIntro}</p>
+      <div class="space-y-4 text-sm text-gray-700 leading-relaxed mb-5">
+        {verifiedGuide.channels.map(channel => (
+          <div class="rounded-lg bg-gray-50 p-4">
+            <h3 class="font-semibold text-gray-900 mb-1">{channel.title}</h3>
+            <p class="leading-relaxed">{channel.detail}</p>
+            {channel.href && channel.linkLabel && (
+              <p class="mt-2">
+                <a href={channel.href} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">{channel.linkLabel}</a>
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <h3 class="font-semibold text-gray-900 text-base mb-3">{verifiedGuide.stepsHeading}</h3>
+      <ol class="space-y-3 text-sm text-gray-700 mb-5">
+        {verifiedGuide.steps.map((step, index) => (
+          <li class="flex gap-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">{index + 1}</span>
+            <span class="leading-relaxed">{step}</span>
+          </li>
+        ))}
+      </ol>
+
+      <div data-testid="net-banking-evidence-limits" class="rounded-lg bg-amber-50 border border-amber-200 p-4 mb-5">
+        <h3 class="font-semibold text-amber-950 text-sm mb-2">आधिकारिक स्रोतों की सीमाएँ (जांचे गए: {verifiedGuide.checkedOn})</h3>
+        <ul class="space-y-1.5 text-sm text-amber-900 leading-relaxed">
+          {verifiedGuide.evidenceLimits.map(limit => <li>• {limit}</li>)}
+        </ul>
+      </div>
+
+      <div data-testid="net-banking-official-sources">
+        <p class="text-sm font-semibold text-gray-900 mb-1.5">आधिकारिक स्रोत:</p>
+        <ul class="space-y-1 text-sm">
+          {verifiedGuide.sources.map(source => (
+            <li><a href={source.href} target="_blank" rel="noopener noreferrer" class="text-brand-700 underline break-all">{source.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Safety Tips -->
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-6" data-testid="net-banking-safety-tips">
+      <h2 class="text-h2 font-semibold text-amber-900 mb-3">⚠️ Phishing और OTP सुरक्षा निर्देश</h2>
+      <ul class="space-y-2 text-sm text-amber-800 leading-relaxed">
+        <li class="flex gap-2"><span>🔒</span> कभी भी OTP, password, ATM PIN या card विवरण किसी के साथ साझा न करें — बैंक प्रतिनिधि कभी यह जानकारी नहीं मांगते</li>
+        <li class="flex gap-2"><span>🔒</span> SMS, WhatsApp, email या कॉल पर आए अनजान phishing लिंक से login न करें; बैंक की वेबसाइट खुद ब्राउज़र में खोलें</li>
+        <li class="flex gap-2"><span>🔒</span> URL में "https" और सही डोमेन नाम जांचें; ब्राउज़र में certificate या privacy warning दिखे तो उसे bypass न करें</li>
+        <li class="flex gap-2"><span>🔒</span> Public WiFi, cyber café या साझा डिवाइस पर login न करें और काम पूरा होने पर हमेशा log out करें</li>
+      </ul>
+    </div>
+    </>) : (<>
     <!-- Official Portal CTA -->
     <div class="bg-white rounded-xl border border-gray-200 p-5 mb-6" data-testid="net-banking-official-portal">
       <h2 class="text-h2 font-semibold text-gray-900 mb-3">🔒 आधिकारिक वेबसाइट और Net Banking जानकारी</h2>
@@ -281,15 +360,23 @@ const schema = {
     </div>
 
     <!-- Customer Care -->
-    <div class="bg-white rounded-xl border border-gray-200 p-4">
-      <p class="text-xs text-gray-500 font-medium mb-1">🎧 सहायता के लिए Customer Care</p>
-      <a href={`tel:${bank.customerCare}`}><PhoneNumber variant="inline" number={bank.customerCare} /></a>
-    </div>
+    {verifiedGuide ? (
+      <div class="bg-white rounded-xl border border-gray-200 p-4" data-testid="net-banking-support-card">
+        <p class="text-xs text-gray-500 font-medium mb-1">{verifiedGuide.supportCard.heading}</p>
+        <a href={`tel:${verifiedGuide.supportCard.primaryPhone}`}><PhoneNumber variant="inline" number={verifiedGuide.supportCard.primaryPhone} /></a>
+        <p class="text-xs text-gray-600 leading-relaxed mt-2">{verifiedGuide.supportCard.note}</p>
+      </div>
+    ) : (
+      <div class="bg-white rounded-xl border border-gray-200 p-4">
+        <p class="text-xs text-gray-500 font-medium mb-1">🎧 सहायता के लिए Customer Care</p>
+        <a href={`tel:${bank.customerCare}`}><PhoneNumber variant="inline" number={bank.customerCare} /></a>
+      </div>
+    )}
 
     <RecordEvidence
       source={bank.verificationSource}
       lastVerified={bank.lastVerified}
-      scope={`${bank.shortName} customer care`}
+      scope={verifiedGuide?.evidenceScope ?? `${bank.shortName} customer care`}
     />
 
     <MoreServices bank={bank} />

@@ -12,7 +12,7 @@ import { banks } from '../src/data/banks';
  * other bank keeps the generic template as its deterministic fallback.
  */
 const STEP_BY_STEP_SLUGS = ['odisha-grameen', 'psb'] as const;
-const GUIDE_SLUGS = ['odisha-grameen', 'psb', 'rajasthan-gramin'] as const;
+const GUIDE_SLUGS = ['odisha-grameen', 'psb', 'rajasthan-gramin', 'up-gramin'] as const;
 
 /** Claims the audited template made that no cited source supports. */
 const UNSUPPORTED_CLAIMS = [
@@ -58,7 +58,7 @@ test('step-by-step pilot guides have contiguous, ordered, substantial steps whil
     );
   }
 
-  // rajasthan-gramin publishes no official step-by-step Green PIN procedure;
+  // rajasthan-gramin and up-gramin publish no accessible screen-by-screen Green PIN steps;
   // steps must stay empty so no invented HowTo is emitted.
   const rgb = getAtmPinGuide('rajasthan-gramin')!;
   expect(rgb.steps).toEqual([]);
@@ -66,6 +66,15 @@ test('step-by-step pilot guides have contiguous, ordered, substantial steps whil
     'https://rgb.bank.in/Documents/FAQ_For_Customers_cbs.pdf',
     'https://rgb.bank.in/contact-us',
     'https://rgb.bank.in/losscard',
+  ]);
+
+  const upgb = getAtmPinGuide('up-gramin')!;
+  expect(upgb.steps).toEqual([]);
+  expect(upgb.additionalSources?.map((s) => s.url)).toEqual([
+    'https://upgb.bank.in/Rupay-Card.php',
+    'https://upgb.bank.in/mobile-banking.php',
+    'https://upgb.bank.in/webdata/pdf/ATM%20Onboarding.pdf',
+    'https://ibanking.upgb.bank.in/',
   ]);
 });
 

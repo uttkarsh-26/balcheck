@@ -352,6 +352,89 @@ export const ATM_PIN_GUIDES: Record<string, AtmPinGuide> = {
       checkedOn: '2026-12-12',
     },
   },
+
+  'up-gramin': {
+    slug: 'up-gramin',
+    channel: 'UPGB / Bank of Baroda ATM, M-Tarang व शाखा (मेन्यू चरण प्रकाशित नहीं)',
+    sectionHeading: '📌 आधिकारिक जानकारी — Uttar Pradesh Gramin Bank ATM / Green PIN',
+    prerequisitesHeading: 'आधिकारिक स्रोतों में सत्यापित चैनल और तथ्य',
+    summary:
+      'उत्तर प्रदेश ग्रामीण बैंक के आधिकारिक FAQ (upgb.bank.in/faq.php, Q12) के अनुसार डेबिट कार्ड का Green PIN तीन माध्यमों से बनाया जा सकता है: ATM मशीन (UPGB या Bank of Baroda ATM), UPGB M-Tarang मोबाइल बैंकिंग और शाखा सहायता। हालांकि इन आधिकारिक पेजों पर स्क्रीन-दर-स्क्रीन मेन्यू चरण, IVR प्रक्रिया, शुल्क या OTP वैधता अवधि प्रकाशित नहीं है — इसलिए हम कोई काल्पनिक चरण नहीं देते।',
+    officialEntry: {
+      label: 'Uttar Pradesh Gramin Bank — आधिकारिक FAQ (Green PIN चैनल)',
+      url: 'https://upgb.bank.in/faq.php',
+    },
+    sourceUrl: 'https://upgb.bank.in/faq.php',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Uttar Pradesh Gramin Bank — आधिकारिक FAQ (upgb.bank.in/faq.php, Q12) व RuPay / Mobile Banking पेज',
+    additionalSources: [
+      {
+        label: 'UPGB: RuPay Debit Card जानकारी (upgb.bank.in/Rupay-Card.php)',
+        url: 'https://upgb.bank.in/Rupay-Card.php',
+      },
+      {
+        label: 'UPGB: M-Tarang Mobile Banking (upgb.bank.in/mobile-banking.php)',
+        url: 'https://upgb.bank.in/mobile-banking.php',
+      },
+      {
+        label: 'UPGB: ATM Onboarding PDF संदर्भ (upgb.bank.in/webdata/pdf/ATM%20Onboarding.pdf)',
+        url: 'https://upgb.bank.in/webdata/pdf/ATM%20Onboarding.pdf',
+      },
+      {
+        label: 'UPGB: Internet Banking पोर्टल (ibanking.upgb.bank.in)',
+        url: 'https://ibanking.upgb.bank.in/',
+      },
+    ],
+    prerequisites: [
+      'ATM मशीन (upgb.bank.in/faq.php Q12 व ATM Onboarding PDF संदर्भ): UPGB या Bank of Baroda (BoB) ATM मशीन से Green PIN बनाया जा सकता है।',
+      'UPGB M-Tarang मोबाइल बैंकिंग (upgb.bank.in/faq.php Q12 व upgb.bank.in/mobile-banking.php): बैंक का आधिकारिक M-Tarang मोबाइल बैंकिंग ऐप Green PIN के माध्यम के रूप में दर्ज है।',
+      'शाखा सहायता (upgb.bank.in/faq.php Q12): यदि ATM या M-Tarang से PIN सेट न हो पाए, तो अपनी UPGB शाखा से सहायता ली जा सकती है।',
+      'आधिकारिक हेल्पलाइन व कार्ड सुरक्षा: टोल-फ्री सहायता के लिए 1800-180-0225 व 1800-102-0304 और डेबिट कार्ड ब्लॉक करने के लिए टोल-फ्री 1800-229-779 प्रकाशित है। UPGB का इंटरनेट बैंकिंग पोर्टल ibanking.upgb.bank.in है।',
+    ],
+    // upgb.bank.in/faq.php Q12 lists the 3 official channels only and ATM Onboarding.pdf
+    // returned HTTP 403 to non-browser fetch — keep steps empty so no invented screen-by-screen
+    // ATM/M-Tarang HowTo schema is emitted.
+    steps: [],
+    undocumented: [
+      'IVR फोन-कॉल से Green PIN generation: upgb.bank.in/faq.php (Q12) में IVR या कॉल-आधारित Green PIN प्रक्रिया सूचीबद्ध नहीं है — केवल ATM (UPGB या Bank of Baroda), M-Tarang मोबाइल बैंकिंग और शाखा सहायता दर्ज हैं।',
+      'स्क्रीन-दर-स्क्रीन ATM या M-Tarang मेन्यू विकल्प: upgb.bank.in/faq.php में केवल तीन माध्यमों की सूची दी गई है और लिंक की गई ATM Onboarding.pdf फ़ाइल non-browser fetch पर HTTP 403 लौटाती है — इसलिए हम कोई अनुमानित मेन्यू पथ नहीं लिखते।',
+      'PIN generation शुल्क (fee) या Green PIN OTP की वैधता अवधि (OTP validity window) जांचे गए आधिकारिक स्रोतों में प्रकाशित नहीं है।',
+    ],
+    troubleshooting: [
+      {
+        q: 'UPGB या Bank of Baroda ATM या M-Tarang ऐप पर सटीक मेन्यू विकल्प कहाँ से जानें?',
+        a: 'चूंकि upgb.bank.in/faq.php (Q12) केवल तीनों माध्यमों की सूची देता है और ATM Onboarding.pdf non-browser अनुरोध पर उपलब्ध नहीं थी, इसलिए किसी अनजान वेबसाइट पर भरोसा न करें। ATM स्क्रीन के निर्देश देखें या अपनी UPGB शाखा व टोल-फ्री 1800-180-0225 / 1800-102-0304 से सहायता लें।',
+      },
+      {
+        q: 'क्या UPGB में फोन कॉल (IVR) से Green PIN बनाया जा सकता है?',
+        a: 'upgb.bank.in/faq.php (Q12) में IVR फोन-कॉल Green PIN प्रक्रिया सूचीबद्ध नहीं है। आधिकारिक FAQ केवल UPGB/Bank of Baroda ATM, M-Tarang मोबाइल बैंकिंग और शाखा सहायता का उल्लेख करता है। कॉल पर कभी भी अपना PIN या OTP किसी को न बताएँ।',
+      },
+      {
+        q: 'UPGB डेबिट कार्ड गुम या चोरी हो जाए तो तुरंत किस नंबर पर कॉल करें?',
+        a: 'आधिकारिक स्रोतों के अनुसार डेबिट कार्ड ब्लॉक करने के लिए टोल-फ्री नंबर 1800-229-779 प्रकाशित है। अन्य सहायता के लिए टोल-फ्री 1800-180-0225 या 1800-102-0304 पर संपर्क करें।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Uttar Pradesh Gramin Bank (UPGB) ATM Green PIN बनाने के आधिकारिक तरीके कौन-से हैं?',
+        a: 'upgb.bank.in/faq.php (Q12) के अनुसार UPGB डेबिट कार्ड का Green PIN तीन आधिकारिक माध्यमों से बनाया जा सकता है: (1) UPGB या Bank of Baroda ATM मशीन, (2) UPGB M-Tarang मोबाइल बैंकिंग ऐप (upgb.bank.in/mobile-banking.php), और (3) अपनी UPGB शाखा से सहायता लेकर।',
+      },
+      {
+        q: 'क्या upgb.bank.in पर IVR Green PIN या स्क्रीन-दर-स्क्रीन ATM/M-Tarang चरण प्रकाशित हैं?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक स्रोतों में IVR फोन-कॉल Green PIN प्रक्रिया सूचीबद्ध नहीं है। साथ ही upgb.bank.in/faq.php केवल तीन माध्यमों के नाम देता है और ATM Onboarding.pdf non-browser fetch पर HTTP 403 लौटाती है — इसलिए हम कोई अनुमानित स्क्रीन-दर-स्क्रीन चरण नहीं देते।',
+      },
+      {
+        q: 'UPGB Green PIN का शुल्क और OTP वैधता अवधि कितनी है?',
+        a: 'जांचे गए आधिकारिक स्रोतों (upgb.bank.in/faq.php, Rupay-Card.php, mobile-banking.php) में PIN generation का कोई शुल्क या Green PIN OTP की वैधता अवधि प्रकाशित नहीं है। सटीक जानकारी अपनी UPGB शाखा या टोल-फ्री 1800-180-0225 / 1800-102-0304 से पुष्टि करें।',
+      },
+      {
+        q: 'UPGB ATM/डेबिट कार्ड सहायता और कार्ड ब्लॉक करने के आधिकारिक टोल-फ्री नंबर क्या हैं?',
+        a: 'UPGB के आधिकारिक टोल-फ्री हेल्पलाइन नंबर 1800-180-0225 और 1800-102-0304 हैं, तथा डेबिट कार्ड ब्लॉक करने के लिए टोल-फ्री नंबर 1800-229-779 प्रकाशित है। कभी भी किसी को अपना PIN, OTP या CVV न बताएँ।',
+      },
+    ],
+    metaDescription:
+      'उत्तर प्रदेश ग्रामीण बैंक (Uttar Pradesh Gramin Bank) ATM PIN: UPGB/BoB ATM, M-Tarang व शाखा। IVR व सटीक मेन्यू चरण प्रकाशित नहीं।',
+  },
 };
 
 /**

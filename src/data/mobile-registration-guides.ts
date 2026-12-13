@@ -26,6 +26,173 @@ interface MobileRegistrationGuide {
 }
 
 export function getMobileRegistrationGuide(bank: Bank): MobileRegistrationGuide | undefined {
+  if (bank.slug === 'mp-gramin') {
+    // Official public sources verified 2026-12-13 (balcheck-wave3-verified-20261213.json):
+    // - https://mpgb.bank.in/
+    // - https://mpgb.bank.in/contactus.php (24x7 general: 1800 233 6295 / 0731-244 5333; digital payments: 1800 123 3313 / helpline@mpgb.bank.in)
+    // - https://mpgb.bank.in/branchlist.php (official branch list for base branch visit / KYC update)
+    // - https://mpgb.bank.in/sitemap.php
+    // - https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=11040 (RBI mandate for SMS alerts on electronic banking transactions)
+    // Evidence limits:
+    // - NO online / Internet Banking / Mobile App / ATM / SMS self-service flow for mobile number registration or change is published on mpgb.bank.in.
+    // - NO downloadable Mobile Number Change Form PDF, exact KYC document checklist, service fee, or turnaround time is published on mpgb.bank.in.
+    const steps = [
+      {
+        name: 'अपनी MPGB शाखा (Base Branch) में KYC / मोबाइल नंबर अपडेट अनुरोध दें',
+        text: 'mpgb.bank.in पर ऑनलाइन या ATM से मोबाइल नंबर खुद बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है। खाते में मोबाइल नंबर जोड़ने या बदलने के लिए अपनी MPGB बेस शाखा जाएँ — नजदीकी शाखा का विवरण आधिकारिक Branch List (mpgb.bank.in/branchlist.php) पर देख सकते हैं।',
+      },
+      {
+        name: 'आवश्यक फॉर्म, KYC दस्तावेज़, शुल्क और समय शाखा से पहले पूछें',
+        text: 'mpgb.bank.in पर कोई समर्पित downloadable Mobile Number Change Form PDF, सटीक KYC दस्तावेज़ सूची, सेवा शुल्क या लगने वाला समय (turnaround time) प्रकाशित नहीं है। शाखा जाने से पहले या काउंटर पर अपनी स्थिति के अनुसार आवश्यक दस्तावेज़ और अपेक्षित समय की पुष्टि करें।',
+      },
+      {
+        name: 'मार्गदर्शन के लिए आधिकारिक MPGB हेल्पलाइन का उपयोग करें',
+        text: 'किसी भी प्रश्न के लिए 24×7 सामान्य पूछताछ नंबर 1800 233 6295 या 0731-244 5333 पर कॉल करें, या डिजिटल भुगतान हेल्पलाइन 1800 123 3313 / helpline@mpgb.bank.in (mpgb.bank.in/contactus.php) से संपर्क करें। OTP, ATM PIN या पासवर्ड किसी को न बताएँ।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Madhya Pradesh Gramin Bank (MPGB) में मोबाइल नंबर कैसे रजिस्टर या अपडेट करें?',
+        a: '2026-12-13 को जांचे गए mpgb.bank.in पेजों पर कोई ऑनलाइन, ऐप, ATM या SMS self-service प्रक्रिया प्रकाशित नहीं है। मोबाइल नंबर पंजीकरण या बदलाव के लिए अपनी MPGB बेस शाखा जाएँ (शाखा खोजने के लिए mpgb.bank.in/branchlist.php देखें) या मार्गदर्शन के लिए 1800 233 6295 / 0731-244 5333 पर संपर्क करें।',
+      },
+      {
+        q: 'क्या MPGB में ऑनलाइन, Internet Banking, Mobile App, ATM या SMS से मोबाइल नंबर बदला जा सकता है?',
+        a: 'नहीं, mpgb.bank.in पर ऑनलाइन, Internet Banking, Mobile App, ATM या SMS से खुद मोबाइल नंबर जोड़ने या बदलने के कोई चरण प्रकाशित नहीं हैं। इसके लिए अपनी बेस शाखा से संपर्क करें।',
+      },
+      {
+        q: 'क्या mpgb.bank.in पर Mobile Number Change Form PDF डाउनलोड करने के लिए उपलब्ध है?',
+        a: 'नहीं, mpgb.bank.in (और mpgb.bank.in/sitemap.php) पर कोई समर्पित downloadable Mobile Number Change Form PDF प्रकाशित नहीं है। शाखा से ही आवश्यक आवेदन फॉर्म और KYC दस्तावेज़ की सूची पूछें।',
+      },
+      {
+        q: 'MPGB मोबाइल नंबर अपडेट के लिए क्या दस्तावेज़, शुल्क और कितना समय लगता है?',
+        a: 'mpgb.bank.in पर मोबाइल नंबर अपडेट के लिए सटीक KYC दस्तावेज़ सूची, कोई सेवा शुल्क (यदि लागू हो) या लगने वाला समय (turnaround time) प्रकाशित नहीं है। हम किसी तय समय-सीमा या शुल्क का अनुमान नहीं लगाते — सही जानकारी अपनी शाखा या 1800 233 6295 से पुष्टि करें।',
+      },
+      {
+        q: 'बैंक खाते में मोबाइल नंबर रजिस्टर कराना क्यों ज़रूरी है (RBI नियम)?',
+        a: 'भारतीय रिज़र्व बैंक की अधिसूचना (rbi.org.in/scripts/FS_Notification.aspx?Id=11040) के अनुसार बैंकों के लिए इलेक्ट्रॉनिक बैंकिंग लेनदेन हेतु ग्राहकों को SMS अलर्ट के लिए पंजीकृत करना अनिवार्य है। अपने खाते में सही मोबाइल नंबर अपडेट रखने के लिए शाखा से संपर्क करें।',
+      },
+      {
+        q: 'MPGB के आधिकारिक हेल्पलाइन नंबर क्या हैं (और 8010968293 किस काम के लिए है)?',
+        a: 'mpgb.bank.in/contactus.php के अनुसार 24×7 सामान्य पूछताछ के लिए 1800 233 6295 व 0731-244 5333, और डिजिटल भुगतान सहायता के लिए 1800 123 3313 व helpline@mpgb.bank.in प्रकाशित हैं। वहीं 8010968293 केवल मिस्ड कॉल बैलेंस सुविधा के लिए है। कॉल पर कभी भी OTP, PIN या पासवर्ड साझा न करें।',
+      },
+    ];
+    return {
+      description: 'मध्य प्रदेश ग्रामीण बैंक (MPGB) में मोबाइल नंबर बदलने के लिए बेस शाखा जाएँ। mpgb.bank.in पर ऑनलाइन/ATM प्रक्रिया प्रकाशित नहीं।',
+      quickAnswer: 'Madhya Pradesh Gramin Bank (MPGB) की आधिकारिक वेबसाइट mpgb.bank.in पर मोबाइल नंबर जोड़ने या बदलने के लिए कोई ऑनलाइन, Internet Banking, Mobile App, ATM या SMS self-service प्रक्रिया प्रकाशित नहीं है। नंबर पंजीकरण या बदलाव के लिए अपनी MPGB बेस शाखा जाएँ (mpgb.bank.in/branchlist.php) या 24×7 हेल्पलाइन 1800 233 6295 / 0731-244 5333 व डिजिटल भुगतान हेल्पलाइन 1800 123 3313 से मार्गदर्शन लें।',
+      context: 'Madhya Pradesh Gramin Bank में ऑनलाइन/ATM मोबाइल नंबर अपडेट प्रक्रिया, downloadable फॉर्म PDF, सटीक KYC दस्तावेज़ सूची, शुल्क या लगने वाला समय mpgb.bank.in पर प्रकाशित नहीं है। RBI अधिसूचना (Id=11040) के तहत इलेक्ट्रॉनिक बैंकिंग लेनदेन पर SMS अलर्ट के लिए मोबाइल पंजीकरण आवश्यक है — सही प्रक्रिया अपनी बेस शाखा से पूरी करें। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'RBI अधिसूचना (rbi.org.in/scripts/FS_Notification.aspx?Id=11040) के अनुसार इलेक्ट्रॉनिक बैंकिंग लेनदेन के लिए SMS अलर्ट पंजीकरण अनिवार्य है।',
+        'नजदीकी MPGB शाखा खोजने के लिए mpgb.bank.in/branchlist.php और सहायता के लिए 1800 233 6295 / 1800 123 3313 उपलब्ध हैं।',
+      ],
+      evidenceDisclosure: 'mpgb.bank.in पर मोबाइल नंबर जोड़ने या बदलने के लिए ऑनलाइन, Internet Banking, Mobile App, ATM या SMS self-service चरण, समर्पित downloadable फॉर्म PDF, सटीक KYC दस्तावेज़ सूची, सेवा शुल्क या लगने वाला समय (turnaround time) प्रकाशित नहीं है। OTP, PIN और password किसी को न बताएँ।',
+      evidenceScope: 'MPGB missed-call record',
+      supportCard: {
+        heading: '🎧 आधिकारिक MPGB हेल्पलाइन व Branch List (mpgb.bank.in/contactus.php)',
+        primaryPhone: '1800-233-6295',
+        link: {
+          href: 'https://mpgb.bank.in/branchlist.php',
+          label: 'mpgb.bank.in/branchlist.php — नजदीकी MPGB शाखा खोजें',
+        },
+        note: '24×7 सामान्य पूछताछ: 1800 233 6295 / 0731-244 5333 · डिजिटल भुगतान हेल्पलाइन: 1800 123 3313 (helpline@mpgb.bank.in)। (नोट: 8010968293 केवल मिस्ड कॉल बैलेंस सुविधा के लिए है।)',
+      },
+      sources: [
+        { href: 'https://mpgb.bank.in/', label: 'MPGB: आधिकारिक वेबसाइट (mpgb.bank.in)' },
+        { href: 'https://mpgb.bank.in/contactus.php', label: 'MPGB: Contact Us (1800 233 6295, 0731-244 5333, 1800 123 3313)' },
+        { href: 'https://mpgb.bank.in/branchlist.php', label: 'MPGB: आधिकारिक Branch List' },
+        { href: 'https://mpgb.bank.in/sitemap.php', label: 'MPGB: वेबसाइट Sitemap' },
+        { href: 'https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=11040', label: 'RBI Notification: इलेक्ट्रॉनिक बैंकिंग SMS अलर्ट पंजीकरण निर्देश' },
+      ],
+    };
+  }
+
+  if (bank.slug === 'canara') {
+    // Official public sources verified 2026-12-13 (balcheck-wave3-verified-20261213.json):
+    // - https://www.canarabank.bank.in/documents/d/guest/11-kyc-aml-cft-policy-2024-25 (3.2.8 Aadhaar OTP e-KYC update in Aadhaar first; 3.2.9 written request + identity verification)
+    // - https://www.canarabank.bank.in/documents/d/guest/debit-card-policy-2025_26 (9.2 branches update mobile numbers in CBS; register with branch for SMS alerts)
+    // - https://www.canarabank.bank.in/documents/d/guest/faq-on-atm_1 (Q3 ATM/CR services do NOT list mobile number change)
+    // - https://www.canarabank.bank.in/pages/non-credit-and-non-forex-service-charges (first time / account opening NIL; further change Rs. 50 + GST per instance for SB/CA/OD/OCC)
+    // - https://www.canarabank.bank.in/pages/mobile-banking
+    // - https://www.canarabank.bank.in/how-to-register-for-mobile-banking (Canara ai1 requires mobile already registered in CBS)
+    // - https://www.canarabank.bank.in/pages/nri-forms (Form NF1069 for NRI mobile number change by self-declaration)
+    // - https://www.canarabank.bank.in/documents/d/guest/nri-request-letter1803024 (NRI request letter PDF)
+    // - https://www.canarabank.bank.in/pages/contactus (24x7 toll-free 18001030; NRI +91-080-22064232, +91-080-68212121)
+    // Evidence limits:
+    // - NO online / Canara ai1 / Net Banking / ATM self-service flow for changing or registering a mobile number is published.
+    // - NO downloadable domestic Customer Request Form PDF on /pages/forms or /pages/download-center (only NRI form NF1069 is published online).
+    // - NO exact turnaround time (TAT) for CBS mobile number update is published.
+    const steps = [
+      {
+        name: 'लिखित अनुरोध और पहचान सत्यापन के साथ Canara Bank शाखा में जाएँ',
+        text: 'Canara Bank KYC/AML/CFT Policy 2024-25 (खंड 3.2.9) के अनुसार मोबाइल नंबर पंजीकरण या संशोधन के लिए ग्राहक का लिखित अनुरोध (written request) और पहचान सत्यापन (identity verification) आवश्यक है। Debit Card Policy 2025-26 (खंड 9.2) के अनुसार शाखाएँ CBS में मोबाइल नंबर अपडेट करती हैं। यदि खाता Aadhaar OTP e-KYC (non-face-to-face) से खुला है, तो खंड 3.2.8 के अनुसार पहले Aadhaar में मोबाइल नंबर अपडेट कराना आवश्यक है, उसके बाद शाखा बैंक खाते में अपडेट करेगी।',
+      },
+      {
+        name: 'लागू शुल्क और NRI फॉर्म (NF1069) की जानकारी रखें',
+        text: 'आधिकारिक Non-Credit Service Charges पेज के अनुसार पहली बार या खाता खोलते समय मोबाइल नंबर पंजीकरण पर शुल्क NIL है, जबकि बाद में किसी भी बदलाव पर ₹50 + GST प्रति अनुरोध (SB/CA/OD/OCC खातों के लिए) लागू है। NRI ग्राहक आधिकारिक Form NF1069 ("NRI Customer Change Request Letter for Personal Details", canarabank.bank.in/pages/nri-forms) से self-declaration द्वारा मोबाइल नंबर बदलवा सकते हैं। घरेलू ग्राहकों के लिए वेबसाइट पर downloadable फॉर्म PDF प्रकाशित नहीं है — फॉर्म शाखा में ही लें।',
+      },
+      {
+        name: 'ATM, Canara ai1 और Net Banking की सीमाएँ समझें',
+        text: 'आधिकारिक FAQ on ATM/CR (Q3) में ATM/CR पर Balance Enquiry, Mini Statement, Green PIN generation, PIN change, Cheque book request, Card-to-Card transfer और Re-KYC सूचीबद्ध हैं — मोबाइल नंबर बदलना सूचीबद्ध नहीं है। Canara ai1 पंजीकरण के लिए मोबाइल नंबर पहले से CBS में दर्ज होना आवश्यक है; Canara ai1 व Net Banking पर Re-KYC (कोई KYC बदलाव न होने या केवल पता बदलने पर) उपलब्ध है, मोबाइल नंबर बदलना नहीं। सहायता के लिए 24×7 टोल-फ्री 18001030 (NRI: +91-080-22064232 / +91-080-68212121) पर संपर्क करें।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Canara Bank में मोबाइल नंबर रजिस्टर या बदलने की आधिकारिक प्रक्रिया क्या है?',
+        a: 'KYC/AML/CFT Policy 2024-25 (3.2.9) और Debit Card Policy 2025-26 (9.2) के अनुसार मोबाइल नंबर पंजीकरण या संशोधन के लिए ग्राहक को लिखित अनुरोध और पहचान सत्यापन के साथ अपनी Canara Bank शाखा में संपर्क करना होता है, जहाँ शाखा CBS में नंबर अपडेट करती है। Aadhaar OTP e-KYC (non-face-to-face) से खुले खातों में (3.2.8) पहले Aadhaar में मोबाइल नंबर अपडेट कराना आवश्यक है।',
+      },
+      {
+        q: 'क्या Canara Bank में ऑनलाइन, Canara ai1, Net Banking या ATM से मोबाइल नंबर बदला जा सकता है?',
+        a: 'नहीं, canarabank.bank.in पर ऑनलाइन, Canara ai1, Net Banking या ATM से खुद मोबाइल नंबर पंजीकृत करने या बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है। FAQ on ATM/CR (Q3) में मोबाइल नंबर बदलाव सूचीबद्ध नहीं है, और Canara ai1 / Net Banking केवल Re-KYC (बिना KYC बदलाव या केवल पता बदलाव) देते हैं, मोबाइल नंबर बदलना नहीं।',
+      },
+      {
+        q: 'Canara Bank में मोबाइल नंबर रजिस्टर या बदलने का शुल्क कितना है?',
+        a: 'canarabank.bank.in/pages/non-credit-and-non-forex-service-charges के अनुसार पहली बार या खाता खोलते समय मोबाइल नंबर पंजीकरण का शुल्क NIL है। इसके बाद मोबाइल नंबर में हर बदलाव पर ₹50 + GST प्रति अनुरोध (SB/CA/OD/OCC खातों के लिए) शुल्क लागू है।',
+      },
+      {
+        q: 'क्या Canara Bank का मोबाइल नंबर बदलाव फॉर्म ऑनलाइन PDF में उपलब्ध है?',
+        a: 'घरेलू (domestic) ग्राहकों के लिए /pages/forms या /pages/download-center पर कोई downloadable Customer Request Form PDF प्रकाशित नहीं है — घरेलू ग्राहक अपनी शाखा में लिखित अनुरोध दें। NRI ग्राहकों के लिए canarabank.bank.in/pages/nri-forms पर आधिकारिक Form NF1069 ("NRI Customer Change Request Letter for Personal Details") प्रकाशित है।',
+      },
+      {
+        q: 'Canara Bank CBS में मोबाइल नंबर अपडेट होने में कितना समय (TAT) लगता है?',
+        a: '2026-12-13 को जांचे गए आधिकारिक Canara Bank नीतियों और पेजों में CBS मोबाइल नंबर अपडेट के लिए कोई सटीक समय-सीमा (turnaround time / TAT) प्रकाशित नहीं है। हम किसी तय अवधि का अनुमान नहीं लगाते — अनुरोध जमा करते समय शाखा या 18001030 से अपेक्षित समय पूछें।',
+      },
+      {
+        q: 'Canara Bank के आधिकारिक Call Centre और NRI हेल्पलाइन नंबर क्या हैं?',
+        a: 'canarabank.bank.in/pages/contactus के अनुसार 24×7 टोल-फ्री कॉल सेंटर नंबर 18001030 है, और NRI ग्राहकों के लिए +91-080-22064232 तथा +91-080-68212121 प्रकाशित हैं। कॉल पर कभी भी OTP, ATM PIN, MPIN या पासवर्ड साझा न करें।',
+      },
+    ];
+    return {
+      description: 'केनरा बैंक में मोबाइल नंबर अपडेट के लिए लिखित अनुरोध व पहचान सत्यापन के साथ शाखा जाएँ। शुल्क: पहली बार NIL, बाद में ₹50+GST।',
+      quickAnswer: 'Canara Bank की आधिकारिक KYC/AML/CFT Policy 2024-25 (3.2.9) और Debit Card Policy 2025-26 (9.2) के अनुसार मोबाइल नंबर पंजीकरण या बदलाव शाखा में लिखित अनुरोध और पहचान सत्यापन से CBS में किया जाता है। ऑनलाइन, Canara ai1, Net Banking या ATM से self-service बदलाव प्रकाशित नहीं है। शुल्क: पहली बार / खाता खोलते समय NIL, बाद में बदलाव पर ₹50 + GST प्रति अनुरोध (SB/CA/OD/OCC)। 24×7 टोल-फ्री: 18001030।',
+      context: 'Canara Bank के आधिकारिक दस्तावेजों के अनुसार Canara ai1 पंजीकरण पहले से CBS में दर्ज मोबाइल नंबर पर निर्भर करता है, और ATM/CR (FAQ Q3) या Net Banking में मोबाइल नंबर बदलने का विकल्प सूचीबद्ध नहीं है। Aadhaar OTP e-KYC खातों में (3.2.8) पहले Aadhaar में नंबर अपडेट कराना आवश्यक है। NRI ग्राहक Form NF1069 का उपयोग कर सकते हैं। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'Debit Card Policy 2025-26 (9.2) के अनुसार शाखा में मोबाइल नंबर दर्ज कराने पर SMS अलर्ट मिलते हैं और CBS में नंबर पंजीकृत होने के बाद Canara ai1 पंजीकरण संभव होता है।',
+        'Non-Credit Service Charges के अनुसार पहली बार / खाता खोलते समय पंजीकरण शुल्क NIL है (आगे बदलाव पर ₹50 + GST प्रति अनुरोध)।',
+      ],
+      evidenceDisclosure: 'canarabank.bank.in पर ऑनलाइन, Canara ai1, Net Banking या ATM से खुद मोबाइल नंबर पंजीकृत करने/बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है। घरेलू ग्राहकों के लिए downloadable फॉर्म PDF (/pages/forms या /pages/download-center पर) और CBS अपडेट का सटीक समय (TAT) भी प्रकाशित नहीं है (ऑनलाइन केवल NRI Form NF1069 उपलब्ध है)। OTP, PIN और password किसी को न बताएँ।',
+      evidenceScope: 'Canara phone number record',
+      supportCard: {
+        heading: '🎧 आधिकारिक Canara Bank Call Centre (canarabank.bank.in/pages/contactus)',
+        primaryPhone: '18001030',
+        note: '24×7 टोल-फ्री: 18001030 · NRI Call Centre: +91-080-22064232, +91-080-68212121 · शुल्क: पहली बार / खाता खोलते समय NIL; आगे बदलाव पर ₹50 + GST प्रति अनुरोध (SB/CA/OD/OCC)।',
+      },
+      sources: [
+        { href: 'https://www.canarabank.bank.in/documents/d/guest/11-kyc-aml-cft-policy-2024-25', label: 'Canara Bank: KYC/AML/CFT Policy 2024-25 (खंड 3.2.8 व 3.2.9)' },
+        { href: 'https://www.canarabank.bank.in/documents/d/guest/debit-card-policy-2025_26', label: 'Canara Bank: Debit Card Policy 2025-26 (खंड 9.2 CBS मोबाइल अपडेट)' },
+        { href: 'https://www.canarabank.bank.in/documents/d/guest/faq-on-atm_1', label: 'Canara Bank: FAQ on ATM/CR (Q3 उपलब्ध ATM सेवाएँ)' },
+        { href: 'https://www.canarabank.bank.in/pages/non-credit-and-non-forex-service-charges', label: 'Canara Bank: Non-Credit & Non-Forex Service Charges (NIL / ₹50+GST)' },
+        { href: 'https://www.canarabank.bank.in/pages/mobile-banking', label: 'Canara Bank: Mobile Banking (Canara ai1)' },
+        { href: 'https://www.canarabank.bank.in/how-to-register-for-mobile-banking', label: 'Canara Bank: How to Register for Mobile Banking (CBS मोबाइल शर्त)' },
+        { href: 'https://www.canarabank.bank.in/pages/nri-forms', label: 'Canara Bank: NRI Forms (Form NF1069)' },
+        { href: 'https://www.canarabank.bank.in/documents/d/guest/nri-request-letter1803024', label: 'Canara Bank: NRI Change Request Letter PDF (NF1069)' },
+        { href: 'https://www.canarabank.bank.in/pages/contactus', label: 'Canara Bank: Contact Us (18001030 व NRI Call Centre)' },
+      ],
+    };
+  }
+
   if (bank.slug === 'maharashtra-gramin') {
     // Official public sources verified 2026-12-12 (wave2-official-sources-20261212.json):
     // - https://mahagramin.bank.in/sms-alerts (enroll at account opening or existing customers register by submitting application to the branch)
