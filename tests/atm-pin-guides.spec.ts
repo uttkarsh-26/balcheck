@@ -15,6 +15,8 @@ const STEP_BY_STEP_SLUGS = ['odisha-grameen', 'psb'] as const;
 const GUIDE_SLUGS = [
   'bihar-gramin',
   'haryana-gramin',
+  'iob',
+  'jio-payments',
   'odisha-grameen',
   'psb',
   'rajasthan-gramin',
@@ -107,6 +109,30 @@ test('step-by-step pilot guides have contiguous, ordered, substantial steps whil
     'https://hgb.bank.in/e-services/mobile-banking',
     'https://hgb.bank.in/e-services/whatsapp-banking',
     'https://hgb.bank.in/Contact/',
+  ]);
+
+  // iob publishes a verified 5-step IOB ATM OTP Green PIN flow (plus Mobile App, Net Banking & IVRS).
+  const iob = getAtmPinGuide('iob')!;
+  expect(iob.steps).toHaveLength(5);
+  expect(iob.steps[0].detail).toContain('IOB');
+  expect(iob.steps[3].detail).toContain('OTP');
+  expect(iob.steps[4].detail).toContain('4-अंकीय');
+  expect(iob.additionalSources?.map((s) => s.url)).toEqual([
+    'https://www.iob.bank.in/en/contact-centre-information',
+    'https://www.iob.bank.in/en/debit-card',
+    'https://www.iob.bank.in/en/contact-us',
+  ]);
+
+  // jio-payments policy lists channels & Nil fee but publishes no step-by-step app UI clicks or IVR prompts;
+  // steps must stay empty so no invented HowTo is emitted.
+  const jio = getAtmPinGuide('jio-payments')!;
+  expect(jio.steps).toEqual([]);
+  expect(jio.additionalSources?.map((s) => s.url)).toEqual([
+    'https://www.jiopayments.bank.in/docs/interest-rates-and-service-charges/new-schedule-of-charges-and-transaction-limits-01-sep-2025.pdf',
+    'https://www.jiopayments.bank.in/cards/',
+    'https://www.jiopayments.bank.in/faqs/',
+    'https://www.jiopayments.bank.in/contact-us/',
+    'https://www.jiopayments.bank.in/grievance-redressal/',
   ]);
 });
 

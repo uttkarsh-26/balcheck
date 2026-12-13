@@ -631,6 +631,223 @@ export const ATM_PIN_GUIDES: Record<string, AtmPinGuide> = {
       checkedOn: '2026-12-13',
     },
   },
+
+  iob: {
+    // Official public sources verified 2026-12-13 (balcheck-wave5b-verified-20261213.json):
+    // - https://www.iob.bank.in/en/Steps-to-Activate-E-Com-and-International-Transactions
+    //   (3 detailed flows: IOB ATM OTP 5 steps, IOB Mobile Banking App Cards -> Activate -> Set PIN,
+    //    IOB Internet Banking Cards -> Debit cards / IOB Cards -> IOB Debit Card Pin -> Set Green Pin)
+    // - https://www.iob.bank.in/en/contact-centre-information
+    //   (IVRS Sr. No. 40 Debit Card Green Pin Generation & Sr. No. 39 Change Pin on 1800 890 4445 / 1800 425 4445)
+    // - https://www.iob.bank.in/en/debit-card
+    // - https://www.iob.bank.in/en/contact-us (1800 425 4445, 1800 890 4445, 044-24371120, atmcard@iob.bank.in)
+    // Evidence limits:
+    // - NO SMS-based Debit Card Green PIN keyword or number published on iob.bank.in.
+    // - Step-by-step IVRS menu prompt tree for Debit Card Green PIN generation is not published.
+    // - Fee/charges for Green PIN generation are not stated on these procedure pages.
+    slug: 'iob',
+    channel: 'IOB ATM, Mobile App, Internet Banking व IVRS',
+    sectionHeading: '📌 आधिकारिक तरीका — Indian Overseas Bank (IOB) ATM / Green PIN',
+    prerequisitesHeading: 'आधिकारिक iob.bank.in पर सत्यापित माध्यम व शर्तें',
+    summary:
+      'Indian Overseas Bank की आधिकारिक वेबसाइट (iob.bank.in) डेबिट कार्ड ATM / Green PIN बनाने के लिए IOB ATM (OTP आधारित), IOB Mobile Banking App (Cards → Activate → Set PIN), IOB Internet Banking (Cards → Debit cards → Set Green PIN) और Contact Centre IVRS (1800 890 4445 / 1800 425 4445, Sr. No. 40) का उल्लेख करती है। नीचे IOB ATM का आधिकारिक 5-चरणीय क्रम और बाकी माध्यमों का सत्यापित विवरण दिया गया है।',
+    officialEntry: {
+      label: 'Indian Overseas Bank — आधिकारिक Debit Card Activation व Green PIN गाइड',
+      url: 'https://www.iob.bank.in/en/Steps-to-Activate-E-Com-and-International-Transactions',
+    },
+    sourceUrl: 'https://www.iob.bank.in/en/Steps-to-Activate-E-Com-and-International-Transactions',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Indian Overseas Bank — Steps to Activate Debit Card / Green PIN व Contact Centre IVRS पेज (iob.bank.in)',
+    additionalSources: [
+      {
+        label: 'IOB: Contact Centre IVRS सेवाएँ — Sr. No. 40 Green PIN व Sr. No. 39 Change PIN (iob.bank.in)',
+        url: 'https://www.iob.bank.in/en/contact-centre-information',
+      },
+      {
+        label: 'IOB: Debit Card जानकारी पेज (iob.bank.in/en/debit-card)',
+        url: 'https://www.iob.bank.in/en/debit-card',
+      },
+      {
+        label: 'IOB: Contact Us — टोल-फ्री 1800 425 4445 / 1800 890 4445 व 24×7 कार्ड हेल्पलाइन (iob.bank.in)',
+        url: 'https://www.iob.bank.in/en/contact-us',
+      },
+    ],
+    prerequisites: [
+      'पंजीकृत मोबाइल नंबर व सक्रिय IOB डेबिट कार्ड: IOB ATM पर OTP प्राप्त करने तथा Mobile App / Internet Banking में प्रमाणीकरण के लिए खाते में पंजीकृत मोबाइल नंबर आवश्यक है।',
+      'IOB Mobile Banking App से PIN सेट करना: ऐप में लॉगिन करें → Cards चुनें और अपना कार्ड चुनें → Activate चुनकर MPIN और OTP से प्रमाणित करें → Set PIN चुनकर नया Debit Card PIN बनाएं और MPIN व OTP से पुष्टि करें।',
+      'IOB Internet Banking से Green PIN: लॉगिन करें → Cards → Debit cards (या IOB Cards → IOB Debit Card Pin → Set Green Pin) चुनें → खाता और कार्ड नंबर चुनें → Activate New Debit card पर क्लिक करें → कार्ड चुनकर Set Green PIN पर क्लिक करें → Debit Card expiry date व नया PIN दर्ज कर Transaction PIN और OTP से पुष्टि करें।',
+      'Contact Centre IVRS (1800 890 4445 / 1800 425 4445): iob.bank.in/en/contact-centre-information के अनुसार IVRS पर Debit Card Green Pin Generation (Sr. No. 40) और Change Pin of Debit Card (Sr. No. 39) उपलब्ध हैं।',
+      'आधिकारिक IOB हेल्पलाइन: टोल-फ्री 1800 425 4445 / 1800 890 4445 · 24×7 Debit Card हेल्पलाइन 044-24371120 · ईमेल atmcard@iob.bank.in · Overseas 24×7 (+91-44-35000124, +91-44-24371140, +91-040-35293602, +91-040-24787010)।',
+    ],
+    steps: [
+      {
+        label: 'IOB ATM में Debit Card डालें',
+        detail: 'किसी भी Indian Overseas Bank (IOB) ATM मशीन में अपना Debit Card डालें।',
+      },
+      {
+        label: 'पंजीकृत मोबाइल पर OTP प्राप्त करें',
+        detail: 'कार्ड डालने पर आपके खाते में पंजीकृत मोबाइल नंबर पर एक OTP भेजा जाएगा।',
+      },
+      {
+        label: 'Debit Card निकालकर दोबारा डालें',
+        detail: 'आधिकारिक निर्देश के अनुसार ATM मशीन से अपना Debit Card निकालें और फिर से डालें।',
+      },
+      {
+        label: 'प्राप्त OTP दर्ज करें',
+        detail: 'पंजीकृत मोबाइल नंबर पर प्राप्त OTP को ATM स्क्रीन पर सावधानी से दर्ज करें।',
+      },
+      {
+        label: 'नया 4-अंकीय ATM PIN बनाएं और पुष्टि करें',
+        detail: 'अपना नया 4-अंकीय ATM PIN दर्ज करें और पुष्टि करें। PIN सफलतापूर्वक बनते ही आपका Debit Card सक्रिय (activated) होकर उपयोग के लिए तैयार हो जाता है।',
+      },
+    ],
+    undocumented: [
+      'SMS के ज़रिए Debit Card Green PIN बनाने का कोई कीवर्ड या नंबर iob.bank.in के जांचे गए पेजों (Steps-to-Activate-E-Com-and-International-Transactions व contact-centre-information) पर प्रकाशित नहीं है।',
+      'Contact Centre IVRS (1800 890 4445 / 1800 425 4445) पर Green PIN Generation (Sr. No. 40) के लिए चरण-दर-चरण IVRS मेन्यू प्रॉम्प्ट क्रम प्रकाशित नहीं है।',
+      'जांचे गए इन प्रक्रिया पेजों पर Green PIN generation शुल्क (fee) या OTP की समय-सीमा का उल्लेख नहीं है।',
+    ],
+    troubleshooting: [
+      {
+        q: 'क्या IOB ATM के अलावा मोबाइल ऐप या इंटरनेट बैंकिंग से भी Green PIN सेट कर सकते हैं?',
+        a: 'हाँ। iob.bank.in के अनुसार IOB Mobile Banking App में Cards → कार्ड चुनें → Activate (MPIN + OTP) → Set PIN (MPIN + OTP) से, और IOB Internet Banking में Cards → Debit cards (या IOB Cards → IOB Debit Card Pin → Set Green Pin) → Activate New Debit card → Set Green PIN (expiry date + transaction PIN + OTP) से PIN सेट किया जा सकता है।',
+      },
+      {
+        q: 'क्या IOB Contact Centre IVRS से Debit Card Green PIN या PIN Change उपलब्ध है?',
+        a: 'iob.bank.in/en/contact-centre-information के अनुसार टोल-फ्री नंबर 1800 890 4445 या 1800 425 4445 के IVRS पर Debit Card Green Pin Generation (Sr. No. 40) और Change Pin of Debit Card (Sr. No. 39) सूचीबद्ध हैं। चूंकि सटीक IVRS कुंजी क्रम प्रकाशित नहीं है, कॉल पर सुनाए जाने वाले निर्देशों का पालन करें।',
+      },
+      {
+        q: 'OTP न आए या कार्ड सक्रियण में समस्या हो तो कहाँ संपर्क करें?',
+        a: 'टोल-फ्री 1800 425 4445 / 1800 890 4445, 24×7 Debit Card हेल्पलाइन 044-24371120 या ईमेल atmcard@iob.bank.in पर संपर्क करें। कॉल या ईमेल पर कभी भी OTP, PIN या CVV साझा न करें।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Indian Overseas Bank (IOB) ATM मशीन पर Debit Card Green PIN कैसे बनाएं?',
+        a: 'आधिकारिक iob.bank.in गाइड के अनुसार किसी भी IOB ATM में Debit Card डालें → पंजीकृत मोबाइल पर OTP आएगा → कार्ड निकालकर दोबारा डालें → प्राप्त OTP दर्ज करें → नया 4-अंकीय ATM PIN बनाएं और पुष्टि करें। PIN बनते ही कार्ड सक्रिय हो जाता है।',
+      },
+      {
+        q: 'IOB Mobile Banking App और Internet Banking से Debit Card PIN कैसे सेट करें?',
+        a: 'IOB Mobile Banking App में Cards → कार्ड चुनें → Activate (MPIN व OTP) → Set PIN (MPIN व OTP) विकल्प का उपयोग करें। IOB Internet Banking में Cards → Debit cards (या IOB Cards → IOB Debit Card Pin → Set Green Pin) में जाकर Activate New Debit card और फिर Set Green PIN (expiry date, Transaction PIN व OTP) पूरा करें।',
+      },
+      {
+        q: 'क्या IOB IVRS से Green PIN बनाया या बदला जा सकता है?',
+        a: 'हाँ, iob.bank.in/en/contact-centre-information के अनुसार टोल-फ्री 1800 890 4445 / 1800 425 4445 पर IVRS के माध्यम से Debit Card Green Pin Generation (Sr. No. 40) और Change Pin of Debit Card (Sr. No. 39) उपलब्ध हैं। सटीक IVRS मेन्यू प्रॉम्प्ट क्रम वेबसाइट पर प्रकाशित नहीं है।',
+      },
+      {
+        q: 'क्या IOB में SMS के माध्यम से Debit Card Green PIN बनाने का कोई नंबर या कीवर्ड प्रकाशित है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए iob.bank.in के आधिकारिक पेजों पर SMS-आधारित Debit Card Green PIN कीवर्ड या नंबर प्रकाशित नहीं है। सहायता के लिए 1800 425 4445, 1800 890 4445 या 044-24371120 (atmcard@iob.bank.in) पर संपर्क करें।',
+      },
+    ],
+    metaDescription:
+      'इंडियन ओवरसीज बैंक (IOB) ATM PIN: IOB ATM OTP, Mobile App, Internet Banking व IVRS (1800 425 4445 / 1800 890 4445) से Green PIN।',
+  },
+
+  'jio-payments': {
+    // Official public sources verified 2026-12-13 (balcheck-wave5b-verified-20261213.json):
+    // - https://www.jiopayments.bank.in/docs/key-policy/debit-card-issuance-policy-updated.pdf
+    //   (Debit Card Issuance Policy V2.1, last reviewed Apr 11, 2026, Section 3.1.5: 4-digit PIN via
+    //    Mobile App (JioFinance / MyJio App), Internet Banking, and Interactive Voice Response (IVR) Mode)
+    // - https://www.jiopayments.bank.in/docs/interest-rates-and-service-charges/new-schedule-of-charges-and-transaction-limits-01-sep-2025.pdf
+    //   (Schedule of Charges w.e.f. 01 Sep 2025: "Pin Generation - Mobile Banking: Nil" across Physical RuPay Platinum Debit Card variants)
+    // - https://www.jiopayments.bank.in/faqs/ (card details under 'profile', limits under 'card preferences' -> 'card controls', block/unblock under 'Card preferences' -> 'service requests' on JioFinance or MyJio App; balance checked via MyJio/JioFinance App with MPIN/biometric)
+    // - https://www.jiopayments.bank.in/cards/
+    // - https://www.jiopayments.bank.in/contact-us/ (Toll-Free 1800 890 7070, we.care@jiopayments.bank.in)
+    // - https://www.jiopayments.bank.in/grievance-redressal/
+    // Evidence limits:
+    // - Step-by-step UI screen clicks inside JioFinance/MyJio App are not published.
+    // - Step-by-step IVR menu flow/prompt sequence is not published.
+    // - Whether Virtual RuPay Platinum Debit Card requires a separate ATM PIN is not specified.
+    // - No missed-call balance enquiry number is published (1800 890 7070 is toll-free customer care; 1800-889-1000 is not published on jiopayments.bank.in).
+    slug: 'jio-payments',
+    channel: 'JioFinance / MyJio App, Internet Banking व IVR (नीति V2.1)',
+    sectionHeading: '📌 आधिकारिक जानकारी — Jio Payments Bank Debit Card ATM PIN',
+    prerequisitesHeading: 'आधिकारिक jiopayments.bank.in नीति व शुल्क सूची में सत्यापित तथ्य',
+    summary:
+      'Jio Payments Bank की आधिकारिक Debit Card Issuance Policy V2.1 (अंतिम समीक्षा 11 अप्रैल 2026, Section 3.1.5) के अनुसार ग्राहक 4-अंकीय Debit Card PIN को Mobile App (JioFinance / MyJio App), Internet Banking या Interactive Voice Response (IVR) माध्यम से बना सकते हैं। 1 सितंबर 2025 से प्रभावी Schedule of Charges में Physical RuPay Platinum Debit Card के लिए "Pin Generation - Mobile Banking: Nil" दर्ज है। हालांकि ऐप के अंदर के स्क्रीन-दर-स्क्रीन क्लिक और IVR मेन्यू प्रॉम्प्ट प्रकाशित नहीं हैं, इसलिए हम कोई काल्पनिक चरण नहीं देते।',
+    officialEntry: {
+      label: 'Jio Payments Bank — आधिकारिक Cards पेज (jiopayments.bank.in)',
+      url: 'https://www.jiopayments.bank.in/cards/',
+    },
+    sourceUrl: 'https://www.jiopayments.bank.in/docs/key-policy/debit-card-issuance-policy-updated.pdf',
+    checkedOn: '2026-12-13',
+    sourceLabel: 'Jio Payments Bank — Debit Card Issuance Policy V2.1 (Section 3.1.5) व Schedule of Charges (01 Sep 2025)',
+    additionalSources: [
+      {
+        label: 'Jio Payments Bank: Schedule of Charges w.e.f. 01 Sep 2025 (Mobile Banking PIN Generation: Nil)',
+        url: 'https://www.jiopayments.bank.in/docs/interest-rates-and-service-charges/new-schedule-of-charges-and-transaction-limits-01-sep-2025.pdf',
+      },
+      {
+        label: 'Jio Payments Bank: Debit Cards जानकारी (jiopayments.bank.in/cards/)',
+        url: 'https://www.jiopayments.bank.in/cards/',
+      },
+      {
+        label: 'Jio Payments Bank: आधिकारिक FAQs — JioFinance / MyJio App कार्ड नियंत्रण (jiopayments.bank.in/faqs/)',
+        url: 'https://www.jiopayments.bank.in/faqs/',
+      },
+      {
+        label: 'Jio Payments Bank: Contact Us — टोल-फ्री 1800 890 7070 व we.care@jiopayments.bank.in',
+        url: 'https://www.jiopayments.bank.in/contact-us/',
+      },
+      {
+        label: 'Jio Payments Bank: Grievance Redressal (jiopayments.bank.in/grievance-redressal/)',
+        url: 'https://www.jiopayments.bank.in/grievance-redressal/',
+      },
+    ],
+    prerequisites: [
+      'Debit Card Issuance Policy V2.1 (Section 3.1.5, समीक्षा 11 अप्रैल 2026): डेबिट कार्ड के उपयोग के लिए 4-अंकीय गोपनीय PIN ग्राहक द्वारा Mobile App (JioFinance / MyJio App), Internet Banking या Interactive Voice Response (IVR) माध्यम से जनरेट किया जा सकता है।',
+      'Schedule of Charges (w.e.f. 01 Sep 2025): Physical RuPay Platinum Debit Card वेरिएंट्स के लिए आधिकारिक शुल्क सूची में "Pin Generation - Mobile Banking: Nil" दर्ज है।',
+      'JioFinance / MyJio App कार्ड नियंत्रण (jiopayments.bank.in/faqs/): आधिकारिक FAQs के अनुसार डेबिट कार्ड विवरण "profile" के अंतर्गत, ट्रांज़ैक्शन सीमाएँ "card preferences" → "card controls" के अंतर्गत और कार्ड block/unblock "Card preferences" → "service requests" के अंतर्गत उपलब्ध हैं।',
+      'आधिकारिक वेबसाइट व हेल्पलाइन स्पष्टीकरण (jiopayments.bank.in/contact-us/): बैंक की वर्तमान आधिकारिक वेबसाइट https://www.jiopayments.bank.in/ है, टोल-फ्री हेल्पलाइन 1800 890 7070 (18008907070) और ईमेल we.care@jiopayments.bank.in है। (ध्यान दें: 1800 890 7070 कस्टमर केयर हेल्पलाइन है, मिस्ड-कॉल बैलेंस नंबर नहीं; पुराना 1800-889-1000 jiopayments.bank.in पर प्रकाशित नहीं है।)',
+    ],
+    // jiopayments.bank.in does NOT publish step-by-step JioFinance/MyJio App UI clicks or IVR prompt trees;
+    // keep steps empty so no fabricated HowTo schema is emitted.
+    steps: [],
+    undocumented: [
+      'JioFinance या MyJio App के अंदर Debit Card PIN सेट/रीसेट करने के स्क्रीन-दर-स्क्रीन UI क्लिक आधिकारिक FAQs या नीति PDF में प्रकाशित नहीं हैं।',
+      'IVR मोड से Debit Card PIN जनरेट करने का चरण-दर-चरण फोन प्रॉम्प्ट क्रम प्रकाशित नहीं है।',
+      'Virtual RuPay Platinum Debit Card के लिए अलग ATM PIN आवश्यक है या नहीं, यह आधिकारिक पेजों पर स्पष्ट नहीं किया गया है।',
+      'jiopayments.bank.in पर कोई missed-call balance enquiry नंबर प्रकाशित नहीं है — FAQs के अनुसार बैलेंस MyJio App या JioFinance App (MPIN/biometric) से देखा जाता है, और 1800 890 7070 आधिकारिक टोल-फ्री हेल्पलाइन है (1800-889-1000 jiopayments.bank.in पर प्रकाशित नहीं है)।',
+    ],
+    troubleshooting: [
+      {
+        q: 'JioFinance या MyJio App में Debit Card विकल्प कहाँ दिखते हैं?',
+        a: 'jiopayments.bank.in/faqs/ के अनुसार JioFinance या MyJio App में डेबिट कार्ड विवरण "profile" के अंतर्गत, ट्रांज़ैक्शन सीमाएँ "card preferences" → "card controls" में और कार्ड block/unblock "Card preferences" → "service requests" में मिलते हैं। PIN सेटअप के सटीक इन-ऐप स्क्रीन विकल्प प्रकाशित न होने पर ऐप में दिए निर्देश देखें या 1800 890 7070 पर सहायता लें।',
+      },
+      {
+        q: 'Jio Payments Bank Mobile Banking से PIN जनरेट करने का आधिकारिक शुल्क क्या है?',
+        a: '1 सितंबर 2025 से प्रभावी आधिकारिक Schedule of Charges में Physical RuPay Platinum Debit Card वेरिएंट्स के लिए "Pin Generation - Mobile Banking: Nil" दर्ज है। अन्य किसी माध्यम के शुल्क के लिए आधिकारिक शुल्क सूची या 1800 890 7070 से पुष्टि करें।',
+      },
+      {
+        q: 'सहायता के लिए Jio Payments Bank का सही टोल-फ्री नंबर और ईमेल क्या है?',
+        a: 'jiopayments.bank.in/contact-us/ के अनुसार आधिकारिक टोल-फ्री हेल्पलाइन 1800 890 7070 और ईमेल we.care@jiopayments.bank.in है। (डेटासेट में पुराना 1800-889-1000 लाइव jiopayments.bank.in पर प्रकाशित नहीं है।) कॉल या ईमेल पर कभी OTP, MPIN या ATM PIN साझा न करें।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Jio Payments Bank Debit Card PIN किन माध्यमों से बनाया जा सकता है?',
+        a: 'Jio Payments Bank की Debit Card Issuance Policy V2.1 (Section 3.1.5, अंतिम समीक्षा 11 अप्रैल 2026) के अनुसार ग्राहक Mobile App (JioFinance / MyJio App), Internet Banking और Interactive Voice Response (IVR) माध्यम से 4-अंकीय गोपनीय PIN जनरेट कर सकते हैं।',
+      },
+      {
+        q: 'Jio Payments Bank में Mobile Banking से Debit Card PIN बनाने का शुल्क क्या है?',
+        a: 'आधिकारिक Schedule of Charges (w.e.f. 01 Sep 2025) में Physical RuPay Platinum Debit Card वेरिएंट्स के लिए "Pin Generation - Mobile Banking: Nil" प्रकाशित है। अन्य किसी शुल्क या अपडेट के लिए jiopayments.bank.in पर ताज़ा शुल्क सूची देखें।',
+      },
+      {
+        q: 'क्या jiopayments.bank.in पर JioFinance / MyJio App या IVR के चरण-दर-चरण PIN स्टेप्स प्रकाशित हैं?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक पेजों व PDF पर JioFinance/MyJio App के अंदर के सटीक PIN सेटअप क्लिक, IVR प्रॉम्प्ट क्रम या Virtual RuPay Platinum Debit Card के लिए अलग ATM PIN की आवश्यकता प्रकाशित नहीं है। सहायता के लिए आधिकारिक टोल-फ्री 1800 890 7070 या we.care@jiopayments.bank.in पर संपर्क करें।',
+      },
+      {
+        q: 'Jio Payments Bank की आधिकारिक वेबसाइट और हेल्पलाइन क्या है — क्या 1800 890 7070 मिस्ड-कॉल नंबर है?',
+        a: 'वर्तमान आधिकारिक वेबसाइट https://www.jiopayments.bank.in/ है। 1800 890 7070 आधिकारिक टोल-फ्री कस्टमर केयर हेल्पलाइन है (ईमेल: we.care@jiopayments.bank.in), न कि मिस्ड-कॉल बैलेंस नंबर — FAQs के अनुसार बैलेंस MyJio App या JioFinance App से MPIN/biometric द्वारा देखा जाता है।',
+      },
+    ],
+    metaDescription:
+      'जियो पेमेंट्स बैंक (Jio Payments Bank) ATM PIN: नीति V2.1 में JioFinance/MyJio App, Net Banking व IVR, शुल्क Nil (Sep 2025); 1800 890 7070।',
+    contextNote: {
+      text: 'आधिकारिक डोमेन व हेल्पलाइन स्पष्टीकरण: Jio Payments Bank की वर्तमान आधिकारिक वेबसाइट https://www.jiopayments.bank.in/ है और टोल-फ्री हेल्पलाइन 1800 890 7070 है (पुराना 1800-889-1000 लाइव साइट पर प्रकाशित नहीं है)।',
+      sourceUrl: 'https://www.jiopayments.bank.in/contact-us/',
+      checkedOn: '2026-12-13',
+    },
+  },
 };
 
 /**

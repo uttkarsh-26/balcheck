@@ -26,6 +26,497 @@ interface MobileRegistrationGuide {
 }
 
 export function getMobileRegistrationGuide(bank: Bank): MobileRegistrationGuide | undefined {
+  if (bank.slug === 'bob') {
+    // Official public sources verified 2026-12-13 (balcheck-wave5a-verified-20261213.json):
+    // - https://bankofbaroda.bank.in/banking-mantra/savings/articles/how-to-link-mobile-number-with-bank-account
+    //   (Domestic resident customers: Home/base branch + "Mobile Number Updation" form downloadable from
+    //    https://bobibanking.bankofbaroda.bank.in/ + valid KYC/ID proof; reflects in 24 hours; zero fee; max 1 number/account;
+    //    NRIs: IB, MB apps, base/overseas branch, or courier certified originals to base branch / NRI RLBO, Gandhinagar)
+    // - https://bobworld.bankofbaroda.bank.in/ (bob World / Baroda Connect / ATM are for MB/IB registration with already-registered mobile, NOT primary CBS account mobile change)
+    // - https://bankofbaroda.bank.in/faqs/digital-banking
+    // - https://bobibanking.bankofbaroda.bank.in/corp/L001/additionalfiles/FAQ.pdf
+    // - https://bankofbaroda.bank.in/contact-us (Toll-Free 1800 5000, 1800 5700)
+    // Evidence limits:
+    // - Online or ATM self-service mobile number registration/change is NOT offered for domestic resident customers.
+    // - Exact list of accepted KYC/ID proof documents is not specified on the Banking Mantra guide.
+    const steps = [
+      {
+        name: 'Mobile Number Updation फॉर्म डाउनलोड करें या होम शाखा से लें',
+        text: 'Bank of Baroda के आधिकारिक गाइड के अनुसार घरेलू (domestic resident) ग्राहकों को खाते का मोबाइल नंबर जोड़ने या बदलने के लिए अपनी Home/Base Branch जाना होता है। "Mobile Number Updation" फॉर्म https://bobibanking.bankofbaroda.bank.in/ से डाउनलोड किया जा सकता है या शाखा से प्राप्त करें।',
+      },
+      {
+        name: 'वैध KYC/ID प्रूफ के साथ होम/बेस शाखा में जमा करें',
+        text: 'भरा हुआ Mobile Number Updation फॉर्म और वैध KYC/ID प्रूफ अपनी Home/Base Branch में जमा करें। आधिकारिक FAQ के अनुसार इस अपडेट के लिए कोई शुल्क (zero charge / ₹0 शुल्क) नहीं लिया जाता, एक खाते में अधिकतम 1 मोबाइल नंबर पंजीकृत हो सकता है, और अपडेट के बाद परिवर्तन दिखने में 24 घंटे लगते हैं।',
+      },
+      {
+        name: 'NRI विकल्प व bob World / ATM अंतर समझें',
+        text: 'NRI ग्राहक Internet Banking, Mobile Banking apps, base/overseas branch या प्रमाणित मूल दस्तावेज़ base branch / NRI RLBO, Gandhinagar को कूरियर करके नंबर अपडेट कर सकते हैं। घरेलू ग्राहकों के लिए bob World, Baroda Connect (bob World Internet) या ATM केवल पहले से पंजीकृत मोबाइल से Mobile/Internet Banking सक्रियण हेतु हैं — इनसे खाते का प्राथमिक CBS मोबाइल नंबर नहीं बदलता।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Bank of Baroda (BoB) में घरेलू ग्राहकों के लिए मोबाइल नंबर कैसे लिंक या अपडेट करें?',
+        a: 'आधिकारिक bankofbaroda.bank.in गाइड के अनुसार घरेलू (domestic resident) ग्राहकों को अपनी Home/Base Branch जाकर "Mobile Number Updation" फॉर्म (https://bobibanking.bankofbaroda.bank.in/ से डाउनलोड योग्य) और वैध KYC/ID प्रूफ जमा करना होता है।',
+      },
+      {
+        q: 'क्या घरेलू ग्राहक bob World ऐप, Baroda Connect या BoB ATM से खाते का मोबाइल नंबर बदल सकते हैं?',
+        a: 'नहीं। bob World, Baroda Connect (bob World Internet) और ATM विकल्प केवल पहले से पंजीकृत मोबाइल नंबर के माध्यम से Mobile Banking या Internet Banking पंजीकरण/सक्रियण के लिए हैं। घरेलू ग्राहकों के लिए खाते का प्राथमिक CBS मोबाइल नंबर ऑनलाइन या ATM से बदलने की सुविधा नहीं है — इसके लिए Home/Base Branch जाना आवश्यक है।',
+      },
+      {
+        q: 'BoB मोबाइल नंबर अपडेट होने में कितना समय लगता है और शुल्क कितना है?',
+        a: 'bankofbaroda.bank.in के आधिकारिक FAQ नियमों के अनुसार मोबाइल नंबर अपडेट होने के बाद 24 घंटे में प्रतिबिंबित (reflect) होता है और इसके लिए कोई शुल्क (zero charge / no fee) नहीं है। एक खाते से अधिकतम 1 मोबाइल नंबर लिंक किया जा सकता है।',
+      },
+      {
+        q: 'NRI ग्राहक Bank of Baroda में अपना मोबाइल नंबर कैसे अपडेट कर सकते हैं?',
+        a: 'आधिकारिक गाइड के अनुसार NRI ग्राहक Internet Banking, Mobile Banking apps, base/overseas branch में जाकर या प्रमाणित मूल दस्तावेज़ अपने base branch अथवा NRI RLBO, Gandhinagar को कूरियर करके मोबाइल नंबर अपडेट कर सकते हैं।',
+      },
+      {
+        q: 'BoB में कौन-से सटीक KYC/ID दस्तावेज़ स्वीकार होते हैं?',
+        a: 'आधिकारिक Banking Mantra गाइड में "valid KYC/ID proof" का उल्लेख है, लेकिन स्वीकार्य दस्तावेज़ों की सटीक सूची वहाँ प्रकाशित नहीं की गई है। अपनी Home Branch या टोल-फ्री 1800 5000 / 1800 5700 से आवश्यक दस्तावेज़ की पुष्टि करें।',
+      },
+      {
+        q: 'Bank of Baroda के आधिकारिक टोल-फ्री हेल्पलाइन नंबर क्या हैं?',
+        a: 'bankofbaroda.bank.in/contact-us पर आधिकारिक टोल-फ्री नंबर 1800 5000 और 1800 5700 प्रकाशित हैं (डेटासेट में दर्ज अन्य नंबर 1800-258-4435 है)। कॉल पर कभी भी OTP, ATM PIN या पासवर्ड साझा न करें।',
+      },
+    ];
+    return {
+      description: 'बैंक ऑफ बड़ौदा (BoB) में मोबाइल नंबर अपडेट: Home Branch में Mobile Number Updation फॉर्म, 24 घंटे, कोई शुल्क नहीं। टोल-फ्री 1800 5000।',
+      quickAnswer: 'Bank of Baroda (BoB) के आधिकारिक गाइड (bankofbaroda.bank.in) के अनुसार घरेलू ग्राहकों को खाते का मोबाइल नंबर जोड़ने/बदलने के लिए Home/Base Branch में "Mobile Number Updation" फॉर्म (bobibanking.bankofbaroda.bank.in से डाउनलोड योग्य) व वैध KYC/ID प्रूफ जमा करना होता है — अपडेट में 24 घंटे लगते हैं, कोई शुल्क नहीं (zero charge) और प्रति खाता अधिकतम 1 नंबर। bob World / ATM से केवल MB/IB पंजीकरण होता है, प्राथमिक CBS मोबाइल बदलाव नहीं।',
+      context: 'Bank of Baroda एक public sector bank है। बैंक की आधिकारिक Banking Mantra गाइड और bob World नीति के अनुसार घरेलू ग्राहकों के लिए प्राथमिक CBS मोबाइल नंबर Home/Base Branch से अपडेट होता है, जबकि NRI ग्राहकों के लिए Internet/Mobile Banking व NRI RLBO, Gandhinagar कूरियर विकल्प उपलब्ध हैं। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'बैंक के आधिकारिक FAQ के अनुसार प्रति खाता अधिकतम 1 मोबाइल नंबर पंजीकृत हो सकता है, कोई शुल्क नहीं (zero charge) और अपडेट के 24 घंटे में प्रभावी होता है।',
+        'पंजीकृत मोबाइल होने के बाद ही bob World Mobile Banking, Baroda Connect Internet Banking और मिस्ड-कॉल सेवाओं (9966066511 / 9966066621) का उपयोग संभव है।',
+      ],
+      evidenceDisclosure: 'bankofbaroda.bank.in के अनुसार घरेलू ग्राहकों के लिए ऑनलाइन या ATM से खाते का प्राथमिक CBS मोबाइल नंबर बदलने की self-service सुविधा उपलब्ध नहीं है (Home/Base Branch अनिवार्य है) और Banking Mantra गाइड में स्वीकार्य KYC/ID दस्तावेज़ों की सटीक सूची प्रकाशित नहीं है। bob World/ATM केवल पहले से पंजीकृत मोबाइल पर डिजिटल बैंकिंग सक्रियण के लिए हैं। OTP, PIN और password किसी को न बताएं।',
+      supportCard: {
+        heading: '🎧 आधिकारिक Bank of Baroda संपर्क (bankofbaroda.bank.in/contact-us)',
+        primaryPhone: '1800-5000',
+        note: 'आधिकारिक टोल-फ्री: 1800 5000 / 1800 5700 (डेटासेट रिकॉर्ड: 1800-258-4435) · फॉर्म पोर्टल: bobibanking.bankofbaroda.bank.in।',
+      },
+      evidenceScope: 'BoB phone number record',
+      sources: [
+        { href: 'https://bankofbaroda.bank.in/banking-mantra/savings/articles/how-to-link-mobile-number-with-bank-account', label: 'BoB: How to Link Mobile Number with Bank Account (24h, जीरो शुल्क, 1 नंबर/खाता, NRI विकल्प)' },
+        { href: 'https://bobibanking.bankofbaroda.bank.in/', label: 'BoB: Mobile Number Updation फॉर्म पोर्टल (bobibanking.bankofbaroda.bank.in)' },
+        { href: 'https://bobworld.bankofbaroda.bank.in/', label: 'BoB: bob World Mobile Banking (पहले से पंजीकृत मोबाइल शर्त)' },
+        { href: 'https://bankofbaroda.bank.in/faqs/digital-banking', label: 'BoB: Digital Banking FAQs' },
+        { href: 'https://bobibanking.bankofbaroda.bank.in/corp/L001/additionalfiles/FAQ.pdf', label: 'BoB: Internet Banking FAQ PDF' },
+        { href: 'https://bankofbaroda.bank.in/contact-us', label: 'BoB: Contact Us (1800 5000 / 1800 5700)' },
+      ],
+    };
+  }
+
+  if (bank.slug === 'odisha-grameen') {
+    // Official public sources verified 2026-12-13 (balcheck-wave5a-verified-20261213.json):
+    // - https://odishabank.bank.in/ (amalgamated Odisha Gramya Bank + Utkal Grameen Bank w.e.f. 2025-05-01, sponsored by Indian Overseas Bank)
+    // - https://odishabank.bank.in/sms-alerts ("Register your mobile number in your Bank account... For further details, contact the nearest Branch.")
+    // - https://odishabank.bank.in/net-banking (ebank.ogb.bank.in/RetailBanking/ & Mobile Banking self-reg requires already-registered mobile)
+    // - https://odishabank.bank.in/mobile-banking
+    // - https://odishabank.bank.in/head-office (Toll-Free 18002022505, Nodal Officer 0674-2353008, ATM Disputes/Card Block 18002022505 / 0674-2916147, Head Office 0674-2353001, customerservice@odishabank.bank.in / ogbho@odishabank.bank.in)
+    // - Note: older /contactus page (source of 033-69026902 in banks.ts) now returns Page Not Found.
+    // Evidence limits:
+    // - Branch-only per /sms-alerts; NO online, ATM, SMS, or app-based self-service mobile number registration or change channel.
+    // - NO downloadable mobile number registration/update PDF form on odishabank.bank.in.
+    // - NO required KYC documents list, turnaround time, or SMS alert charges published on /sms-alerts.
+    const steps = [
+      {
+        name: 'अपनी नजदीकी Odisha Grameen Bank शाखा से संपर्क करें (Branch-Only)',
+        text: 'आधिकारिक odishabank.bank.in/sms-alerts पेज स्पष्ट कहता है कि अपने बैंक खाते में मोबाइल नंबर पंजीकृत कराने और विस्तृत प्रक्रिया के लिए अपनी नजदीकी शाखा (nearest Branch) से संपर्क करें। odishabank.bank.in पर कोई ऑनलाइन, ATM, SMS या ऐप-आधारित self-service मोबाइल अपडेट चैनल प्रकाशित नहीं है।',
+      },
+      {
+        name: 'आवश्यक फॉर्म, KYC दस्तावेज़, शुल्क और समय शाखा से पूछें',
+        text: 'odishabank.bank.in पर डाउनलोड करने योग्य मोबाइल नंबर अपडेट PDF फॉर्म, आवश्यक KYC दस्तावेज़ों की सूची, अपडेट में लगने वाला समय या SMS अलर्ट शुल्क प्रकाशित नहीं हैं। अपनी नजदीकी शाखा या टोल-फ्री 18002022505 पर जाने से पहले पुष्टि कर लें।',
+      },
+      {
+        name: 'Net Banking / Mobile Banking सक्रियण और खाता मोबाइल अपडेट का अंतर समझें',
+        text: 'odishabank.bank.in/net-banking के अनुसार OGB Net Banking (ebank.ogb.bank.in/RetailBanking/) और Mobile Banking में डेबिट कार्ड या शाखा के ज़रिए self-registration होता है, लेकिन इसके लिए पहले से पंजीकृत मोबाइल नंबर आवश्यक है — इनसे खाते का प्राथमिक मोबाइल नंबर नहीं बदलता।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Odisha Grameen Bank (OGB) में मोबाइल नंबर कैसे रजिस्टर या अपडेट करें?',
+        a: 'आधिकारिक odishabank.bank.in/sms-alerts के अनुसार खाते में मोबाइल नंबर पंजीकृत करने या बदलने के लिए अपनी नजदीकी Odisha Grameen Bank शाखा (nearest Branch) से संपर्क करना आवश्यक है। सहायता के लिए आधिकारिक टोल-फ्री 18002022505 पर कॉल कर सकते हैं।',
+      },
+      {
+        q: 'क्या Odisha Grameen Bank में ऑनलाइन, ATM, SMS या ऐप से मोबाइल नंबर बदला जा सकता है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए odishabank.bank.in पेजों पर ऑनलाइन, ATM, SMS या मोबाइल ऐप से खाते का मोबाइल नंबर जोड़ने/बदलने का कोई self-service विकल्प प्रकाशित नहीं है। OGB Net Banking (ebank.ogb.bank.in/RetailBanking/) और Mobile Banking स्वयं-पंजीकरण के लिए पहले से पंजीकृत मोबाइल आवश्यक है।',
+      },
+      {
+        q: 'क्या odishabank.bank.in पर मोबाइल नंबर अपडेट फॉर्म PDF, KYC सूची, शुल्क या समय प्रकाशित है?',
+        a: 'नहीं। odishabank.bank.in/sms-alerts पर कोई डाउनलोड करने योग्य PDF फॉर्म, आवश्यक KYC दस्तावेज़ों की सूची, turnaround time या SMS अलर्ट शुल्क प्रकाशित नहीं है। सटीक जानकारी अपनी नजदीकी शाखा से प्राप्त करें।',
+      },
+      {
+        q: 'Odisha Gramya Bank और Utkal Grameen Bank के पुराने ग्राहकों के लिए क्या स्थिति है?',
+        a: 'odishabank.bank.in के अनुसार 1 मई 2025 से Odisha Gramya Bank और Utkal Grameen Bank के विलय से Odisha Grameen Bank बना है (प्रायोजक बैंक: Indian Overseas Bank)। मोबाइल नंबर पंजीकरण/अपडेट के लिए अपनी नजदीकी OGB शाखा से संपर्क करें।',
+      },
+      {
+        q: 'Odisha Grameen Bank का वर्तमान टोल-फ्री हेल्पलाइन और नोडल अधिकारी नंबर क्या है?',
+        a: 'लाइव odishabank.bank.in हेडर और /head-office पेज पर आधिकारिक टोल-फ्री नंबर 18002022505, नोडल अधिकारी 0674-2353008, Head Office 0674-2353001, ATM विवाद/कार्ड ब्लॉक 18002022505 / 0674-2916147 और ईमेल customerservice@odishabank.bank.in व ogbho@odishabank.bank.in प्रकाशित हैं।',
+      },
+      {
+        q: 'पुराने रिकॉर्ड में दिखने वाले 033-69026902 नंबर की क्या स्थिति है?',
+        a: '033-69026902 पुराने /contactus पेज से दर्ज था, जो 2026-12-13 की लाइव जांच में Page Not Found लौटाता है। वर्तमान आधिकारिक सहायता के लिए लाइव वेबसाइट पर प्रकाशित टोल-फ्री 18002022505 या नोडल अधिकारी 0674-2353008 का उपयोग करें।',
+      },
+    ];
+    return {
+      description: 'ओडिशा ग्रामीण बैंक (odishabank.bank.in) मोबाइल नंबर रजिस्ट्रेशन: केवल शाखा प्रक्रिया, टोल-फ्री 18002022505 व नोडल 0674-2353008।',
+      quickAnswer: 'Odisha Grameen Bank के आधिकारिक SMS Alerts पेज (odishabank.bank.in/sms-alerts) के अनुसार खाते में मोबाइल नंबर पंजीकृत करने के लिए अपनी नजदीकी शाखा (nearest Branch) से संपर्क करना होता है — कोई ऑनलाइन, ATM, SMS या ऐप self-service प्रक्रिया प्रकाशित नहीं है। लाइव आधिकारिक टोल-फ्री: 18002022505, नोडल अधिकारी: 0674-2353008।',
+      context: 'Odisha Grameen Bank एक regional rural bank है, जो 1 मई 2025 को Odisha Gramya Bank और Utkal Grameen Bank के विलय से बना (प्रायोजक: Indian Overseas Bank)। लाइव odishabank.bank.in हेडर व /head-office पर टोल-फ्री 18002022505 प्रकाशित है (पुराना /contactus पेज Page Not Found लौटाता है)। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'odishabank.bank.in/sms-alerts के अनुसार खाते में मोबाइल नंबर पंजीकृत होने पर सभी वित्तीय लेन-देन के SMS अलर्ट प्राप्त किए जा सकते हैं।',
+        'OGB Net Banking (ebank.ogb.bank.in/RetailBanking/) और Mobile Banking के self-registration के लिए भी पहले से पंजीकृत मोबाइल आवश्यक है।',
+      ],
+      evidenceDisclosure: 'odishabank.bank.in पर ऑनलाइन, ATM, SMS या ऐप से मोबाइल नंबर जोड़ने/बदलने का कोई self-service चैनल, डाउनलोड करने योग्य PDF फॉर्म, KYC दस्तावेज़ सूची, लगने वाला समय (turnaround time) या SMS अलर्ट शुल्क प्रकाशित नहीं है। OTP, PIN और password किसी को न बताएं।',
+      supportCard: {
+        heading: '🎧 आधिकारिक Odisha Grameen Bank संपर्क (odishabank.bank.in/head-office)',
+        primaryPhone: '1800-202-2505',
+        note: 'टोल-फ्री: 18002022505 · नोडल अधिकारी: 0674-2353008 · ATM विवाद/कार्ड ब्लॉक: 18002022505 / 0674-2916147 · Head Office: 0674-2353001 · ईमेल: customerservice@odishabank.bank.in, ogbho@odishabank.bank.in। (नोट: पुराना /contactus पेज Page Not Found है।)',
+      },
+      evidenceScope: 'Odisha Grameen phone number record',
+      sources: [
+        { href: 'https://odishabank.bank.in/sms-alerts', label: 'OGB: SMS Alerts (शाखा-आधारित मोबाइल नंबर पंजीकरण)' },
+        { href: 'https://odishabank.bank.in/head-office', label: 'OGB: Head Office व आधिकारिक संपर्क (18002022505, 0674-2353008)' },
+        { href: 'https://odishabank.bank.in/net-banking', label: 'OGB: Net Banking (ebank.ogb.bank.in/RetailBanking/)' },
+        { href: 'https://odishabank.bank.in/mobile-banking', label: 'OGB: Mobile Banking जानकारी' },
+        { href: 'https://odishabank.bank.in/', label: 'OGB: आधिकारिक वेबसाइट व 1 मई 2025 विलय संदर्भ' },
+      ],
+    };
+  }
+
+  if (bank.slug === 'psb') {
+    // Official public sources verified 2026-12-13 (balcheck-wave5a-verified-20261213.json):
+    // - https://punjabandsind.bank.in/system/uploads/document/2150_2025103012013676759.pdf
+    //   (Official PSB UnIC & UPI FAQs: mobile number must be registered/updated in CBS — SMSREG updated by branch)
+    // - https://punjabandsind.bank.in/content/sms-banking-how-to-use (SMS Banking 9773056161 / 8082656161; card block 8828554038 — requires registered mobile)
+    // - https://punjabandsind.bank.in/content/psb-unic-digital-banking (PSB UnIC https://psbunic.punjabandsind.bank.in/PSB/#/nliLanding requires already-registered mobile for SIM binding & registration via Bank Token, Debit Card, or Aadhaar)
+    // - https://punjabandsind.bank.in/content/retail-mobile-banking
+    // - https://punjabandsind.bank.in/content/retail-internet-banking
+    // - https://punjabandsind.bank.in/content/applicationforms (no dedicated mobile-number update PDF)
+    // - https://punjabandsind.bank.in/content/customer-care
+    // - https://punjabandsind.bank.in/ (Toll-Free 1800-419-8300)
+    // Evidence limits:
+    // - NO online, ATM, or PSB UnIC self-service flow to register or change the primary mobile number in CBS.
+    // - NO dedicated downloadable mobile number registration/update PDF form on /content/applicationforms.
+    // - NO turnaround time or fee published for mobile number update.
+    const steps = [
+      {
+        name: 'अपनी PSB शाखा में जाकर CBS (SMSREG) में मोबाइल नंबर अपडेट कराएँ',
+        text: 'आधिकारिक PSB UnIC और UPI FAQs PDF (punjabandsind.bank.in) के अनुसार आपका मोबाइल नंबर बैंक के CBS सिस्टम में शाखा द्वारा पंजीकृत/अपडेट (SMSREG updated by branch) होना आवश्यक है। मोबाइल नंबर बदलने पर भी शाखा के माध्यम से CBS रिकॉर्ड अपडेट कराना होता है।',
+      },
+      {
+        name: 'शाखा से फॉर्म, KYC दस्तावेज़, शुल्क और समय की पुष्टि करें',
+        text: 'punjabandsind.bank.in/content/applicationforms पर मोबाइल नंबर अपडेट के लिए कोई अलग डाउनलोड करने योग्य PDF फॉर्म प्रकाशित नहीं है और न ही शुल्क या लगने वाला समय (turnaround time) प्रकाशित है। अपनी शाखा या टोल-फ्री 1800-419-8300 से आवश्यक विवरण पूछें।',
+      },
+      {
+        name: 'CBS अपडेट के बाद ही PSB UnIC और SMS Banking सक्रिय करें',
+        text: 'PSB UnIC ऐप/वेब (psbunic.punjabandsind.bank.in) में SIM binding व पंजीकरण (Bank Token, Debit Card या Aadhaar द्वारा) और SMS Banking (9773056161 / 8082656161; कार्ड ब्लॉक 8828554038) दोनों पहले से CBS में पंजीकृत मोबाइल नंबर की अपेक्षा करते हैं — इनसे प्राथमिक मोबाइल नंबर नहीं बदला जाता।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Punjab & Sind Bank (PSB) में मोबाइल नंबर कैसे रजिस्टर या अपडेट करें?',
+        a: 'आधिकारिक PSB UnIC व UPI FAQs (2150_2025103012013676759.pdf) के अनुसार मोबाइल नंबर को बैंक के CBS रिकॉर्ड में शाखा के माध्यम से पंजीकृत/अपडेट (SMSREG updated by branch) कराना आवश्यक है। सहायता के लिए टोल-फ्री 1800-419-8300 पर संपर्क करें।',
+      },
+      {
+        q: 'क्या PSB UnIC ऐप, नेट बैंकिंग या ATM से खाते का प्राथमिक मोबाइल नंबर बदल सकते हैं?',
+        a: 'नहीं। 2026-12-13 को जांचे गए punjabandsind.bank.in पेजों पर CBS का प्राथमिक मोबाइल नंबर ऑनलाइन, ATM या PSB UnIC से बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है। PSB UnIC में SIM binding के लिए पहले से पंजीकृत मोबाइल नंबर जरूरी है।',
+      },
+      {
+        q: 'PSB UnIC और SMS Banking के लिए CBS (SMSREG) अपडेट क्यों आवश्यक है?',
+        a: 'PSB UnIC (psbunic.punjabandsind.bank.in) में Bank Token, Debit Card या Aadhaar के ज़रिए पंजीकरण व SIM binding के लिए और SMS Banking (9773056161 / 8082656161; कार्ड ब्लॉक 8828554038) के लिए पहले से शाखा द्वारा CBS में SMSREG अपडेट होना आवश्यक है।',
+      },
+      {
+        q: 'क्या punjabandsind.bank.in/content/applicationforms पर मोबाइल नंबर अपडेट फॉर्म PDF उपलब्ध है?',
+        a: 'नहीं। 2026-12-13 को जांचे गए /content/applicationforms पेज पर मोबाइल नंबर पंजीकरण या अपडेट के लिए कोई समर्पित डाउनलोड करने योग्य PDF फॉर्म प्रकाशित नहीं है — अपनी PSB शाखा से आवेदन प्रक्रिया लें।',
+      },
+      {
+        q: 'PSB में मोबाइल नंबर अपडेट का शुल्क और लगने वाला समय कितना है?',
+        a: 'punjabandsind.bank.in पर मोबाइल नंबर अपडेट के लिए कोई शुल्क (fee) या लगने वाला समय (turnaround time) प्रकाशित नहीं है। हम किसी तय समय या मुफ़्त सेवा का अनुमान नहीं लगाते — सटीक जानकारी अपनी शाखा या 1800-419-8300 से पूछें।',
+      },
+      {
+        q: 'Punjab & Sind Bank की आधिकारिक टोल-फ्री हेल्पलाइन क्या है?',
+        a: 'punjabandsind.bank.in के अनुसार आधिकारिक टोल-फ्री नंबर 1800-419-8300 है। कॉल या अनजान लिंक पर कभी भी OTP, ATM PIN या पासवर्ड साझा न करें।',
+      },
+    ];
+    return {
+      description: 'पंजाब एंड सिंध बैंक (PSB) मोबाइल नंबर रजिस्ट्रेशन: शाखा में CBS (SMSREG) अपडेट आवश्यक। ऑनलाइन/ATM बदलाव प्रकाशित नहीं; 1800-419-8300।',
+      quickAnswer: 'Punjab & Sind Bank (PSB) के आधिकारिक UnIC व UPI FAQs (punjabandsind.bank.in) के अनुसार खाते का मोबाइल नंबर शाखा के माध्यम से CBS (SMSREG) में पंजीकृत/अपडेट कराना आवश्यक है। ऑनलाइन, ATM या PSB UnIC से प्राथमिक मोबाइल बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है। टोल-फ्री हेल्पलाइन: 1800-419-8300।',
+      context: 'Punjab & Sind Bank एक public sector bank है। आधिकारिक PSB UnIC FAQs के अनुसार PSB UnIC (ऐप/वेब) में SIM binding तथा SMS Banking (9773056161 / 8082656161) के उपयोग से पहले शाखा द्वारा CBS में SMSREG अपडेट आवश्यक है। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'शाखा से CBS (SMSREG) अपडेट होने के बाद PSB UnIC (Bank Token, Debit Card या Aadhaar पंजीकरण) और UPI में SIM binding संभव होती है।',
+        'आधिकारिक SMS Banking (9773056161 / 8082656161; कार्ड ब्लॉक 8828554038) और मिस्ड-कॉल बैलेंस (7039035156) पहले से पंजीकृत मोबाइल पर काम करते हैं।',
+      ],
+      evidenceDisclosure: 'punjabandsind.bank.in पर CBS में प्राथमिक मोबाइल नंबर पंजीकृत या बदलने के लिए कोई ऑनलाइन, ATM या PSB UnIC self-service प्रक्रिया, /content/applicationforms पर अलग PDF फॉर्म, शुल्क (fee) या लगने वाला समय (turnaround time) प्रकाशित नहीं है। OTP, PIN और password किसी को न बताएं।',
+      supportCard: {
+        heading: '🎧 आधिकारिक Punjab & Sind Bank संपर्क (punjabandsind.bank.in)',
+        primaryPhone: '1800-419-8300',
+        note: 'आधिकारिक टोल-फ्री: 1800-419-8300 · SMS Banking: 9773056161 / 8082656161 · कार्ड ब्लॉक SMS: 8828554038।',
+      },
+      evidenceScope: 'PSB phone number record',
+      sources: [
+        { href: 'https://punjabandsind.bank.in/system/uploads/document/2150_2025103012013676759.pdf', label: 'PSB: आधिकारिक UnIC व UPI FAQs PDF (CBS SMSREG शाखा अपडेट नियम)' },
+        { href: 'https://punjabandsind.bank.in/content/sms-banking-how-to-use', label: 'PSB: SMS Banking निर्देश (9773056161 / 8082656161, 8828554038)' },
+        { href: 'https://punjabandsind.bank.in/content/psb-unic-digital-banking', label: 'PSB: UnIC Digital Banking जानकारी' },
+        { href: 'https://punjabandsind.bank.in/content/retail-mobile-banking', label: 'PSB: Retail Mobile Banking' },
+        { href: 'https://punjabandsind.bank.in/content/retail-internet-banking', label: 'PSB: Retail Internet Banking' },
+        { href: 'https://punjabandsind.bank.in/content/applicationforms', label: 'PSB: Application Forms पेज' },
+        { href: 'https://punjabandsind.bank.in/content/customer-care', label: 'PSB: Customer Care' },
+        { href: 'https://punjabandsind.bank.in/', label: 'PSB: आधिकारिक वेबसाइट व टोल-फ्री 1800-419-8300' },
+      ],
+    };
+  }
+
+  if (bank.slug === 'baroda-up-gramin') {
+    // Official public sources verified 2026-12-13 (balcheck-wave5b-verified-20261213.json):
+    // - Baroda U.P. Bank, Aryavart Bank, and Prathama U.P. Gramin Bank amalgamated into Uttar Pradesh Gramin Bank (UPGB)
+    //   w.e.f. 2025-05-01 per Gazette of India Notification CG-DL-E-07042025-262329 dated 2025-04-07.
+    // - Official domains: https://upgb.bank.in and https://ibanking.upgb.bank.in
+    // - https://upgb.bank.in/AMALGAMATION.php & https://upgb.bank.in/webdata/pdf/FAQ%20English-revised.pdf (keep registered mobile & email updated)
+    // - https://upgb.bank.in/webdata/pdf/ATM%20Onboarding.pdf (Branch/Customer must ensure mobile registered before applying for ATM card)
+    // - https://upgb.bank.in/webdata/pdf/Mobile_Banking_2025.pdf (UPGB M-Tarang requires Branch & E-Banking registration + verification SMS from registered mobile)
+    // - https://upgb.bank.in/ (Active toll-free 1800-180-0225, alternate landline 0120-682-5325; banner notes 1800-102-0304 currently non-operational due to technical reasons; 24x7 card blocking 1800-229-779 / +91 93239 90644)
+    // Evidence limits:
+    // - NO online, ATM, or SMS self-service procedure for registering or changing a mobile number on upgb.bank.in.
+    // - NO required KYC/identity documents list or turnaround time published for mobile number update at UPGB branches.
+    // - Legacy barodaupbank.in and 1800-180-7700 are NOT published on upgb.bank.in (and Miss-Call-Facility.php / sms-alert.php returned empty/no details on 2026-12-13 batch B check).
+    const steps = [
+      {
+        name: 'UPGB विलय समझें और अपनी होम/बेस शाखा में जाएँ',
+        text: 'भारत के राजपत्र अधिसूचना CG-DL-E-07042025-262329 (दिनांक 7 अप्रैल 2025) के अनुसार 1 मई 2025 से Baroda U.P. Bank, Aryavart Bank और Prathama U.P. Gramin Bank का विलय होकर Uttar Pradesh Gramin Bank (UPGB, आधिकारिक साइट upgb.bank.in) बन गया है। मोबाइल नंबर पंजीकरण या अपडेट के लिए अपनी UPGB शाखा से संपर्क करें।',
+      },
+      {
+        name: 'शाखा से फॉर्म, KYC दस्तावेज़ और लगने वाला समय पूछें',
+        text: 'upgb.bank.in पर ऑनलाइन, ATM या SMS से मोबाइल नंबर जोड़ने/बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है, और न ही आवश्यक KYC दस्तावेज़ों की सूची या turnaround time प्रकाशित है। अपनी शाखा या सक्रिय टोल-फ्री 1800-180-0225 / 0120-682-5325 से पुष्टि करें।',
+      },
+      {
+        name: 'ATM कार्ड और UPGB M-Tarang से पहले मोबाइल पंजीकरण सुनिश्चित करें',
+        text: 'आधिकारिक ATM Onboarding.pdf के अनुसार ATM कार्ड के लिए आवेदन करने से पहले खाते में मोबाइल नंबर पंजीकृत होना आवश्यक है, और Mobile_Banking_2025.pdf के अनुसार UPGB M-Tarang के लिए Branch & E-Banking पंजीकरण तथा पंजीकृत मोबाइल से सत्यापन SMS आवश्यक है।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Baroda UP Bank (अब UPGB) में मोबाइल नंबर कैसे रजिस्टर या बदलें?',
+        a: '1 मई 2025 से Baroda U.P. Bank का विलय Uttar Pradesh Gramin Bank (UPGB, upgb.bank.in) में हो चुका है (Gazette CG-DL-E-07042025-262329)। upgb.bank.in पर कोई ऑनलाइन/ATM self-service प्रक्रिया प्रकाशित नहीं है — मोबाइल नंबर पंजीकरण या अपडेट के लिए अपनी UPGB शाखा में जाएँ।',
+      },
+      {
+        q: 'क्या upgb.bank.in या ATM / SMS से Baroda UP खाते का मोबाइल नंबर बदल सकते हैं?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक upgb.bank.in पेजों व PDFs पर ऑनलाइन, ATM या SMS से मोबाइल नंबर जोड़ने या बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है।',
+      },
+      {
+        q: 'UPGB (पूर्व Baroda UP Bank) के वर्तमान सक्रिय हेल्पलाइन नंबर क्या हैं?',
+        a: 'लाइव upgb.bank.in होमपेज नोटिस के अनुसार सक्रिय टोल-फ्री नंबर 1800-180-0225 और वैकल्पिक लैंडलाइन 0120-682-5325 है (24×7 कार्ड ब्लॉकिंग: 1800-229-779 / +91 93239 90644)। आधिकारिक बैनर के अनुसार तकनीकी कारणों से 1800-102-0304 फिलहाल अस्थायी रूप से बंद (non-operational) है।',
+      },
+      {
+        q: 'पुराने रिकॉर्ड में दर्ज barodaupbank.in और 1800-180-7700 की क्या स्थिति है?',
+        a: 'विलय के बाद बैंक की आधिकारिक वेबसाइट अब upgb.bank.in (और इंटरनेट बैंकिंग ibanking.upgb.bank.in) है। पुराने 1800-180-7700 नंबर की पुष्टि लाइव upgb.bank.in पर प्रकाशित नहीं है — सहायता के लिए सक्रिय 1800-180-0225 या 0120-682-5325 उपयोग करें।',
+      },
+      {
+        q: 'UPGB शाखा में मोबाइल नंबर अपडेट के लिए कौन-से दस्तावेज़ और कितना समय लगता है?',
+        a: 'upgb.bank.in पर मोबाइल नंबर अपडेट के लिए आवश्यक KYC/पहचान दस्तावेज़ों की सूची या turnaround time प्रकाशित नहीं है। हम किसी तय समय या दस्तावेज़ सूची का अनुमान नहीं लगाते — अपनी शाखा से पुष्टि करें।',
+      },
+      {
+        q: 'ATM कार्ड और UPGB M-Tarang के लिए मोबाइल पंजीकरण क्यों ज़रूरी है?',
+        a: 'आधिकारिक ATM Onboarding.pdf के अनुसार ATM कार्ड आवेदन से पहले खाते में मोबाइल नंबर पंजीकृत होना जरूरी है, और Mobile_Banking_2025.pdf के अनुसार UPGB M-Tarang सक्रिय करने के लिए Branch & E-Banking पंजीकरण के साथ पंजीकृत मोबाइल से सत्यापन SMS भेजना होता है।',
+      },
+    ];
+    return {
+      description: 'बड़ौदा यूपी बैंक (अब UPGB — 1 मई 2025 विलय, upgb.bank.in) मोबाइल नंबर रजिस्ट्रेशन: शाखा प्रक्रिया, सक्रिय टोल-फ्री 1800-180-0225।',
+      quickAnswer: 'Baroda U.P. Bank (Aryavart Bank व Prathama U.P. Gramin Bank सहित) 1 मई 2025 से Uttar Pradesh Gramin Bank (UPGB — upgb.bank.in, Gazette CG-DL-E-07042025-262329) में विलय हो चुका है। upgb.bank.in पर ऑनलाइन/ATM/SMS मोबाइल अपडेट प्रक्रिया प्रकाशित नहीं है — मोबाइल नंबर पंजीकरण या बदलने के लिए अपनी UPGB शाखा में जाएँ। सक्रिय हेल्पलाइन: 1800-180-0225 / 0120-682-5325।',
+      context: 'Baroda UP Gramin Bank (Baroda U.P. Bank) 1 मई 2025 से Uttar Pradesh Gramin Bank (UPGB, upgb.bank.in) में विलय हो चुका है (Gazette CG-DL-E-07042025-262329 दिनांक 7 अप्रैल 2025)। आधिकारिक होमपेज बैनर के अनुसार 1800-102-0304 तकनीकी कारणों से फिलहाल non-operational है; सक्रिय संपर्क 1800-180-0225 व 0120-682-5325 हैं। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'UPGB Amalgamation FAQ (FAQ English-revised.pdf) के अनुसार नियमित अपडेट के लिए पंजीकृत मोबाइल नंबर व ईमेल अपडेट रखना आवश्यक है।',
+        'ATM Onboarding.pdf और Mobile_Banking_2025.pdf के अनुसार ATM कार्ड आवेदन व UPGB M-Tarang सक्रियण के लिए पहले से खाते में मोबाइल नंबर पंजीकृत होना आवश्यक है।',
+      ],
+      evidenceDisclosure: 'upgb.bank.in पर ऑनलाइन, ATM या SMS से मोबाइल नंबर जोड़ने/बदलने की कोई self-service प्रक्रिया, आवश्यक KYC/ID दस्तावेज़ सूची या turnaround time प्रकाशित नहीं है। पुराना डोमेन barodaupbank.in और नंबर 1800-180-7700 लाइव upgb.bank.in पर प्रकाशित नहीं हैं। OTP, PIN और password किसी को न बताएं।',
+      supportCard: {
+        heading: '🎧 आधिकारिक UPGB (पूर्व Baroda UP Bank) संपर्क (upgb.bank.in)',
+        primaryPhone: '1800-180-0225',
+        note: 'सक्रिय टोल-फ्री: 1800-180-0225 · वैकल्पिक लैंडलाइन: 0120-682-5325 · 24×7 कार्ड ब्लॉक: 1800-229-779 / +91 93239 90644। (आधिकारिक बैनर: 1800-102-0304 फिलहाल तकनीकी कारणों से बंद है।)',
+      },
+      evidenceScope: 'Baroda UP legacy phone record',
+      sources: [
+        { href: 'https://upgb.bank.in/', label: 'UPGB: आधिकारिक वेबसाइट व सक्रिय हेल्पलाइन नोटिस (1800-180-0225 / 0120-682-5325)' },
+        { href: 'https://upgb.bank.in/AMALGAMATION.php', label: 'UPGB: 1 मई 2025 विलय अधिसूचना (CG-DL-E-07042025-262329)' },
+        { href: 'https://upgb.bank.in/webdata/pdf/FAQ%20English-revised.pdf', label: 'UPGB: Amalgamation FAQ (संशोधित PDF)' },
+        { href: 'https://upgb.bank.in/webdata/pdf/ATM%20Onboarding.pdf', label: 'UPGB: ATM Onboarding दिशानिर्देश PDF' },
+        { href: 'https://upgb.bank.in/webdata/pdf/Mobile_Banking_2025.pdf', label: 'UPGB: M-Tarang Mobile Banking 2025 दिशानिर्देश PDF' },
+        { href: 'https://upgb.bank.in/cms/complaint.php', label: 'UPGB: शिकायत व संपर्क पोर्टल' },
+        { href: 'https://ibanking.upgb.bank.in/', label: 'UPGB: आधिकारिक Internet Banking पोर्टल (ibanking.upgb.bank.in)' },
+      ],
+    };
+  }
+
+  if (bank.slug === 'sbi') {
+    // Official public sources verified 2026-12-13 (balcheck-wave5b-verified-20261213.json):
+    // - https://retail.sbi.bank.in/retail/mobilenoupdateguidelines.htm
+    // - https://sbi.bank.in/documents/136/1364568/MOBILE_NO_UPDATE.pdf
+    //   (OnlineSBI Profile -> Personal Details -> Change Mobile No. via 3 official modes:
+    //    1. By OTP on both old & new numbers + SMS 'ACTIVATE <8 digit OTP value> <13 digit reference number>' to 567676 within 4 hours
+    //    2. IRATA at State Bank Group ATM: 10-digit INB reference number -> Services -> Others -> Internet Banking Request Approval
+    //    3. Approval Through Contact Center: call within next 3 working days on new mobile number only
+    //    Plus SBI ATM Registration -> Mobile Number Registration -> Change Mobile Number + 567676 within 4 hours;
+    //    Plus SBI Branch Letter of Request / first-time registration / NRI by post)
+    // - https://retail.sbi.bank.in/sbijava/retail/html/retail_sms_alert_faq_0.html
+    // - https://onlinesbi.sbi.bank.in/sbustaticweb/mobile/faq.html (FAQ #22: first register with Branch, or change through Profile Settings where applicable)
+    // - https://sbi.bank.in/web/customer-care/contact-centre & https://sbi.bank.in/web/customer-care/contact-us
+    //   (Toll-Free: 1800 1234, 1800 2100, 1800 11 2211, 1800 425 3800; Paid: 080-26599990; Unauthorised: 1800 11 1109 / 94491 12211)
+    // Evidence limits:
+    // - Self-service mobile number change inside YONO / State Bank Anywhere mobile app without visiting branch/ATM/OnlineSBI is not officially published.
+    const steps = [
+      {
+        name: 'OnlineSBI Internet Banking (Profile → Personal Details → Change Mobile No. — 3 आधिकारिक अनुमोदन विकल्प)',
+        text: 'retail.sbi.bank.in पर लॉगिन कर Profile → Personal Details → Change Mobile No. चुनें और 3 में से एक विकल्प पूरा करें: (1) पुराने व नए दोनों नंबरों पर OTP: 8-अंकीय OTP व 13-अंकीय रेफरेंस नंबर मिलने पर 4 घंटे के भीतर दोनों नंबरों से 567676 पर "ACTIVATE <8 digit OTP value> <13 digit reference number>" SMS भेजें; (2) IRATA (ATM अनुमोदन): 10-अंकीय INB रेफरेंस नंबर लेकर किसी State Bank Group ATM पर कार्ड स्वाइप कर Services → Others → Internet Banking Request Approval में दर्ज करें; (3) Contact Center अनुमोदन: अगले 3 कार्य दिवसों (3 working days) के भीतर केवल नए मोबाइल नंबर पर Contact Center से कॉल आने पर पहचान व रेफरेंस नंबर सत्यापित कराएँ।',
+      },
+      {
+        name: 'SBI ATM के माध्यम से (Registration → Mobile Number Registration → Change Mobile Number)',
+        text: 'आधिकारिक MOBILE_NO_UPDATE.pdf के अनुसार नजदीकी SBI ATM में कार्ड स्वाइप करें → Registration चुनें → ATM PIN दर्ज करें → Mobile Number Registration → Change Mobile Number चुनें → पुराना और नया मोबाइल नंबर दर्ज व पुष्टि करें → SMS में प्राप्त OTP और रेफरेंस नंबर को 4 घंटे के भीतर पुराने व नए दोनों नंबरों से निर्धारित ACTIVATE प्रारूप में 567676 पर भेजें।',
+      },
+      {
+        name: 'SBI शाखा में लिखित अनुरोध (Letter of Request)',
+        text: 'नजदीकी SBI शाखा (या पहली बार मोबाइल पंजीकरण हेतु होम शाखा; NRI ग्राहकों के लिए डाक से लिखित अनुरोध) में Letter of Request भरकर जमा करें। सत्यापन के बाद शाखा नंबर अपडेट करती है और स्थिति SMS भेजती है।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'SBI OnlineSBI Internet Banking से मोबाइल नंबर बदलने के 3 आधिकारिक तरीके क्या हैं?',
+        a: 'retail.sbi.bank.in (Profile → Personal Details → Change Mobile No.) में 3 आधिकारिक अनुमोदन विकल्प हैं: (1) दोनों नंबरों पर OTP और 4 घंटे में 567676 पर "ACTIVATE <8 digit OTP value> <13 digit reference number>" SMS; (2) IRATA — State Bank Group ATM पर Services → Others → Internet Banking Request Approval में 10-अंकीय INB रेफरेंस नंबर; (3) Contact Center — अगले 3 कार्य दिवसों में नए नंबर पर कॉल सत्यापन।',
+      },
+      {
+        q: 'SBI ATM से मोबाइल नंबर कैसे बदलें?',
+        a: 'आधिकारिक MOBILE_NO_UPDATE.pdf के अनुसार SBI ATM पर कार्ड स्वाइप कर Registration → ATM PIN → Mobile Number Registration → Change Mobile Number चुनें, पुराना व नया नंबर दर्ज करें और दोनों नंबरों पर मिले OTP व रेफरेंस नंबर को 4 घंटे के भीतर ACTIVATE प्रारूप में 567676 पर SMS करें।',
+      },
+      {
+        q: 'यदि पुराना SIM उपलब्ध न हो या पहली बार मोबाइल नंबर जोड़ना हो तो क्या करें?',
+        a: 'OnlineSBI में IRATA (SBI Group ATM पर 10-अंकीय INB रेफरेंस अनुमोदन) या Contact Center (3 कार्य दिवसों में केवल नए नंबर पर कॉल) विकल्प उपलब्ध हैं। पहली बार मोबाइल नंबर पंजीकरण या इंटरनेट बैंकिंग न होने की स्थिति में नजदीकी/होम SBI शाखा में Letter of Request जमा करें।',
+      },
+      {
+        q: 'क्या YONO या State Bank Anywhere ऐप के भीतर सीधे मोबाइल नंबर बदलने की प्रक्रिया प्रकाशित है?',
+        a: 'नहीं। बिना शाखा, ATM या OnlineSBI के केवल YONO / State Bank Anywhere ऐप के अंदर से मोबाइल नंबर बदलने की self-service प्रक्रिया प्रकाशित नहीं है (State Bank Anywhere FAQ #22 के अनुसार पहले शाखा में पंजीकरण कराएँ या लागू होने पर Profile Settings देखें)।',
+      },
+      {
+        q: '567676 पर ACTIVATE SMS कितने समय में भेजना होता है?',
+        a: 'आधिकारिक SBI गाइडलाइंस (mobilenoupdateguidelines.htm व MOBILE_NO_UPDATE.pdf) के अनुसार OTP और 13-अंकीय रेफरेंस नंबर मिलने के 4 घंटे के भीतर पुराने और नए दोनों मोबाइल नंबरों से "ACTIVATE <8 digit OTP value> <13 digit reference number>" लिखकर 567676 पर SMS भेजना आवश्यक है।',
+      },
+      {
+        q: 'SBI ग्राहक सहायता के आधिकारिक टोल-फ्री नंबर और ईमेल क्या हैं?',
+        a: 'sbi.bank.in के अनुसार टोल-फ्री नंबर 1800 1234, 1800 2100, 1800 11 2211 (1800-11-2211) और 1800 425 3800 हैं; पेड नंबर 080-26599990, अनधिकृत लेन-देन रिपोर्टिंग 1800 11 1109 / 94491 12211 और ईमेल contactcentre@sbi.co.in व customercare@sbi.co.in हैं।',
+      },
+    ];
+    return {
+      description: 'भारतीय स्टेट बैंक (SBI) मोबाइल नंबर अपडेट: OnlineSBI के 3 तरीके (567676 SMS 4 घंटे, IRATA ATM, Contact Centre 3 दिन), ATM व शाखा।',
+      quickAnswer: 'State Bank of India (SBI) के आधिकारिक sbi.bank.in / retail.sbi.bank.in निर्देशों के अनुसार मोबाइल नंबर बदलने के 3 सत्यापित माध्यम हैं: (1) OnlineSBI (Profile → Personal Details → Change Mobile No.) में OTP+567676 SMS (4 घंटे में), IRATA (ATM अनुमोदन) या Contact Center कॉल (3 कार्य दिवस); (2) SBI ATM (Registration → Mobile Number Registration → Change Mobile Number); (3) SBI शाखा में Letter of Request। टोल-फ्री: 1800 1234 / 1800 2100 / 1800 11 2211।',
+      context: 'State Bank of India एक public sector bank है। आधिकारिक sbi.bank.in व retail.sbi.bank.in दस्तावेज़ों में OnlineSBI के तीन अनुमोदन विकल्पों (OTP+567676, IRATA, Contact Center), SBI ATM और SBI शाखा की स्पष्ट प्रक्रिया प्रकाशित है। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'OnlineSBI में पुराने नंबर के बिना भी IRATA (State Bank Group ATM) या Contact Center (नए नंबर पर कॉल) से अनुमोदन का विकल्प उपलब्ध है।',
+        'पंजीकृत मोबाइल नंबर से SMS Alerts, OnlineSBI OTP और SBI Quick मिस्ड-कॉल सेवाओं का सुरक्षित उपयोग किया जा सकता है।',
+      ],
+      evidenceDisclosure: 'YONO / State Bank Anywhere मोबाइल ऐप के भीतर से बिना शाखा, ATM या OnlineSBI जाए सीधे मोबाइल नंबर बदलने की self-service प्रक्रिया प्रकाशित नहीं है (State Bank Anywhere FAQ #22 के अनुसार पहले शाखा से पंजीकरण या लागू होने पर Profile Settings देखें)। केवल आधिकारिक sbi.bank.in / retail.sbi.bank.in पोर्टल उपयोग करें; OTP, ATM PIN या पासवर्ड किसी को न बताएं।',
+      supportCard: {
+        heading: '🎧 आधिकारिक SBI Contact Centre (sbi.bank.in/web/customer-care/contact-us)',
+        primaryPhone: '1800-11-2211',
+        note: 'टोल-फ्री: 1800 1234 / 1800 2100 / 1800 11 2211 / 1800 425 3800 · पेड: 080-26599990 · अनधिकृत लेन-देन: 1800 11 1109 / 94491 12211 · ईमेल: contactcentre@sbi.co.in, customercare@sbi.co.in।',
+      },
+      evidenceScope: 'SBI phone number record',
+      sources: [
+        { href: 'https://retail.sbi.bank.in/retail/mobilenoupdateguidelines.htm', label: 'SBI: OnlineSBI Mobile Number Update Guidelines (OTP/567676, IRATA, Contact Center)' },
+        { href: 'https://sbi.bank.in/documents/136/1364568/MOBILE_NO_UPDATE.pdf', label: 'SBI: आधिकारिक MOBILE_NO_UPDATE.pdf (OnlineSBI, SBI ATM व Branch प्रक्रिया)' },
+        { href: 'https://retail.sbi.bank.in/sbijava/retail/html/retail_sms_alert_faq_0.html', label: 'SBI: Retail SMS Alert FAQ (Branch व NRI अनुरोध)' },
+        { href: 'https://onlinesbi.sbi.bank.in/sbustaticweb/mobile/faq.html', label: 'SBI: State Bank Anywhere Mobile FAQ (#22)' },
+        { href: 'https://sbi.bank.in/web/customer-care/contact-centre', label: 'SBI: Contact Centre जानकारी' },
+        { href: 'https://sbi.bank.in/web/customer-care/contact-us', label: 'SBI: Contact Us (1800 1234, 1800 2100, 1800 11 2211, 1800 425 3800)' },
+      ],
+    };
+  }
+
+  if (bank.slug === 'assam-gramin') {
+    // Official public sources verified 2026-12-13 (balcheck-wave5b-verified-20261213.json):
+    // - https://agvb.bank.in/ (Header/Footer CALL US toll-free: 1800-180-7777; Head Office email hoagb@agvb.bank.in)
+    // - https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/missed-call-banking (1800-202-3006 from bank registered mobile number)
+    // - https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/sms-banking (9278365450: BAL <A/C>, MINSTMT <A/C>, HOT <CARD> from bank registered mobile)
+    // - https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/whatsapp-banking ('Hi' to 9278365450 from bank registered mobile)
+    // - https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/mobile-banking (ATM card holders register & bind device)
+    // - https://agvb.bank.in/menu-content/get-content/services/e-kyc & /c-kyc & /others/grievance
+    // Evidence limits:
+    // - NO dedicated mobile number registration or change procedure (branch form, KYC documents, turnaround time, or ATM/online self-service availability) published on agvb.bank.in.
+    const steps = [
+      {
+        name: 'खाते में मोबाइल नंबर अपडेट के लिए अपनी AGVB शाखा से संपर्क करें',
+        text: 'Assam Gramin Vikash Bank (Assam Gramin Bank / AGVB) की आधिकारिक वेबसाइट agvb.bank.in पर खाते का मोबाइल नंबर ऑनलाइन, ATM या SMS से जोड़ने या बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है। नया नंबर पंजीकृत करने या पुराना बदलने के लिए अपनी AGVB शाखा से संपर्क करें।',
+      },
+      {
+        name: 'आवश्यक फॉर्म, KYC दस्तावेज़ और लगने वाला समय शाखा से पूछें',
+        text: 'agvb.bank.in पर मोबाइल नंबर पंजीकरण/बदलाव का कोई अलग फॉर्म, KYC दस्तावेज़ सूची या turnaround time प्रकाशित नहीं है। शाखा जाने से पहले आवश्यक दस्तावेज़ और प्रक्रिया की पुष्टि आधिकारिक टोल-फ्री हेल्पलाइन 1800-180-7777 या अपनी शाखा से कर लें।',
+      },
+      {
+        name: 'खाते में पंजीकृत मोबाइल से ही AGVB की डिजिटल सेवाएँ उपयोग करें',
+        text: 'आधिकारिक agvb.bank.in पेजों के अनुसार Missed Call Banking (1800-202-3006), SMS Banking (9278365450 पर BAL <A/C>, MINSTMT <A/C>, HOT <CARD>), WhatsApp Banking (9278365450 पर "Hi") और AGVB Mobile Banking ऐप सभी केवल बैंक में पंजीकृत मोबाइल नंबर से कार्य करते हैं।',
+      },
+    ];
+    const faqs = [
+      {
+        q: 'Assam Gramin Vikash Bank (AGVB) में मोबाइल नंबर कैसे रजिस्टर या अपडेट करें?',
+        a: 'agvb.bank.in पर ऑनलाइन, ATM या SMS से मोबाइल नंबर अपडेट करने की कोई self-service प्रक्रिया प्रकाशित नहीं है। मोबाइल नंबर पंजीकृत करने या बदलने के लिए अपनी AGVB शाखा से संपर्क करें और मार्गदर्शन के लिए टोल-फ्री 1800-180-7777 पर कॉल करें।',
+      },
+      {
+        q: 'क्या AGVB में ऑनलाइन, ATM या SMS से खाते का मोबाइल नंबर बदल सकते हैं?',
+        a: 'नहीं। 2026-12-13 को जांचे गए आधिकारिक agvb.bank.in पेजों पर खाते का मोबाइल नंबर ऑनलाइन, ATM या SMS से बदलने की कोई प्रक्रिया प्रकाशित नहीं है। इसके लिए अपनी शाखा से संपर्क करें।',
+      },
+      {
+        q: 'AGVB में पंजीकृत मोबाइल नंबर से कौन-सी आधिकारिक सेवाएँ चलती हैं?',
+        a: 'agvb.bank.in के अनुसार बैंक में पंजीकृत मोबाइल नंबर से Missed Call Balance (1800-202-3006), SMS Banking (9278365450 पर BAL <A/C>, MINSTMT <A/C>, HOT <CARD>), WhatsApp Banking (9278365450 पर "Hi") और ATM कार्ड धारकों के लिए AGVB Mobile Banking ऐप डिवाइस बाइंडिंग कार्य करती है।',
+      },
+      {
+        q: 'क्या agvb.bank.in पर मोबाइल अपडेट फॉर्म, KYC दस्तावेज़ सूची या समय-सीमा प्रकाशित है?',
+        a: 'नहीं। agvb.bank.in पर ई-केवाईसी/सी-केवाईसी मानदंड तो हैं, लेकिन मोबाइल नंबर पंजीकरण या बदलाव के लिए कोई समर्पित फॉर्म, दस्तावेज़ सूची, शुल्क या turnaround time प्रकाशित नहीं है — सटीक जानकारी अपनी शाखा से पूछें।',
+      },
+      {
+        q: 'AGVB के आधिकारिक हेल्पलाइन नंबर 1800-180-7777 और 1800-202-3006 में क्या अंतर है?',
+        a: 'agvb.bank.in हेडर व फुटर में CALL US / Contact टोल-फ्री हेल्पलाइन 1800-180-7777 प्रकाशित है, जबकि 1800-202-3006 आधिकारिक Missed Call Banking (Balance Enquiry) नंबर है। Head Office ईमेल hoagb@agvb.bank.in है।',
+      },
+      {
+        q: 'यदि AGVB का Missed Call या SMS काम न करे तो क्या करें?',
+        a: 'जांचें कि आप बैंक में पंजीकृत मोबाइल नंबर से कॉल/SMS कर रहे हैं। नंबर अपडेट या सेवा सक्रियता की पुष्टि के लिए अपनी AGVB शाखा या हेल्पलाइन 1800-180-7777 से संपर्क करें। OTP, PIN या पासवर्ड किसी से साझा न करें।',
+      },
+    ];
+    return {
+      description: 'असम ग्रामीण विकाश बैंक (AGVB, agvb.bank.in) मोबाइल नंबर रजिस्ट्रेशन: ऑनलाइन/ATM बदलाव प्रकाशित नहीं, शाखा से संपर्क करें; 1800-180-7777।',
+      quickAnswer: 'Assam Gramin Vikash Bank (AGVB — agvb.bank.in) पर ऑनलाइन, ATM या SMS से मोबाइल नंबर पंजीकरण या बदलने की कोई self-service प्रक्रिया प्रकाशित नहीं है — इसके लिए अपनी AGVB शाखा से संपर्क करें। आधिकारिक Missed Call (1800-202-3006), SMS व WhatsApp Banking (9278365450) केवल बैंक में पंजीकृत मोबाइल से काम करती हैं। टोल-फ्री हेल्पलाइन: 1800-180-7777।',
+      context: 'Assam Gramin Vikash Bank (Assam Gramin Bank / AGVB) एक regional rural bank है। agvb.bank.in पर Missed Call, SMS, WhatsApp और Mobile Banking सभी के लिए "Bank registered mobile number" अनिवार्य बताया गया है, परंतु मोबाइल अपडेट की self-service प्रक्रिया प्रकाशित नहीं है। स्रोत जांचे गए: 2026-12-13।',
+      steps,
+      faqs,
+      benefits: [
+        'पंजीकृत मोबाइल से Missed Call Balance (1800-202-3006), SMS Banking (9278365450: BAL <A/C>, MINSTMT <A/C>, HOT <CARD>) और WhatsApp Banking ("Hi" 9278365450) उपलब्ध हैं।',
+        'ATM कार्ड धारक पंजीकृत मोबाइल से AGVB Mobile Banking ऐप में डिवाइस बाइंडिंग व पंजीकरण कर सकते हैं।',
+      ],
+      evidenceDisclosure: 'agvb.bank.in पर मोबाइल नंबर पंजीकरण या बदलने की कोई समर्पित ऑनलाइन/ATM/SMS self-service प्रक्रिया, शाखा फॉर्म, KYC दस्तावेज़ सूची या लगने वाला समय (turnaround time) प्रकाशित नहीं है। सटीक प्रक्रिया के लिए अपनी AGVB शाखा से संपर्क करें। OTP, PIN और password किसी को न बताएं।',
+      supportCard: {
+        heading: '🎧 आधिकारिक AGVB संपर्क (agvb.bank.in)',
+        primaryPhone: '1800-180-7777',
+        note: 'CALL US टोल-फ्री हेल्पलाइन: 1800-180-7777 · मिस्ड-कॉल बैलेंस: 1800-202-3006 · SMS/WhatsApp: 9278365450 · Head Office ईमेल: hoagb@agvb.bank.in।',
+      },
+      evidenceScope: 'AGVB phone number record',
+      sources: [
+        { href: 'https://agvb.bank.in/', label: 'AGVB: आधिकारिक वेबसाइट व CALL US टोल-फ्री 1800-180-7777' },
+        { href: 'https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/missed-call-banking', label: 'AGVB: Missed Call Banking (1800-202-3006)' },
+        { href: 'https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/sms-banking', label: 'AGVB: SMS Banking (9278365450 — BAL, MINSTMT, HOT)' },
+        { href: 'https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/whatsapp-banking', label: 'AGVB: WhatsApp Banking (9278365450)' },
+        { href: 'https://agvb.bank.in/sub-content/banking-product/digital-and-online-banking/mobile-banking', label: 'AGVB: Mobile Banking ऐप जानकारी' },
+        { href: 'https://agvb.bank.in/menu-content/get-content/services/e-kyc', label: 'AGVB: E-KYC जानकारी' },
+        { href: 'https://agvb.bank.in/menu-content/get-content/services/c-kyc', label: 'AGVB: C-KYC जानकारी' },
+        { href: 'https://agvb.bank.in/menu-content/get-content/others/grievance', label: 'AGVB: Grievance व संपर्क' },
+      ],
+    };
+  }
+
   if (bank.slug === 'chhattisgarh-rajya') {
     // Official public sources verified 2026-12-13 (balcheck-wave4-verified-20261213.json):
     // - https://www.cgb.bank.in/ (official domain; SBI-sponsored; customer care 1800-233-2300; ATM toll-free 1800 123 6230 / 1800 833 1004; email care@cgb.bank.in; WhatsApp Banking 9289221579)

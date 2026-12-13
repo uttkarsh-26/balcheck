@@ -119,9 +119,9 @@ test('Indian Bank registration follows the policy without claiming unsupported f
 });
 
 test('unconfigured bank falls back to honest generic guidance without fabricated steps or SLA', async ({ page }) => {
-  const bank = banks.find(item => item.slug === 'sbi')!;
+  const bank = banks.find(item => item.slug === 'hdfc')!;
   expect(getMobileRegistrationGuide(bank)).toBeUndefined();
-  await gotoDom(page, '/mobile-number-registration/sbi/');
+  await gotoDom(page, '/mobile-number-registration/hdfc/');
   await expect(page.locator('[data-testid="boi-registration-guide"]')).toHaveCount(0);
   await expect(page.getByTestId('mobile-reg-generic-guidance')).toBeVisible();
   await expect(page.getByTestId('mobile-reg-safety-notice')).toBeVisible();

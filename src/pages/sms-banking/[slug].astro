@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import MoreServices from '../../components/MoreServices.astro';
 import RecordEvidence from '../../components/RecordEvidence.astro';
 import { getCanaraBalanceGuide } from '../../data/canara-balance-guide';
+import { getSmsBankingGuide } from '../../data/sms-banking-guides';
 import { hasDocumentedEvidence } from '../../lib/evidence';
 import { banks } from '../../data/banks';
 import type { Bank } from '../../data/banks';
@@ -14,6 +15,7 @@ export function getStaticPaths() {
 interface Props { bank: Bank }
 const { bank } = Astro.props;
 const canaraGuide = getCanaraBalanceGuide(bank);
+const verifiedGuide = getSmsBankingGuide(bank);
 const canaraMiniStatementText = canaraGuide ? `${canaraGuide.miniSummary}। Bank इन्हें missed call से last ${canaraGuide.transactionCount} transactions के लिए प्रकाशित करता है; यह SMS भेजने का command नहीं है।` : undefined;
 const miniSpec = bank.miniStatement;
 const isMissedCall = bank.balanceMode === 'missed-call';
@@ -43,7 +45,8 @@ const title = smsTitleOverride
   : composeTitle([`${bank.shortName} SMS Banking`, 'Official Registration & Balance Methods'], 'BalCheck');
 const h1Text = bank.slug === 'punjab-gramin' ? 'Punjab Gramin Bank Balance Check Number' : `${bank.shortName} SMS Banking`;
 const description = composeDescription(
-  `${bank.name} SMS banking guide. Official commands और registration के लिए bank website देखें। Balance enquiry: ${bank.missedCall} (${isMissedCall ? 'missed call' : 'customer care/IVR'})।`,
+  verifiedGuide?.description
+    ?? `${bank.name} SMS banking guide. Official commands और registration के लिए bank website देखें। Balance enquiry: ${bank.missedCall} (${isMissedCall ? 'missed call' : 'customer care/IVR'})।`,
 );
 const balanceText = isMissedCall
   ? `${bank.name} में registered mobile से recorded balance number ${bank.missedCall} पर missed call दें। Bank की service active होने पर balance SMS मिल सकता है।`
@@ -61,7 +64,7 @@ const serviceSteps = isMissedCall ? [
   `IVR result सुनें या bank द्वारा भेजे गए response SMS की प्रतीक्षा करें; SMS आना bank process पर निर्भर है।`,
   `मदद के लिए ${bank.customerCare} पर call करें या ${bank.website} पर current instructions देखें।`,
 ];
-const faqs = [
+const faqs = verifiedGuide?.faqs ?? [
   { q: `${bank.shortName} SMS banking कैसे use करें?`, a: `${bank.name} की balance service का recorded mode “${serviceModeLabel}” है। ऊपर दिए steps follow करें। Exact SMS command या short code के लिए ${bank.website} पर current official instructions देखें; commands bank के अनुसार बदलते हैं।` },
   { q: `${bank.shortName} balance कैसे check करें?`, a: balanceText },
   { q: `${bank.shortName} mini statement SMS कैसे मिलेगा?`, a: canaraMiniStatementText ?? (miniSpec ? `${bank.name} का documented mini-statement number ${miniSpec.number} है। Registered mobile से इसका उपयोग करें और विस्तृत जानकारी के लिए mini-statement page देखें।` : bank.missedCallAlt ? `${bank.name} के रिकॉर्ड में एक वैकल्पिक नंबर (${bank.missedCallAlt}) दर्ज है, लेकिन इसे dedicated mini-statement number के रूप में सत्यापित नहीं किया गया है। Mini statement के लिए आधिकारिक वेबसाइट ${bank.website}, ऐप, ATM या customer care ${bank.customerCare} से पुष्टि करें।` : `${bank.name} के लिए dedicated mini-statement missed-call number इस dataset में verified नहीं है। Balance number ${bank.missedCall} को mini-statement number न मानें; official app, ATM, net banking या customer care ${bank.customerCare} उपयोग करें।`) },
@@ -71,7 +74,7 @@ const faqs = [
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'HowTo', name: `${bank.shortName} balance response SMS कैसे पाएं`, description: balanceText, step: serviceSteps.map((text, index) => ({ '@type': 'HowToStep', position: index + 1, name: `Step ${index + 1}`, text })) },
+    ...(!verifiedGuide ? [{ '@type': 'HowTo', name: `${bank.shortName} balance response SMS कैसे पाएं`, description: balanceText, step: serviceSteps.map((text, index) => ({ '@type': 'HowToStep', position: index + 1, name: `Step ${index + 1}`, text })) }] : []),
     { '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
@@ -88,9 +91,89 @@ const schema = {
 
     <div class="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-6 text-white mb-6">
       <h1 class="text-h1 font-bold mb-1">{h1Text}</h1>
-      <p class="text-white text-sm">{bank.nameHindi} — recorded balance method, SMS result और safe fallback</p>
+      <p class="text-white text-sm">{verifiedGuide?.subtitleHindi ?? `${bank.nameHindi} — recorded balance method, SMS result और safe fallback`}</p>
     </div>
 
+    {verifiedGuide ? (
+    <>
+    <section data-testid="sms-banking-quick-answer" class="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-6">
+      <h2 class="text-h2 font-semibold text-blue-950 mb-2">सीधा जवाब</h2>
+      <p class="text-sm text-blue-900 leading-relaxed">{verifiedGuide.quickAnswer}</p>
+    </section>
+
+    <section data-testid="sms-banking-official-portal" class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+      <h2 class="text-h2 font-semibold text-gray-900 mb-3">{verifiedGuide.portalCta.heading}</h2>
+      <p class="text-sm text-gray-700 leading-relaxed mb-4">{verifiedGuide.portalCta.intro}</p>
+      <a href={verifiedGuide.portalCta.url}
+         target="_blank"
+         rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 bg-brand-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-brand-700 transition-colors">
+        <span>{verifiedGuide.portalCta.label}</span>
+        <span>↗</span>
+      </a>
+      <p class="text-xs text-gray-600 mt-2 leading-relaxed">{verifiedGuide.portalCta.note}</p>
+    </section>
+
+    <section data-testid="verified-sms-banking-guide" class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+      <h2 class="text-h2 font-semibold text-gray-900 mb-2">{verifiedGuide.channelsHeading}</h2>
+      <p class="text-sm text-gray-700 leading-relaxed mb-4">{verifiedGuide.channelsIntro}</p>
+      <div class="space-y-4 text-sm text-gray-700 leading-relaxed mb-5">
+        {verifiedGuide.channels.map(channel => (
+          <div class="rounded-lg bg-gray-50 p-4">
+            <h3 class="font-semibold text-gray-900 mb-1">{channel.title}</h3>
+            <p class="leading-relaxed">{channel.detail}</p>
+            {channel.href && channel.linkLabel && (
+              <p class="mt-2">
+                <a href={channel.href} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">{channel.linkLabel}</a>
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <h3 class="font-semibold text-gray-900 text-base mb-2">{verifiedGuide.servicesListedHeading}</h3>
+      <ul class="space-y-1.5 text-sm text-gray-700 mb-5">
+        {verifiedGuide.servicesListed.map(item => <li>• {item}</li>)}
+      </ul>
+
+      <div data-testid="sms-banking-evidence-limits" class="rounded-lg bg-amber-50 border border-amber-200 p-4 mb-5">
+        <h3 class="font-semibold text-amber-950 text-sm mb-2">आधिकारिक स्रोतों की सीमाएँ (जांचे गए: {verifiedGuide.checkedOn})</h3>
+        <ul class="space-y-1.5 text-sm text-amber-900 leading-relaxed">
+          {verifiedGuide.evidenceLimits.map(limit => <li>• {limit}</li>)}
+        </ul>
+      </div>
+
+      <div data-testid="sms-banking-official-sources">
+        <p class="text-sm font-semibold text-gray-900 mb-1.5">आधिकारिक स्रोत:</p>
+        <ul class="space-y-1 text-sm">
+          {verifiedGuide.sources.map(source => (
+            <li><a href={source.href} target="_blank" rel="noopener noreferrer" class="text-brand-700 underline break-all">{source.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+      <h2 class="text-h2 font-semibold mb-4">{bank.shortName} service snapshot</h2>
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <div class="rounded-lg bg-gray-50 p-3"><dt class="text-gray-500">Bank</dt><dd class="font-medium text-gray-900">{bank.name} · {bank.nameHindi}</dd></div>
+        <div class="rounded-lg bg-gray-50 p-3"><dt class="text-gray-500">Category</dt><dd class="font-medium text-gray-900">{bank.category}</dd></div>
+        <div class="rounded-lg bg-gray-50 p-3"><dt class="text-gray-500">Recorded balance mode</dt><dd class="font-medium text-gray-900">{serviceModeLabel}</dd></div>
+        <div class="rounded-lg bg-gray-50 p-3"><dt class="text-gray-500">Recorded dataset number</dt><dd class="font-medium text-gray-900">{bank.missedCall} (आधिकारिक पोर्टल पर असत्यापित)</dd></div>
+        <div class="rounded-lg bg-gray-50 p-3"><dt class="text-gray-500">Customer care record</dt><dd class="font-medium text-gray-900">{bank.customerCare}</dd></div>
+        <div class="rounded-lg bg-gray-50 p-3"><dt class="text-gray-500">Official website</dt><dd><a href={bank.website} target="_blank" rel="noopener noreferrer" class="font-medium text-brand-700 break-all">{bank.website}</a></dd></div>
+      </dl>
+    </section>
+
+    <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+      <h2 class="text-h2 font-semibold mb-3">उपयोग और सुरक्षा checklist</h2>
+      <ul class="space-y-2 text-sm text-gray-700">
+        {verifiedGuide.checklist.map(item => <li>{item}</li>)}
+      </ul>
+    </section>
+    </>
+    ) : (
+    <>
     <section class="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-6">
       <h2 class="text-h2 font-semibold text-blue-950 mb-2">सीधा जवाब</h2>
       <p class="text-sm text-blue-900 leading-relaxed">{balanceText}</p>
@@ -167,6 +250,8 @@ const schema = {
         <li><strong>5. Safe fallback:</strong> ATM, passbook, official app या {bank.website} से balance check करें।</li>
       </ol>
     </section>
+    </>
+    )}
 
     <section data-testid="service-evidence" class="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-6">
       <h2 class="text-h2 font-semibold text-amber-950 mb-2">Source और verification status</h2>

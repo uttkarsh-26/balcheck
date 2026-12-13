@@ -97,7 +97,73 @@ const schema = {
       <p class="text-white text-sm">{bank.nameHindi} — आधार लिंक कैसे करें</p>
     </div>
 
-    {guide ? (
+    {guide && guide.variant === 'verified-channels' ? (
+      <>
+        {guide.quickAnswer && (
+          <section class="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-6" data-testid="aadhaar-link-quick-answer">
+            <h2 class="text-h2 font-semibold text-blue-950 mb-2">सीधा जवाब</h2>
+            <p class="text-sm text-blue-900 leading-relaxed">{guide.quickAnswer}</p>
+          </section>
+        )}
+        {guide.amalgamationNotice && (
+          <section class="bg-amber-50 border border-amber-300 rounded-xl p-5 mb-6" data-testid="aadhaar-link-amalgamation-notice">
+            <h2 class="text-h2 font-semibold text-amber-950 mb-2">🏦 {guide.amalgamationNotice.heading}</h2>
+            <p class="text-sm text-amber-900 leading-relaxed">{guide.amalgamationNotice.body}</p>
+          </section>
+        )}
+        <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6" data-testid="verified-aadhaar-link-guide">
+          <h2 class="text-h2 font-semibold text-gray-900 mb-2">{guide.channelsHeading ?? 'Aadhaar और बैंक खाता'}</h2>
+          <p class="text-gray-700 text-sm leading-relaxed mb-4">{guide.channelsIntro ?? guide.introduction}</p>
+          {guide.channels && guide.channels.length > 0 && (
+            <div class="space-y-4 text-sm text-gray-700 leading-relaxed mb-5">
+              {guide.channels.map(channel => (
+                <div class="rounded-lg bg-gray-50 p-4">
+                  <h3 class="font-semibold text-gray-900 mb-1">{channel.title}</h3>
+                  <p class="leading-relaxed">{channel.detail}</p>
+                  {channel.href && channel.linkLabel && (
+                    <p class="mt-2">
+                      <a href={channel.href} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">{channel.linkLabel}</a>
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {guide.evidenceLimits && guide.evidenceLimits.length > 0 && (
+            <div data-testid="aadhaar-link-evidence-limits" class="rounded-lg bg-amber-50 border border-amber-200 p-4 mb-5">
+              <h3 class="font-semibold text-amber-950 text-sm mb-2">आधिकारिक स्रोतों की सीमाएँ (जांचे गए: {guide.checkedOn})</h3>
+              <ul class="space-y-1.5 text-sm text-amber-900 leading-relaxed">
+                {guide.evidenceLimits.map(limit => <li>• {limit}</li>)}
+              </ul>
+            </div>
+          )}
+
+          <div data-testid="aadhaar-link-official-sources">
+            <p class="text-sm font-semibold text-gray-900 mb-1.5">आधिकारिक स्रोत:</p>
+            <ul class="space-y-1.5 text-sm">
+              {guide.sources.map(source => (
+                <li><a class="text-brand-700 underline break-words" href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+          <h2 class="text-h2 font-semibold text-gray-900 mb-3">🧩 बैंक KYC/CBS और NPCI DBT मैपिंग का अंतर</h2>
+          <ul class="space-y-3 text-sm text-gray-700 leading-relaxed">
+            {guide.distinctions.map(item => <li class="flex gap-2"><span class="text-brand-600">•</span><span>{item}</span></li>)}
+          </ul>
+        </section>
+
+        <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+          <h2 class="text-h2 font-semibold text-gray-900 mb-3">📋 DBT स्थिति और सुरक्षा निर्देश</h2>
+          <ul class="space-y-2.5 text-sm text-gray-700 leading-relaxed">
+            {guide.guidance.map(item => <li class="flex gap-2"><span class="text-brand-600">•</span><span>{item}</span></li>)}
+          </ul>
+        </section>
+      </>
+    ) : guide ? (
       <>
         <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
           <h2 class="text-h2 font-semibold text-gray-900 mb-3">Aadhaar और बैंक खाता</h2>
@@ -174,12 +240,12 @@ const schema = {
       </div>
     </div>
 
-    {!guide && <>
+    {(!guide || guide.variant === 'verified-channels') && <>
     <!-- Related Links -->
     <div class="ads-resilient grid grid-cols-2 gap-3 mb-6">
       <a href={`/bank/${bank.slug}/`}
          class="bg-white rounded-xl border border-gray-200 p-4 text-center hover:border-brand-300 transition-colors">
-        <p class="text-xs text-gray-500 mb-1">📞 Missed Call Balance</p>
+        <p class="text-xs text-gray-500 mb-1">📞 {bank.balanceMode === 'missed-call' ? 'Missed Call Balance' : 'Balance Check'}</p>
         <p class="text-sm font-medium text-brand-700">{bank.shortName} Balance Check →</p>
       </a>
       <a href={`/customer-care/${bank.slug}/`}
@@ -189,10 +255,27 @@ const schema = {
       </a>
     </div>
 
-    <div class="bg-white rounded-xl border border-gray-200 p-4">
-      <p class="text-xs text-gray-500 font-medium mb-1">🎧 सहायता के लिए Customer Care</p>
-      <a href={`tel:${bank.customerCare}`}><PhoneNumber variant="inline" number={bank.customerCare} /></a>
-    </div>
+    {guide?.supportCard ? (
+      <div class="bg-white rounded-xl border border-gray-200 p-4" data-testid="aadhaar-link-support-card">
+        <p class="text-xs text-gray-500 font-medium mb-1">{guide.supportCard.heading}</p>
+        <a href={`tel:${guide.supportCard.primaryPhone}`}><PhoneNumber variant="inline" number={guide.supportCard.primaryPhone} /></a>
+        <p class="text-xs text-gray-600 leading-relaxed mt-2">{guide.supportCard.note}</p>
+      </div>
+    ) : (
+      <div class="bg-white rounded-xl border border-gray-200 p-4">
+        <p class="text-xs text-gray-500 font-medium mb-1">🎧 सहायता के लिए Customer Care</p>
+        <a href={`tel:${bank.customerCare}`}><PhoneNumber variant="inline" number={bank.customerCare} /></a>
+      </div>
+    )}
+
+    {guide?.variant === 'verified-channels' && (
+      <RecordEvidence
+        source={bank.verificationSource}
+        lastVerified={bank.lastVerified}
+        scope={guide.evidenceScope ?? `${bank.shortName} phone number record — balance enquiry और customer care number`}
+      />
+    )}
+
     <MoreServices bank={bank} />
     </>}
   </div>
