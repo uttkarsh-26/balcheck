@@ -1,87 +1,175 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
 import { banks, categories, categoryHindi } from '../../data/banks';
+import { indexPolicy } from '../../data/index-policy.mjs';
 
 const siteUrl = 'https://balcheck.in';
 const canonicalUrl = `${siteUrl}/balance-enquiry/`;
 
-const title = `Bank Balance Enquiry Number — भारतीय बैंकों के नंबर | BalCheck.in`;
-const description = `सभी भारतीय बैंकों के balance enquiry number एक जगह पर। ${banks.length}+ बैंकों से missed call देकर SMS में बैलेंस पाएं। मुफ़्त, 24×7।`;
+const verifiedSlugs = new Set<string>(indexPolicy.verifiedGuides['balance-enquiry'] ?? []);
+const verifiedBanks = banks.filter(b => verifiedSlugs.has(b.slug));
+const directoryBanks = banks.filter(b => !verifiedSlugs.has(b.slug));
+
+const title = `Bank Balance Enquiry — ${banks.length} बैंकों के बैलेंस चेक तरीके`;
+const description = `भारत के ${banks.length} बैंकों में खाता शेष (Account Balance) जांचने के सभी आधिकारिक तरीके — मिस्ड कॉल, टोल-फ्री IVR, *99# USSD, UPI ऐप, ATM व पासबुक।`;
+
+const faqs = [
+  {
+    q: 'बिना इंटरनेट और बिना स्मार्टफोन के बैंक बैलेंस कैसे जांचें?',
+    a: 'यदि आपका मोबाइल नंबर खाते से जुड़ा है, तो आप अपने बैंक के समर्पित मिस्ड कॉल नंबर पर कॉल कर सकते हैं या किसी भी GSM फीचर फोन से *99# (NPCI NUUP USSD सेवा) डायल करके UPI PIN की मदद से खाता शेष देख सकते हैं।',
+  },
+  {
+    q: 'Available Balance और Ledger (Total) Balance में क्या अंतर होता है?',
+    a: 'Available Balance वह राशि है जिसे आप तुरंत निकाल या खर्च कर सकते हैं। Ledger Balance में वे चेक या राशि भी शामिल हो सकती है जो अभी क्लियरिंग में है या किसी होल्ड/लीन (lien) के कारण रोकी गई है।',
+  },
+  {
+    q: 'कुछ बैंकों में मिस्ड कॉल के बजाय टोल-फ्री IVR नंबर क्यों दिया जाता है?',
+    a: 'सभी बैंक अलग मिस्ड-कॉल सर्वर नहीं चलाते। कई सहकारी, विदेशी और ग्रामीण बैंक केवल अपने टोल-फ्री या कस्टमर केयर IVR मेन्यू, मोबाइल बैंकिंग ऐप या UPI से ही बैलेंस पूछताछ की सुविधा देते हैं।',
+  },
+  {
+    q: 'बैलेंस चेक करने के बाद भी SMS न आए तो क्या जांचें?',
+    a: 'पहले सुनिश्चित करें कि आप उसी SIM से कॉल कर रहे हैं जो बैंक खाते में पंजीकृत है, फोन का SMS इनबॉक्स भरा न हो और आपने सही बैंक का वर्तमान नंबर चुना है (खासकर विलय हुए ग्रामीण बैंकों में नया उत्तराधिकारी बैंक नंबर उपयोग करें)।',
+  },
+];
 
 const schema = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Bank Balance Enquiry Numbers India",
-  "description": description,
-  "url": canonicalUrl,
-  "mainEntity": {
-    "@type": "ItemList",
-    "numberOfItems": banks.length,
-    "itemListElement": banks.map((bank, index) => ({ "@type": "ListItem", "position": index + 1, "name": bank.name, "url": `${siteUrl}/balance-enquiry/${bank.slug}/` })),
-  },
-  "breadcrumb": {
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteUrl}/` },
-      { "@type": "ListItem", "position": 2, "name": "Balance Enquiry", "item": canonicalUrl },
-    ],
-  },
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'Bank Balance Enquiry Methods & Numbers India',
+      description,
+      url: canonicalUrl,
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: banks.length,
+        itemListElement: banks.map((bank, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: `${bank.name} Balance Enquiry`,
+          url: `${siteUrl}/balance-enquiry/${bank.slug}/`,
+        })),
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Balance Enquiry', item: canonicalUrl },
+      ],
+    },
+  ],
 };
 ---
 <Layout title={title} description={description} canonical={canonicalUrl}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
   <div class="max-w-copy mx-auto px-4 py-6">
-    <nav class="text-sm text-gray-500 mb-4">
-      <a href="/" class="hover:text-brand-600">Home</a>
+    <nav class="text-sm text-gray-500 mb-4" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-brand-600">होम</a>
       <span class="mx-1">›</span>
       <span class="text-gray-700">Balance Enquiry</span>
     </nav>
 
     <div class="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-6 text-white mb-6">
-      <h1 class="text-h1 font-bold mb-2">Balance Enquiry Directory</h1>
-      <p class="text-white text-sm">भारतीय बैंकों से missed call balance enquiry — {banks.length} बैंकों के numbers</p>
+      <h1 class="text-h1 font-bold mb-2">All Bank Balance Enquiry Guide</h1>
+      <p class="text-white text-sm">मिस्ड कॉल, IVR, *99# USSD, UPI और मोबाइल बैंकिंग — {banks.length} भारतीय बैंकों में खाता शेष जांचने के पूरे तरीके</p>
     </div>
 
-    <p class="text-gray-600 text-sm mb-6">
-      अपने बैंक का balance enquiry number नीचे खोजें। Missed call देकर SMS में बैलेंस पाएं।
-      यह सेवा मुफ़्त है और 24×7 उपलब्ध है।
-    </p>
+    <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+      <h2 class="text-h2 font-semibold text-gray-900 mb-3">बैंक खाता शेष (Account Balance) जांचने के 4 प्रमुख तरीके</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <div class="rounded-lg bg-gray-50 p-3.5 border border-gray-100">
+          <h3 class="font-semibold text-gray-900 mb-1">1. मिस्ड कॉल व IVR फ़ोन बैंकिंग</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">इंटरनेट के बिना सबसे तेज़ विकल्प। जिन बैंकों का समर्पित नंबर है वहां कॉल कटने पर SMS आता है, बाकी में IVR मेन्यू से शेष सुनाया जाता है।</p>
+        </div>
+        <div class="rounded-lg bg-gray-50 p-3.5 border border-gray-100">
+          <h3 class="font-semibold text-gray-900 mb-1">2. UPI ऐप और *99# USSD</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">BHIM या बैंक UPI ऐप में "Check Balance" दबाकर UPI PIN से तुरंत शेष देखें। कीपैड फोन पर *99# डायल करके बिना डेटा बैलेंस जांचें।</p>
+        </div>
+        <div class="rounded-lg bg-gray-50 p-3.5 border border-gray-100">
+          <h3 class="font-semibold text-gray-900 mb-1">3. आधिकारिक मोबाइल व नेट बैंकिंग</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">एक से अधिक बचत, FD, RD या ओवरड्राफ्ट खातों का विवरण एक साथ देखने के लिए बैंक का आधिकारिक ऐप या पोर्टल सबसे उपयुक्त है।</p>
+        </div>
+        <div class="rounded-lg bg-gray-50 p-3.5 border border-gray-100">
+          <h3 class="font-semibold text-gray-900 mb-1">4. ATM मशीन व पासबुक प्रिंटिंग</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">जब मोबाइल नंबर लिंक न हो या SIM बंद हो, तो नजदीकी ATM के "Balance Enquiry" विकल्प या शाखा पासबुक से सही राशि जांचें।</p>
+        </div>
+      </div>
+    </section>
 
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center gap-3 justify-between rounded-xl border border-brand-200 bg-brand-50 p-4">
       <div>
-        <h2 class="text-h2 font-bold text-gray-900">सिर्फ missed call नंबर चाहिए?</h2>
-        <p class="text-xs text-gray-600 mt-0.5">सभी {banks.length} बैंकों के missed call balance enquiry numbers एक ही पेज पर।</p>
+        <h2 class="text-h2 font-bold text-gray-900">सिर्फ मिस्ड कॉल नंबर सूची चाहिए?</h2>
+        <p class="text-xs text-gray-600 mt-0.5">एक-टैप कॉल और कॉपी बटन के साथ सभी {banks.length} बैंकों के डायरेक्ट नंबर देखें।</p>
       </div>
       <a href="/missed-call/" class="shrink-0 inline-flex items-center justify-center min-h-[44px] rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-5 transition-colors">
         Missed Call Numbers →
       </a>
     </div>
 
-    {categories.map(cat => {
-      const catBanks = banks.filter(b => b.category === cat);
-      return (
-        <div class="mb-6">
-          <h2 class="text-h2 font-semibold text-gray-900 mb-3 flex items-center gap-2">
-            {cat}
-            <span class="text-sm font-normal text-gray-500">({categoryHindi[cat]})</span>
-          </h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {catBanks.map(bank => (
-              <a href={`/balance-enquiry/${bank.slug}/`}
-                 class="bg-white rounded-xl border border-gray-200 p-4 hover:border-brand-300 hover:shadow-sm transition-all">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <p class="font-medium text-gray-900 text-sm">{bank.shortName}</p>
-                    <p class="text-xs text-gray-500">{bank.nameHindi}</p>
-                  </div>
-                  <span class="text-brand-600 text-sm">→</span>
+    {verifiedBanks.length > 0 && (
+      <section class="mb-8">
+        <h2 class="text-h2 font-bold text-gray-900 mb-2">सत्यापित आधिकारिक Balance Enquiry गाइड ({verifiedBanks.length} बैंक)</h2>
+        <p class="text-xs text-gray-600 mb-3">सीधे आधिकारिक .bank.in वेबसाइटों से सत्यापित बैलेंस पूछताछ प्रक्रिया और वैकल्पिक चैनल:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {verifiedBanks.map(bank => (
+            <a href={`/balance-enquiry/${bank.slug}/`}
+               class="bg-brand-50 rounded-xl border border-brand-200 p-4 hover:border-brand-400 hover:shadow-sm transition-all">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-semibold text-gray-900 text-sm">{bank.shortName} Balance Enquiry</p>
+                  <p class="text-xs text-gray-600 mt-0.5">{bank.nameHindi} · {bank.missedCall}</p>
                 </div>
-              </a>
-            ))}
-          </div>
+                <span class="shrink-0 text-xs font-semibold text-brand-700 bg-white px-2 py-0.5 rounded border border-brand-200">Verified →</span>
+              </div>
+            </a>
+          ))}
         </div>
-      );
-    })}
+      </section>
+    )}
+
+    <section class="mb-8">
+      <h2 class="text-h2 font-bold text-gray-900 mb-2">अन्य बैंकों की Balance Enquiry सूची</h2>
+      <p class="text-xs text-gray-600 mb-4">अपना बैंक चुनकर उपलब्ध बैलेंस पूछताछ माध्यम (मिस्ड कॉल / IVR / ऐप) देखें:</p>
+      {categories.map(cat => {
+        const catBanks = directoryBanks.filter(b => b.category === cat);
+        return catBanks.length > 0 && (
+          <div class="mb-6">
+            <h3 class="text-base font-semibold text-gray-900 mb-3">
+              {categoryHindi[cat]} — खाता शेष जांच ({catBanks.length})
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {catBanks.map(bank => (
+                <a href={`/balance-enquiry/${bank.slug}/`}
+                   class="bg-white rounded-xl border border-gray-200 p-4 hover:border-brand-300 hover:shadow-sm transition-all">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-medium text-gray-900 text-sm">{bank.shortName} शेष जांच</p>
+                      <p class="text-xs text-gray-500 mt-0.5">{bank.nameHindi} · {bank.missedCall}</p>
+                    </div>
+                    <span class="text-brand-600 text-sm shrink-0">तरीके →</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </section>
+
+    <section class="bg-gray-50 rounded-xl border border-gray-100 p-5">
+      <h2 class="text-h2 font-bold text-gray-900 mb-4">बैलेंस पूछताछ से जुड़े सामान्य सवाल</h2>
+      <FaqAccordion items={faqs} />
+    </section>
   </div>
 </Layout>

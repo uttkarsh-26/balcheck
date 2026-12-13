@@ -66,7 +66,9 @@ test('review blocker B1: date states only the published toll-free contact was ch
 test('review blocker B2: unverified bank-specific balance method links are withheld', async ({ page }) => {
   await page.goto('/bank/bihar-gramin/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('a[href="/sms-banking/bihar-gramin/"]')).toHaveCount(0);
-  await expect(page.locator('a[href="/balance-enquiry/bihar-gramin/"]')).toHaveCount(0);
+  await expect(page.locator('a[href="/missed-call/bihar-gramin/"]')).toHaveCount(0);
+  // Wave 7 promoted /balance-enquiry/bihar-gramin/ to a verified .bank.in guide
+  await expect(page.locator('a[href="/balance-enquiry/bihar-gramin/"]')).toHaveCount(1);
   await expect(page.locator('main')).not.toContainText('Balance by SMS');
   await expect(page.locator('main')).not.toContainText('Check Balance →');
   await expect(page.locator('a[href="https://bgb.bank.in/contact"]')).toHaveText('स्रोत लिंक खोलें');

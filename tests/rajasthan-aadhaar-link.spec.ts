@@ -187,7 +187,7 @@ test('getter is exact-slug only and default without evidence still renders', asy
   expect(getAadhaarLinkGuide({ slug: 'rajasthan-gramin' })).not.toBeNull();
   expect(getAadhaarLinkGuide({ slug: 'RAJASTHAN-GRAMIN' })).toBeNull();
   expect(getAadhaarLinkGuide({ slug: 'unknown-bank' })).toBeNull();
-  for (const bank of banks.filter(b => b.slug !== 'rajasthan-gramin' && b.slug !== 'bihar-gramin' && b.slug !== 'up-gramin')) expect(getAadhaarLinkGuide(bank)).toBeNull();
+  for (const bank of banks.filter(b => b.slug !== 'rajasthan-gramin' && b.slug !== 'bihar-gramin' && b.slug !== 'up-gramin' && b.slug !== 'maharashtra-gramin')) expect(getAadhaarLinkGuide(bank)).toBeNull();
   const noEvidence = banks.find(b => !b.verificationSource || !b.lastVerified);
   expect(noEvidence).toBeTruthy();
   await page.goto(`/aadhaar-link/${noEvidence!.slug}/`, { waitUntil: 'domcontentloaded' });

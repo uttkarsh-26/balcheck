@@ -15,6 +15,7 @@ import { getBiharGraminBankGuide } from '../../data/bihar-gramin-bank-guide';
 import { getBankPageGuide } from '../../data/bank-page-guides';
 import { UNION_BALANCE_GUIDE, unionBalanceSteps } from '../../data/union-bank-balance';
 import { IPPB_MISSED_CALL_REGISTRATION } from '../../data/ippb-missed-call';
+import { buildBankPageCopy, getVerifiedServiceLinksForBank } from '../../lib/bank-page-copy';
 
 export function getStaticPaths() {
   return banks.map(bank => ({
@@ -31,6 +32,8 @@ const contactGuide = getBiharGraminBankGuide(bank);
 const pageGuide = getBankPageGuide(bank);
 const isMissedCall = bank.balanceMode === 'missed-call';
 const isVerified = Boolean(bank.verified);
+const bankCopy = buildBankPageCopy(bank, banks.length);
+const verifiedServiceLinks = getVerifiedServiceLinksForBank(bank, pageGuide?.hiddenServices);
 const ippbRegistration = bank.slug === 'ippb' ? IPPB_MISSED_CALL_REGISTRATION : undefined;
 const hasVerifiedBalanceGuide = isVerified || Boolean(ippbRegistration || contactGuide || canaraGuide || pageGuide || isUnionBank);
 const ippbSteps = ippbRegistration ? [ippbRegistration.instruction, `फिर उसी खाते से जुड़े मोबाइल से ${bank.missedCall} पर बैलेंस enquiry के लिए मिस्ड कॉल दें।`] : undefined;
@@ -47,11 +50,7 @@ const serviceInstruction = contactGuide?.instruction ?? canaraGuide?.instruction
   ? 'खाते से जुड़े मोबाइल पर पहले missed call banking registration करें, फिर बैलेंस के लिए मिस्ड कॉल दें।'
   : isUnionBank
   ? UNION_BALANCE_GUIDE.instruction
-  : !isVerified
-  ? `इस नंबर की आधिकारिक पुष्टि अभी दर्ज नहीं है; उपयोग से पहले बैंक की वेबसाइट या customer care ${bank.customerCare} से जांचें।`
-  : isMissedCall
-  ? 'रजिस्टर्ड मोबाइल से मिस्ड कॉल दें; बैंक की सेवा सक्रिय होने पर SMS में बैलेंस की जानकारी मिल सकती है।'
-  : 'इस customer-care/IVR नंबर पर कॉल करके balance enquiry विकल्प चुनें।');
+  : bankCopy.serviceInstruction);
 
 const siteUrl = 'https://balcheck.in';
 const canonicalUrl = `${siteUrl}/bank/${bank.slug}/`;
@@ -63,10 +62,13 @@ const finalEvent = merger?.events[merger.events.length - 1];
 // Reverse direction: banks that merged INTO this bank (successor pages only)
 const predecessors = getPredecessors(bank.slug);
 
-// Related banks (same category, max 4)
-const related = banks
-  .filter(b => b.category === bank.category && b.slug !== bank.slug)
-  .slice(0, 4);
+// Related banks (same category, max 4 — rotated by bank position so every peer gets internal links)
+const sameCategory = banks.filter(b => b.category === bank.category);
+const selfIndex = Math.max(0, sameCategory.findIndex(b => b.slug === bank.slug));
+const related: Bank[] = [];
+for (let offset = 1; offset < sameCategory.length && related.length < 4; offset++) {
+  related.push(sameCategory[(selfIndex + offset) % sameCategory.length]);
+}
 
 // Category slug
 const catSlug = bank.category.toLowerCase().replace(/\s+/g, '-');
@@ -75,36 +77,26 @@ const catSlug = bank.category.toLowerCase().replace(/\s+/g, '-');
 const baseFaqs = canaraGuide?.faqs ?? (pageGuide ? [
   ...pageGuide.procedure.faqs,
   { q: `${bank.shortName} का customer care नंबर क्या है?`, a: `${bank.customerCare} बैंक का टोल-फ्री संपर्क है। सहायता और शिकायत के लिए पूछें; इसे प्रमाणित बैलेंस IVR न मानें।` },
-] : [
+] : ippbRegistration || isUnionBank ? [
   {
     q: `${bank.shortName} का बैलेंस चेक करने का नंबर क्या है?`,
-    a: hasVerifiedBalanceGuide
-      ? `${bank.name} (${bank.shortName}) का balance enquiry number ${bank.missedCall} है। ${serviceInstruction}`
-      : `${bank.name} (${bank.shortName}) के लिए दर्ज नंबर ${bank.missedCall} है, लेकिन इसकी आधिकारिक पुष्टि अभी दर्ज नहीं है। उपयोग से पहले बैंक की वेबसाइट ${bank.website} या customer care ${bank.customerCare} से जांचें।`,
+    a: `${bank.name} (${bank.shortName}) का balance enquiry number ${bank.missedCall} है। ${serviceInstruction}`,
   },
   {
     q: `${bank.nameHindi} से बैलेंस कैसे चेक करें?`,
-    a: hasVerifiedBalanceGuide
-      ? `${bank.nameHindi} खाते का बैलेंस जानने के लिए ${bank.missedCall} पर कॉल करें। ${serviceInstruction}`
-      : `${bank.nameHindi} खाते का बैलेंस जानने से पहले बैंक की आधिकारिक वेबसाइट ${bank.website} या customer care ${bank.customerCare} पर वर्तमान नंबर और प्रक्रिया की पुष्टि करें।`,
+    a: `${bank.nameHindi} खाते का बैलेंस जानने के लिए ${bank.missedCall} पर कॉल करें। ${serviceInstruction}`,
   },
   {
     q: `क्या ${bank.shortName} balance enquiry सेवा मुफ़्त है?`,
     a: ippbRegistration
       ? 'शुल्क और telecom charges की जानकारी बैंक से पूछें।'
-      : isUnionBank
-      ? UNION_BALANCE_GUIDE.feeExplanation
-      : !isVerified
-      ? `इस नंबर की आधिकारिक पुष्टि अभी दर्ज नहीं है। सेवा उपलब्धता और किसी भी कॉल या SMS शुल्क की जानकारी ${bank.website} या customer care ${bank.customerCare} से लें।`
-      : isMissedCall
-      ? `Missed-call सेवा में कॉल आम तौर पर जवाब में नहीं जुड़ती, लेकिन कॉल और SMS शुल्क बैंक व telecom operator की शर्तों पर निर्भर करते हैं। नवीनतम शर्तें ${bank.website} पर जांच लें।`
-      : `यह customer-care/IVR line है; telecom या bank के सामान्य call charges लागू हो सकते हैं।`,
+      : UNION_BALANCE_GUIDE.feeExplanation,
   },
   {
     q: `${bank.shortName} का customer care नंबर क्या है?`,
     a: `${bank.name} के लिए दर्ज customer care नंबर ${bank.customerCare} है।${isVerified ? '' : ' इसकी आधिकारिक पुष्टि अभी दर्ज नहीं है।'} बैंकिंग सहायता और उपलब्ध सेवाओं की जानकारी के लिए इस नंबर पर संपर्क करें या ${bank.website} देखें।`,
   },
-]);
+] : bankCopy.faqs);
 
 
 // WhatsApp-banking answer — rendered ONLY for banks whose official site was
@@ -279,15 +271,7 @@ const howToSchema = {
     : isUnionBank
     ? unionBalanceSteps(bank.missedCall).map(text => ({ '@type': 'HowToStep', text }))
     : ippbSteps ? ippbSteps.map((text, index) => ({ '@type': 'HowToStep', position: index + 1, text }))
-    : isMissedCall ? [
-    { '@type': 'HowToStep', text: `${bank.missedCall} पर अपने बैंक खाते में रजिस्टर्ड मोबाइल नंबर से मिस्ड कॉल दें` },
-    { '@type': 'HowToStep', text: 'कॉल समाप्त होने के बाद बैंक से आने वाले SMS की प्रतीक्षा करें' },
-    { '@type': 'HowToStep', text: `सेवा सक्रिय होने पर SMS में बैलेंस देखें; जवाब न आए तो ${bank.customerCare} या बैंक वेबसाइट से पुष्टि करें` },
-  ] : [
-    { '@type': 'HowToStep', text: `${bank.customerCare} Customer Care / IVR पर कॉल करें` },
-    { '@type': 'HowToStep', text: 'Balance enquiry विकल्प चुनें' },
-    { '@type': 'HowToStep', text: 'Bank के निर्देशों के अनुसार verification पूरा करें' },
-  ],
+    : bankCopy.steps.map((s, index) => ({ '@type': 'HowToStep', position: index + 1, text: s.schemaText })),
 };
 
 const breadcrumbSchema = {
@@ -566,7 +550,7 @@ const pageDesc = !isMissedCall
   src="/videos/balcheck-bank-hero.mp4"
   poster="/videos/balcheck-poster.webp"
   title={contactGuide ? `${bank.nameHindi} टोल-फ्री संपर्क` : `${bank.nameHindi} बैलेंस चेक नंबर`}
-  subtitle={contactGuide ? 'सहायता के लिए बैंक का प्रकाशित संपर्क' : !hasVerifiedBalanceGuide ? 'दर्ज नंबर (अपुष्ट) — उपयोग से पहले बैंक से पुष्टि करें' : isMissedCall ? `अपने बैंक खाते का बैलेंस जानें — मिस्ड कॉल दें` : `Customer Care / IVR से balance enquiry करें`}
+  subtitle={contactGuide ? 'सहायता के लिए बैंक का प्रकाशित संपर्क' : !hasVerifiedBalanceGuide ? bankCopy.heroSubtitle : isMissedCall ? bankCopy.heroSubtitle : bankCopy.heroSubtitle}
   ctaText={contactGuide ? 'बैंक संपर्क:' : !hasVerifiedBalanceGuide ? 'दर्ज नंबर:' : pageGuide ? 'मिस्ड कॉल:' : `Call Now:`}
   ctaNumber={bank.missedCall}
   ctaHref={`tel:${bank.missedCall}`}
@@ -727,42 +711,48 @@ const pageDesc = !isMissedCall
 </div></section>}
 {!ippbSteps && !isUnionBank && !canaraGuide && !contactGuide && !pageGuide && hasVerifiedBalanceGuide && <section class="bg-white border-t border-gray-100">
   <div class="max-w-copy mx-auto px-4 py-8">
-    <h2 class="text-h2 font-bold text-gray-900 mb-6">{bank.nameHindi} से बैलेंस कैसे चेक करें?</h2>
+    <h2 class="text-h2 font-bold text-gray-900 mb-3">{bank.nameHindi} से बैलेंस कैसे चेक करें?</h2>
+    <p class="text-sm text-gray-600 mb-5 leading-relaxed">{bankCopy.categoryContext}</p>
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="flex items-start gap-3">
-        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-brand-100 text-brand-600 font-bold shrink-0">1</div>
-        <div>
-          <h3 class="font-semibold text-gray-900 text-sm">{isMissedCall ? 'मिस्ड कॉल दें' : 'Customer Care / IVR पर कॉल करें'}</h3>
-          <p class="text-xs text-gray-500 mt-0.5">{bank.missedCall} पर रजिस्टर्ड मोबाइल से कॉल करें</p>
+      {bankCopy.steps.map((step, idx) => (
+        <div class="flex items-start gap-3">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-brand-100 text-brand-600 font-bold shrink-0">{idx + 1}</div>
+          <div>
+            <h3 class="font-semibold text-gray-900 text-sm">{step.title}</h3>
+            <p class="text-xs text-gray-500 mt-0.5">{step.detail}</p>
+          </div>
         </div>
-      </div>
-      <div class="flex items-start gap-3">
-        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-brand-100 text-brand-600 font-bold shrink-0">2</div>
-        <div>
-          <h3 class="font-semibold text-gray-900 text-sm">{isMissedCall ? 'प्रतीक्षा करें' : 'Balance enquiry चुनें'}</h3>
-          <p class="text-xs text-gray-500 mt-0.5">{isMissedCall ? 'कॉल समाप्त होने के बाद बैंक के SMS की प्रतीक्षा करें' : 'IVR menu में balance enquiry विकल्प चुनें'}</p>
-        </div>
-      </div>
-      <div class="flex items-start gap-3">
-        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-brand-100 text-brand-600 font-bold shrink-0">3</div>
-        <div>
-          <h3 class="font-semibold text-gray-900 text-sm">{isMissedCall ? 'SMS में बैलेंस देखें' : 'IVR निर्देश पूरा करें'}</h3>
-          <p class="text-xs text-gray-500 mt-0.5">{isMissedCall ? 'सेवा सक्रिय होने पर SMS में बैलेंस जानकारी मिल सकती है' : 'Bank के निर्देशों के अनुसार verification करें'}</p>
-        </div>
-      </div>
+      ))}
     </div>
   </div>
 </section>}
 {!hasVerifiedBalanceGuide && <section class="bg-white border-t border-gray-100">
   <div class="max-w-copy mx-auto px-4 py-8">
     <h2 class="text-h2 font-bold text-gray-900 mb-3">{bank.nameHindi} — उपयोग से पहले पुष्टि करें</h2>
+    <p class="text-sm text-gray-700 leading-relaxed mb-2">{bankCopy.categoryContext}</p>
     <p class="text-sm text-gray-700 leading-relaxed">
-      इस बैंक के लिए दर्ज नंबर ({bank.missedCall}) की आधिकारिक पुष्टि अभी हमारे रिकॉर्ड में दर्ज नहीं है, इसलिए हम यहाँ कोई निश्चित मिस्ड-कॉल या SMS चरण नहीं दे रहे हैं। कृपया वर्तमान बैलेंस-चेक प्रक्रिया और नंबर की पुष्टि
-      <a href={bank.website} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">{bank.website}</a>
-      या customer care <a href={`tel:${bank.customerCare}`} class="text-brand-700 font-medium underline">{bank.customerCare}</a> से करें।
+      {bank.name} का नंबर ({bank.missedCall}) अभी अपुष्ट श्रेणी में है, इसलिए यहाँ कोई निश्चित मिस्ड-कॉल चरण नहीं दिया गया है। ताज़ा नंबर व प्रक्रिया की पुष्टि
+      <a href={bank.website} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">{bankCopy.websiteHost}</a>
+      या हेल्पलाइन <a href={`tel:${bank.customerCare}`} class="text-brand-700 font-medium underline">{bank.customerCare}</a> से करें।
     </p>
   </div>
 </section>}
+
+{verifiedServiceLinks.length > 0 && !pageGuide && (
+  <section data-testid="bank-verified-guides" class="bg-brand-50/60 border-t border-brand-100">
+    <div class="max-w-copy mx-auto px-4 py-6">
+      <h2 class="text-h2 font-bold text-gray-900 mb-3">{bank.shortName} — सत्यापित आधिकारिक गाइड ({verifiedServiceLinks.length})</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {verifiedServiceLinks.map(item => (
+          <a href={item.href} class="bg-white rounded-xl border border-brand-200 p-3.5 hover:border-brand-400 hover:shadow-sm transition-all">
+            <p class="text-sm font-semibold text-brand-700">{item.label} →</p>
+            <p class="text-xs text-gray-600 mt-0.5 leading-relaxed">{item.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
 
 <!-- FAQ -->
 <section class="bg-gray-50 border-t border-gray-100">
@@ -797,48 +787,48 @@ const pageDesc = !isMissedCall
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
       <a href={`/customer-care/${bank.slug}/`}
          class="bg-white rounded-lg border border-gray-200 p-3 text-center hover:border-brand-300 hover:shadow-sm transition-all">
-        <p class="text-xs text-gray-500">🎧 Customer Care</p>
-        <p class="text-xs font-medium text-brand-700 mt-1">Helpline →</p>
+        <p class="text-xs text-gray-500">🎧 {bank.shortName} Customer Care</p>
+        <p class="text-xs font-medium text-brand-700 mt-1">हेल्पलाइन →</p>
       </a>
       {!contactGuide && <a href={`/sms-banking/${bank.slug}/`}
          class="bg-white rounded-lg border border-gray-200 p-3 text-center hover:border-brand-300 hover:shadow-sm transition-all">
-        <p class="text-xs text-gray-500">📱 {pageGuide?.smsLabel ?? 'SMS Banking'}</p>
-        <p class="text-xs font-medium text-brand-700 mt-1">{pageGuide ? 'मिस्ड कॉल का जवाब →' : 'Balance by SMS →'}</p>
+        <p class="text-xs text-gray-500">📱 {pageGuide?.smsLabel ?? `${bank.shortName} SMS Banking`}</p>
+        <p class="text-xs font-medium text-brand-700 mt-1">{pageGuide ? 'मिस्ड कॉल का जवाब →' : 'SMS अलर्ट →'}</p>
       </a>}
       {!pageGuide?.hiddenServices.has('net-banking') && <a href={`/net-banking/${bank.slug}/`}
          class="bg-white rounded-lg border border-gray-200 p-3 text-center hover:border-brand-300 hover:shadow-sm transition-all">
-        <p class="text-xs text-gray-500">🌐 Net Banking</p>
-        <p class="text-xs font-medium text-brand-700 mt-1">Login →</p>
+        <p class="text-xs text-gray-500">🌐 {bank.shortName} Net Banking</p>
+        <p class="text-xs font-medium text-brand-700 mt-1">लॉगिन पोर्टल →</p>
       </a>}
       {!pageGuide?.hiddenServices.has('mini-statement') && <a href={`/mini-statement/${bank.slug}/`}
          class="bg-white rounded-lg border border-gray-200 p-3 text-center hover:border-brand-300 hover:shadow-sm transition-all">
-        <p class="text-xs text-gray-500">📄 Mini Statement</p>
-        <p class="text-xs font-medium text-brand-700 mt-1">Mini Statement →</p>
+        <p class="text-xs text-gray-500">📄 {bank.shortName} Mini Statement</p>
+        <p class="text-xs font-medium text-brand-700 mt-1">हाल के लेनदेन →</p>
       </a>}
       {!pageGuide?.hiddenServices.has('mobile-number-registration') && <a href={`/mobile-number-registration/${bank.slug}/`}
          class="bg-white rounded-lg border border-gray-200 p-3 text-center hover:border-brand-300 hover:shadow-sm transition-all">
-        <p class="text-xs text-gray-500">📱 Mobile Registration</p>
-        <p class="text-xs font-medium text-brand-700 mt-1">Register Number →</p>
+        <p class="text-xs text-gray-500">📱 {bank.shortName} Mobile Link</p>
+        <p class="text-xs font-medium text-brand-700 mt-1">नंबर रजिस्टर →</p>
       </a>}
       {!pageGuide?.hiddenServices.has('aadhaar-link') && <a href={`/aadhaar-link/${bank.slug}/`}
          class="bg-white rounded-lg border border-gray-200 p-3 text-center hover:border-brand-300 hover:shadow-sm transition-all">
-        <p class="text-xs text-gray-500">🔗 Aadhaar Link</p>
-        <p class="text-xs font-medium text-brand-700 mt-1">Link Aadhaar →</p>
+        <p class="text-xs text-gray-500">🔗 {bank.shortName} Aadhaar Link</p>
+        <p class="text-xs font-medium text-brand-700 mt-1">आधार सीडिंग →</p>
       </a>}
       {!pageGuide?.hiddenServices.has('atm-pin') && <a href={`/atm-pin/${bank.slug}/`}
          class="bg-white rounded-lg border border-gray-200 p-3 text-center hover:border-brand-300 hover:shadow-sm transition-all">
-        <p class="text-xs text-gray-500">🔑 ATM PIN</p>
-        <p class="text-xs font-medium text-brand-700 mt-1">Generate PIN →</p>
+        <p class="text-xs text-gray-500">🔑 {bank.shortName} ATM PIN</p>
+        <p class="text-xs font-medium text-brand-700 mt-1">Green PIN →</p>
       </a>}
       {!contactGuide && <a href={`/balance-enquiry/${bank.slug}/`}
          class="bg-white rounded-lg border border-gray-200 p-3 text-center hover:border-brand-300 hover:shadow-sm transition-all">
-        <p class="text-xs text-gray-500">💰 Balance Enquiry</p>
-        <p class="text-xs font-medium text-brand-700 mt-1">Check Balance →</p>
+        <p class="text-xs text-gray-500">💰 {bank.shortName} Balance Enquiry</p>
+        <p class="text-xs font-medium text-brand-700 mt-1">सभी तरीके →</p>
       </a>}
       <a data-testid="helpline-tile" href={`/${tollFreeTile.href}/${bank.slug}/`}
          class="bg-white rounded-lg border border-gray-200 p-3 text-center hover:border-brand-300 hover:shadow-sm transition-all">
-        <p class="text-xs text-gray-500">{tollFreeTile.icon} {tollFreeTile.label}</p>
-        <p class="text-xs font-medium text-brand-700 mt-1">Helpline →</p>
+        <p class="text-xs text-gray-500">{tollFreeTile.icon} {bank.shortName} {tollFreeTile.label}</p>
+        <p class="text-xs font-medium text-brand-700 mt-1">संपर्क →</p>
       </a>
     </div>
   </div>
@@ -870,8 +860,8 @@ const pageDesc = !isMissedCall
     <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
       <div class="text-4xl shrink-0">📄</div>
       <div class="flex-1">
-        <h2 class="text-h2 font-bold text-white mb-0.5">सभी 79 बैंक नंबर एक PDF में</h2>
-        <p class="text-xs text-white">ऑफलाइन रखें, प्रिंट करें — बिना इंटरनेट के भी नंबर हाथ में</p>
+        <h2 class="text-h2 font-bold text-white mb-0.5">{bankCopy.pdfTitle}</h2>
+        <p class="text-xs text-white">{bankCopy.pdfSubtitle}</p>
       </div>
       <a href="https://upseva.in/tools/bank-cheatsheet/" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1.5 bg-white text-brand-700 font-bold text-sm px-5 py-2.5 rounded-lg hover:bg-brand-50 transition-colors shadow whitespace-nowrap">
         PDF पाएं →
@@ -886,19 +876,19 @@ const pageDesc = !isMissedCall
     {!isVerified ? (
       <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
         <p class="text-sm text-yellow-800 font-medium">
-          ⚠️ यह नंबर अभी आधिकारिक रूप से सत्यापित नहीं है (अपुष्ट / Unconfirmed)
+          ⚠️ {bank.shortName} — अपुष्ट / Unconfirmed रिकॉर्ड
         </p>
         <p class="text-xs text-yellow-700 mt-1">
-          इस रिकॉर्ड की आधिकारिक पुष्टि अभी दर्ज नहीं है। कृपया {bank.name} की आधिकारिक वेबसाइट पर जाकर सही नंबर और सेवा की जांच करें।
+          {bankCopy.unverifiedDisclaimer}
         </p>
         <a href={bank.website} target="_blank" rel="noopener" 
           class="inline-block mt-2 text-xs bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full hover:bg-yellow-200">
-          आधिकारिक वेबसाइट देखें →
+          {bankCopy.websiteHost} देखें →
         </a>
       </div>
     ) : (
       <p class="text-xs text-gray-500 leading-relaxed">
-        यह नंबर सार्वजनिक/आधिकारिक स्रोतों के आधार पर दर्ज है। बैंक कभी भी नंबर या शर्तें बदल सकते हैं — कृपया उपयोग से पहले <a href={bank.website} target="_blank" rel="noopener" class="text-brand-600 underline">बैंक की वेबसाइट</a> पर पुष्टि करें।
+        {bankCopy.verifiedDisclaimer} (<a href={bank.website} target="_blank" rel="noopener" class="text-brand-600 underline">{bankCopy.websiteHost}</a>)
       </p>
     )}
     
@@ -906,17 +896,17 @@ const pageDesc = !isMissedCall
       <a href={`https://wa.me/?text=${encodeURIComponent(contactGuide ? `${bank.name} का टोल-फ्री संपर्क: ${bank.missedCall} | BalCheck.in` : `${bank.name} का बैलेंस चेक नंबर: ${bank.missedCall} | BalCheck.in`)}`}
         target="_blank" rel="noopener"
         class="inline-flex min-h-[44px] items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-600 transition-colors">
-        📱 WhatsApp पर शेयर करें
+        📱 {bank.shortName} शेयर करें
       </a>
       
       <a href={`mailto:report@balcheck.in?subject=${encodeURIComponent(`Wrong number: ${bank.name} (${bank.missedCall})`)}&body=${encodeURIComponent(`Bank: ${bank.name}\nCurrent number: ${bank.missedCall}\nPage: https://balcheck.in/bank/${bank.slug}\n\nPlease provide the correct number:`)}`}
         class="inline-flex min-h-[44px] items-center gap-2 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-200 transition-colors">
-        🚫 गलत नंबर रिपोर्ट करें
+        🚫 {bank.shortName} नंबर सुधार भेजें
       </a>
     </div>
     
     <p class="text-xs text-gray-600 mt-4">
-      BalCheck.in किसी भी बैंक का आधिकारिक प्रतिनिधि नहीं है। सभी नंबर सार्वजनिक स्रोतों से लिए गए हैं।
+      {bankCopy.footerAttribution}
     </p>
   </div>
 </footer>

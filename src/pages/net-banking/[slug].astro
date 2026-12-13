@@ -23,9 +23,6 @@ interface Props {
 const { bank } = Astro.props;
 const siteUrl = 'https://balcheck.in';
 const canonicalUrl = `${siteUrl}/net-banking/${bank.slug}/`;
-// The public bank site failed local TLS validation; this is not evidence that
-// retail banking is unavailable. Do not treat its card portal as retail login.
-const odishaUnverified = bank.slug === 'odisha-grameen';
 const verifiedGuide = getNetBankingGuide(bank);
 
 // GSC-driven overrides for high-impression net-banking pages.
@@ -79,26 +76,12 @@ const override = netBankingOverrides[bank.slug];
 // full Hindi bank name leads the description instead.
 const title = override?.title
   ?? composeTitle([`${bank.shortName} Net Banking Login`, `${bank.nameHindi} Online Banking`], 'BalCheck');
-const description = composeDescription(odishaUnverified
-  ? 'Odisha Grameen net banking login के लिए बैंक से प्रमाणित जानकारी लें। Certificate warning पर credentials न डालें; card portal अलग है।'
-  : verifiedGuide?.description
+const description = composeDescription(
+  verifiedGuide?.description
   ?? override?.description
   ?? `${bank.nameHindi} (${bank.name}) net banking login के लिए आधिकारिक वेबसाइट ${bank.website} देखें। उपलब्ध सेवाएं, पंजीकरण प्रक्रिया और सहायता ${bank.customerCare} से जांचें।`);
 
-const faqs = odishaUnverified ? [
-  {
-    q: 'Odisha Grameen retail net banking login कहाँ मिलेगा?',
-    a: 'हम retail login URL की पुष्टि नहीं कर पाए। अपनी शाखा या बैंक से सीधे प्राप्त, सत्यापित जानकारी से सही पता और उपलब्ध सेवाएं पूछें। Card Services portal को retail net banking login न मानें।',
-  },
-  {
-    q: 'Registration या password भूलने पर क्या करें?',
-    a: 'Registration और password reset की प्रक्रिया की पुष्टि नहीं हुई है। अपनी शाखा से वर्तमान प्रक्रिया और सहायता पूछें।',
-  },
-  {
-    q: 'Browser certificate या privacy warning दिखे तो क्या करें?',
-    a: 'Warning को bypass न करें और उस पेज पर user ID, password, OTP या card details न डालें। पेज बंद करके बैंक की शाखा से संपर्क करें।',
-  },
-] : verifiedGuide ? verifiedGuide.faqs : [
+const faqs = verifiedGuide ? verifiedGuide.faqs : [
   {
     q: `${bank.shortName} की आधिकारिक वेबसाइट और net banking जानकारी कहाँ देखें?`,
     a: `${bank.name} की आधिकारिक वेबसाइट ${bank.website} है। Retail या corporate net banking का सही login विकल्प, उपलब्धता और शर्तें सीधे बैंक की वेबसाइट पर जांचें।`,
@@ -131,7 +114,7 @@ const schema = {
       "about": {
         "@type": "BankOrCreditUnion",
         "name": bank.name,
-        ...(!odishaUnverified && { "url": bank.website }),
+        "url": bank.website,
       },
     },
     {
@@ -173,9 +156,9 @@ const schema = {
     <VideoHeroBanner
       src="/videos/balcheck-netbanking-hero.mp4"
       poster="/videos/balcheck-poster.webp"
-      title={odishaUnverified ? 'Net Banking जानकारी' : verifiedGuide?.heroTitle ?? 'Net Banking Login'}
-      subtitle={odishaUnverified ? 'सही retail login की जानकारी बैंक से लें' : verifiedGuide?.heroSubtitle ?? 'आधिकारिक बैंक वेबसाइट और ऑनलाइन बैंकिंग सुरक्षा जानकारी'}
-      ctaText={odishaUnverified ? 'जानकारी देखें' : verifiedGuide?.heroCtaText ?? 'Login Now'}
+      title={verifiedGuide?.heroTitle ?? 'Net Banking Login'}
+      subtitle={verifiedGuide?.heroSubtitle ?? 'आधिकारिक बैंक वेबसाइट और ऑनलाइन बैंकिंग सुरक्षा जानकारी'}
+      ctaText={verifiedGuide?.heroCtaText ?? 'Login Now'}
       ctaHref="#netbanking-content"
       headingLevel={2}
     />
@@ -186,14 +169,7 @@ const schema = {
       <p class="text-white text-sm">{verifiedGuide?.subtitleHindi ?? `${bank.nameHindi} — इंटरनेट बैंकिंग जानकारी`}</p>
     </div>
 
-    {odishaUnverified ? (
-    <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-6">
-      <h2 class="text-h2 font-semibold text-amber-900 mb-3">Retail login की पुष्टि करें</h2>
-      <p class="text-sm text-amber-900 mb-3">हम Odisha Grameen Bank के retail net banking login का पता, registration या उपलब्ध सुविधाएं सत्यापित नहीं कर पाए। अपनी शाखा या बैंक से सीधे प्राप्त, सत्यापित जानकारी से सही पता और प्रक्रिया पूछें।</p>
-      <p class="text-sm text-amber-900 mb-3">Card Services portal को retail net banking login न मानें; दोनों अलग कामों के लिए हो सकते हैं।</p>
-      <p class="text-sm font-semibold text-amber-900">Browser में certificate या privacy warning दिखे तो उसे bypass न करें। उस पेज पर user ID, password, OTP या card details न डालें; पेज बंद करके शाखा से संपर्क करें।</p>
-    </div>
-    ) : verifiedGuide ? (<>
+    {verifiedGuide ? (<>
     <!-- Quick Answer -->
     <section class="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-6" data-testid="net-banking-quick-answer">
       <h2 class="text-h2 font-semibold text-blue-950 mb-2">सीधा जवाब</h2>
@@ -332,7 +308,6 @@ const schema = {
       </div>
     </div>
 
-    {!odishaUnverified && (<>
     <!-- Related Links -->
     <div class="ads-resilient grid grid-cols-2 gap-3 mb-3">
       <a href={`/bank/${bank.slug}/`}
@@ -380,6 +355,5 @@ const schema = {
     />
 
     <MoreServices bank={bank} />
-    </>)}
   </div>
 </Layout>

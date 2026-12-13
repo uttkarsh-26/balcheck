@@ -777,6 +777,186 @@ export function getMiniStatementGuide(bank: Bank): MiniStatementGuide | undefine
     };
   }
 
+  if (bank.slug === 'bob') {
+    // Official public sources verified (banks.ts 2026-09-18 + mobile-registration Wave 5a 2026-12-13):
+    // - https://bankofbaroda.bank.in/digital-products/other-digital-services/phone-banking/missed-call-service
+    //   (Dedicated mini statement missed-call number: 9966066621; separate balance enquiry number: 9966066511)
+    // - https://bobworld.bankofbaroda.bank.in/ (bob World Mobile Banking app)
+    // - https://bobibanking.bankofbaroda.bank.in/ (Baroda Connect / bob World Internet)
+    // - https://bankofbaroda.bank.in/contact-us (Toll-Free 1800 5000 / 1800 5700; dataset fallback 1800-258-4435)
+    // Evidence limits:
+    // - Exact transaction count returned on 9966066621 is NOT documented in our verified record (do NOT claim a numeric count).
+    return {
+      slug: 'bob',
+      checkedOn: '2026-12-13',
+      description:
+        'Bank of Baroda (BoB) Mini Statement Number 9966066621। bankofbaroda.bank.in पर सत्यापित मिस्ड कॉल, bob World ऐप व Baroda Connect विवरण।',
+      quickAnswer:
+        'Bank of Baroda (BoB) की आधिकारिक Missed Call Service सूची (bankofbaroda.bank.in) के अनुसार समर्पित Mini Statement नंबर 9966066621 है, जबकि बैलेंस पूछताछ का नंबर अलग (9966066511) है। अपने खाते में पंजीकृत मोबाइल से 9966066621 पर मिस्ड कॉल दें; सेवा सक्रिय होने पर SMS में हाल के लेनदेन का विवरण मिल सकता है। विस्तृत तारीख-वार या PDF स्टेटमेंट के लिए bob World ऐप या bob World Internet (Baroda Connect) उपयोग करें।',
+      officialChannelsHeading: 'Bank of Baroda Mini Statement के सत्यापित आधिकारिक माध्यम (bankofbaroda.bank.in)',
+      officialChannelsIntro:
+        'Bank of Baroda में बैलेंस चेक और मिनी स्टेटमेंट के लिए अलग-अलग आधिकारिक मिस्ड-कॉल नंबर व डिजिटल चैनल प्रकाशित हैं:',
+      officialChannels: [
+        {
+          title: 'समर्पित मिस्ड कॉल Mini Statement — 9966066621',
+          detail:
+            'bankofbaroda.bank.in के Phone Banking / Missed Call Service पेज पर 9966066621 को Mini Statement के लिए और 9966066511 को Account Balance Enquiry के लिए अलग-अलग दर्ज किया गया है। यह सुविधा केवल खाते में पंजीकृत मोबाइल नंबर (RMN) से कॉल करने पर काम करती है।',
+          href: 'https://bankofbaroda.bank.in/digital-products/other-digital-services/phone-banking/missed-call-service',
+          linkLabel: 'BoB: Missed Call Service आधिकारिक पेज देखें',
+        },
+        {
+          title: 'bob World मोबाइल ऐप व bob World Internet (Baroda Connect)',
+          detail:
+            'यदि आपको अधिक पुरानी एंट्री, विशिष्ट तारीखों का चयन या डाउनलोड करने योग्य PDF खाता विवरण चाहिए, तो आधिकारिक bob World ऐप (bobworld.bankofbaroda.bank.in) या इंटरनेट बैंकिंग पोर्टल (bobibanking.bankofbaroda.bank.in) का उपयोग करें।',
+          href: 'https://bobworld.bankofbaroda.bank.in/',
+          linkLabel: 'bob World आधिकारिक पोर्टल देखें',
+        },
+        {
+          title: 'आधिकारिक टोल-फ्री हेल्पलाइन (1800 5000 / 1800 5700)',
+          detail:
+            'मिस्ड कॉल SMS न आने, मोबाइल नंबर पंजीकरण जांचने या किसी संदिग्ध डेबिट की रिपोर्ट के लिए bankofbaroda.bank.in/contact-us पर प्रकाशित टोल-फ्री नंबर 1800 5000 / 1800 5700 (तथा रिकॉर्ड में दर्ज 1800-258-4435) से संपर्क करें।',
+          href: 'https://bankofbaroda.bank.in/contact-us',
+          linkLabel: 'BoB: Contact Us पेज देखें',
+        },
+      ],
+      accessSteps: [
+        'सुनिश्चित करें कि आपका मोबाइल नंबर Bank of Baroda खाते में Home/Base Branch के माध्यम से पंजीकृत (RMN) है।',
+        'पंजीकृत SIM से समर्पित BoB Mini Statement नंबर 9966066621 पर मिस्ड कॉल दें (बैलेंस नंबर 9966066511 इसके स्थान पर न मिलाएँ)।',
+        'कॉल अपने आप कटने के बाद बैंक के SMS का इंतज़ार करें और हाल की डेबिट/क्रेडिट एंट्री की जांच करें।',
+        'पूर्ण मासिक स्टेटमेंट या PDF के लिए bob World ऐप, bobibanking.bankofbaroda.bank.in या नजदीकी BoB ATM/शाखा पासबुक का उपयोग करें। सहायता के लिए 1800 5000, 1800 5700 या 1800-258-4435 पर कॉल करें।',
+      ],
+      evidenceLimits: [
+        '9966066621 से मिलने वाले SMS में लेनदेन की सटीक संख्या (exact transaction count) हमारे सत्यापित रिकॉर्ड में दर्ज नहीं है — हम किसी अनुमानित संख्या का दावा नहीं करते।',
+        'मिस्ड कॉल SMS के लिए बैंक के वर्तमान उपयोग नियम, दैनिक सीमा या टेलीकॉम शुल्क bankofbaroda.bank.in पर बदल सकते हैं।',
+        'नए मोबाइल नंबर को खाते से जोड़ने के लिए घरेलू ग्राहकों को Home/Base Branch में KYC फॉर्म देना होता है; मिस्ड कॉल से मोबाइल नंबर लिंक नहीं होता।',
+      ],
+      sources: [
+        {
+          href: 'https://bankofbaroda.bank.in/digital-products/other-digital-services/phone-banking/missed-call-service',
+          label: 'BoB: Missed Call Service (9966066621 Mini Statement / 9966066511 Balance)',
+        },
+        {
+          href: 'https://bobworld.bankofbaroda.bank.in/',
+          label: 'BoB: bob World Mobile Banking पोर्टल',
+        },
+        {
+          href: 'https://bobibanking.bankofbaroda.bank.in/',
+          label: 'BoB: bob World Internet / Baroda Connect पोर्टल',
+        },
+        {
+          href: 'https://bankofbaroda.bank.in/contact-us',
+          label: 'BoB: Contact Us (टोल-फ्री 1800 5000 / 1800 5700)',
+        },
+      ],
+      faqs: [
+        {
+          q: 'Bank of Baroda (BoB) का आधिकारिक Mini Statement नंबर क्या है?',
+          a: 'bankofbaroda.bank.in के Missed Call Service पेज के अनुसार BoB का समर्पित Mini Statement नंबर 9966066621 है। खाते के पंजीकृत मोबाइल नंबर से मिस्ड कॉल देकर हाल के लेनदेन का SMS प्राप्त किया जा सकता है।',
+        },
+        {
+          q: 'क्या BoB के बैलेंस चेक नंबर 9966066511 से भी मिनी स्टेटमेंट मिलता है?',
+          a: 'नहीं। Bank of Baroda दोनों सेवाओं के लिए अलग नंबर रखता है: 9966066511 केवल Balance Enquiry के लिए है, जबकि 9966066621 समर्पित Mini Statement सेवा के लिए दर्ज है।',
+        },
+        {
+          q: 'BoB 9966066621 के मिनी स्टेटमेंट में कितने लेनदेन दिखते हैं?',
+          a: 'हमारे सत्यापित रिकॉर्ड में 9966066621 के SMS की सटीक लेनदेन संख्या दर्ज नहीं है। नवीनतम एंट्री संख्या और शर्तें bankofbaroda.bank.in पर या 1800 5000 / 1800 5700 से पुष्टि करें।',
+        },
+        {
+          q: 'BoB का पूरा PDF Account Statement कहाँ से डाउनलोड करें?',
+          a: 'पूरे महीने या चुनी हुई अवधि का PDF स्टेटमेंट पाने के लिए आधिकारिक bob World मोबाइल ऐप (bobworld.bankofbaroda.bank.in), Baroda Connect इंटरनेट बैंकिंग (bobibanking.bankofbaroda.bank.in) या अपनी BoB शाखा से पासबुक अपडेट कराएँ।',
+        },
+        {
+          q: '9966066621 पर मिस्ड कॉल के बाद SMS न आए तो क्या करें?',
+          a: 'जांचें कि आपका मोबाइल नंबर BoB खाते में पंजीकृत है और SIM सक्रिय है। यदि नंबर नया है तो पहले Home Branch में Mobile Number Updation फॉर्म जमा करें, या सहायता के लिए टोल-फ्री 1800 5000 / 1800 5700 / 1800-258-4435 पर कॉल करें।',
+        },
+      ],
+    };
+  }
+
+  if (bank.slug === 'kvb') {
+    // Official public sources verified (banks.ts 2026-07-20):
+    // - https://www.kvb.bank.in/ways-to-bank/missed-call-banking/
+    //   (Dedicated mini statement missed-call number: 09266292665 -> last 3 transactions;
+    //    separate balance enquiry number: 09266292666)
+    // - https://www.kvb.co.in (official website)
+    // - Customer Care: 1860-200-1913 (shared-cost 1860 line, NOT 1800 toll-free)
+    return {
+      slug: 'kvb',
+      checkedOn: '2026-07-20',
+      description:
+        'Karur Vysya Bank (KVB) Mini Statement Number 09266292665 — kvb.bank.in पर सत्यापित मिस्ड कॉल से last 3 transactions व डिजिटल विकल्प।',
+      quickAnswer:
+        'Karur Vysya Bank (KVB) के आधिकारिक Missed Call Banking पेज (kvb.bank.in) पर समर्पित Mini Statement नंबर 09266292665 प्रकाशित है, जिससे पंजीकृत मोबाइल पर मिस्ड कॉल देकर last 3 transactions का SMS मिलता है। ध्यान दें: KVB का बैलेंस चेक नंबर अलग (09266292666) है और कस्टमर केयर नंबर 1860-200-1913 एक 1860 शुल्कीय (non-toll-free) लाइन है।',
+      officialChannelsHeading: 'Karur Vysya Bank (KVB) Mini Statement के सत्यापित माध्यम (kvb.bank.in)',
+      officialChannelsIntro:
+        'अधिकांश बैंकों (5 लेनदेन) के विपरीत KVB की मिस्ड कॉल मिनी स्टेटमेंट सेवा last 3 transactions देती है। आधिकारिक स्रोत के अनुसार उपलब्ध विकल्प:',
+      officialChannels: [
+        {
+          title: 'समर्पित मिस्ड कॉल Mini Statement — 09266292665 (last 3 transactions)',
+          detail:
+            'kvb.bank.in/ways-to-bank/missed-call-banking/ पर 09266292665 को Mini Statement (last 3 transactions) के लिए और 09266292666 को Balance Enquiry के लिए अलग-अलग प्रकाशित किया गया है। खाते से जुड़े मोबाइल से कॉल करने पर रिंग के बाद कॉल कट जाती है और SMS आता है।',
+          href: 'https://www.kvb.bank.in/ways-to-bank/missed-call-banking/',
+          linkLabel: 'KVB: Missed Call Banking आधिकारिक पेज देखें',
+        },
+        {
+          title: 'आधिकारिक KVB वेबसाइट, ऐप व इंटरनेट बैंकिंग (3 से अधिक लेनदेन के लिए)',
+          detail:
+            'यदि आपको last 3 transactions से अधिक पुरानी एंट्री, विशिष्ट तारीखों का स्टेटमेंट या PDF रिकॉर्ड चाहिए, तो KVB की आधिकारिक वेबसाइट (kvb.co.in / kvb.bank.in), KVB DLite ऐप, इंटरनेट बैंकिंग या KVB ATM/शाखा पासबुक का उपयोग करें।',
+          href: 'https://www.kvb.co.in',
+          linkLabel: 'Karur Vysya Bank आधिकारिक वेबसाइट देखें',
+        },
+        {
+          title: 'KVB कस्टमर केयर सहायता — 1860-200-1913 (1860 शेयर्ड-कॉस्ट)',
+          detail:
+            'मोबाइल नंबर लिंकिंग की स्थिति जांचने या अनधिकृत लेनदेन की रिपोर्ट करने के लिए 1860-200-1913 पर कॉल करें। ध्यान रखें कि 1860 नंबर 1800 की तरह निःशुल्क नहीं होता — आपके टेलीकॉम प्लान के अनुसार सामान्य कॉल दर लागू हो सकती है।',
+        },
+      ],
+      accessSteps: [
+        'जांच लें कि आप उसी मोबाइल नंबर से कॉल कर रहे हैं जो आपके Karur Vysya Bank खाते में पंजीकृत है।',
+        'समर्पित KVB Mini Statement नंबर 09266292665 डायल करें और कॉल को अपने आप कटने दें (09266292666 केवल बैलेंस के लिए है)।',
+        'बैंक से आए SMS में अपने खाते के last 3 transactions (तिथि और राशि सहित) का मिलान करें।',
+        'यदि 3 से अधिक लेनदेन या पूरा खाता विवरण चाहिए, अथवा SMS न आए, तो kvb.co.in / आधिकारिक ऐप, ATM या कस्टमर केयर 1860-200-1913 से सहायता लें।',
+      ],
+      evidenceLimits: [
+        'KVB की मिस्ड कॉल मिनी स्टेटमेंट सेवा केवल last 3 transactions (न कि 5) के लिए सत्यापित है — अधिक पुरानी एंट्री के लिए डिजिटल बैंकिंग या पासबुक आवश्यक है।',
+        '1860-200-1913 एक 1860 (shared-cost) नंबर है, 1800 टोल-फ्री नहीं; इस पर कॉल करने पर टेलीकॉम प्लान शुल्क लागू हो सकता है।',
+        'मिस्ड कॉल SMS की सटीक डिलीवरी समय-सीमा और सेवा सक्रियण की शर्तें KVB की वर्तमान नीति के अधीन हैं।',
+      ],
+      sources: [
+        {
+          href: 'https://www.kvb.bank.in/ways-to-bank/missed-call-banking/',
+          label: 'KVB: Missed Call Banking (09266292665 Mini Statement — last 3 transactions / 09266292666 Balance)',
+        },
+        {
+          href: 'https://www.kvb.co.in',
+          label: 'Karur Vysya Bank आधिकारिक वेबसाइट (kvb.co.in)',
+        },
+      ],
+      faqs: [
+        {
+          q: 'Karur Vysya Bank (KVB) का Mini Statement मिस्ड कॉल नंबर क्या है?',
+          a: 'kvb.bank.in/ways-to-bank/missed-call-banking/ के अनुसार KVB का समर्पित Mini Statement नंबर 09266292665 है। पंजीकृत मोबाइल से मिस्ड कॉल देने पर SMS में last 3 transactions की जानकारी मिलती है।',
+        },
+        {
+          q: 'KVB मिनी स्टेटमेंट में 5 नहीं बल्कि कितने लेनदेन आते हैं?',
+          a: 'सत्यापित आधिकारिक kvb.bank.in स्रोत के अनुसार KVB के 09266292665 मिस्ड कॉल नंबर से last 3 transactions का विवरण मिलता है। पूरे महीने या अधिक एंट्री के लिए आधिकारिक ऐप, नेट बैंकिंग या शाखा स्टेटमेंट उपयोग करें।',
+        },
+        {
+          q: 'KVB के 09266292666 और 09266292665 नंबरों में क्या अंतर है?',
+          a: '09266292666 केवल Account Balance Enquiry के लिए है, जबकि 09266292665 समर्पित Mini Statement (last 3 transactions) के लिए है। दोनों नंबरों का उद्देश्य अलग है।',
+        },
+        {
+          q: 'क्या KVB कस्टमर केयर 1860-200-1913 टोल-फ्री है?',
+          a: 'नहीं। 1860 से शुरू होने वाले नंबर भारत में shared-cost श्रेणी में आते हैं, जिन पर मोबाइल ऑपरेटर के प्लान के अनुसार कॉल शुल्क लग सकता है।',
+        },
+        {
+          q: '09266292665 पर कॉल करने के बाद SMS न मिले तो क्या करें?',
+          a: 'पहले सुनिश्चित करें कि आपका मोबाइल नंबर KVB खाते में पंजीकृत है और नेटवर्क उपलब्ध है। फिर भी समस्या रहे तो kvb.co.in पर ताज़ा निर्देश जांचें या 1860-200-1913 / नजदीकी शाखा से संपर्क करें।',
+        },
+      ],
+    };
+  }
+
   if (bank.slug !== 'boi') return undefined;
 
   // Official public sources verified 2026-12-12 (wave2-official-sources-20261212.json):

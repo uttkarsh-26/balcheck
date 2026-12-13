@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
 import { banks, categories, categoryHindi } from '../../data/banks';
 import { isTrueTollFreeNumber } from '../../lib/phone';
 import RecordEvidence from '../../components/RecordEvidence.astro';
@@ -9,64 +10,111 @@ const registryEvidence = directoryEvidence();
 
 const siteUrl = 'https://balcheck.in';
 const canonicalUrl = `${siteUrl}/toll-free-number/`;
-// Only banks with a real 1800 number have a /toll-free-number/<slug>/ page —
-// the rest 301 to /customer-care/<slug>/ (src/lib/legacy-redirects.mjs), so the
-// ItemList and every card must point at a URL that actually exists.
 const tollFreeBanks = banks.filter(bank => isTrueTollFreeNumber(bank.customerCare));
 const tollFreeCount = tollFreeBanks.length;
-const title = `Bank Toll-Free Numbers India — ${tollFreeCount} बैंक 1800 number | BalCheck.in`;
-const description = `${tollFreeCount} बैंकों के 1800 toll-free numbers की verified list। जानें कौन सा bank number असली toll-free है और 1860/regular numbers कैसे पहचानें।`;
+const nonTollFreeCount = banks.length - tollFreeCount;
+const title = `Bank Toll-Free Numbers India — ${tollFreeCount} असली 1800 नंबर | BalCheck.in`;
+const description = `${tollFreeCount} भारतीय बैंकों के असली 1800 टोल-फ्री नंबरों की सत्यापित सूची। जानें 1800 टोल-फ्री और 1860/STD शुल्कीय नंबरों में क्या अंतर है।`;
+
+const faqs = [
+  {
+    q: 'भारत में कौन-से बैंक हेल्पलाइन नंबर वास्तव में 100% टोल-फ्री होते हैं?',
+    a: 'भारतीय दूरसंचार नियामक (TRAI) के मानकों के अनुसार केवल 1800 से शुरू होने वाले नंबर ही घरेलू नेटवर्क पर निःशुल्क (toll-free) होते हैं। 1860 वाले नंबर "shared-cost" होते हैं जिन पर लोकल कॉल शुल्क कटता है।',
+  },
+  {
+    q: 'विदेश या रोमिंग से 1800 टोल-फ्री बैंक नंबर क्यों नहीं लगते?',
+    a: '1800 नंबर केवल भारत के भीतर घरेलू टेलीकॉम नेटवर्क पर काम करते हैं। विदेश (NRI/International Roaming) से संपर्क करने के लिए हर बैंक अपने आधिकारिक "Contact Us" पेज पर +91 वाला अलग STD लैंडलाइन नंबर देता है।',
+  },
+  {
+    q: 'डेबिट कार्ड चोरी या संदिग्ध लेनदेन पर 1800 नंबर पर सबसे पहले क्या बताएं?',
+    a: 'कॉल जुड़ते ही IVR में "Hotlist / Block Debit Card" या "Report Fraud" विकल्प चुनें, अपना खाता/कार्ड अंतिम 4 अंक तैयार रखें और कॉल समाप्त होने से पहले ब्लॉकिंग रेफरेंस नंबर जरूर लिख लें। OTP या PIN कभी न बताएं।',
+  },
+];
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: 'Bank Toll-Free Numbers India (1800)',
-  description,
-  url: canonicalUrl,
-  mainEntity: {
-    '@type': 'ItemList',
-    numberOfItems: tollFreeCount,
-    itemListElement: tollFreeBanks.map((bank, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: `${bank.name} Customer Care Number`,
-      url: `${siteUrl}/toll-free-number/${bank.slug}/`,
-    })),
-  },
-  breadcrumb: {
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
-      { '@type': 'ListItem', position: 2, name: 'Customer Care', item: canonicalUrl },
-    ],
-  },
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'Bank Toll-Free Numbers India (1800)',
+      description,
+      url: canonicalUrl,
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: tollFreeCount,
+        itemListElement: tollFreeBanks.map((bank, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: `${bank.name} Toll-Free 1800 Number`,
+          url: `${siteUrl}/toll-free-number/${bank.slug}/`,
+        })),
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Toll-Free Numbers', item: canonicalUrl },
+      ],
+    },
+  ],
 };
 ---
 <Layout title={title} description={description} canonical={canonicalUrl}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <div class="mx-auto max-w-wide px-4 py-6">
-    <nav class="mb-4 text-sm text-gray-500">
-      <a href="/" class="hover:text-brand-600">Home</a><span class="mx-1">›</span><span class="text-gray-700">Customer Care</span>
+    <nav class="mb-4 text-sm text-gray-500" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-brand-600">होम</a><span class="mx-1">›</span><span class="text-gray-700">1800 Toll-Free Numbers</span>
     </nav>
+
     <section class="rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 p-6 text-white">
       <h1 class="text-h1 font-bold">Bank Toll-Free Numbers India (1800)</h1>
-      <p class="mt-2 text-sm text-white">{tollFreeCount} verified 1800 toll-free bank numbers — बाकी customer-care numbers के साथ सही label किए गए हैं</p>
+      <p class="mt-2 text-sm text-white">{tollFreeCount} असली 1800 निःशुल्क बैंक हेल्पलाइन और {nonTollFreeCount} शुल्कीय/STD नंबरों का स्पष्ट वर्गीकरण</p>
     </section>
+
+    <section class="my-6 rounded-2xl border border-gray-200 bg-white p-5">
+      <h2 class="text-h2 mb-3 font-bold text-gray-900">1800 बनाम 1860 और लैंडलाइन नंबर की पहचान</h2>
+      <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-3">
+        <div class="rounded-xl border border-gray-100 bg-gray-50 p-4">
+          <h3 class="mb-1 font-semibold text-gray-900">1800 — असली टोल-फ्री</h3>
+          <p class="text-xs leading-relaxed text-gray-600">भारत में किसी भी प्रीपेड, पोस्टपेड या लैंडलाइन से कॉल करने पर शून्य कॉल शुल्क; कार्ड ब्लॉक और इमरजेंसी सहायता के लिए सर्वोत्तम।</p>
+        </div>
+        <div class="rounded-xl border border-gray-100 bg-gray-50 p-4">
+          <h3 class="mb-1 font-semibold text-gray-900">1860 — शेयर्ड कॉस्ट</h3>
+          <p class="text-xs leading-relaxed text-gray-600">कई निजी बैंक (जैसे HDFC, ICICI, Axis, KVB) 1860 नंबर देते हैं जिन्हें अक्सर गलत ढंग से टोल-फ्री कहा जाता है — इन पर सामान्य कॉल दर लगती है।</p>
+        </div>
+        <div class="rounded-xl border border-gray-100 bg-gray-50 p-4">
+          <h3 class="mb-1 font-semibold text-gray-900">STD / शॉर्टकोड नंबर</h3>
+          <p class="text-xs leading-relaxed text-gray-600">कुछ पेमेंट्स और ग्रामीण बैंक 4-अंकीय शॉर्टकोड या शहर के STD कोड वाले कॉल सेंटर चलाते हैं, जिन पर प्लान के अनुसार शुल्क कटता है।</p>
+        </div>
+      </div>
+    </section>
+
     <div class="my-6 rounded-2xl border border-brand-200 bg-brand-50 p-5">
-      <p class="text-sm leading-relaxed text-brand-800">सभी {banks.length} बैंकों के customer care numbers चाहिए? <a href="/customer-care/" class="font-medium underline hover:text-brand-700">Customer Care hub देखें →</a></p>
+      <p class="text-sm leading-relaxed text-brand-800">सभी {banks.length} बैंकों के नोडल अधिकारी व शिकायत गाइड के लिए <a href="/customer-care/" class="font-medium underline hover:text-brand-700">Customer Care hub देखें →</a></p>
     </div>
+
     <div class="my-6 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-      <h2 class="text-h2 mb-2 font-bold text-amber-900">Safety first</h2>
-      <p class="text-sm leading-relaxed text-amber-800">Customer care call पर OTP, PIN, CVV, UPI PIN या password कभी न बताएं। 1860 या अन्य non-1800 numbers को toll-free न मानें।</p>
+      <h2 class="text-h2 mb-2 font-bold text-amber-900">टोल-फ्री कॉल सुरक्षा जांच</h2>
+      <p class="text-sm leading-relaxed text-amber-800">किसी भी 1800 या 1860 कॉल पर OTP, ATM PIN, CVV, UPI PIN या पासवर्ड साझा न करें। असली बैंक प्रतिनिधि कभी रिमोट-स्क्रीन ऐप या कार्ड का पूरा CVV नहीं मांगते।</p>
     </div>
+
     <div>
       {categories.map(category => {
         const categoryBanks = banks.filter(bank => bank.category === category);
         return categoryBanks.length > 0 && (
           <section class="mb-8">
             <div class="mb-4 flex items-center justify-between gap-3">
-              <h2 class="text-h2 font-bold text-gray-900">{categoryHindi[category]}</h2>
-              <a href={`/banks/${category.toLowerCase().replace(/\s+/g, '-')}/`} class="text-sm font-medium text-brand-600 hover:underline">Bank category →</a>
+              <h2 class="text-h2 font-bold text-gray-900">{categoryHindi[category]} — 1800 वर्गीकरण ({categoryBanks.length})</h2>
+              <a href={`/banks/${category.toLowerCase().replace(/\s+/g, '-')}/`} class="text-sm font-medium text-brand-600 hover:underline">सभी बैंक →</a>
             </div>
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {categoryBanks.map(bank => {
@@ -75,10 +123,16 @@ const schema = {
                 return (
                   <a href={bankHref} class="rounded-xl border border-gray-200 bg-white p-4 transition-all hover:border-brand-300 hover:shadow-md">
                     <div class="mb-3 flex items-start justify-between gap-3">
-                      <div class="min-w-0"><h3 class="truncate font-bold text-gray-900">{bank.nameHindi}</h3><p class="truncate text-xs text-gray-500">{bank.shortName}</p></div>
-                      <span class="shrink-0 text-xs font-semibold text-brand-700">{tollFree ? '1800 toll-free' : 'Customer care'}</span>
+                      <div class="min-w-0">
+                        <h3 class="truncate font-bold text-gray-900">{bank.shortName} — {tollFree ? '1800 निःशुल्क' : 'शुल्कीय लाइन'}</h3>
+                        <p class="truncate text-xs text-gray-500">{bank.nameHindi}</p>
+                      </div>
+                      <span class="shrink-0 text-xs font-semibold text-brand-700">{tollFree ? '1800 फ्री' : 'नॉन-1800'}</span>
                     </div>
-                    <div class="rounded-lg bg-brand-50 p-3"><p class="mb-1 text-xs font-medium text-brand-700">🎧 {tollFree ? 'Toll-Free Customer Care' : 'Customer Care Number'}</p><span class="text-lg font-bold tracking-wide text-brand-700">{bank.customerCare}</span></div>
+                    <div class="rounded-lg bg-brand-50 p-3">
+                      <p class="mb-1 text-xs font-medium text-brand-700">{tollFree ? '🆓 निःशुल्क 1800 लाइन' : '📞 सामान्य / 1860 लाइन'}</p>
+                      <span class="text-lg font-bold tracking-wide text-brand-700">{bank.customerCare}</span>
+                    </div>
                   </a>
                 );
               })}
@@ -93,5 +147,10 @@ const schema = {
       lastVerified={registryEvidence?.lastVerified}
       scope="पूरे registry"
     />
+
+    <section class="mt-8 rounded-2xl border border-gray-100 bg-gray-50 p-5">
+      <h2 class="text-h2 mb-4 font-bold text-gray-900">1800 टोल-फ्री नंबर से जुड़े सवाल</h2>
+      <FaqAccordion items={faqs} />
+    </section>
   </div>
 </Layout>

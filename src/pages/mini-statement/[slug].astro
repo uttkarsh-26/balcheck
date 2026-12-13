@@ -164,6 +164,44 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
       </dl>
     </section>
 
+    {canaraGuide && (
+      <section data-testid="canara-mini-verified-channels" class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+        <h2 class="text-h2 font-semibold mb-2">Canara Bank Mini Statement के सत्यापित भाषा-वार चैनल (canarabank.bank.in)</h2>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4">
+          केनरा बैंक अपनी आधिकारिक Missed Call Banking तालिका में English और हिंदी के लिए अलग-अलग समर्पित Mini Statement नंबर प्रकाशित करता है, जो Saving Account बैलेंस नंबर ({bank.missedCall}) से पृथक हैं:
+        </p>
+        <div class="space-y-4 text-sm text-gray-700 leading-relaxed mb-5">
+          <div class="rounded-lg bg-gray-50 p-4">
+            <h3 class="font-semibold text-gray-900 mb-1">1. English व हिंदी मिस्ड कॉल Mini Statement (last {canaraGuide.transactionCount} transactions)</h3>
+            <p class="leading-relaxed">English में last {canaraGuide.transactionCount} transactions के लिए <strong>09015734734</strong> और हिंदी में प्राप्त करने के लिए <strong>09015613613</strong> पर पंजीकृत मोबाइल से मिस्ड कॉल दें। Saving Account बैलेंस के लिए अलग नंबर {bank.missedCall} निर्धारित है।</p>
+            <p class="mt-2"><a href={canaraGuide.sources.missedCall} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">Canara Bank: Missed Call Banking आधिकारिक तालिका देखें</a></p>
+          </div>
+          <div class="rounded-lg bg-gray-50 p-4">
+            <h3 class="font-semibold text-gray-900 mb-1">2. SMS Help Desk व 24×7 टोल-फ्री कॉल सेंटर</h3>
+            <p class="leading-relaxed">यदि SMS न आए या मोबाइल पंजीकरण की पुष्टि करनी हो, तो Canara Bank के प्रकाशित SMS Help Desk नंबर <strong>{canaraGuide.smsHelpPhone}</strong> ({canaraGuide.smsHelpHours}) अथवा 24×7 टोल-फ्री सामान्य कॉल सेंटर <strong>{bank.customerCare}</strong> पर संपर्क करें।</p>
+            <p class="mt-2"><a href={canaraGuide.sources.smsHelp} target="_blank" rel="noopener noreferrer" class="text-brand-700 font-medium underline">Canara Bank: SMS Help Desk पेज देखें</a></p>
+          </div>
+        </div>
+        <div data-testid="mini-statement-evidence-limits" class="rounded-lg bg-amber-50 border border-amber-200 p-4 mb-5">
+          <h3 class="font-semibold text-amber-950 text-sm mb-2">आधिकारिक स्रोतों की सीमाएँ (जांचे गए: {canaraGuide.checkedOn})</h3>
+          <ul class="space-y-1.5 text-sm text-amber-900 leading-relaxed">
+            <li>• पढ़ी गई Missed Call Banking तालिका में सटीक SMS उत्तर प्रारूप, रिंग गिनती, डिलीवरी समय या शुल्क शर्तें प्रकाशित नहीं हैं।</li>
+            <li>• तालिका में मोबाइल नंबर रजिस्ट्रेशन या सेवा सक्रियण के चरणबद्ध निर्देश नहीं दिए गए हैं — इसकी पुष्टि {bank.customerCare} या शाखा से कराएँ।</li>
+            <li>• यह सेवा केवल last {canaraGuide.transactionCount} transactions का सारांश देती है; पूरी अवधि के PDF स्टेटमेंट के लिए आधिकारिक Canara ai1 ऐप, नेट बैंकिंग या शाखा उपयोग करें।</li>
+          </ul>
+        </div>
+        <div data-testid="mini-statement-official-sources" class="mb-4">
+          <p class="text-sm font-semibold text-gray-900 mb-1.5">आधिकारिक स्रोत:</p>
+          <ul class="space-y-1 text-sm">
+            <li><a href={canaraGuide.sources.missedCall} target="_blank" rel="noopener noreferrer" class="text-brand-700 underline break-all">Canara Bank: Missed Call Banking (09015734734 / 09015613613 / {bank.missedCall})</a></li>
+            <li><a href={canaraGuide.sources.smsHelp} target="_blank" rel="noopener noreferrer" class="text-brand-700 underline break-all">Canara Bank: SMS Help Desk ({canaraGuide.smsHelpPhone}, {canaraGuide.smsHelpHours})</a></li>
+            <li><a href={canaraGuide.sources.contact} target="_blank" rel="noopener noreferrer" class="text-brand-700 underline break-all">Canara Bank: Contact Us ({bank.customerCare})</a></li>
+          </ul>
+        </div>
+        <a href={`tel:${bank.customerCare}`} class="inline-flex bg-brand-600 text-white px-5 py-2.5 rounded-lg font-medium">Customer Care: {bank.customerCare}</a>
+      </section>
+    )}
+
     {!canaraGuide && (verifiedGuide ? (
       <section data-testid="verified-mini-statement-guide" class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
         <h2 class="text-h2 font-semibold mb-2">{verifiedGuide.officialChannelsHeading}</h2>
@@ -232,7 +270,7 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
       </ol>
     </section>
 
-    <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+    {!verifiedGuide && !canaraGuide && <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
       <h2 class="text-h2 font-semibold mb-3">Mini statement में क्या check करें?</h2>
       <ul class="space-y-2 text-sm text-gray-700 leading-relaxed">
         <li>✓ Recent debit और credit entries की date, amount और transaction type देखें।</li>
@@ -241,9 +279,9 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
         <li>✓ Mini statement limited recent history है। Full month, tax, loan या dispute record के लिए official account statement download करें।</li>
         <li>✓ SMS में full account number, OTP, PIN या CVV नहीं होना चाहिए। Suspicious link को open न करें।</li>
       </ul>
-    </section>
+    </section>}
 
-    {!verifiedGuide && <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+    {!verifiedGuide && !canaraGuide && <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
       <h2 class="text-h2 font-semibold mb-3">कौन सा method कब use करें?</h2>
       <div class="space-y-4 text-sm text-gray-700 leading-relaxed">
         <div><h3 class="font-semibold text-gray-900">Missed-call SMS</h3><p>{hasDedicatedNumber ? `${dedicatedNumber} quick recent-transaction summary के लिए documented है, जब registered mobile और बैंक सेवा active हो।` : `${bank.shortName} के लिए dedicated number verified नहीं है, इसलिए किसी third-party number पर call या SMS न करें।`}</p></div>
@@ -253,7 +291,7 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
       </div>
     </section>}
 
-    {!verifiedGuide && <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+    {!verifiedGuide && !canaraGuide && <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
       <h2 class="text-h2 font-semibold mb-3">Mini statement नहीं मिला तो troubleshooting</h2>
       <ol class="space-y-2 text-sm text-gray-700 leading-relaxed">
         <li><strong>1. Number purpose:</strong> {hasDedicatedNumber ? `${dedicatedNumber} documented mini-statement number है; ${bank.missedCall} balance service के लिए है।` : `Dedicated mini-statement number verified नहीं है; ${bank.missedCall} केवल recorded balance service है।`}</li>

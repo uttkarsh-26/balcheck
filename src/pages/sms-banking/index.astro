@@ -1,89 +1,182 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
 import { banks, categories, categoryHindi } from '../../data/banks';
+import { indexPolicy } from '../../data/index-policy.mjs';
 
 const siteUrl = 'https://balcheck.in';
 const canonicalUrl = `${siteUrl}/sms-banking/`;
 
-const title = 'SMS Banking Directory — बैंक Balance Check SMS Numbers';
-const description = 'सभी भारतीय बैंकों के SMS banking numbers एक जगह पर। Missed call से balance check, mini statement, transaction alert। SBI, HDFC, ICICI और 60+ बैंकों की सेवाएं।';
+const verifiedSlugs = new Set<string>(indexPolicy.verifiedGuides['sms-banking'] ?? []);
+const verifiedBanks = banks.filter(b => verifiedSlugs.has(b.slug));
+const directoryBanks = banks.filter(b => !verifiedSlugs.has(b.slug));
+
+const title = 'SMS Banking Directory — बैंक SMS अलर्ट, कीवर्ड और Pull SMS गाइड';
+const description = `भारतीय बैंकों की SMS Banking सेवा — Push Transaction Alerts बनाम Pull Keyword SMS, DLT सेंडर ID पहचान और शुल्क नियम। ${verifiedBanks.length} सत्यापित गाइड व ${banks.length} बैंक।`;
+
+const faqs = [
+  {
+    q: 'SMS Push Alerts और Pull SMS Banking में क्या फर्क होता है?',
+    a: 'Push Alerts वे स्वचालित SMS हैं जो खाते में कोई डेबिट, क्रेडिट, ATM निकासी या चेक क्लियर होने पर बैंक अपने आप भेजता है। Pull SMS Banking में ग्राहक खुद पंजीकृत मोबाइल से तय कीवर्ड (जैसे BAL या MINI) बैंक के शॉर्टकोड या वर्चुअल नंबर पर भेजकर जानकारी मंगवाता है।',
+  },
+  {
+    q: 'क्या SMS Banking कीवर्ड भेजने पर मोबाइल बैलेंस से पैसा कटता है?',
+    a: 'हाँ, Pull SMS भेजने पर आपके टेलीकॉम प्लान के अनुसार सामान्य SMS शुल्क लग सकता है (खासकर शॉर्टकोड जैसे 56767 पर आउटगोइंग SMS फ्री-पैक से बाहर हो सकते हैं)। इसके विपरीत, मिस्ड कॉल बैलेंस सेवा में कॉल जवाब में नहीं जुड़ती।',
+  },
+  {
+    q: 'असली बैंक SMS और नकली फ्रॉड SMS की पहचान कैसे करें?',
+    a: 'TRAI DLT नियमों के तहत असली बैंक के लेनदेन SMS 6-अक्षरीय अल्फ़ान्यूमेरिक सेंडर ID (जैसे VM-SBININ-S या AD-CANBNK-S) से आते हैं, न कि किसी सामान्य 10-अंकीय मोबाइल नंबर से। किसी अनजान SMS में आए शॉर्ट लिंक या "खाता बंद होगा" संदेश पर क्लिक न करें।',
+  },
+  {
+    q: 'क्या सभी बैंक SMS कीवर्ड से बैलेंस या मिनी स्टेटमेंट देते हैं?',
+    a: 'नहीं। कई क्षेत्रीय ग्रामीण बैंक (RRBs) और आधुनिक डिजिटल बैंक अब Pull SMS कीवर्ड बंद करके केवल मिस्ड कॉल, मोबाइल ऐप या WhatsApp/नेट बैंकिंग का विकल्प देते हैं। हर बैंक की वर्तमान स्थिति उसकी गाइड में जांचें।',
+  },
+];
 
 const schema = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "SMS Banking Directory",
-  "description": description,
-  "url": canonicalUrl,
-  "mainEntity": {
-    "@type": "ItemList",
-    "numberOfItems": banks.length,
-    "itemListElement": banks.map((bank, index) => ({ "@type": "ListItem", "position": index + 1, "name": bank.name, "url": `${siteUrl}/sms-banking/${bank.slug}/` })),
-  },
-  "breadcrumb": {
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteUrl}/` },
-      { "@type": "ListItem", "position": 2, "name": "SMS Banking", "item": canonicalUrl },
-    ],
-  },
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'SMS Banking & Transaction Alerts Directory India',
+      description,
+      url: canonicalUrl,
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: banks.length,
+        itemListElement: banks.map((bank, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: `${bank.name} SMS Banking`,
+          url: `${siteUrl}/sms-banking/${bank.slug}/`,
+        })),
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'SMS Banking', item: canonicalUrl },
+      ],
+    },
+  ],
 };
 ---
 <Layout title={title} description={description} canonical={canonicalUrl}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
   <div class="max-w-copy mx-auto px-4 py-6">
-    <nav class="text-sm text-gray-500 mb-4">
-      <a href="/" class="hover:text-brand-600">Home</a>
+    <nav class="text-sm text-gray-500 mb-4" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-brand-600">होम</a>
       <span class="mx-1">›</span>
       <span class="text-gray-700">SMS Banking</span>
     </nav>
 
     <div class="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-6 text-white mb-6">
-      <h1 class="text-h1 font-bold mb-2">SMS Banking Directory</h1>
-      <p class="text-white text-sm">भारतीय बैंकों के SMS banking — {banks.length} बैंकों के balance check numbers</p>
+      <h1 class="text-h1 font-bold mb-2">Bank SMS Banking &amp; Alert Guide</h1>
+      <p class="text-white text-sm">बिना इंटरनेट ट्रांज़ैक्शन अलर्ट और Pull SMS कीवर्ड जानकारी — {verifiedBanks.length} सत्यापित गाइड व {banks.length} बैंक</p>
     </div>
 
-    <p class="text-gray-600 text-sm mb-6">
-      Missed call से account balance check करें। अपने registered mobile से नीचे दिए गए number पर
-      missed call दें और SMS में balance पाएं। यह सेवा मुफ़्त है।
-    </p>
-
-    {categories.map(cat => {
-      const catBanks = banks.filter(b => b.category === cat);
-      return (
-        <div class="mb-6">
-          <h2 class="text-h2 font-semibold text-gray-900 mb-3 flex items-center gap-2">
-            {cat}
-            <span class="text-sm font-normal text-gray-500">({categoryHindi[cat]})</span>
-          </h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {catBanks.map(bank => (
-              <a href={`/sms-banking/${bank.slug}/`}
-                 class="bg-white rounded-xl border border-gray-200 p-4 hover:border-brand-300 hover:shadow-sm transition-all">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <p class="font-medium text-gray-900 text-sm">{bank.shortName}</p>
-                    <p class="text-xs text-gray-500">{bank.nameHindi}</p>
-                  </div>
-                  <span class="text-brand-600 text-sm">→</span>
-                </div>
-              </a>
-            ))}
-          </div>
+    <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+      <h2 class="text-h2 font-semibold text-gray-900 mb-3">SMS Banking कैसे काम करती है? (Push बनाम Pull)</h2>
+      <p class="text-sm text-gray-700 leading-relaxed mb-4">
+        फीचर फोन और कमजोर मोबाइल नेटवर्क वाले इलाकों में SMS Banking आज भी सबसे उपयोगी माध्यम है। इसके दो अलग हिस्से होते हैं — खाते के हर लेनदेन की स्वचालित सूचना (Push Alerts) और ग्राहक द्वारा कीवर्ड भेजकर मांगी जाने वाली जानकारी (Pull SMS)।
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+        <div class="rounded-lg bg-gray-50 p-3.5 border border-gray-100">
+          <h3 class="font-semibold text-gray-900 mb-1">Push Transaction Alerts</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">RBI नियमों के अनुसार इलेक्ट्रॉनिक लेनदेन के लिए SMS अलर्ट सक्रिय रखना जरूरी है ताकि अनधिकृत डेबिट का तुरंत पता चल सके।</p>
         </div>
-      );
-    })}
+        <div class="rounded-lg bg-gray-50 p-3.5 border border-gray-100">
+          <h3 class="font-semibold text-gray-900 mb-1">Pull Keyword SMS</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">कुछ चुनिंदा बैंक निर्धारित कीवर्ड और शॉर्टकोड/नंबर पर SMS भेजने पर बैलेंस, चेक स्टेटस या कार्ड ब्लॉक की सुविधा देते हैं।</p>
+        </div>
+        <div class="rounded-lg bg-gray-50 p-3.5 border border-gray-100">
+          <h3 class="font-semibold text-gray-900 mb-1">DND व रिचार्ज जांच</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">लेनदेन अलर्ट DND के बावजूद आते हैं, लेकिन आउटगोइंग Pull SMS के लिए आपके SIM में सक्रिय SMS बैलेंस होना आवश्यक है।</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
+      <p class="text-sm text-amber-900 leading-relaxed">
+        ⚠️ <strong>Smishing (SMS फ़िशिंग) से सावधान:</strong> 10-अंकीय निजी नंबर से आए "PAN KYC Update", "Reward Points Expire" या ".apk" लिंक वाले SMS धोखाधड़ी होते हैं। असली बैंक SMS में कभी भी आपका ATM PIN, CVV या OTP फॉरवर्ड करने को नहीं कहा जाता।
+      </p>
+    </div>
+
+    {verifiedBanks.length > 0 && (
+      <section class="mb-8">
+        <h2 class="text-h2 font-bold text-gray-900 mb-2">सत्यापित आधिकारिक SMS Banking गाइड ({verifiedBanks.length} बैंक)</h2>
+        <p class="text-xs text-gray-600 mb-3">इन बैंकों के SMS अलर्ट, शॉर्टकोड और कीवर्ड सीधे आधिकारिक .bank.in वेबसाइटों से सत्यापित किए गए हैं:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {verifiedBanks.map(bank => (
+            <a href={`/sms-banking/${bank.slug}/`}
+               class="bg-brand-50 rounded-xl border border-brand-200 p-4 hover:border-brand-400 hover:shadow-sm transition-all">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-semibold text-gray-900 text-sm">{bank.shortName} SMS Alerts</p>
+                  <p class="text-xs text-gray-600 mt-0.5">{bank.nameHindi} · कीवर्ड व अलर्ट नियम</p>
+                </div>
+                <span class="shrink-0 text-xs font-semibold text-brand-700 bg-white px-2 py-0.5 rounded border border-brand-200">Verified →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="mb-8">
+      <h2 class="text-h2 font-bold text-gray-900 mb-2">अन्य बैंकों की SMS Banking सूची</h2>
+      <p class="text-xs text-gray-600 mb-4">अपना बैंक चुनकर उपलब्ध SMS अलर्ट और बैलेंस जानकारी जांचें:</p>
+      {categories.map(cat => {
+        const catBanks = directoryBanks.filter(b => b.category === cat);
+        return catBanks.length > 0 && (
+          <div class="mb-6">
+            <h3 class="text-base font-semibold text-gray-900 mb-3">
+              {categoryHindi[cat]} — SMS बैंकिंग ({catBanks.length})
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {catBanks.map(bank => (
+                <a href={`/sms-banking/${bank.slug}/`}
+                   class="bg-white rounded-xl border border-gray-200 p-4 hover:border-brand-300 hover:shadow-sm transition-all">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-medium text-gray-900 text-sm">{bank.shortName} SMS सेवा</p>
+                      <p class="text-xs text-gray-500 mt-0.5">{bank.nameHindi} · अलर्ट व शॉर्टकोड</p>
+                    </div>
+                    <span class="text-brand-600 text-sm shrink-0">जानकारी →</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </section>
+
+    <section class="bg-gray-50 rounded-xl border border-gray-100 p-5 mb-6">
+      <h2 class="text-h2 font-bold text-gray-900 mb-4">SMS Banking से जुड़े सामान्य प्रश्न</h2>
+      <FaqAccordion items={faqs} />
+    </section>
 
     <!-- Cheatsheet PDF CTA -->
-    <div class="bg-gradient-to-r from-brand-600 to-brand-800 rounded-xl p-5 mt-6">
+    <div class="bg-gradient-to-r from-brand-600 to-brand-800 rounded-xl p-5">
       <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
         <div class="text-4xl shrink-0">📄</div>
         <div class="flex-1">
-          <h2 class="text-h2 font-bold text-white mb-0.5">सभी बैंक नंबर एक PDF में डाउनलोड करें</h2>
-          <p class="text-xs text-white">79 बैंकों के missed-call, SMS, customer care नंबर — ऑफलाइन रखें</p>
+          <h2 class="text-h2 font-bold text-white mb-0.5">प्रिंट करने योग्य बैंक नंबर PDF</h2>
+          <p class="text-xs text-white">सभी {banks.length} बैंकों के बैलेंस चेक, SMS और हेल्पलाइन संदर्भ एक शीट में सुरक्षित रखें</p>
         </div>
         <a href="https://upseva.in/tools/bank-cheatsheet/" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1.5 bg-white text-brand-700 font-bold text-sm px-5 py-2.5 rounded-lg hover:bg-brand-50 transition-colors shadow whitespace-nowrap">
-          PDF पाएं →
+          शीट पाएं →
         </a>
       </div>
     </div>

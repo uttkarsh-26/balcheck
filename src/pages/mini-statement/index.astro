@@ -1,55 +1,113 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
 import RecordEvidence from '../../components/RecordEvidence.astro';
 import { banks, categories, categoryHindi } from '../../data/banks';
+import { indexPolicy } from '../../data/index-policy.mjs';
 import { directoryEvidence } from '../../lib/evidence';
 
 const siteUrl = 'https://balcheck.in';
 const registryEvidence = directoryEvidence();
 const canonicalUrl = `${siteUrl}/mini-statement/`;
 
-const title = 'Bank Mini Statement Number — भारतीय बैंकों के Last 5 Transactions';
-const description = `सभी भारतीय बैंकों के mini statement number एक जगह पर। ${banks.length}+ बैंकों से missed call या SMS से last 5 transactions की जानकारी पाएं। मुफ़्त, 24×7।`;
+const verifiedSlugs = new Set<string>(indexPolicy.verifiedGuides['mini-statement'] ?? []);
+const verifiedBanks = banks.filter(b => verifiedSlugs.has(b.slug));
+const directoryBanks = banks.filter(b => !verifiedSlugs.has(b.slug));
+
+const title = 'Bank Mini Statement Number — आखिरी 3 से 5 लेनदेन देखने की गाइड';
+const description = `भारतीय बैंकों का Mini Statement निकालने के सत्यापित तरीके — समर्पित मिस्ड कॉल नंबर, मोबाइल ऐप, नेट बैंकिंग व ATM। ${verifiedBanks.length} सत्यापित गाइड व ${banks.length} बैंक।`;
+
+const faqs = [
+  {
+    q: 'क्या बैलेंस चेक मिस्ड कॉल नंबर से ही मिनी स्टेटमेंट भी मिल जाता है?',
+    a: 'नहीं। अधिकांश बैंकों में बैलेंस पूछताछ और मिनी स्टेटमेंट के नंबर अलग होते हैं (जैसे Canara Bank में अंग्रेजी के लिए 09015734734 और हिंदी के लिए 09015613613, KVB में 09266292665, और BoB में 9966066621)। कई बैंक मिनी स्टेटमेंट के लिए कोई अलग मिस्ड कॉल नंबर देते ही नहीं और केवल ऐप, नेट बैंकिंग या ATM से विवरण दिखाते हैं।',
+  },
+  {
+    q: 'Mini Statement और Full Account Statement में क्या फर्क है?',
+    a: 'Mini Statement केवल हाल के 3 से 5 डेबिट/क्रेडिट लेनदेन का संक्षिप्त सारांश देता है। लोन आवेदन, आयकर (ITR), वीज़ा या लेनदेन विवाद के प्रमाण के लिए आपको नेट बैंकिंग, मोबाइल ऐप या शाखा से चुनी गई तारीखों का Full PDF Account Statement लेना होता है।',
+  },
+  {
+    q: 'मिनी स्टेटमेंट में कुल बैलेंस और उपलब्ध बैलेंस अलग क्यों दिख सकते हैं?',
+    a: 'चेक क्लियरिंग में होने, किसी UPI/कार्ड ट्रांज़ैक्शन पर अस्थायी होल्ड (lien) लगने, या न्यूनतम शेष शुल्क लंबित होने पर Ledger Balance और Available Balance में अंतर दिख सकता है।',
+  },
+  {
+    q: 'अगर मिनी स्टेटमेंट में कोई अनजान डेबिट दिखे तो तुरंत क्या करें?',
+    a: 'तुरंत SMS या ऐप स्क्रीनशॉट सुरक्षित रखें, अपने बैंक के आधिकारिक टोल-फ्री हेल्पलाइन पर कार्ड/चैनल ब्लॉक कराएँ, शिकायत संदर्भ संख्या लें और साइबर धोखाधड़ी की स्थिति में 1930 या cybercrime.gov.in पर रिपोर्ट दर्ज करें।',
+  },
+];
 
 const schema = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Bank Mini Statement Numbers India",
-  "description": description,
-  "url": canonicalUrl,
-  "mainEntity": {
-    "@type": "ItemList",
-    "numberOfItems": banks.length,
-    "itemListElement": banks.map((bank, index) => ({ "@type": "ListItem", "position": index + 1, "name": bank.name, "url": `${siteUrl}/mini-statement/${bank.slug}/` })),
-  },
-  "breadcrumb": {
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteUrl}/` },
-      { "@type": "ListItem", "position": 2, "name": "Mini Statement", "item": canonicalUrl },
-    ],
-  },
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'Bank Mini Statement Numbers & Official Methods India',
+      description,
+      url: canonicalUrl,
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: banks.length,
+        itemListElement: banks.map((bank, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: `${bank.name} Mini Statement`,
+          url: `${siteUrl}/mini-statement/${bank.slug}/`,
+        })),
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Mini Statement', item: canonicalUrl },
+      ],
+    },
+  ],
 };
 ---
 <Layout title={title} description={description} canonical={canonicalUrl}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
   <div class="max-w-copy mx-auto px-4 py-6">
-    <nav class="text-sm text-gray-500 mb-4">
-      <a href="/" class="hover:text-brand-600">Home</a>
+    <nav class="text-sm text-gray-500 mb-4" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-brand-600">होम</a>
       <span class="mx-1">›</span>
       <span class="text-gray-700">Mini Statement</span>
     </nav>
 
     <div class="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-6 text-white mb-6">
-      <h1 class="text-h1 font-bold mb-2">Mini Statement Directory</h1>
-      <p class="text-white text-sm">भारतीय बैंकों से last 5 transactions की जानकारी — {banks.length} बैंकों के mini statement numbers</p>
+      <h1 class="text-h1 font-bold mb-2">Bank Mini Statement &amp; Recent Transactions</h1>
+      <p class="text-white text-sm">आखिरी 3–5 डेबिट/क्रेडिट एंट्री की जांच — {verifiedBanks.length} सत्यापित गाइड व {banks.length} बैंकों के आधिकारिक विकल्प</p>
     </div>
 
-    <p class="text-gray-600 text-sm mb-6">
-      अपने बैंक का mini statement number नीचे खोजें। Missed call देकर SMS में last 5 transactions की जानकारी पाएं।
-      यह सेवा मुफ़्त है और 24×7 उपलब्ध है।
-    </p>
+    <section class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
+      <h2 class="text-h2 font-semibold text-gray-900 mb-3">सही मिनी स्टेटमेंट माध्यम कैसे चुनें?</h2>
+      <p class="text-sm text-gray-700 leading-relaxed mb-4">
+        हर बैंक में मिस्ड कॉल से मिनी स्टेटमेंट नहीं मिलता। कुछ बैंक अलग समर्पित नंबर (dedicated number) देते हैं, जबकि कई ग्रामीण और पेमेंट्स बैंक केवल मोबाइल ऐप, इंटरनेट बैंकिंग, ATM रसीद या पासबुक के माध्यम से ही हाल के लेनदेन दिखाते हैं।
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+        <div class="rounded-lg bg-gray-50 p-3.5 border border-gray-100">
+          <h3 class="font-semibold text-gray-900 mb-1">समर्पित मिस्ड कॉल</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">जहाँ बैंक अलग नंबर प्रकाशित करता है (जैसे Canara, KVB, BoB), वहाँ पंजीकृत मोबाइल से कॉल करने पर SMS में हाल के लेनदेन आते हैं।</p>
+        </div>
+        <div class="rounded-lg bg-gray-50 p-3.5 border border-gray-100">
+          <h3 class="font-semibold text-gray-900 mb-1">ऐप व नेट बैंकिंग</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">तारीख के अनुसार पूरी पासबुक एंट्री और PDF स्टेटमेंट डाउनलोड करने के लिए आधिकारिक मोबाइल ऐप या नेट बैंकिंग सबसे भरोसेमंद है।</p>
+        </div>
+        <div class="rounded-lg bg-gray-50 p-3.5 border border-gray-100">
+          <h3 class="font-semibold text-gray-900 mb-1">ATM स्लिप व पासबुक</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">बिना स्मार्टफोन वाले ग्राहक ATM मशीन के "Mini Statement" विकल्प या शाखा में पासबुक प्रिंटिंग से लेनदेन मिलान कर सकते हैं।</p>
+        </div>
+      </div>
+    </section>
 
     {registryEvidence && (
       <RecordEvidence
@@ -59,30 +117,59 @@ const schema = {
       />
     )}
 
-    {categories.map(cat => {
-      const catBanks = banks.filter(b => b.category === cat);
-      return (
-        <div class="mb-6">
-          <h2 class="text-h2 font-semibold text-gray-900 mb-3 flex items-center gap-2">
-            {cat}
-            <span class="text-sm font-normal text-gray-500">({categoryHindi[cat]})</span>
-          </h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {catBanks.map(bank => (
-              <a href={`/mini-statement/${bank.slug}/`}
-                 class="bg-white rounded-xl border border-gray-200 p-4 hover:border-brand-300 hover:shadow-sm transition-all">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <p class="font-medium text-gray-900 text-sm">{bank.shortName}</p>
-                    <p class="text-sm text-gray-500 leading-relaxed" data-testid="mini-statement-caption">{bank.nameHindi}</p>
-                  </div>
-                  <span class="text-brand-600 text-sm">→</span>
+    {verifiedBanks.length > 0 && (
+      <section class="mb-8">
+        <h2 class="text-h2 font-bold text-gray-900 mb-2">सत्यापित आधिकारिक Mini Statement गाइड ({verifiedBanks.length} बैंक)</h2>
+        <p class="text-xs text-gray-600 mb-3">इन बैंकों के समर्पित नंबर या आधिकारिक ऐप/पोर्टल विकल्प सीधे .bank.in / आधिकारिक स्रोतों से सत्यापित हैं:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {verifiedBanks.map(bank => (
+            <a href={`/mini-statement/${bank.slug}/`}
+               class="bg-brand-50 rounded-xl border border-brand-200 p-4 hover:border-brand-400 hover:shadow-sm transition-all">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-semibold text-gray-900 text-sm">{bank.shortName} Mini Statement</p>
+                  <p class="text-sm text-gray-600 leading-relaxed" data-testid="mini-statement-caption">{bank.nameHindi}{bank.miniStatement ? ` · ${bank.miniStatement.number}` : ' · आधिकारिक माध्यम'}</p>
                 </div>
-              </a>
-            ))}
-          </div>
+                <span class="shrink-0 text-xs font-semibold text-brand-700 bg-white px-2 py-0.5 rounded border border-brand-200">Verified →</span>
+              </div>
+            </a>
+          ))}
         </div>
-      );
-    })}
+      </section>
+    )}
+
+    <section class="mb-8">
+      <h2 class="text-h2 font-bold text-gray-900 mb-2">अन्य बैंकों के Mini Statement विकल्प</h2>
+      <p class="text-xs text-gray-600 mb-4">बैंक चुनकर जांचें कि समर्पित नंबर सत्यापित है या ऐप/ATM/शाखा माध्यम उपयोग करना होगा:</p>
+      {categories.map(cat => {
+        const catBanks = directoryBanks.filter(b => b.category === cat);
+        return catBanks.length > 0 && (
+          <div class="mb-6">
+            <h3 class="text-base font-semibold text-gray-900 mb-3">
+              {categoryHindi[cat]} — हाल के लेनदेन ({catBanks.length})
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {catBanks.map(bank => (
+                <a href={`/mini-statement/${bank.slug}/`}
+                   class="bg-white rounded-xl border border-gray-200 p-4 hover:border-brand-300 hover:shadow-sm transition-all">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-medium text-gray-900 text-sm">{bank.shortName} स्टेटमेंट विकल्प</p>
+                      <p class="text-sm text-gray-500 leading-relaxed" data-testid="mini-statement-caption">{bank.nameHindi} · लेनदेन सारांश</p>
+                    </div>
+                    <span class="text-brand-600 text-sm shrink-0">देखें →</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </section>
+
+    <section class="bg-gray-50 rounded-xl border border-gray-100 p-5">
+      <h2 class="text-h2 font-bold text-gray-900 mb-4">Mini Statement से जुड़े सामान्य प्रश्न</h2>
+      <FaqAccordion items={faqs} />
+    </section>
   </div>
 </Layout>

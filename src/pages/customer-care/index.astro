@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import RecordEvidence from '../../components/RecordEvidence.astro';
 import { banks, categories, categoryHindi } from '../../data/banks';
+import { indexPolicy } from '../../data/index-policy.mjs';
 import { directoryEvidence } from '../../lib/evidence';
 
 const registryEvidence = directoryEvidence();
@@ -10,11 +11,15 @@ const registryEvidence = directoryEvidence();
 const siteUrl = 'https://balcheck.in';
 const canonicalUrl = `${siteUrl}/customer-care/`;
 
+const verifiedSlugs = new Set<string>(indexPolicy.verifiedGuides['customer-care'] ?? []);
+const verifiedBanks = banks.filter(b => verifiedSlugs.has(b.slug));
+const directoryBanks = banks.filter(b => !verifiedSlugs.has(b.slug));
+
 const collectionSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'Bank Customer Care Numbers India',
-  description: 'भारत के बैंकों के customer care और missed call balance numbers की directory.',
+  name: 'Bank Customer Care & Grievance Helpline Directory India',
+  description: `भारत के ${banks.length} बैंकों के कस्टमर केयर नंबर, कार्ड ब्लॉकिंग व RBI लोकपाल शिकायत प्रक्रिया।`,
   url: canonicalUrl,
   mainEntity: {
     '@type': 'ItemList',
@@ -37,25 +42,43 @@ const breadcrumbSchema = {
   ],
 };
 
-const pageTitle = `Bank Customer Care Numbers — ${banks.length}+ बैंक Helpline | BalCheck.in`;
-const pageDesc = `SBI, HDFC, ICICI, PNB सहित ${banks.length}+ बैंकों के customer care और missed call balance numbers एक जगह। Official website links और safety tips।`;
+const pageTitle = `Bank Customer Care Numbers — ${banks.length} बैंक हेल्पलाइन व शिकायत गाइड`;
+const pageDesc = `SBI, HDFC, ICICI, PNB और ग्रामीण बैंकों सहित ${banks.length} बैंकों के कस्टमर केयर नंबर, कार्ड ब्लॉक सहायता और 3-स्तरीय RBI शिकायत प्रक्रिया।`;
 
 const faqs = [
   {
-    q: 'Bank customer care पर कब call करें?',
-    a: 'Missed call balance SMS न आए, card block करना हो, transaction issue हो, mobile number update करना हो या account help चाहिए हो तो bank customer care से संपर्क करें।',
+    q: 'अनधिकृत लेनदेन (Fraud Debit) या कार्ड गुम होने पर कितनी जल्दी कॉल करना चाहिए?',
+    a: 'तुरंत कॉल करें। RBI के Zero Liability दिशानिर्देशों के तहत अनधिकृत इलेक्ट्रॉनिक ट्रांज़ैक्शन की सूचना 3 कार्यदिवसों के भीतर बैंक को देने पर ग्राहक की देनदारी शून्य तक सीमित रह सकती है। साथ ही साइबर धोखाधड़ी की रिपोर्ट राष्ट्रीय हेल्पलाइन 1930 पर भी दर्ज कराएँ।',
   },
   {
-    q: 'क्या BalCheck official bank site है?',
-    a: 'नहीं। BalCheck.in एक public directory है। Account-specific issue के लिए official bank customer care, official website या branch से संपर्क करें।',
+    q: '1800, 1860 और STD लैंडलाइन कस्टमर केयर नंबरों में क्या अंतर है?',
+    a: 'केवल 1800 से शुरू होने वाले नंबर भारत में असली टोल-फ्री होते हैं। 1860 (shared-cost) या शहर के STD कोड (जैसे 022, 0120, 0674) वाले नंबरों पर आपके मोबाइल प्लान के अनुसार सामान्य कॉल शुल्क लागू हो सकता है।',
+  },
+  {
+    q: 'यदि बैंक कस्टमर केयर 30 दिन में शिकायत हल न करे तो आगे कहाँ अपील करें?',
+    a: 'भारत में बैंकिंग शिकायत के 3 स्तर होते हैं: (1) शाखा या कॉल सेंटर से Complaint/Ticket Number लें, (2) संतुष्टि न मिलने पर बैंक के Principal Nodal Officer को लिखें, और (3) 30 दिन में समाधान न मिलने पर RBI Integrated Ombudsman Scheme (cms.rbi.org.in) पर निःशुल्क शिकायत दर्ज करें।',
+  },
+  {
+    q: 'क्या BalCheck किसी बैंक का आधिकारिक कॉल सेंटर है?',
+    a: 'नहीं। BalCheck.in एक स्वतंत्र सार्वजनिक संदर्भ डायरेक्टरी है। खाते से जुड़ी किसी भी समस्या के लिए नीचे दिए आधिकारिक बैंक हेल्पलाइन, वेबसाइट या अपनी नजदीकी शाखा से ही संपर्क करें।',
   },
 ];
 
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(f => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
-<Layout title={pageTitle} description={pageDesc}>
+<Layout title={pageTitle} description={pageDesc} canonical={canonicalUrl}>
 <script type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />
 <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
 <nav class="max-w-wide mx-auto px-4 pt-4" aria-label="Breadcrumb">
   <ol class="flex items-center gap-1.5 text-sm text-gray-500 flex-wrap">
@@ -67,26 +90,68 @@ const faqs = [
 
 <section class="bg-gradient-to-b from-brand-50 to-white border-b border-gray-100">
   <div class="max-w-wide mx-auto px-4 py-8 text-center">
-    <p class="text-sm font-medium text-brand-700 mb-2">Bank Helpline Directory</p>
+    <p class="text-sm font-medium text-brand-700 mb-2">Bank Helpline &amp; Grievance Escalation Directory</p>
     <h1 class="text-h1 font-bold text-gray-900">Bank Customer Care Numbers India</h1>
-    <p class="mt-2 text-gray-600">SBI, HDFC, ICICI, PNB सहित {banks.length}+ बैंकों के customer care और balance enquiry numbers</p>
-    <p class="mt-3 text-sm text-brand-700">1800 toll-free numbers only चाहिए? <a href="/toll-free-number/" class="font-medium underline hover:text-brand-800">Toll-Free Numbers hub देखें →</a></p>
+    <p class="mt-2 text-gray-600">भारत के {banks.length} बैंकों के कस्टमर केयर हेल्पलाइन, कार्ड ब्लॉकिंग और नोडल/RBI शिकायत मार्गदर्शन</p>
+    <p class="mt-3 text-sm text-brand-700">सिर्फ 1800 टोल-फ्री नंबर अलग से देखना चाहते हैं? <a href="/toll-free-number/" class="font-medium underline hover:text-brand-800">Toll-Free Numbers hub देखें →</a></p>
   </div>
 </section>
 
 <div class="max-w-wide mx-auto px-4 py-8">
-  <section class="bg-amber-50 rounded-2xl border border-amber-200 p-5 mb-8">
-    <h2 class="text-h2 font-bold text-amber-900 mb-2">Safety first</h2>
-    <p class="text-sm text-amber-800 leading-relaxed">Customer care call पर OTP, PIN, CVV, UPI PIN या password कभी न बताएं। Bank ये details phone पर नहीं मांगता।</p>
+  <section class="bg-white rounded-2xl border border-gray-200 p-5 mb-6">
+    <h2 class="text-h2 font-bold text-gray-900 mb-3">बैंक शिकायत के 3 आधिकारिक स्तर (Grievance Escalation)</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+      <div class="rounded-xl bg-gray-50 p-4 border border-gray-100">
+        <h3 class="font-semibold text-gray-900 mb-1">स्तर 1: कॉल सेंटर व शाखा</h3>
+        <p class="text-xs text-gray-600 leading-relaxed">गलत कटौती, फेल UPI या ATM नकदी अटकने पर पहले बैंक हेल्पलाइन पर कॉल कर Service Request / Complaint ID अवश्य नोट करें।</p>
+      </div>
+      <div class="rounded-xl bg-gray-50 p-4 border border-gray-100">
+        <h3 class="font-semibold text-gray-900 mb-1">स्तर 2: नोडल अधिकारी (Nodal Officer)</h3>
+        <p class="text-xs text-gray-600 leading-relaxed">तय समय में समाधान न मिले तो टिकट नंबर के साथ बैंक की वेबसाइट पर प्रकाशित Regional/Principal Nodal Officer को ईमेल या पत्र भेजें।</p>
+      </div>
+      <div class="rounded-xl bg-gray-50 p-4 border border-gray-100">
+        <h3 class="font-semibold text-gray-900 mb-1">स्तर 3: RBI लोकपाल (cms.rbi.org.in)</h3>
+        <p class="text-xs text-gray-600 leading-relaxed">शिकायत दर्ज करने के 30 दिन बाद भी संतोषजनक उत्तर न मिले तो RBI Integrated Ombudsman पोर्टल पर निःशुल्क शिकायत करें।</p>
+      </div>
+    </div>
   </section>
 
+  <section class="bg-amber-50 rounded-2xl border border-amber-200 p-5 mb-8">
+    <h2 class="text-h2 font-bold text-amber-900 mb-2">कस्टमर केयर कॉल सुरक्षा नियम</h2>
+    <p class="text-sm text-amber-800 leading-relaxed">गूगल मैप्स या सोशल मीडिया पोस्ट पर मिले अनजान मोबाइल नंबर पर कॉल न करें। असली बैंक कॉल सेंटर पर कभी भी OTP, ATM PIN, CVV, UPI PIN या नेट बैंकिंग पासवर्ड नहीं मांगा जाता।</p>
+  </section>
+
+  {verifiedBanks.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-h2 font-bold text-gray-900 mb-2">सत्यापित विस्तृत कस्टमर केयर गाइड ({verifiedBanks.length} बैंक)</h2>
+      <p class="text-xs text-gray-600 mb-4">इन बैंकों की हेल्पलाइन, ATM कार्ड ब्लॉक लाइन, नोडल ईमेल व 3-स्तरीय शिकायत विवरण सीधे .bank.in पेजों से जांचे गए हैं:</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {verifiedBanks.map(bank => (
+          <a href={`/customer-care/${bank.slug}/`} class="bg-brand-50 rounded-xl border border-brand-200 p-4 hover:shadow-md hover:border-brand-400 transition-all duration-200">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <h3 class="font-bold text-gray-900 text-base leading-tight">{bank.nameHindi} हेल्पलाइन</h3>
+                <p class="text-xs text-gray-600 mt-0.5">{bank.name} · Verified Guide</p>
+              </div>
+              <span class="text-xs font-semibold text-brand-700 bg-white px-2 py-1 rounded border border-brand-200 shrink-0">{bank.shortName}</span>
+            </div>
+            <div class="bg-white rounded-lg p-3 border border-brand-100">
+              <p class="text-xs text-brand-700 font-medium mb-1">🎧 ग्राहक सहायता व शिकायत</p>
+              <span class="text-xl font-bold text-brand-700 tracking-wide">{bank.customerCare}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
   {categories.map(category => {
-    const catBanks = banks.filter(bank => bank.category === category);
+    const catBanks = directoryBanks.filter(bank => bank.category === category);
     return catBanks.length > 0 && (
       <section class="mb-8">
         <div class="flex items-center justify-between mb-4">
-          <h2 class="text-h2 font-bold text-gray-900">{categoryHindi[category]}</h2>
-          <a href={`/banks/${category.toLowerCase().replace(/\s+/g, '-')}/`} class="text-sm font-medium text-brand-600 hover:text-brand-700">Balance numbers →</a>
+          <h2 class="text-h2 font-bold text-gray-900">{categoryHindi[category]} — कस्टमर केयर ({catBanks.length})</h2>
+          <a href={`/banks/${category.toLowerCase().replace(/\s+/g, '-')}/`} class="text-sm font-medium text-brand-600 hover:text-brand-700">श्रेणी पेज →</a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {catBanks.map(bank => (
@@ -94,12 +159,12 @@ const faqs = [
               <div class="flex items-start justify-between gap-3 mb-3">
                 <div>
                   <h3 class="font-bold text-gray-900 text-base leading-tight">{bank.nameHindi}</h3>
-                  <p class="text-xs text-gray-500 mt-0.5">{bank.name}</p>
+                  <p class="text-xs text-gray-500 mt-0.5">{bank.name} · शिकायत सहायता</p>
                 </div>
                 <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded shrink-0">{bank.shortName}</span>
               </div>
               <div class="bg-brand-50 rounded-lg p-3">
-                <p class="text-xs text-brand-700 font-medium mb-1">🎧 Customer Care</p>
+                <p class="text-xs text-brand-700 font-medium mb-1">🎧 कॉल सेंटर हेल्पलाइन</p>
                 <span class="text-xl font-bold text-brand-700 tracking-wide">{bank.customerCare}</span>
               </div>
             </a>
@@ -122,8 +187,8 @@ const faqs = [
     <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
       <div class="text-4xl shrink-0">📄</div>
       <div class="flex-1">
-        <h2 class="text-h2 font-bold text-white mb-0.5">सभी बैंक नंबर एक PDF में डाउनलोड करें</h2>
-        <p class="text-xs text-white">79 बैंकों के missed-call, customer care नंबर — ऑफलाइन रखें, प्रिंट करें</p>
+        <h2 class="text-h2 font-bold text-white mb-0.5">आपातकालीन हेल्पलाइन PDF डायरेक्टरी</h2>
+        <p class="text-xs text-white">सभी {banks.length} बैंकों के कस्टमर केयर और बैलेंस नंबर ऑफलाइन प्रिंट करके घर पर रखें</p>
       </div>
       <a href="https://upseva.in/tools/bank-cheatsheet/" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1.5 bg-white text-brand-700 font-bold text-sm px-5 py-2.5 rounded-lg hover:bg-brand-50 transition-colors shadow whitespace-nowrap">
         PDF पाएं →
@@ -134,7 +199,7 @@ const faqs = [
 
 <section class="bg-gray-50 border-t border-gray-100">
   <div class="max-w-copy mx-auto px-4 py-8">
-    <h2 class="text-h2 font-bold text-gray-900 text-center mb-6">Customer Care FAQ</h2>
+    <h2 class="text-h2 font-bold text-gray-900 text-center mb-6">Customer Care व शिकायत FAQ</h2>
     <FaqAccordion items={faqs} />
   </div>
 </section>

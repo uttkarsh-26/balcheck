@@ -587,5 +587,118 @@ export function getNetBankingGuide(bank: Bank): NetBankingGuide | undefined {
     };
   }
 
+  if (bank.slug === 'odisha-grameen') {
+    // Official public sources verified 2026-12-13 (balcheck-wave5a-verified-20261213.json & mobile-registration-guides.ts):
+    // - https://odishabank.bank.in/ (amalgamated Odisha Gramya Bank + Utkal Grameen Bank w.e.f. 2025-05-01, sponsored by Indian Overseas Bank)
+    // - https://odishabank.bank.in/net-banking (OGB Net Banking retail portal https://ebank.ogb.bank.in/RetailBanking/; self-registration/activation via Debit Card or Branch, requires already-registered mobile)
+    // - https://odishabank.bank.in/mobile-banking (OGB Mobile Banking self-registration/activation via Debit Card or Branch)
+    // - https://mycards.ogb.bank.in/ (Card Services portal strictly for Debit Card PIN/services — NOT retail net banking login)
+    // - https://odishabank.bank.in/head-office (Toll-Free 18002022505, Nodal Officer 0674-2353008, ATM Disputes/Card Block 18002022505 / 0674-2916147, Head Office 0674-2353001, customerservice@odishabank.bank.in / ogbho@odishabank.bank.in)
+    // - Note: older /contactus page (source of 033-69026902 in banks.ts) returned Page Not Found on 2026-12-13.
+    // Evidence limits:
+    // - Exact daily fund-transfer limits, corporate net banking onboarding workflow, forgotten-password SLA, and downloadable registration PDF are NOT published on odishabank.bank.in/net-banking.
+    // - Some automated clients/browsers without intermediate CA chain may encounter TLS warnings on odishabank.bank.in — never bypass a browser privacy/certificate warning.
+    return {
+      slug: 'odisha-grameen',
+      checkedOn: '2026-12-13',
+      description:
+        'Odisha Grameen Bank (odishabank.bank.in) Net Banking: ebank.ogb.bank.in/RetailBanking/, डेबिट कार्ड/शाखा सक्रियण व टोल-फ्री 18002022505।',
+      heroTitle: 'OGB Net Banking गाइड',
+      heroSubtitle: 'odishabank.bank.in/net-banking व ebank.ogb.bank.in/RetailBanking/ की सत्यापित जानकारी',
+      heroCtaText: 'आधिकारिक पोर्टल जानकारी देखें',
+      subtitleHindi: 'ओडिशा ग्रामीण बैंक — रिटेल इंटरनेट बैंकिंग, पोर्टल अंतर व आधिकारिक हेल्पलाइन',
+      quickAnswer:
+        'Odisha Grameen Bank (OGB — 1 मई 2025 से Odisha Gramya Bank व Utkal Grameen Bank के विलय से गठित, Indian Overseas Bank प्रायोजित) के आधिकारिक नेट बैंकिंग पेज (odishabank.bank.in/net-banking) पर रिटेल पोर्टल https://ebank.ogb.bank.in/RetailBanking/ सूचीबद्ध है। पहले से खाते में पंजीकृत मोबाइल नंबर होने पर ग्राहक Debit Card या अपनी OGB शाखा से self-registration/सक्रियण करा सकते हैं। महत्वपूर्ण: Card Services portal को retail net banking login न मानें (mycards.ogb.bank.in केवल डेबिट कार्ड PIN/सेवाओं के लिए है)। लाइव आधिकारिक टोल-फ्री हेल्पलाइन: 18002022505।',
+      officialEntry: {
+        heading: '🌐 आधिकारिक OGB Net Banking जानकारी व रिटेल पोर्टल',
+        intro:
+          'odishabank.bank.in/net-banking पर OGB Retail Net Banking पोर्टल ebank.ogb.bank.in/RetailBanking/ प्रकाशित है। लॉगिन से पहले ब्राउज़र एड्रेस बार में सही .bank.in डोमेन व HTTPS लॉक की जांच करें। यदि किसी डिवाइस पर ब्राउज़र certificate या privacy warning दिखे तो उसे bypass न करें और अपनी शाखा या 18002022505 से संपर्क करें।',
+        url: 'https://odishabank.bank.in/net-banking',
+        label: 'odishabank.bank.in/net-banking — आधिकारिक OGB पेज',
+        note: '⚠️ Card Services portal (mycards.ogb.bank.in) को retail net banking login न मानें — दोनों का उद्देश्य अलग है।',
+      },
+      channelsHeading: 'Odisha Grameen Bank ऑनलाइन व डिजिटल बैंकिंग के सत्यापित स्रोत (odishabank.bank.in)',
+      channelsIntro:
+        '2026-12-13 को लाइव odishabank.bank.in पेजों से सत्यापित रिटेल पोर्टल, मोबाइल बैंकिंग और संपर्क विवरण:',
+      channels: [
+        {
+          title: '1. OGB Retail Net Banking (ebank.ogb.bank.in/RetailBanking/)',
+          detail:
+            'आधिकारिक odishabank.bank.in/net-banking पेज के अनुसार रिटेल इंटरनेट बैंकिंग पोर्टल https://ebank.ogb.bank.in/RetailBanking/ है। इसमें Debit Card या अपनी नजदीकी OGB शाखा के माध्यम से self-registration / activation समर्थित है, बशर्ते आपका मोबाइल नंबर खाते में पहले से पंजीकृत हो।',
+          href: 'https://ebank.ogb.bank.in/RetailBanking/',
+          linkLabel: 'OGB Retail Net Banking पोर्टल (ebank.ogb.bank.in) खोलें',
+        },
+        {
+          title: '2. OGB Mobile Banking विकल्प (odishabank.bank.in/mobile-banking)',
+          detail:
+            'मोबाइल फोन से खाता संचालन के लिए odishabank.bank.in/mobile-banking पर आधिकारिक मोबाइल बैंकिंग जानकारी दी गई है, जिसमें भी Debit Card या शाखा के माध्यम से सक्रियण के लिए पहले से पंजीकृत मोबाइल नंबर आवश्यक है।',
+          href: 'https://odishabank.bank.in/mobile-banking',
+          linkLabel: 'OGB Mobile Banking पेज देखें',
+        },
+        {
+          title: '3. Card Services Portal से स्पष्ट अंतर (mycards.ogb.bank.in)',
+          detail:
+            'Odisha Grameen Bank का "My Cards" पोर्टल (mycards.ogb.bank.in) केवल डेबिट कार्ड PIN जनरेशन और कार्ड सेवाओं के लिए है। Card Services portal को retail net banking login न मानें — सामान्य खाता लॉगिन के लिए केवल ebank.ogb.bank.in/RetailBanking/ या आधिकारिक वेबसाइट का मार्ग ही चुनें।',
+          href: 'https://mycards.ogb.bank.in/',
+          linkLabel: 'OGB Card Services पोर्टल (केवल कार्ड PIN)',
+        },
+        {
+          title: '4. विलय संदर्भ (01.05.2025) व लाइव आधिकारिक हेल्पलाइन (18002022505)',
+          detail:
+            'odishabank.bank.in के अनुसार 1 मई 2025 से Odisha Gramya Bank और Utkal Grameen Bank का विलय होकर Odisha Grameen Bank (Indian Overseas Bank प्रायोजित) बना है। लाइव /head-office पेज पर टोल-फ्री 18002022505, नोडल अधिकारी 0674-2353008, हेड ऑफिस 0674-2353001, ATM विवाद/कार्ड ब्लॉक 18002022505 व 0674-2916147 तथा ईमेल customerservice@odishabank.bank.in व ogbho@odishabank.bank.in प्रकाशित हैं।',
+          href: 'https://odishabank.bank.in/head-office',
+          linkLabel: 'OGB Head Office व हेल्पलाइन पेज देखें',
+        },
+      ],
+      stepsHeading: 'Odisha Grameen Bank Net Banking शुरू और उपयोग करने के सत्यापित चरण',
+      steps: [
+        'पहले सुनिश्चित करें कि आपका वर्तमान मोबाइल नंबर आपके Odisha Grameen Bank खाते में शाखा के माध्यम से पंजीकृत है (odishabank.bank.in/sms-alerts के अनुसार मोबाइल नंबर अपडेट केवल नजदीकी शाखा से होता है)।',
+        'आधिकारिक odishabank.bank.in/net-banking पेज से रिटेल पोर्टल https://ebank.ogb.bank.in/RetailBanking/ खोलें — ब्राउज़र में HTTPS और सही डोमेन नाम की पुष्टि करें।',
+        'आधिकारिक पेज के अनुसार सक्रिय Debit Card या अपनी नजदीकी OGB शाखा के माध्यम से Internet Banking self-registration / सक्रियण पूरा करें।',
+        'यदि किसी नेटवर्क या ब्राउज़र पर certificate या privacy warning दिखे तो उसे bypass न करें और उस पेज पर user ID, password, OTP या card details न डालें; सीधे अपनी OGB शाखा या टोल-फ्री 18002022505 से संपर्क करें।',
+      ],
+      evidenceLimits: [
+        'दैनिक व प्रति-लेनदेन फंड ट्रांसफर सीमाएँ, कॉर्पोरेट नेट बैंकिंग पंजीकरण प्रक्रिया, पासवर्ड रीसेट की समय-सीमा (SLA) और डाउनलोड करने योग्य आवेदन PDF फॉर्म odishabank.bank.in/net-banking पर प्रकाशित नहीं मिले — इन विवरणों की पुष्टि अपनी शाखा या 18002022505 से करें।',
+        'कुछ पुराने सिस्टम या ऑटोमेटेड क्लाइंट पर odishabank.bank.in के इंटरमीडिएट सर्टिफिकेट चेन के कारण TLS चेतावनी आ सकती है; ब्राउज़र में सुरक्षा चेतावनी दिखने पर कभी भी क्रेडेंशियल दर्ज न करें।',
+        `डेटासेट नोट: हमारे पुराने रिकॉर्ड में दर्ज 033-69026902 पुराने /contactus पेज से था जो 2026-12-13 को Page Not Found लौटाता है; वर्तमान लाइव टोल-फ्री नंबर 18002022505 और नोडल अधिकारी 0674-2353008 हैं।`,
+      ],
+      sources: [
+        { href: 'https://odishabank.bank.in/', label: 'OGB: आधिकारिक वेबसाइट (विलय 01.05.2025, IOB प्रायोजित)' },
+        { href: 'https://odishabank.bank.in/net-banking', label: 'OGB: Net Banking (ebank.ogb.bank.in/RetailBanking/, Debit Card/Branch सक्रियण)' },
+        { href: 'https://odishabank.bank.in/mobile-banking', label: 'OGB: Mobile Banking जानकारी पेज' },
+        { href: 'https://odishabank.bank.in/head-office', label: 'OGB: Head Office व हेल्पलाइन (18002022505, नोडल 0674-2353008)' },
+        { href: 'https://odishabank.bank.in/sms-alerts', label: 'OGB: SMS Alerts (शाखा द्वारा मोबाइल नंबर पंजीकरण शर्त)' },
+      ],
+      supportCard: {
+        heading: '🎧 आधिकारिक Odisha Grameen Bank संपर्क (odishabank.bank.in/head-office)',
+        primaryPhone: '18002022505',
+        note: 'टोल-फ्री: 18002022505 · नोडल अधिकारी: 0674-2353008 · ATM विवाद/कार्ड ब्लॉक: 18002022505 / 0674-2916147 · हेड ऑफिस: 0674-2353001 · ईमेल: customerservice@odishabank.bank.in, ogbho@odishabank.bank.in। (पुराना 033-69026902 अब /contactus पर उपलब्ध नहीं है।)',
+      },
+      evidenceScope: 'Odisha Grameen Bank phone number record',
+      faqs: [
+        {
+          q: 'Odisha Grameen Bank (OGB) का आधिकारिक Retail Net Banking पोर्टल क्या है?',
+          a: 'आधिकारिक odishabank.bank.in/net-banking पेज पर रिटेल इंटरनेट बैंकिंग के लिए https://ebank.ogb.bank.in/RetailBanking/ सूचीबद्ध है। ध्यान दें कि Card Services portal (mycards.ogb.bank.in) केवल डेबिट कार्ड PIN/सेवाओं के लिए है — उसे retail net banking login न मानें।',
+        },
+        {
+          q: 'Odisha Grameen Bank Net Banking का पंजीकरण कैसे होता है?',
+          a: 'odishabank.bank.in/net-banking के अनुसार पहले से पंजीकृत मोबाइल नंबर वाले ग्राहक अपने Debit Card या अपनी नजदीकी OGB शाखा के माध्यम से Internet Banking सक्रिय कर सकते हैं। यदि मोबाइल नंबर खाते में दर्ज नहीं है तो पहले नजदीकी शाखा से पंजीकरण कराएँ।',
+        },
+        {
+          q: 'यदि ब्राउज़र में certificate या privacy warning दिखे तो क्या करें?',
+          a: 'ब्राउज़र की किसी भी certificate या privacy warning को bypass न करें और उस पेज पर user ID, password, OTP या card details न डालें। पेज बंद करके अपनी OGB शाखा या आधिकारिक टोल-फ्री नंबर 18002022505 से संपर्क करें।',
+        },
+        {
+          q: 'क्या OGB Net Banking की दैनिक सीमाएँ और कॉर्पोरेट लॉगिन नियम वेबसाइट पर प्रकाशित हैं?',
+          a: '2026-12-13 को जांचे गए odishabank.bank.in/net-banking पेज पर दैनिक लेनदेन सीमा, कॉर्पोरेट नेट बैंकिंग पंजीकरण या पासवर्ड रीसेट समय-सीमा प्रकाशित नहीं मिली। सटीक वर्तमान नियम अपनी नजदीकी शाखा या 18002022505 से पूछें।',
+        },
+        {
+          q: 'Odisha Grameen Bank की वर्तमान टोल-फ्री हेल्पलाइन और नोडल अधिकारी नंबर क्या हैं?',
+          a: 'लाइव odishabank.bank.in/head-office पर टोल-फ्री 18002022505, नोडल अधिकारी 0674-2353008, हेड ऑफिस 0674-2353001, ATM कार्ड ब्लॉक/विवाद 18002022505 / 0674-2916147 और ईमेल customerservice@odishabank.bank.in व ogbho@odishabank.bank.in प्रकाशित हैं।',
+        },
+      ],
+    };
+  }
+
   return undefined;
 }
