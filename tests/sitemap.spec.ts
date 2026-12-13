@@ -53,6 +53,7 @@ function expectedSitemapUrlCount(): number {
     '/how-it-works/',
     '/privacy/',
     '/about/',
+    '/editorial-policy/',
     '/contact/',
     '/number-lookup/',
     '/banks/',

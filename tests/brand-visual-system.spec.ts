@@ -73,7 +73,7 @@ test.describe('homepage footer dedupe', () => {
     await gotoDom(page, '/');
     await expect(page.locator('footer')).toHaveCount(1);
     // AdSense-required policy links stay reachable from the footer
-    for (const href of ['/privacy/', '/about/', '/contact/']) {
+    for (const href of ['/privacy/', '/about/', '/editorial-policy/', '/contact/']) {
       await expect(page.locator(`footer a[href="${href}"]`)).toHaveCount(1);
     }
   });

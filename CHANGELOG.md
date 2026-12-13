@@ -2,6 +2,13 @@
 
 All notable changes to this repository are recorded here, newest first.
 
+## [2026-12-13]
+
+### Anti-spam trust hardening — Editorial Policy page (`/editorial-policy/`)
+- Added `src/pages/editorial-policy/index.astro` (`Editorial Policy / संपादकीय नीति`) documenting BalCheck.in's primary-source verification standards (official `.bank.in` / scheduled bank portals, `rbi.org.in`, `npci.org.in`), explicit "What we do NOT claim" and evidence boundaries (independent non-affiliated guide, no guessed fees/TAT/steps when undocumented, never request OTP/PIN/CVV/MPIN/passwords), and correction/update workflow linking `/contact/` and `/about/`, with clean self-canonical `https://balcheck.in/editorial-policy/` and `BreadcrumbList` JSON-LD.
+- Wired `/editorial-policy/` into the shared `SiteFooter.astro` info navigation and `/about/` page, keeping the page automatically indexable (`index, follow`) and included in `dist/sitemap-0.xml` (sitemap URLs `212 -> 213`; generated pages `851 -> 852`).
+- Added deterministic Playwright coverage in `tests/editorial-policy.spec.ts` and updated pinned route/footer/baseline assertions in `tests/sitemap.spec.ts`, `tests/index-policy-and-fallbacks.spec.ts`, `tests/ui-p1-mobile-targets-citations.spec.ts`, `tests/brand-visual-system.spec.ts`, `scripts/test-ci-runtime-contract.mjs`, and `AGENTS.md`.
+
 ## [2026-12-12]
 
 ### Wave 2 verified official-evidence upgrades (3 top generic-fallback earners)

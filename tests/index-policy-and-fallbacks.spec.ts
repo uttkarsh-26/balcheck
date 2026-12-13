@@ -86,11 +86,11 @@ test.describe('single-source service-leaf index policy (dist + sitemap)', () => 
 
     expect(mismatches, mismatches.slice(0, 15).join('\n')).toEqual([]);
     expect(indexPolicy.criterion).toBe('clicks>=50 OR verified-guide');
-    expect(contentFiles.length).toBe(850);
+    expect(contentFiles.length).toBe(851);
     expect(excluded.length).toBe(indexPolicy.totals.noindex);
     expect(excluded.length).toBe(638);
-    expect(allowed.length).toBe(212);
-    expect(sitemapLocs.length).toBe(212);
+    expect(allowed.length).toBe(213);
+    expect(sitemapLocs.length).toBe(213);
     expect(sitemapSet.size).toBe(sitemapLocs.length);
   });
 
@@ -126,6 +126,7 @@ test.describe('single-source service-leaf index policy (dist + sitemap)', () => 
       '/',
       '/how-it-works/',
       '/about/',
+      '/editorial-policy/',
       '/contact/',
       '/privacy/',
       '/number-lookup/',
