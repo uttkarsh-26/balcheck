@@ -2,6 +2,17 @@
 
 All notable changes to this repository are recorded here, newest first.
 
+## [2026-12-14]
+
+### Wave 11 flagship `.bank.in` citation upgrades & defunct/hijacked `brkgb.com` removal
+- **Urgent safety fix (`src/data/banks.ts`, `baroda-rajasthan`)**: removed all links and mentions of the defunct/hijacked legacy BRKGB domain and switched `website` to `https://www.rgb.bank.in`, citing `https://www.rgb.bank.in/contact-us` and `https://rgb.bank.in/amalgamation` with verified 2025-05-01 Rajasthan Gramin Bank amalgamation facts (`S.O. 1633(E)` / `CG-DL-E-07042025-262329`), ATM toll-free (`1800-532-7444` / `1800-833-1004` / `1800-123-6230`), Call Us (`+91 291 259 3100`), Amalgamation Service (`+91 0291-3504567`), SMS `ONRF <Old A/c No>` → `9257044793`, and WhatsApp Banking `8750187504` (while keeping pinned numbers/tests intact and disclosing pre-merger `8880094411` is not on live `rgb.bank.in`).
+- **4 flagship `.bank.in` provenance upgrades (`src/data/banks.ts`, no stored phone numbers changed)**:
+  - `sbi`: `https://sbi.bank.in`, citing both `sbi-quick-missed-call-banking` (confirming missed call & SMS `BAL` to `919223766666` / `09223766666`, `REG` to `07208933148`) and `contact-us` (`1800 1234` / `1800 2100` / `1800 11 2211` / `1800 425 3800`, `080-26599990`), removing the old aggregator-only fallback note (`lastVerified: 2026-12-14`).
+  - `icici`: `https://www.icici.bank.in`, citing `sms-banking` (`9594612612` missed call, `9594613613` last 3 transactions, `IBAL` to `9215676766` / `5676 766`) and `customer-care` (`1800 1080`, overseas `+91-22-33667777`) (`lastVerified: 2026-12-14`).
+  - `yes-bank`: `https://www.yes.bank.in`, citing `sites/yesbank/contact-us` (`1800 1200` / `1860 210 1200`) and `digital-banking/whatsapp-banking` (`+91-82912-01200`), honestly disclosing that legacy missed call/SMS numbers are not published on live `yes.bank.in`.
+  - `bandhan`: `https://bandhan.bank.in`, citing `bandhan-bank-sms-banking` (`BAL <Account number>` to `6292207155`) and `contact` (`1800-258-8181`, `033-6633-3333`), honestly disclosing that legacy missed-call `9223008666` is not published on live `bandhan.bank.in`.
+- **Regression gates (`scripts/test-hub-shingle-uniqueness.mjs`, `tests/verification-audit.spec.ts`)**: added a post-build `dist/` scan asserting **0 occurrences of `brkgb.com`** across all generated HTML plus Wave 11 domain/citation assertions.
+
 ## [2026-12-13]
 
 ### Wave 10 CI wiring, evidence-backed `banks.ts` provenance upgrades & deepened `/banks/*` category pages

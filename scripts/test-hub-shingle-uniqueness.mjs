@@ -11,6 +11,7 @@
  *   6. 0 self-contradiction on /mini-statement/canara/ (verified English/Hindi numbers present, no "verified नहीं है")
  *   7. /net-banking/odisha-grameen/ upgraded from 226w stub to verified .bank.in guide (>= 400 words + official citations)
  *   8. Wave 10: all 7 /banks/<category>/ pages: >= 350 visible words each, 0 pairs > 0.15
+ *   9. Wave 11: 0 occurrences of defunct/hijacked "brkgb.com" across all generated HTML in dist/
  */
 
 import assert from 'node:assert/strict';
@@ -189,4 +190,13 @@ assert.ok(odishaHtml.includes('18002022505'), 'odisha-grameen missing official t
 assert.ok(odishaHtml.includes('Card Services portal को retail net banking login न मानें'), 'odisha-grameen missing Card Services distinction');
 console.log(`PASS /net-banking/odisha-grameen/ verified guide (${odishaWords} words)`);
 
-console.log('All Wave 9 + Wave 10 anti-spam uniqueness and factual integrity checks passed.');
+// 8. Wave 11: Zero occurrences of defunct/hijacked "brkgb.com" across entire dist/
+const brkgbHits = allHtml.filter((fp) => readFileSync(fp, 'utf8').toLowerCase().includes('brkgb.com'));
+assert.equal(
+  brkgbHits.length,
+  0,
+  `Found defunct/hijacked "brkgb.com" in ${brkgbHits.length} file(s): ${brkgbHits.slice(0, 5).join(', ')}`,
+);
+console.log(`PASS Defunct 'brkgb.com' scan: 0 / ${allHtml.length} HTML files`);
+
+console.log('All Wave 9 + Wave 10 + Wave 11 anti-spam uniqueness and factual integrity checks passed.');

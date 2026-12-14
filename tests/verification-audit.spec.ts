@@ -115,6 +115,37 @@ test.describe('2026-07-20 verification audit regression', () => {
     expect(pgb!.website).toBe('https://pgb.bank.in');
     expect(pgb!.verificationSource).toContain('pgb.bank.in');
   });
+
+  test('Wave 11: baroda-rajasthan replaces hijacked brkgb.com with rgb.bank.in and 4 flagship banks cite live .bank.in sources', () => {
+    const brkgb = banks.find(b => b.slug === 'baroda-rajasthan')!;
+    expect(brkgb.website).toBe('https://www.rgb.bank.in');
+    expect(brkgb.verificationSource).toContain('https://www.rgb.bank.in/contact-us');
+    expect(brkgb.verificationSource).toContain('https://rgb.bank.in/amalgamation');
+    for (const bank of banks) {
+      expect(`${bank.website} ${bank.notes ?? ''} ${bank.verificationSource ?? ''}`.toLowerCase()).not.toContain('brkgb.com');
+    }
+
+    const sbi = banks.find(b => b.slug === 'sbi')!;
+    expect(sbi.website).toBe('https://sbi.bank.in');
+    expect(sbi.verificationSource).toContain('https://sbi.bank.in/web/personal-banking/information-services/kyc-guidelines/sbi-quick-missed-call-banking');
+    expect(sbi.verificationSource).toContain('https://sbi.bank.in/web/customer-care/contact-us');
+    expect(sbi.verificationSource).not.toContain('aggregator-corroborated');
+
+    const icici = banks.find(b => b.slug === 'icici')!;
+    expect(icici.website).toBe('https://www.icici.bank.in');
+    expect(icici.verificationSource).toContain('https://www.icici.bank.in/personal-banking/ways-to-bank/mobile-banking/sms-banking');
+    expect(icici.verificationSource).toContain('https://www.icici.bank.in/customer-care');
+
+    const yes = banks.find(b => b.slug === 'yes-bank')!;
+    expect(yes.website).toBe('https://www.yes.bank.in');
+    expect(yes.verificationSource).toContain('https://www.yes.bank.in/sites/yesbank/contact-us');
+    expect(yes.verificationSource).toContain('https://www.yes.bank.in/digital-banking/whatsapp-banking');
+
+    const bandhan = banks.find(b => b.slug === 'bandhan')!;
+    expect(bandhan.website).toBe('https://bandhan.bank.in');
+    expect(bandhan.verificationSource).toContain('https://bandhan.bank.in/personal/mobile-banking/bandhan-bank-sms-banking');
+    expect(bandhan.verificationSource).toContain('https://bandhan.bank.in/contact');
+  });
 });
 
 /**
