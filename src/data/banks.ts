@@ -86,7 +86,7 @@ const bankData: BankInput[] = [
     customerCare: '1800-11-2211',
     website: 'https://sbi.bank.in',
     verified: true,
-    verificationSource: 'https://sbi.bank.in/web/personal-banking/information-services/kyc-guidelines/sbi-quick-missed-call-banking (official .bank.in page: Balance Enquiry missed call or SMS BAL to 919223766666 / 09223766666; registration REG <Account Number> to 07208933148, read 2026-12-14) + https://sbi.bank.in/web/customer-care/contact-us (official .bank.in page: toll-free 1800 1234 / 1800 2100 / 1800 11 2211 / 1800 425 3800, toll 080-26599990, read 2026-12-14)',
+    verificationSource: 'https://sbi.bank.in/web/personal-banking/information-services/kyc-guidelines/sbi-quick-missed-call-banking (official .bank.in page: SBI Quick Balance Enquiry missed call / SMS BAL 09223766666, read 2026-12-14) + https://sbi.bank.in/web/customer-care/contact-us (official .bank.in page: toll-free 1800 11 2211 confirmed, read 2026-12-14)',
     lastVerified: '2026-12-14',
   },
   {
