@@ -4,6 +4,7 @@ import { banks, categories, categoryHindi } from '../../data/banks';
 import RecordEvidence from '../../components/RecordEvidence.astro';
 import { directoryEvidence } from '../../lib/evidence';
 import { composeTitle } from '../../lib/seo';
+import { categoryGuides } from '../../data/category-guides';
 
 const registryEvidence = directoryEvidence();
 
@@ -58,6 +59,11 @@ const collectionSchema = {
     })),
   },
 };
+
+const guide = categoryGuides[category];
+const missedCallNames = catBanks.filter(bank => bank.balanceMode === 'missed-call').map(bank => bank.shortName).join(', ');
+const alternateNames = catBanks.filter(bank => bank.balanceMode !== 'missed-call').map(bank => bank.shortName).join(', ');
+const verifiedCount = catBanks.filter(bank => bank.verified).length;
 
 const isCooperative = category === 'Cooperative Bank';
 // Latin-query override: /banks/payments-bank/ carries 96% Latin impressions
@@ -136,6 +142,30 @@ const pageDesc = categoryOverride?.description ?? (isCooperative
       </div>
     ))}
   </div>
+
+  {guide && (
+    <section class="mt-10 max-w-copy mx-auto space-y-6 text-gray-700 leading-relaxed" data-testid="category-guide">
+      <h2 class="text-h2 font-bold text-gray-900">{hindiName}: RBI की नज़र में यह श्रेणी</h2>
+      <p>{guide.role}</p>
+      <h2 class="text-h2 font-bold text-gray-900">जमा बीमा (DICGC) का संदर्भ</h2>
+      <p>{guide.insurance}</p>
+      <h2 class="text-h2 font-bold text-gray-900">इस पेज की सूची कैसे पढ़ें</h2>
+      <p>
+        इस श्रेणी में {catBanks.length} रिकॉर्ड हैं: {catBanks.map(bank => bank.shortName).join(', ')}।
+        {missedCallNames && ` Missed-call मोड वाले ${missedCallCount} रिकॉर्ड: ${missedCallNames}।`}
+        {alternateNames && ` Customer care या IVR लाइन वाले ${alternateMethodCount} रिकॉर्ड: ${alternateNames}।`}
+        इनमें से {verifiedCount} रिकॉर्ड पर verified का निशान है; बाकी रिकॉर्ड का स्रोत और सीमाएँ संबंधित bank detail पेज पर लिखी हैं।
+      </p>
+      <h2 class="text-h2 font-bold text-gray-900">Balance check और net banking: इस श्रेणी के रास्ते</h2>
+      <ul class="list-disc pl-5 space-y-2">
+        {guide.channels.map(item => <li>{item}</li>)}
+      </ul>
+      <h2 class="text-h2 font-bold text-gray-900">इस श्रेणी में किन बातों का ध्यान रखें</h2>
+      <ul class="list-disc pl-5 space-y-2">
+        {guide.cautions.map(item => <li>{item}</li>)}
+      </ul>
+    </section>
+  )}
 
   {isCooperative && (
     <div class="mt-8 prose prose-sm max-w-none text-gray-600">

@@ -10,6 +10,7 @@
  *   5. 0 occurrences of stale hardcoded "79 बैंक" across all generated HTML in dist/
  *   6. 0 self-contradiction on /mini-statement/canara/ (verified English/Hindi numbers present, no "verified नहीं है")
  *   7. /net-banking/odisha-grameen/ upgraded from 226w stub to verified .bank.in guide (>= 400 words + official citations)
+ *   8. Wave 10: all 7 /banks/<category>/ pages: >= 350 visible words each, 0 pairs > 0.15
  */
 
 import assert from 'node:assert/strict';
@@ -68,13 +69,16 @@ function jaccard(a, b) {
   return inter / (a.size + b.size - inter);
 }
 
-function checkGroup(label, paths, maxAllowed) {
+function checkGroup(label, paths, maxAllowed, minWords = 0) {
   const entries = paths.map((relPath) => {
     const file = join(DIST_DIR, relPath, 'index.html');
     const html = readFileSync(file, 'utf8');
     const tokens = tokenize(extractMainVisibleText(html));
     return { path: `/${relPath}/`, words: tokens.length, shingles: shingles8(tokens) };
   });
+
+  const thin = entries.filter((e) => e.words < minWords).map((e) => `${e.path} (${e.words}w)`);
+  assert.equal(thin.length, 0, `${label}: ${thin.length} page(s) under ${minWords} words: ${thin.join(', ')}`);
 
   let maxScore = 0;
   let maxPair = '';
@@ -98,7 +102,11 @@ function checkGroup(label, paths, maxAllowed) {
     0,
     `${label}: ${violations.length} pair(s) exceeded ${maxAllowed}:\n${violations.slice(0, 10).join('\n')}`,
   );
-  console.log(`PASS ${label}: ${entries.length} pages, max=${maxScore.toFixed(4)} <= ${maxAllowed} (${maxPair})`);
+  const minSeen = Math.min(...entries.map((e) => e.words));
+  console.log(
+    `PASS ${label}: ${entries.length} pages, max=${maxScore.toFixed(4)} <= ${maxAllowed} (${maxPair})` +
+      (minWords ? `, min words=${minSeen} >= ${minWords}` : ''),
+  );
 }
 
 function walkHtmlFiles(dir, out = []) {
@@ -142,6 +150,18 @@ checkGroup(
   0.20,
 );
 
+// 4b. Wave 10: all 7 /banks/<category>/ pages (deepened from 159-499w, pairwise max 0.3874)
+const categoryDirs = readdirSync(join(DIST_DIR, 'banks')).filter((d) =>
+  statSync(join(DIST_DIR, 'banks', d)).isDirectory(),
+);
+assert.equal(categoryDirs.length, 7, `expected 7 /banks/* category pages, found ${categoryDirs.length}`);
+checkGroup(
+  `/banks/* categories (${categoryDirs.length})`,
+  categoryDirs.map((s) => `banks/${s}`),
+  0.15,
+  350,
+);
+
 // 5. Zero stale hardcoded "79 बैंक" across entire dist/
 const allHtml = walkHtmlFiles(DIST_DIR);
 const stale79 = allHtml.filter((fp) => readFileSync(fp, 'utf8').includes('79 बैंक'));
@@ -169,4 +189,4 @@ assert.ok(odishaHtml.includes('18002022505'), 'odisha-grameen missing official t
 assert.ok(odishaHtml.includes('Card Services portal को retail net banking login न मानें'), 'odisha-grameen missing Card Services distinction');
 console.log(`PASS /net-banking/odisha-grameen/ verified guide (${odishaWords} words)`);
 
-console.log('All Wave 9 anti-spam uniqueness and factual integrity checks passed.');
+console.log('All Wave 9 + Wave 10 anti-spam uniqueness and factual integrity checks passed.');

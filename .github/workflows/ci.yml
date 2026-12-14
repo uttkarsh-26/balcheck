@@ -61,6 +61,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify sitewide shingle uniqueness and factual integrity
+        run: node scripts/test-hub-shingle-uniqueness.mjs
+
       - name: Verify sitemap URLs self-canonicalise
         run: node scripts/verify-sitemap-canonical.mjs
 

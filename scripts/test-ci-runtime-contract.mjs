@@ -18,6 +18,11 @@ for (const action of ['actions/checkout', 'actions/setup-node', 'actions/upload-
 assert.match(workflow, /name: Deploy to Cloudflare Worker/);
 assert.doesNotMatch(workflow, /name: Deploy to Cloudflare Pages/);
 assert.match(workflow, /run: npx wrangler deploy/);
+assert.match(
+  workflow,
+  /run: npm run build[\s\S]*?run: node scripts\/test-hub-shingle-uniqueness\.mjs/,
+  'CI must run the shingle-uniqueness guard after npm run build',
+);
 assert.doesNotMatch(workflow, /cloudflare\/wrangler-action@/);
 
 assert.match(agentInstructions, /Stack: Astro 7, TypeScript, Tailwind CSS 4, Cloudflare Workers/);

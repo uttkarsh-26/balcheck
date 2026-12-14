@@ -86,7 +86,7 @@ const bankData: BankInput[] = [
     customerCare: '1800-11-2211',
     website: 'https://www.onlinesbi.sbi',
     verified: true,
-    verificationSource: 'https://www.bankbazaar.com/savings-account/sbi-quick-missed-call-banking.html + biznext.in + olyv.co.in + creditmitra.in (2026-07-20)',
+    verificationSource: 'https://sbi.bank.in/web/customer-care/contact-us (official .bank.in page: toll-free 1800 11 2211 confirmed for customerCare, read 2026-12-13). Missed-call 09223766666 not on that page and still aggregator-corroborated only: bankbazaar.com + biznext.in + olyv.co.in + creditmitra.in (2026-07-20)',
     lastVerified: '2026-07-20',
   },
   {
@@ -186,10 +186,11 @@ const bankData: BankInput[] = [
     category: 'Public Sector',
     missedCall: '9555244442',
     customerCare: '1800-200-1911',
-    website: 'https://www.centralbankofindia.co.in',
+    website: 'https://www.centralbank.bank.in',
     verified: true,
-    verificationSource: 'aggregator-only, no official on-page hit (3 third-party sources: bankbazaar.com, codeforbanks.com, paisabazaar.com) (audit 2026-09-18 section 2) | audit: docs/audits/bank-number-authenticity-2026-09-18.md',
-    lastVerified: '2026-09-18',
+    notes: 'Official centralbank.bank.in/en/customer_care now lists 24x7 toll-free 1800 3030 and Pensioner 1800 203 1911; the stored customerCare 1800-200-1911 was not found there and remains aggregator-sourced (Wave 10 provenance upgrade, no number changed).',
+    verificationSource: 'https://www.centralbank.bank.in/en/missed-call-facility (official .bank.in page: Balance Enquiry 95552 44442 from registered mobile, read 2026-12-12; wave2-official-sources-20261212). customerCare 1800-200-1911 not on the live official customer-care page; earlier aggregator hits (bankbazaar.com, codeforbanks.com, paisabazaar.com, audit 2026-09-18) | audit: docs/audits/bank-number-authenticity-2026-09-18.md',
+    lastVerified: '2026-12-12',
   },
   {
     slug: 'uco-bank',
@@ -639,10 +640,10 @@ const bankData: BankInput[] = [
     category: 'Payments Bank',
     missedCall: '7799022509',
     customerCare: '1800-425-8900',
-    website: 'https://www.ippbonline.com',
-    notes: 'IPPB account balance missed call: 7799022509; registration missed call: 8424054994 (Source: ippbonline.com notifications).',
-    verified: false, // 2026-09-18 audit: no official confirmation found — see verificationSource
-    verificationSource: 'docs/audits/bank-number-authenticity-2026-09-18.md (audit section 2 verdict NO_SUPPORT - no on-page, index or third-party evidence captured; number NOT officially confirmed, 2026-09-18)',
+    website: 'https://ippbonline.bank.in',
+    notes: 'IPPB account balance missed call: 7799022509; registration missed call: 8424054994 (Source: ippbonline.com notifications). Live ippbonline.bank.in publishes toll-free 155299 / 033-22029000 (not the stored 1800-425-8900) and registration missed-call numbers 9650121379 / 8424054994; our official-page reads did not confirm the balance number 7799022509.',
+    verified: false, // Wave 10: official ippbonline.bank.in was read 2026-12-13 but contradicts customerCare and omits the balance number — see verificationSource
+    verificationSource: 'docs/audits/bank-number-authenticity-2026-09-18.md (audit section 2 verdict NO_SUPPORT - no on-page, index or third-party evidence captured; number NOT officially confirmed, 2026-09-18). Wave 10 note: official https://ippbonline.bank.in/web/ippb/phone-banking1 (toll-free 155299) and https://ippbonline.bank.in/web/ippb/missed-call-banking (registration numbers) were read 2026-11-26 to 2026-12-13, but neither read confirmed the stored balance number 7799022509 or customerCare 1800-425-8900 (the live helpline is 155299), so the record stays unverified.',
   },
   {
     slug: 'airtel-payments',
@@ -666,10 +667,10 @@ const bankData: BankInput[] = [
     category: 'Payments Bank',
     missedCall: '18008907070',
     customerCare: '1800-889-1000',
-    website: 'https://www.jiopaymentsbank.com',
-    verified: false, // 2026-09-18 audit: no official confirmation found — see verificationSource
-    notes: 'Jio Payments Bank does not publish a missed-call balance number; customer care: 1800-890-7070 (Source: jiopaymentsbank.com).',
-    verificationSource: 'site unreachable to automation (ConnectTimeout on www.jiopaymentsbank.com, audit 2026-09-18) - no official on-page evidence, number NOT officially confirmed | audit: docs/audits/bank-number-authenticity-2026-09-18.md',
+    website: 'https://www.jiopayments.bank.in',
+    verified: false, // Wave 10: official jiopayments.bank.in read 2026-12-13 contradicts customerCare 1800-889-1000 — see verificationSource
+    notes: 'Jio Payments Bank does not publish a missed-call balance number; official toll-free customer care is 1800-890-7070 (Source: https://www.jiopayments.bank.in/contact-us/). The stored customerCare 1800-889-1000 is not published there.',
+    verificationSource: 'site unreachable to automation (ConnectTimeout on www.jiopaymentsbank.com, audit 2026-09-18) - no official on-page evidence, number NOT officially confirmed | audit: docs/audits/bank-number-authenticity-2026-09-18.md. Wave 10 note: official https://www.jiopayments.bank.in/contact-us/ (read 2026-12-13) confirms toll-free 1800 890 7070 (the stored missedCall digits) but publishes no missed-call line and not customerCare 1800-889-1000, so the record stays unverified.',
   },
 
   // === Foreign Banks ===
@@ -783,11 +784,11 @@ const bankData: BankInput[] = [
     category: 'Regional Rural Bank',
     missedCall: '9986454440',
     customerCare: '1800-180-7700',
-    website: 'https://www.barodaupbank.in',
+    website: 'https://upgb.bank.in',
     verified: true,
-    notes: 'Official site barodaupbank.in DNS resolution failed from server. Number confirmed by 3+ aggregators. Needs manual re-verification when site is accessible.',
-    verificationSource: "barodaupbank.in (official site DNS-inaccessible from server; number 9986454440 confirmed by codeforbanks.com + easemoney.in + banksforyou.com, 2026-07-20)",
-    lastVerified: '2026-07-20',
+    notes: 'Legacy barodaupbank.in is superseded by upgb.bank.in after the 2025-05-01 amalgamation into Uttar Pradesh Gramin Bank. Missed call 9986454440 is on the official Miss Call Facility page; live toll-free lines there are 1800-180-0225 / 1800-102-0304, so the stored customerCare 1800-180-7700 is a legacy value (Wave 10 provenance upgrade, no number changed).',
+    verificationSource: "https://upgb.bank.in/Miss-Call-Facility.php (official .bank.in page: missed call 9986454440 active, free, 24x7, read 2026-12-13; balcheck-wave4-verified-20261213). Earlier corroboration: codeforbanks.com + easemoney.in + banksforyou.com (2026-07-20)",
+    lastVerified: '2026-12-13',
   },
   {
     slug: 'punjab-gramin',
