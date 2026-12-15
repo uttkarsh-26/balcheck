@@ -423,11 +423,13 @@ const seoOverrides: Partial<Record<string, { title: string; description?: string
     description: `Punjab Gramin Bank balance check number ${bank.missedCall} — टोल-फ्री नंबर पर कॉल करके balance enquiry व उपलब्ध सेवाएं पूछें।`,
   },
   // 1,461 impr @ pos 8.9 (0.27% CTR) on 'idbi bank balance check number' —
-  // English query, so the title switches from the Hindi default template to
-  // the exact English phrase the demand uses.
+  // English query, so the title uses the exact English phrase. Live idbi.bank.in
+  // publishes 24x7 toll-free Phone Banking 1800-209-4324 and no missed-call
+  // balance service (balanceMode 'customer-care'), so the snippet uses the
+  // truthful '— Toll Free' hook instead of claiming a missed-call facility.
   idbi: {
-    title: `IDBI Bank Balance Check Number ${bank.missedCall} | Missed Call`,
-    description: `IDBI Bank balance check number ${bank.missedCall}। रजिस्टर्ड मोबाइल से मिस्ड कॉल दें; बैलेंस SMS और शर्तें बैंक वेबसाइट पर जांचें।`,
+    title: `IDBI Bank Balance Check Number ${bank.missedCall} — Toll Free`,
+    description: `IDBI Bank balance check number ${bank.missedCall} — टोल-फ्री Phone Banking/IVR नंबर। कॉल करके balance enquiry व उपलब्ध सेवाएं पूछें।`,
   },
   // 28d pull (2026-09-08..10-04): 39,880 imp @ pos 7.0, 0.85% CTR. The split is
   // the whole story — Latin 20,564 imp @ 0.40% vs Devanagari 6,354 @ 1.45%,

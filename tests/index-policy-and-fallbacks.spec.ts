@@ -86,9 +86,9 @@ test.describe('single-source service-leaf index policy (dist + sitemap)', () => 
 
     expect(mismatches, mismatches.slice(0, 15).join('\n')).toEqual([]);
     expect(indexPolicy.criterion).toBe('clicks>=50 OR verified-guide');
-    expect(contentFiles.length).toBe(851);
+    expect(contentFiles.length).toBe(843);
     expect(excluded.length).toBe(indexPolicy.totals.noindex);
-    expect(excluded.length).toBe(638);
+    expect(excluded.length).toBe(630);
     expect(allowed.length).toBe(213);
     expect(sitemapLocs.length).toBe(213);
     expect(sitemapSet.size).toBe(sitemapLocs.length);
@@ -398,27 +398,27 @@ test.describe('2026-12-10 template honesty regressions (dist + live)', () => {
     expect(html).not.toContain('"@type":"HowTo"');
   });
 
-  test('suryoday and equitas unverified records carry unverified notices and withhold HowTo across balance and helpline routes', () => {
-    const unverifiedPages = [
-      join(distDir, 'bank', 'suryoday', 'index.html'),
-      join(distDir, 'missed-call', 'suryoday', 'index.html'),
-      join(distDir, 'balance-enquiry', 'suryoday', 'index.html'),
-      join(distDir, 'bank', 'equitas', 'index.html'),
-      join(distDir, 'toll-free-number', 'equitas', 'index.html'),
-      join(distDir, 'customer-care', 'equitas', 'index.html'),
-    ];
-    for (const file of unverifiedPages) {
-      const html = readFileSync(file, 'utf8');
-      expect(html, `${file} must display unverified-record-notice`).toContain('data-testid="unverified-record-notice"');
-      expect(html, `${file} must not emit fabricated HowTo`).not.toContain('"@type":"HowTo"');
-    }
+  test('Wave 12: suryoday and equitas are live-verified customer-care records with no /missed-call/ routes and honest helpline scope', () => {
+    // Neither bank publishes a live missed-call balance number on .bank.in,
+    // so both derive balanceMode='customer-care' and build no /missed-call/ route.
+    expect(() => readFileSync(join(distDir, 'missed-call', 'suryoday', 'index.html'), 'utf8')).toThrow();
+    expect(() => readFileSync(join(distDir, 'missed-call', 'equitas', 'index.html'), 'utf8')).toThrow();
 
-    const suryodayMissedCall = readFileSync(join(distDir, 'missed-call', 'suryoday', 'index.html'), 'utf8');
-    expect(suryodayMissedCall).toContain('data-testid="missed-call-unverified-guidance"');
-    expect(suryodayMissedCall).not.toContain('2-3 रिंग के बाद');
+    const suryodayBank = readFileSync(join(distDir, 'bank', 'suryoday', 'index.html'), 'utf8');
+    expect(suryodayBank).toContain('1800-266-7711');
+    expect(suryodayBank).toContain('https://suryoday.bank.in');
+    expect(suryodayBank).not.toContain('suryodaybank.com');
+    expect(suryodayBank).not.toContain('1800-266-6611');
+    expect(suryodayBank).not.toContain('data-testid="unverified-record-notice"');
+
+    const equitasBank = readFileSync(join(distDir, 'bank', 'equitas', 'index.html'), 'utf8');
+    expect(equitasBank).toContain('1800-103-1222');
+    expect(equitasBank).toContain('https://equitas.bank.in');
+    expect(equitasBank).not.toContain('1800-303-1500');
+    expect(equitasBank).not.toContain('data-testid="unverified-record-notice"');
 
     const equitasTollFree = readFileSync(join(distDir, 'toll-free-number', 'equitas', 'index.html'), 'utf8');
-    expect(equitasTollFree).toContain('अपुष्ट');
+    expect(equitasTollFree).toContain('1800-103-1222');
     expect(equitasTollFree).toContain('data-testid="helpline-scope-guidance"');
     expect(equitasTollFree).not.toContain('card block');
   });

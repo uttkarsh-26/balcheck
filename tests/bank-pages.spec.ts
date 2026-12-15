@@ -27,7 +27,7 @@ const ctrTitles: Record<string, string> = {
   indusind: 'IndusInd Bank Balance Check Number 18002741000 — Toll Free',
   'bihar-gramin': 'Bihar Gramin Bank Balance Check Number 1800-180-7777',
   'punjab-gramin': 'Punjab Gramin Bank Balance Check Number 18001807777',
-  idbi: 'IDBI Bank Balance Check Number 18008431122 | Missed Call',
+  idbi: 'IDBI Bank Balance Check Number 1800-209-4324 — Toll Free',
   ubi: 'Union Bank Balance Check Number 9152379484 | Missed Call',
   'airtel-payments': 'Airtel Payments Bank Missed Call Balance Check 8800688006',
   'maharashtra-gramin': 'MGB Balance Check Number 9549224443',

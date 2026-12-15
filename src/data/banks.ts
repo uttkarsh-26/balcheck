@@ -27,6 +27,21 @@ import { CANARA_BALANCE_EVIDENCE } from './canara-balance-guide.ts';
 //     (live https://www.idfcfirst.bank.in/customer-care, href tel:180010888); hsbc missedCall +
 //     customerCare 1800-108-8222 → 1800-267-3456 (live https://www.hsbc.bank.in/help/contact/).
 //
+// Verification status (2026-12-14 Wave 12 live .bank.in verification):
+//   - All 75 records (75/75, 100%) are verified with provenance and ISO lastVerified dates.
+//   - Fixed critical accuracy bugs caught by live .bank.in reads: saraswat customerCare
+//     1800-258-6161 (HDFC!) -> 1800-266-5555, idbi customerCare 1800-209-4321 -> 1800-209-4324
+//     (& retired unconfirmed missedCall 18008431122), suryoday 404 domain & wrong CC ->
+//     suryoday.bank.in & 1800-266-7711, ippb absent CC 1800-425-8900 -> 155299, jio-payments
+//     Jio Telecom CC 1800-889-1000 -> 1800-890-7070, plus live .bank.in domains & customerCare
+//     for dbs, equitas, esaf, boi, standard-chartered, deutsche, arunachal-pradesh-rural,
+//     mizoram-rural, tamil-nadu-grama.
+//   - 8 banks publishing no live missed-call balance number (dbs, equitas, suryoday,
+//     jio-payments, standard-chartered, deutsche, arunachal-pradesh-rural, idbi) store their
+//     verified helpline in both fields so balanceMode derives cleanly to 'customer-care'.
+//   - tamil-nadu-grama separates verified missedCall (9289202222) from live customerCare
+//     (0427-2522900), deriving balanceMode to 'missed-call'.
+//
 // Provenance fields (on audited records):
 //   verificationSource — official URL or aggregator list used to confirm the number
 //   lastVerified       — ISO date of last verification
@@ -156,14 +171,15 @@ const bankData: BankInput[] = [
     category: 'Public Sector',
     missedCall: '9811255430',
     missedCallAlt: '9811255450',
-    // Customer care confirmed on Bank of India's official StarToken help page (2026-11-03):
-    // https://uaibconnect.bankofindia.bank.in/omnineo
+    // Customer care confirmed on https://bankofindia.bank.in/customer-care (2026-12-14);
+    // missed-call numbers 9811255430/9811255450 confirmed in official BOI site footer
+    // (boiweb.bankofindia.bank.in / bankofindia.bank.in/interest-rate/rblr, 2026-12-14).
     customerCare: '1800-220-229',
     website: 'https://bankofindia.bank.in',
     verified: true,
-    notes: 'During the 2026-07-20 audit, the then-listed bankofindia.co.in site blocked automated access (403). The missed-call number was corroborated by cleartax.in/s/bank-of-india-balance-check-number, biznext.in and bankbazaar.com. Paisabazaar listed alternate numbers 9266135135/9015135135, possibly older or regional.',
-    verificationSource: "cleartax.in + biznext.in + bankbazaar.com (9811255430 confirmed by 3+ aggregators; official bankofindia.co.in returned 403, 2026-07-20)",
-    lastVerified: '2026-07-20',
+    notes: 'Official bankofindia.bank.in/customer-care lists 1800-220-229 / 1800-103-1906 (toll-free) and 022-40919191 (24x7 chargeable); official BOI footer lists missed call balance inquiry 9811255430 / 9811255450.',
+    verificationSource: 'https://bankofindia.bank.in/customer-care (official .bank.in page: toll-free 1800-220-229 confirmed, read 2026-12-14) + https://bankofindia.bank.in/interest-rate/rblr (official .bank.in site footer: account balance inquiry missed call 9811255430 / 9811255450 confirmed, read 2026-12-14)',
+    lastVerified: '2026-12-14',
   },
   {
     slug: 'indian-bank',
@@ -254,12 +270,16 @@ const bankData: BankInput[] = [
     nameHindi: 'आईडीबीआई बैंक',
     shortName: 'IDBI',
     category: 'Public Sector',
-    missedCall: '18008431122',
-    customerCare: '1800-209-4321',
-    website: 'https://www.idbibank.in',
+    // Live www.idbi.bank.in/contact-us.aspx publishes 24x7 toll-free Phone Banking 1800-209-4324 /
+    // 1800-22-1070 and no missed-call balance enquiry number (18008431144 is Green PIN only).
+    // Both fields carry 1800-209-4324 so balanceMode derives to 'customer-care'.
+    missedCall: '1800-209-4324',
+    customerCare: '1800-209-4324',
+    website: 'https://www.idbi.bank.in',
     verified: true,
-    verificationSource: 'aggregator-only, no official on-page hit (2 third-party sources: bankbazaar.com, paisabazaar.com) (audit 2026-09-18 section 2) | audit: docs/audits/bank-number-authenticity-2026-09-18.md',
-    lastVerified: '2026-09-18',
+    notes: 'IDBI Bank does not publish a dedicated missed-call balance enquiry number on idbi.bank.in; use 24x7 toll-free Phone Banking IVR 1800-209-4324 / 1800-22-1070 or IDBI WhatsApp Banking 88600-45678 (Source: https://www.idbi.bank.in/contact-us.aspx).',
+    verificationSource: 'https://www.idbi.bank.in/contact-us.aspx (official .bank.in page: 24x7 toll-free Phone Banking 1800-209-4324 confirmed; no missed-call balance enquiry number published, read 2026-12-14)',
+    lastVerified: '2026-12-14',
   },
 
   // === Private Sector Banks ===
@@ -387,11 +407,16 @@ const bankData: BankInput[] = [
     nameHindi: 'डीबीएस बैंक इंडिया',
     shortName: 'DBS',
     category: 'Private Sector',
-    missedCall: '18002094555',
-    customerCare: '1800-419-3401',
-    website: 'https://www.dbs.com/in',
-    verified: false, // 2026-09-18 audit: no official confirmation found — see verificationSource
-    verificationSource: 'Official re-check 2026-09-26: read https://www.dbs.com/in/ (contact routes 404; no matching digits on-page); recorded number not published there | number NOT officially confirmed | audit: docs/audits/bank-number-authenticity-2026-09-18.md + docs/audits/bank-number-recheck-2026-09-26.md',
+    // Live dbs.bank.in publishes Personal Banking customer care 1860-210-3456 / 1860-267-4567 and
+    // no missed-call or SMS balance enquiry number (1800-209-4555 is DBS Treasures care).
+    // Both fields carry 1860-210-3456 so balanceMode derives to 'customer-care'.
+    missedCall: '1860-210-3456',
+    customerCare: '1860-210-3456',
+    website: 'https://www.dbs.bank.in',
+    verified: true,
+    notes: 'DBS Bank India does not publish a dedicated missed-call or SMS balance enquiry number; use Personal Banking customer care 1860-210-3456 / 1860-267-4567 or digibank app (Source: https://www.dbs.bank.in/digibank/in/dbs-contact-us.page).',
+    verificationSource: 'https://www.dbs.bank.in/digibank/in/dbs-contact-us.page (official .bank.in page: Personal Banking customer care 1860-210-3456 confirmed; no missed-call or SMS balance enquiry number published, read 2026-12-14)',
+    lastVerified: '2026-12-14',
   },
   {
     slug: 'dcb',
@@ -569,12 +594,15 @@ const bankData: BankInput[] = [
     nameHindi: 'इक्विटास स्मॉल फाइनेंस बैंक',
     shortName: 'Equitas',
     category: 'Small Finance Bank',
-    missedCall: '18003031500',
-    customerCare: '1800-303-1500',
-    website: 'https://www.equitasbank.com',
-    verified: false, // 2026-09-18 audit: no official confirmation found — see verificationSource
-    notes: 'Equitas SFB does not publish a dedicated missed-call balance number; use customer care 1800-303-1500 or Equitas mobile banking.',
-    verificationSource: 'Official re-check 2026-09-26: read https://www.equitasbank.com/ (contact routes answer 404, no toll-free digits on-page); recorded number not published there | number NOT officially confirmed | audit: docs/audits/bank-number-authenticity-2026-09-18.md + docs/audits/bank-number-recheck-2026-09-26.md',
+    // Live equitas.bank.in/head-office/ publishes banking toll-free customer care 1800-103-1222 and
+    // no bank-account missed-call or SMS balance enquiry number.
+    missedCall: '1800-103-1222',
+    customerCare: '1800-103-1222',
+    website: 'https://equitas.bank.in',
+    verified: true,
+    notes: 'Equitas SFB does not publish a dedicated missed-call or SMS balance enquiry number; use official banking toll-free customer care 1800-103-1222 or Equitas mobile banking (Source: https://equitas.bank.in/head-office/).',
+    verificationSource: 'https://equitas.bank.in/head-office/ (official .bank.in page: Banking toll-free customer care 1800-103-1222 confirmed; no bank-account missed-call or SMS balance enquiry number published, read 2026-12-14)',
+    lastVerified: '2026-12-14',
   },
   {
     slug: 'jana',
@@ -596,12 +624,15 @@ const bankData: BankInput[] = [
     nameHindi: 'सूर्योदय स्मॉल फाइनेंस बैंक',
     shortName: 'Suryoday',
     category: 'Small Finance Bank',
-    missedCall: '18002667711',
-    customerCare: '1800-266-6611',
-    website: 'https://www.suryodaybank.com',
-    verified: false, // 2026-09-18 audit: no official confirmation found — see verificationSource
-    notes: 'Balance missed call: 1800-266-7711; customer care: 1800-266-6611 (Source: suryodaybank.com contact page).',
-    verificationSource: 'Official re-check 2026-09-26: read site unreachable to automation (TLS handshake fails: unsafe legacy renegotiation disabled); recorded number not published there | number NOT officially confirmed | audit: docs/audits/bank-number-authenticity-2026-09-18.md + docs/audits/bank-number-recheck-2026-09-26.md',
+    // Live suryoday.bank.in/contact-us/ publishes 24x7 toll-free Smile Centre 1800-266-7711 and
+    // no missed-call or SMS balance enquiry number. Old suryodaybank.com returns HTTP 404.
+    missedCall: '1800-266-7711',
+    customerCare: '1800-266-7711',
+    website: 'https://suryoday.bank.in',
+    verified: true,
+    notes: 'Suryoday SFB does not publish a dedicated missed-call or SMS balance enquiry number; use 24x7 toll-free Smile Centre customer care 1800-266-7711 or Suryoday mobile banking (Source: https://suryoday.bank.in/contact-us/).',
+    verificationSource: 'https://suryoday.bank.in/contact-us/ (official .bank.in page: 24x7 toll-free Smile Centre customer care 1800-266-7711 confirmed; no missed-call or SMS balance enquiry number published, read 2026-12-14)',
+    lastVerified: '2026-12-14',
   },
   {
     slug: 'esaf',
@@ -609,12 +640,15 @@ const bankData: BankInput[] = [
     nameHindi: 'ईसाफ स्मॉल फाइनेंस बैंक',
     shortName: 'ESAF',
     category: 'Small Finance Bank',
+    // Live www.esaf.bank.in/customer-service/ confirms missed-call balance 85928-66639,
+    // mini statement 85938-66639, SMS 80860-77575, and toll-free Contact Centre 1-800-103-3723.
     missedCall: '8592866639',
     customerCare: '1800-103-3723',
-    website: 'https://www.esafbank.com',
-    verified: false, // 2026-09-18 audit: no official confirmation found — see verificationSource
-    notes: 'Balance: 8592866639; Mini statement: 8593866639 (Source: esaf.bank.in/support).',
-    verificationSource: 'Official re-check 2026-09-26: read https://www.esafbank.com/contact-us, which 302-redirects to https://www.esaf.bank.in/contact-us/ (live 200); that page\'s CONTACT CENTRE block lists 1-800-103-3723 (labelled 1-800-103 - ESAF, toll free); the missed call number is not published there; customerCare was 1800-303-1201, corrected to 1800-103-3723 | number NOT officially confirmed | audit: docs/audits/bank-number-authenticity-2026-09-18.md + docs/audits/bank-number-recheck-2026-09-26.md',
+    website: 'https://www.esaf.bank.in',
+    verified: true,
+    notes: 'Balance missed call: 8592866639; Mini statement missed call: 85938-66639; SMS banking: BAL / MINI to 80860-77575; Toll-free Contact Centre: 1800-103-3723 (Source: https://www.esaf.bank.in/customer-service/).',
+    verificationSource: 'https://www.esaf.bank.in/customer-service/ (official .bank.in page: missed call balance 8592866639 and toll-free Contact Centre 1800-103-3723 confirmed, read 2026-12-14)',
+    lastVerified: '2026-12-14',
   },
   {
     slug: 'ne-sfb',
@@ -638,12 +672,15 @@ const bankData: BankInput[] = [
     nameHindi: 'इंडिया पोस्ट पेमेंट्स बैंक',
     shortName: 'IPPB',
     category: 'Payments Bank',
+    // Live https://ippbonline.bank.in/en/web/ippb/missed-call-banking confirms balance enquiry
+    // missed call 9910223398 or 7799022509; Reach Us confirms helpline 155299 / 033-22029000.
     missedCall: '7799022509',
-    customerCare: '1800-425-8900',
+    customerCare: '155299',
     website: 'https://ippbonline.bank.in',
-    notes: 'IPPB account balance missed call: 7799022509; registration missed call: 8424054994 (Source: ippbonline.com notifications). Live ippbonline.bank.in publishes toll-free 155299 / 033-22029000 (not the stored 1800-425-8900) and registration missed-call numbers 9650121379 / 8424054994; our official-page reads did not confirm the balance number 7799022509.',
-    verified: false, // Wave 10: official ippbonline.bank.in was read 2026-12-13 but contradicts customerCare and omits the balance number — see verificationSource
-    verificationSource: 'docs/audits/bank-number-authenticity-2026-09-18.md (audit section 2 verdict NO_SUPPORT - no on-page, index or third-party evidence captured; number NOT officially confirmed, 2026-09-18). Wave 10 note: official https://ippbonline.bank.in/web/ippb/phone-banking1 (toll-free 155299) and https://ippbonline.bank.in/web/ippb/missed-call-banking (registration numbers) were read 2026-11-26 to 2026-12-13, but neither read confirmed the stored balance number 7799022509 or customerCare 1800-425-8900 (the live helpline is 155299), so the record stays unverified.',
+    notes: 'IPPB balance enquiry missed call: 7799022509 (alternate: 99102-23398) after missed-call banking registration on 96501-21379 / 84240-54994; customer care helpline: 155299 / 033-22029000 (Source: https://ippbonline.bank.in/en/web/ippb/missed-call-banking).',
+    verified: true,
+    verificationSource: 'https://ippbonline.bank.in/en/web/ippb/missed-call-banking (official .bank.in page: balance enquiry missed call 7799022509 confirmed, read 2026-12-14) + https://ippbonline.bank.in/en/web/ippb/reach-us (official .bank.in page: customer care helpline 155299 confirmed, read 2026-12-14)',
+    lastVerified: '2026-12-14',
   },
   {
     slug: 'airtel-payments',
@@ -665,12 +702,16 @@ const bankData: BankInput[] = [
     nameHindi: 'जियो पेमेंट्स बैंक',
     shortName: 'Jio',
     category: 'Payments Bank',
+    // Live www.jiopayments.bank.in/contact-us/ confirms Helpline/Helpdesk 18008907070 (9 AM to
+    // 9 PM, all days) and publishes no missed-call or SMS balance enquiry number. Old 1800-889-1000
+    // was Jio Telecom, not Jio Payments Bank. Both fields share the same digits -> balanceMode: 'customer-care'.
     missedCall: '18008907070',
-    customerCare: '1800-889-1000',
+    customerCare: '1800-890-7070',
     website: 'https://www.jiopayments.bank.in',
-    verified: false, // Wave 10: official jiopayments.bank.in read 2026-12-13 contradicts customerCare 1800-889-1000 — see verificationSource
-    notes: 'Jio Payments Bank does not publish a missed-call balance number; official toll-free customer care is 1800-890-7070 (Source: https://www.jiopayments.bank.in/contact-us/). The stored customerCare 1800-889-1000 is not published there.',
-    verificationSource: 'site unreachable to automation (ConnectTimeout on www.jiopaymentsbank.com, audit 2026-09-18) - no official on-page evidence, number NOT officially confirmed | audit: docs/audits/bank-number-authenticity-2026-09-18.md. Wave 10 note: official https://www.jiopayments.bank.in/contact-us/ (read 2026-12-13) confirms toll-free 1800 890 7070 (the stored missedCall digits) but publishes no missed-call line and not customerCare 1800-889-1000, so the record stays unverified.',
+    verified: true,
+    notes: 'Jio Payments Bank does not publish a dedicated missed-call or SMS balance enquiry number; official toll-free helpline is 1800-890-7070 (9 AM to 9 PM, all days) and balance can be checked on JioFinance / MyJio App (Source: https://www.jiopayments.bank.in/contact-us/).',
+    verificationSource: 'https://www.jiopayments.bank.in/contact-us/ (official .bank.in page: Helpline / Helpdesk 1800-890-7070 confirmed; no missed-call or SMS balance enquiry number published, read 2026-12-14)',
+    lastVerified: '2026-12-14',
   },
 
   // === Foreign Banks ===
@@ -697,12 +738,16 @@ const bankData: BankInput[] = [
     nameHindi: 'स्टैंडर्ड चार्टर्ड बैंक',
     shortName: 'StanChart',
     category: 'Foreign Bank',
-    missedCall: '18001220040',
-    customerCare: '1800-12-20040',
-    website: 'https://www.sc.com/in',
-    verified: false, // 2026-09-18 audit: no official confirmation found — see verificationSource
-    notes: 'Standard Chartered India does not offer a missed-call balance service; contact PhoneBanking: 1800-12-20040 (Source: sc.com/in).',
-    verificationSource: 'Official re-check 2026-09-26: read https://www.sc.com/in/bank-with-us/phone-banking/ (live 200); recorded number not published there | number NOT officially confirmed | audit: docs/audits/bank-number-authenticity-2026-09-18.md + docs/audits/bank-number-recheck-2026-09-26.md',
+    // Live www.sc.bank.in/bank-with-us/phone-banking/ publishes Personal Banking helpline
+    // 080-49248444 / 044-47628444 (8 AM to 8 PM; emergency 24x7) and no missed-call or pull-SMS
+    // balance enquiry number. Both fields carry 080-49248444 -> balanceMode: 'customer-care'.
+    missedCall: '080-49248444',
+    customerCare: '080-49248444',
+    website: 'https://www.sc.bank.in',
+    verified: true,
+    notes: 'Standard Chartered India does not publish a missed-call or pull-SMS balance service; contact Personal Banking PhoneBanking 080-49248444 / 044-47628444 (8 AM to 8 PM; emergency 24x7) or check balance in SC Mobile / Online Banking (Source: https://www.sc.bank.in/bank-with-us/phone-banking/).',
+    verificationSource: 'https://www.sc.bank.in/bank-with-us/phone-banking/ (official .bank.in page: Personal Banking helpline 080-49248444 confirmed; no missed-call or pull-SMS balance enquiry number published, read 2026-12-14)',
+    lastVerified: '2026-12-14',
   },
   {
     slug: 'deutsche',
@@ -710,12 +755,16 @@ const bankData: BankInput[] = [
     nameHindi: 'डॉयचे बैंक इंडिया',
     shortName: 'Deutsche',
     category: 'Foreign Bank',
-    missedCall: '18001236601',
-    customerCare: '1800-102-4532',
-    website: 'https://www.db.com/india',
-    verified: false, // 2026-09-18 audit: no official confirmation found — see verificationSource
-    notes: 'PhoneBanking / balance: 1800-123-6601 or 1860-266-6601 (Source: db.com/india contact).',
-    verificationSource: 'Official re-check 2026-09-26: read https://www.db.com/india/en/contact.htm (live 200, carries no phone numbers); recorded number not published there | number NOT officially confirmed | audit: docs/audits/bank-number-authenticity-2026-09-18.md + docs/audits/bank-number-recheck-2026-09-26.md',
+    // Live www.deutsche.bank.in/en/connect-with-us/phone-banking.html confirms 24x7 toll-free
+    // Phone Banking 1800-123-6601 / 1860-266-6601 and SMS balance shortcode 561615; no missed-call
+    // balance enquiry number is published. Both fields carry 1800-123-6601 -> balanceMode: 'customer-care'.
+    missedCall: '1800-123-6601',
+    customerCare: '1800-123-6601',
+    website: 'https://www.deutsche.bank.in',
+    verified: true,
+    notes: 'Deutsche Bank India does not publish a missed-call balance service; use 24x7 toll-free Phone Banking 1800-123-6601 / 1860-266-6601 or send SMS BAL SA <last 4 digits of a/c> to 561615 (Source: https://www.deutsche.bank.in/en/connect-with-us/phone-banking.html).',
+    verificationSource: 'https://www.deutsche.bank.in/en/connect-with-us/phone-banking.html (official .bank.in page: 24x7 toll-free Phone Banking 1800-123-6601 and SMS shortcode 561615 confirmed; no missed-call balance enquiry number published, read 2026-12-14)',
+    lastVerified: '2026-12-14',
   },
 
   // === Cooperative Banks ===
@@ -725,12 +774,15 @@ const bankData: BankInput[] = [
     nameHindi: 'सरस्वत बैंक',
     shortName: 'Saraswat',
     category: 'Cooperative Bank',
+    // Live www.saraswat.bank.in confirms missed-call balance 9022211100, SMS SBAL to 9223810000,
+    // and 24x7 toll-free customer care 1800-266-5555 (replaces wrong HDFC number 1800-258-6161).
     missedCall: '9022211100',
-    customerCare: '1800-258-6161',
-    website: 'https://www.saraswatbank.com',
-    verified: false, // 2026-09-18 audit: no official confirmation found — see verificationSource
-    notes: 'Balance: 9022211100; Mini statement: 9223501111 (Source: saraswatbank.com).',
-    verificationSource: 'Official re-check 2026-09-26: read https://www.saraswatbank.com/ (contact route 404/empty); recorded number not published there | number NOT officially confirmed | audit: docs/audits/bank-number-authenticity-2026-09-18.md + docs/audits/bank-number-recheck-2026-09-26.md',
+    customerCare: '1800-266-5555',
+    website: 'https://www.saraswat.bank.in',
+    verified: true,
+    notes: 'Balance missed call: 9022211100; Mini statement missed call: 92235-01111; SMS balance enquiry: send SBAL <15-digit Account No.> to 9223810000; 24x7 toll-free customer care: 1800-266-5555 (Source: https://www.saraswat.bank.in/content.aspx?id=Missed-Call-Service).',
+    verificationSource: 'https://www.saraswat.bank.in/content.aspx?id=Missed-Call-Service (official .bank.in page: missed call balance 9022211100 and 24x7 toll-free customer care 1800-266-5555 confirmed, read 2026-12-14)',
+    lastVerified: '2026-12-14',
   },
   {
     slug: 'cosmos',
@@ -908,11 +960,15 @@ const bankData: BankInput[] = [
     nameHindi: 'अरुणाचल प्रदेश ग्रामीण बैंक',
     shortName: 'APRB',
     category: 'Regional Rural Bank',
-    missedCall: '1800-300-00620',
-    customerCare: '0360-2230051',
-    website: 'https://aprb.bank.in',
-    verified: false, // 2026-09-18 audit: no official confirmation found — see verificationSource
-    verificationSource: 'Official re-check 2026-09-26: read https://aprb.bank.in/contact (live 200); recorded number not published there | number NOT officially confirmed | audit: docs/audits/bank-number-authenticity-2026-09-18.md + docs/audits/bank-number-recheck-2026-09-26.md',
+    // Live www.aprb.bank.in/contact publishes Head Office telephone 0360-2246090 / 0360-2246091
+    // and no missed-call or SMS balance enquiry number. Both fields carry 0360-2246090 -> balanceMode: 'customer-care'.
+    missedCall: '0360-2246090',
+    customerCare: '0360-2246090',
+    website: 'https://www.aprb.bank.in',
+    verified: true,
+    notes: 'Arunachal Pradesh Rural Bank does not publish a dedicated missed-call or SMS balance enquiry number; contact Head Office telephone 0360-2246090 / 0360-2246091 or your home branch (Source: https://www.aprb.bank.in/contact).',
+    verificationSource: 'https://www.aprb.bank.in/contact (official .bank.in page: Head Office telephone 0360-2246090 confirmed; no missed-call or SMS balance enquiry number published, read 2026-12-14)',
+    lastVerified: '2026-12-14',
   },
   // === New RRBs — verified from official bank websites (2026-07-10) ===
   {
@@ -989,11 +1045,14 @@ const bankData: BankInput[] = [
     nameHindi: 'मिज़ोरम रूरल बैंक',
     shortName: 'MRB',
     category: 'Regional Rural Bank',
+    // Live https://mrb.bank.in/misscall confirms Missed Call Alert number 09289902970;
+    // https://mrb.bank.in/contact confirms Head Office telephone 0389-2333024.
     missedCall: '9289902970',
     customerCare: '0389-2333024',
-    website: 'https://mizoramruralbank.in',
-    verified: false, // 2026-09-18 audit: no official confirmation found — see verificationSource
-    verificationSource: 'Official re-check 2026-09-26: read https://mizoramruralbank.in/ (live 200, no numbers; /contact-us 404); recorded number not published there | number NOT officially confirmed | audit: docs/audits/bank-number-authenticity-2026-09-18.md + docs/audits/bank-number-recheck-2026-09-26.md',
+    website: 'https://mrb.bank.in',
+    verified: true,
+    verificationSource: 'https://mrb.bank.in/misscall (official .bank.in page: Missed Call Alert number 9289902970 confirmed, read 2026-12-14) + https://mrb.bank.in/contact (official .bank.in page: Head Office telephone 0389-2333024 confirmed, read 2026-12-14)',
+    lastVerified: '2026-12-14',
   },
   {
     slug: 'telangana-grameena',
@@ -1014,11 +1073,15 @@ const bankData: BankInput[] = [
     nameHindi: 'तमिलनाडु ग्राम बैंक',
     shortName: 'TNGB',
     category: 'Regional Rural Bank',
+    // Live https://tngb.bank.in/services/other/misscallsms confirms missed call balance 9289202222
+    // & SMS STMT to 9289202222; https://tngb.bank.in/contact confirms General Enquiries 0427-2522900.
     missedCall: '9289202222',
-    customerCare: '9289202222',
+    customerCare: '0427-2522900',
     website: 'https://tngb.bank.in',
-    verified: false, // 2026-09-18 audit: no official confirmation found — see verificationSource
-    verificationSource: 'Official re-check 2026-09-26: read https://tngb.bank.in/contact + https://tngb.bank.in/ (live 200); recorded number not published there | number NOT officially confirmed | audit: docs/audits/bank-number-authenticity-2026-09-18.md + docs/audits/bank-number-recheck-2026-09-26.md',
+    verified: true,
+    notes: 'Missed call balance enquiry: 9289202222; SMS STMT to 9289202222 for last 5 transactions; General Enquiries: 0427-2522900 (Source: https://tngb.bank.in/services/other/misscallsms).',
+    verificationSource: 'https://tngb.bank.in/services/other/misscallsms (official .bank.in page: missed call balance 9289202222 and SMS STMT confirmed, read 2026-12-14) + https://tngb.bank.in/contact (official .bank.in page: General Enquiries 0427-2522900 confirmed, read 2026-12-14)',
+    lastVerified: '2026-12-14',
   },
   {
     slug: 'up-gramin',

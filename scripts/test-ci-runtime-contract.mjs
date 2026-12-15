@@ -26,7 +26,7 @@ assert.match(
 assert.doesNotMatch(workflow, /cloudflare\/wrangler-action@/);
 
 assert.match(agentInstructions, /Stack: Astro 7, TypeScript, Tailwind CSS 4, Cloudflare Workers/);
-assert.match(agentInstructions, /Fresh-build baseline: 852 generated pages \(851 content pages \+ 404\.html; 213 sitemap URLs/);
+assert.match(agentInstructions, /Fresh-build baseline: 844 generated pages \(843 content pages \+ 404\.html; 213 sitemap URLs/);
 assert.match(agentInstructions, /GitHub Actions → Cloudflare Worker/);
 assert.doesNotMatch(agentInstructions, /Stack: Astro 4/);
 

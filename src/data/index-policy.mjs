@@ -5,14 +5,14 @@
 // Input: /home/uttkarsh/.hermes/workspace/balcheck-index-prune/gsc-90d-20261210.json
 //
 // Source: GSC finalized 90-day window for sc-domain:balcheck.in, 2026-09-09..2026-12-07.
-// Generated: 2026-12-13
+// Generated: 2026-12-15
 // Scope: service leaves ONLY across the 10 service route families.
 // Criterion: keep indexable when clicks >= 50 OR URL is a verified bank-specific guide (84 service-leaf guides).
 //
-// Counts: 638 service-leaf URLs noindexed of 722 in the repo inventory (84 kept).
-// Per family (inventory/keep/noindex): atm-pin=75/20/55, toll-free-number=63/0/63, missed-call=59/2/57, balance-enquiry=75/4/71, customer-care=75/3/72, mini-statement=75/12/63, sms-banking=75/5/70, net-banking=75/6/69, aadhaar-link=75/4/71, mobile-number-registration=75/28/47.
-// 90d retention (site total): 90.95% clicks (44059/48443), 80.84% impressions (2809557/3475607).
-// 90d retention (service leaves only): 87.14% clicks (29702/34086), 58.29% impressions (930818/1596868).
+// Counts: 630 service-leaf URLs noindexed of 714 in the repo inventory (84 kept).
+// Per family (inventory/keep/noindex): atm-pin=75/20/55, toll-free-number=60/0/60, missed-call=54/2/52, balance-enquiry=75/4/71, customer-care=75/3/72, mini-statement=75/12/63, sms-banking=75/5/70, net-banking=75/6/69, aadhaar-link=75/4/71, mobile-number-registration=75/28/47.
+// 90d retention (site total): 91.02% clicks (44093/48443), 81.13% impressions (2819719/3475607).
+// 90d retention (service leaves only): 87.23% clicks (29702/34052), 58.66% impressions (930818/1586706).
 //
 // Always indexable (unaffected by this gate):
 //   - Homepage (/)
@@ -44,11 +44,11 @@ export const indexPolicy = {
   measuredWindow: { start: '2026-09-09', end: '2026-12-07' },
   criterion: 'clicks>=50 OR verified-guide',
   scopedFamilies: GATED_SERVICE_FAMILIES,
-  totals: { inventory: 722, keep: 84, noindex: 638 },
+  totals: { inventory: 714, keep: 84, noindex: 630 },
   counts: {
     'atm-pin': { inventory: 75, keep: 20, noindex: 55 },
-    'toll-free-number': { inventory: 63, keep: 0, noindex: 63 },
-    'missed-call': { inventory: 59, keep: 2, noindex: 57 },
+    'toll-free-number': { inventory: 60, keep: 0, noindex: 60 },
+    'missed-call': { inventory: 54, keep: 2, noindex: 52 },
     'balance-enquiry': { inventory: 75, keep: 4, noindex: 71 },
     'customer-care': { inventory: 75, keep: 3, noindex: 72 },
     'mini-statement': { inventory: 75, keep: 12, noindex: 63 },

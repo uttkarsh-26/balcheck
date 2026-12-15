@@ -75,14 +75,19 @@ test('review blocker B2: unverified bank-specific balance method links are withh
   await expect(page.locator('a[href="https://bgb.bank.in/mobile-banking"]')).toHaveText('BGB mBanking पेज');
 });
 
-test('default evidence wording and undocumented-record fallback remain intact', async ({ page }) => {
+test('default evidence wording and provenance contract remain intact', async ({ page }) => {
   await page.goto('/bank/sbi/', { waitUntil: 'domcontentloaded' });
   const sbi = banks.find(bank => bank.slug === 'sbi')!;
   await expect(page.getByTestId('record-evidence').locator('dd').last()).toHaveText(`${sbi.lastVerified} को इस record के numbers जांचे गए थे।`);
-  const undocumented = banks.find(bank => !bank.verificationSource || !bank.lastVerified)!;
-  expect(undocumented).toBeTruthy();
-  await page.goto(`/bank/${undocumented.slug}/`, { waitUntil: 'domcontentloaded' });
-  await expect(page.getByTestId('record-evidence')).toHaveCount(0);
+  const undocumented = banks.find(bank => !bank.verificationSource || !bank.lastVerified);
+  if (undocumented) {
+    await page.goto(`/bank/${undocumented.slug}/`, { waitUntil: 'domcontentloaded' });
+    await expect(page.getByTestId('record-evidence')).toHaveCount(0);
+  } else {
+    const saraswat = banks.find(bank => bank.slug === 'saraswat')!;
+    await page.goto('/bank/saraswat/', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByTestId('record-evidence').locator('dd').last()).toHaveText(`${saraswat.lastVerified} को इस record के numbers जांचे गए थे।`);
+  }
 });
 
 test('shared evidence default remains record-scoped across its route families', async ({ page }) => {

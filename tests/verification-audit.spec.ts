@@ -180,7 +180,7 @@ const NUMBER_SHAPES: { name: string; re: RegExp }[] = [
   { name: 'tollfree-1860', re: /^1860\d{4,9}$/ },
   { name: 'tollfree-180x', re: /^180\d{7,9}$/ },
   { name: 'landline-std', re: /^0\d{2,4}\d{6,8}$/ },
-  { name: 'short-code', re: /^18\d{2,4}$/ },
+  { name: 'short-code', re: /^(?:18\d{2,4}|155\d{3})$/ },
 ];
 
 /**
@@ -198,23 +198,13 @@ const NUMBER_SHAPES: { name: string; re: RegExp }[] = [
 const SHARED_NUMBER_ALLOWLIST = ['9986454440', '18001807777', '18005327444'];
 
 /**
- * The 2026-09-18 audit found no evidence at all for these records (verdict
- * NO_SUPPORT / SITE_BLOCKED): no official page carried the number and no
- * aggregator corroborated it. They stay `verified:false` with no `lastVerified`,
- * so their pages print "no verification date recorded" instead of a date nobody
- * earned — the receipt in `verificationSource` documents the failed attempt.
- * Getting one of these to `verified:true` requires an actual official page read:
- * hsbc is deliberately NOT in this list, because its live
- * https://www.hsbc.bank.in/help/contact/ was read on 2026-09-18 and carries
- * tel:18002673456 / tel:18002663456 (18001088222 absent).
- * apgb, kvgb, pragathi-krishna and fincare left this list on 2026-10: as
- * evidence-confirmed defunct entities they moved to mergers.ts / /merged-banks/.
+ * As of Wave 12 (2026-12-14), all 12 previously unconfirmed records from the
+ * 2026-09-18 audit (arunachal-pradesh-rural, dbs, deutsche, equitas, esaf,
+ * ippb, jio-payments, mizoram-rural, saraswat, standard-chartered, suryoday,
+ * tamil-nadu-grama) were live-verified against their official .bank.in domains,
+ * bringing the directory to 75/75 (100%) verified with zero no-evidence receipts.
  */
-const UNCONFIRMED_NO_EVIDENCE = [
-  'arunachal-pradesh-rural', 'dbs', 'deutsche', 'equitas', 'esaf',
-  'ippb', 'jio-payments', 'mizoram-rural',
-  'saraswat', 'standard-chartered', 'suryoday', 'tamil-nadu-grama',
-].sort();
+const UNCONFIRMED_NO_EVIDENCE: string[] = [];
 
 /** Receipt wording that marks a record as "checked, nothing found". */
 const NO_EVIDENCE_RECEIPT_MARKERS = [
@@ -247,21 +237,78 @@ test.describe('2026-09-18 number audit regression gate', () => {
     }
   });
 
-  test('records with no audit evidence stay verified:false and print no verification date', () => {
-    // A receipt is not a verification: these records may not claim one.
+  test('Wave 12: all 75/75 records are verified with zero no-evidence receipts', () => {
+    // A receipt is not a verification: no record may carry a failed-audit marker.
     const marked = banks
       .filter(bank => NO_EVIDENCE_RECEIPT_MARKERS.some(m => bank.verificationSource?.includes(m)))
       .map(bank => bank.slug)
       .sort();
-    expect(marked, 'the no-evidence receipt class drifted from the audit report').toEqual(UNCONFIRMED_NO_EVIDENCE);
-
-    for (const bank of banks.filter(b => marked.includes(b.slug))) {
-      expect(bank.verified, `${bank.slug} claims verified:true with no official evidence`).toBe(false);
-      expect(bank.lastVerified, `${bank.slug} would print a verification date it never earned`).toBeUndefined();
-    }
+    expect(marked, 'no-evidence receipt markers must be absent after Wave 12 live verification').toEqual(UNCONFIRMED_NO_EVIDENCE);
 
     const verifiedSlugs = banks.filter(b => b.verified).map(b => b.slug).sort();
-    expect(verifiedSlugs.length, 'verified:true count moved — re-derive it from the audit report').toBe(63);
+    expect(verifiedSlugs.length, 'expected 75/75 verified banks after Wave 12').toBe(75);
+    expect(verifiedSlugs.length).toBe(banks.length);
+  });
+
+  test('Wave 12: all 14 live-verified .bank.in banks carry corrected numbers, domains and balanceModes', () => {
+    const expectedWave12: Record<string, {
+      missedCall: string;
+      customerCare: string;
+      website: string;
+      balanceMode: 'missed-call' | 'customer-care';
+      sourceFragment: string;
+    }> = {
+      dbs: { missedCall: '1860-210-3456', customerCare: '1860-210-3456', website: 'https://www.dbs.bank.in', balanceMode: 'customer-care', sourceFragment: 'dbs.bank.in/digibank/in/dbs-contact-us.page' },
+      equitas: { missedCall: '1800-103-1222', customerCare: '1800-103-1222', website: 'https://equitas.bank.in', balanceMode: 'customer-care', sourceFragment: 'equitas.bank.in/head-office/' },
+      suryoday: { missedCall: '1800-266-7711', customerCare: '1800-266-7711', website: 'https://suryoday.bank.in', balanceMode: 'customer-care', sourceFragment: 'suryoday.bank.in/contact-us/' },
+      esaf: { missedCall: '8592866639', customerCare: '1800-103-3723', website: 'https://www.esaf.bank.in', balanceMode: 'missed-call', sourceFragment: 'esaf.bank.in/customer-service/' },
+      ippb: { missedCall: '7799022509', customerCare: '155299', website: 'https://ippbonline.bank.in', balanceMode: 'missed-call', sourceFragment: 'ippbonline.bank.in/en/web/ippb/missed-call-banking' },
+      'jio-payments': { missedCall: '18008907070', customerCare: '1800-890-7070', website: 'https://www.jiopayments.bank.in', balanceMode: 'customer-care', sourceFragment: 'jiopayments.bank.in/contact-us/' },
+      boi: { missedCall: '9811255430', customerCare: '1800-220-229', website: 'https://bankofindia.bank.in', balanceMode: 'missed-call', sourceFragment: 'bankofindia.bank.in/customer-care' },
+      'standard-chartered': { missedCall: '080-49248444', customerCare: '080-49248444', website: 'https://www.sc.bank.in', balanceMode: 'customer-care', sourceFragment: 'sc.bank.in/bank-with-us/phone-banking/' },
+      deutsche: { missedCall: '1800-123-6601', customerCare: '1800-123-6601', website: 'https://www.deutsche.bank.in', balanceMode: 'customer-care', sourceFragment: 'deutsche.bank.in/en/connect-with-us/phone-banking.html' },
+      saraswat: { missedCall: '9022211100', customerCare: '1800-266-5555', website: 'https://www.saraswat.bank.in', balanceMode: 'missed-call', sourceFragment: 'saraswat.bank.in/content.aspx?id=Missed-Call-Service' },
+      'arunachal-pradesh-rural': { missedCall: '0360-2246090', customerCare: '0360-2246090', website: 'https://www.aprb.bank.in', balanceMode: 'customer-care', sourceFragment: 'aprb.bank.in/contact' },
+      'mizoram-rural': { missedCall: '9289902970', customerCare: '0389-2333024', website: 'https://mrb.bank.in', balanceMode: 'missed-call', sourceFragment: 'mrb.bank.in/misscall' },
+      'tamil-nadu-grama': { missedCall: '9289202222', customerCare: '0427-2522900', website: 'https://tngb.bank.in', balanceMode: 'missed-call', sourceFragment: 'tngb.bank.in/services/other/misscallsms' },
+      idbi: { missedCall: '1800-209-4324', customerCare: '1800-209-4324', website: 'https://www.idbi.bank.in', balanceMode: 'customer-care', sourceFragment: 'idbi.bank.in/contact-us.aspx' },
+    };
+
+    for (const [slug, spec] of Object.entries(expectedWave12)) {
+      const bank = banks.find(b => b.slug === slug);
+      expect(bank, `missing Wave 12 bank: ${slug}`).toBeDefined();
+      expect(bank!.verified, `${slug} must be verified:true`).toBe(true);
+      expect(bank!.lastVerified, `${slug} lastVerified`).toBe('2026-12-14');
+      expect(bank!.missedCall, `${slug}.missedCall`).toBe(spec.missedCall);
+      expect(bank!.customerCare, `${slug}.customerCare`).toBe(spec.customerCare);
+      expect(bank!.website, `${slug}.website`).toBe(spec.website);
+      expect(bank!.balanceMode, `${slug}.balanceMode`).toBe(spec.balanceMode);
+      expect(bank!.verificationSource, `${slug}.verificationSource`).toContain(spec.sourceFragment);
+    }
+
+    // Wrong / conflicting numbers retired in Wave 12 must not reappear in any bank number field.
+    const retiredDigits = [
+      '18002586161', // HDFC Bank number wrongly stored on saraswat
+      '18002094321', // off-by-1 wrong IDBI CC
+      '18008431122', // disabled legacy IDBI missed-call
+      '18002666611', // wrong Suryoday CC
+      '18004258900', // absent IPPB CC
+      '18008891000', // Jio Telecom helpline wrongly stored on jio-payments
+      '18004193401', // absent DBS CC
+      '18002094555', // DBS Treasures line wrongly stored as missed-call
+      '18003031500', // absent Equitas CC
+      '18001220040', // absent StanChart CC
+      '18001024532', // absent Deutsche CC
+      '180030000620', // absent APRB missed-call
+      '03602230051', // absent APRB CC
+    ];
+    for (const bank of banks) {
+      for (const field of ['missedCall', 'missedCallAlt', 'customerCare'] as const) {
+        const d = digitsOf(bank[field]);
+        expect(retiredDigits, `${bank.slug}.${field} still carries retired number ${d}`).not.toContain(d);
+      }
+      expect(bank.website.toLowerCase(), `${bank.slug} still uses 404 suryodaybank.com`).not.toContain('suryodaybank.com');
+    }
   });
 
   test('no cross-bank duplicate numbers outside the §3 sponsor-line allowlist', () => {

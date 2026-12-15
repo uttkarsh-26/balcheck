@@ -105,9 +105,8 @@ const bankBySlug = (slug: string) => {
 
 /** A record with documented provenance, used to prove the block is rendered. */
 const documentedBank = bankBySlug('sbi');
-/** A record with no source and no date, used to prove nothing is invented. */
+/** Any record missing provenance — empty once the registry reaches 75/75 verified (Wave 12). */
 const undocumentedBank = banks.find((bank) => !bank.verificationSource || !bank.lastVerified);
-if (!undocumentedBank) throw new Error('no undocumented bank left in the registry');
 
 const normalized = (value: string) => value.replace(/\s+/g, ' ').trim();
 
@@ -313,25 +312,39 @@ test.describe('P1 11: pages that publish a number cite its source and review dat
     });
   }
 
-  for (const template of RECORD_TEMPLATES) {
-    test(`${template}/${undocumentedBank.slug}/ renders no citation instead of a fake one`, async ({ page }) => {
-      await gotoDom(page, `${template}/${undocumentedBank.slug}/`);
-      await expect(page.locator('[data-testid="record-evidence"]')).toHaveCount(0);
-      await expect(page.locator('main time[datetime]')).toHaveCount(0);
+  if (undocumentedBank) {
+    for (const template of RECORD_TEMPLATES) {
+      test(`${template}/${undocumentedBank.slug}/ renders no citation instead of a fake one`, async ({ page }) => {
+        await gotoDom(page, `${template}/${undocumentedBank.slug}/`);
+        await expect(page.locator('[data-testid="record-evidence"]')).toHaveCount(0);
+        await expect(page.locator('main time[datetime]')).toHaveCount(0);
+      });
+    }
+  } else {
+    test('Wave 12: all 75/75 registry records carry provenance and Wave-12 verified banks render real dates', async ({ page }) => {
+      expect(banks.every((b) => Boolean(b.verificationSource?.trim() && b.lastVerified))).toBe(true);
+      const saraswat = bankBySlug('saraswat');
+      await gotoDom(page, '/missed-call/saraswat/');
+      const block = page.locator('[data-testid="record-evidence"]');
+      await expect(block).toBeVisible();
+      await expect(block.locator('[data-testid="record-evidence-date"]')).toHaveAttribute('datetime', saraswat.lastVerified!);
     });
   }
 
-  test('the undocumented /missed-call/ page renders no citation instead of a fake one', async ({ page }) => {
-    // /missed-call/[slug] pages exist for every missed-call-mode record, including
-    // the ones that only carry an audit receipt and no date. The shared component
-    // must render nothing there, and the page must not print a date nobody earned.
+  test('missed-call pages cite provenance only when recorded (zero undocumented left after Wave 12)', async ({ page }) => {
     const target = banks.find(
       (bank) => bank.balanceMode === 'missed-call' && (!bank.verificationSource?.trim() || !bank.lastVerified),
     );
-    if (!target) throw new Error('no undocumented missed-call record left in the registry');
-    await gotoDom(page, `/missed-call/${target.slug}/`);
-    await expect(page.locator('[data-testid="record-evidence"]')).toHaveCount(0);
-    await expect(page.locator('main time[datetime]')).toHaveCount(0);
+    if (target) {
+      await gotoDom(page, `/missed-call/${target.slug}/`);
+      await expect(page.locator('[data-testid="record-evidence"]')).toHaveCount(0);
+      await expect(page.locator('main time[datetime]')).toHaveCount(0);
+    } else {
+      const esaf = bankBySlug('esaf');
+      await gotoDom(page, '/missed-call/esaf/');
+      await expect(page.locator('[data-testid="record-evidence"]')).toBeVisible();
+      await expect(page.locator('[data-testid="record-evidence-date"]')).toHaveAttribute('datetime', esaf.lastVerified!);
+    }
   });
 
   test('merged-banks pages cite the successor record exactly when it has evidence', async ({ page }) => {

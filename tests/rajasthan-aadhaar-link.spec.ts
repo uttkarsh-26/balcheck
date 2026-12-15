@@ -183,15 +183,19 @@ test('default page and unknown route stay separate', async ({ page }) => {
   expect(response?.status()).toBe(404);
 });
 
-test('getter is exact-slug only and default without evidence still renders', async ({ page }) => {
+test('getter is exact-slug only and default fallback still renders cleanly', async ({ page }) => {
   expect(getAadhaarLinkGuide({ slug: 'rajasthan-gramin' })).not.toBeNull();
   expect(getAadhaarLinkGuide({ slug: 'RAJASTHAN-GRAMIN' })).toBeNull();
   expect(getAadhaarLinkGuide({ slug: 'unknown-bank' })).toBeNull();
   for (const bank of banks.filter(b => b.slug !== 'rajasthan-gramin' && b.slug !== 'bihar-gramin' && b.slug !== 'up-gramin' && b.slug !== 'maharashtra-gramin')) expect(getAadhaarLinkGuide(bank)).toBeNull();
   const noEvidence = banks.find(b => !b.verificationSource || !b.lastVerified);
-  expect(noEvidence).toBeTruthy();
-  await page.goto(`/aadhaar-link/${noEvidence!.slug}/`, { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('[data-testid="record-evidence"]')).toHaveCount(0);
+  if (noEvidence) {
+    await page.goto(`/aadhaar-link/${noEvidence.slug}/`, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('[data-testid="record-evidence"]')).toHaveCount(0);
+  } else {
+    await page.goto('/aadhaar-link/deutsche/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('[data-testid="record-evidence"]')).toHaveCount(1);
+  }
   await expect(page.locator('[data-testid="more-services"]')).toHaveCount(1);
   await expect(page.getByTestId('aadhaar-fallback-overview')).toBeVisible();
 });

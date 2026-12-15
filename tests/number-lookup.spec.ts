@@ -23,7 +23,7 @@ const demandCases = [
   { input: '18001807777', bank: 'punjab-gramin', label: null }, // 4 owners — 3 balance + haryana-gramin customer-care
   { input: '18001802223', bank: 'pnb', label: /customer care \/ ivr line/i },
   { input: '18001800225', bank: 'up-gramin', label: /customer care \/ ivr line/i }, // UPGB customerCare 1800-180-0225
-  { input: '18008907070', bank: 'jio-payments', label: /missed-call balance line/i },
+  { input: '18008907070', bank: 'jio-payments', label: /customer care \/ ivr line/i },
   { input: '18004195959', bank: 'axis', label: /missed-call balance line/i },
   { input: '1800-209-5577', bank: 'axis', label: null }, // axis customerCare (formatted input variant)
   { input: '+91 92237 66666', bank: 'sbi', label: /missed-call balance line/i },

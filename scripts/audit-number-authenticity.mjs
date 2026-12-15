@@ -64,7 +64,7 @@ const SHAPES = [
   { name: 'tollfree-1860', re: /^1860\d{4,9}$/, canonical: (d) => d.length === 11 },
   { name: 'tollfree-180x', re: /^180\d{7,9}$/, canonical: true },
   { name: 'landline-std', re: /^0\d{2,4}\d{6,8}$/, canonical: true },
-  { name: 'short-code', re: /^18\d{2,4}$/, canonical: true },
+  { name: 'short-code', re: /^(?:18\d{2,4}|155\d{3})$/, canonical: true },
 ];
 
 function classify(raw) {
