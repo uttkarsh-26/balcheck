@@ -7,7 +7,10 @@ import { banks } from '../src/data/banks';
 // normalize (strip non-digits, drop +91/leading 0) so any variant the user
 // types resolves to the same key.
 
-const digits = (value: string) => value.replace(/\D/g, '');
+const digits = (value: string) =>
+  value
+    .replace(/[\u0966-\u096F]/g, ch => String(ch.charCodeAt(0) - 0x0966))
+    .replace(/\D/g, '');
 
 const lookupKey = (value: string) => {
   let d = digits(value);
@@ -28,6 +31,8 @@ const demandCases = [
   { input: '1800-209-5577', bank: 'axis', label: null }, // axis customerCare (formatted input variant)
   { input: '+91 92237 66666', bank: 'sbi', label: /missed-call balance line/i },
   { input: '1800-11-2211', bank: 'sbi', label: /customer care \/ ivr line/i },
+  { input: '९८३३३ ३५५५५', bank: 'maharashtra', label: /missed-call balance line/i }, // Devanagari digits
+  { input: '०९२२३७ ६६६६६', bank: 'sbi', label: /missed-call balance line/i }, // Devanagari digits with leading 0
   { input: '9999999999', bank: undefined, label: null }, // truly absent — must not fake a match
 ] as const;
 

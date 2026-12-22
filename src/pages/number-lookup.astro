@@ -337,10 +337,13 @@ const lineLabel = (entry: { kind: LineKind; missedCallMode: boolean }) => {
       ? 'bg-amber-50 text-amber-800 border-amber-200'
       : 'bg-brand-50 text-brand-700 border-brand-100';
 
-  // Same normalization as the build-time keys: strip non-digits, drop a +91
-  // country prefix and a leading 0, then compare on the remaining digits.
+  // Same normalization as the build-time keys: map Devanagari digits (०–९) to
+  // ASCII 0–9, strip non-digits, drop a +91 country prefix and a leading 0,
+  // then compare on the remaining digits.
   function normalizeKey(value: string): string {
-    let d = value.replace(/\D/g, '');
+    let d = value
+      .replace(/[\u0966-\u096F]/g, ch => String(ch.charCodeAt(0) - 0x0966))
+      .replace(/\D/g, '');
     if (d.length > 10 && d.startsWith('91')) d = d.slice(2);
     if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
     return d;
