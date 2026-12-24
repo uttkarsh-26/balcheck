@@ -14,22 +14,22 @@ const ctrTitles: Record<string, string> = {
   'idfc-first': 'IDFC FIRST बैलेंस चेक नंबर 18002700720 | Missed Call',
   kvb: 'KVB बैलेंस चेक नंबर 09266292666 | Karur Vysya Missed Call',
   cosmos: 'Cosmos Bank Balance Check Number 9029013793',
-  maharashtra: 'Bank of Maharashtra Balance Check Number 9833335555',
+  maharashtra: 'Bank of Maharashtra Balance Check Number 9833335555 | BoM',
   icici: 'ICICI Bank Balance Check Number 9594612612',
   axis: 'Axis Bank Balance Enquiry Number 18004195959 | Missed Call',
   'up-gramin': 'Uttar Pradesh Gramin Bank Balance Check Number 9986454440',
-  psb: 'Punjab & Sind Bank Balance Check Number 7039035156 | PSB',
+  psb: 'Punjab and Sind Bank Balance Check Number 7039035156 | PSB',
   iob: 'Indian Overseas Bank Balance Check Number 9210622122',
   'central-bank': 'सेंट्रल बैंक बैलेंस चेक नंबर 9555244442 | Missed Call',
   'mp-gramin': 'MPGB Balance Check Number 8010968293 | Missed Call',
   'indian-bank': 'Indian Bank Balance Check Number 7827170170',
-  canara: 'केनरा बैंक बैलेंस चेक नंबर 8886610360 | मिस्ड कॉल सेवा',
+  canara: '8886610360 केनरा बैंक बैलेंस चेक नंबर | Canara Missed Call',
   indusind: 'IndusInd Bank Balance Check Number 18002741000 — Toll Free',
   'bihar-gramin': 'Bihar Gramin Bank Balance Check Number 1800-180-7777',
   'punjab-gramin': 'Punjab Gramin Bank Balance Check Number 18001807777',
   idbi: 'IDBI Bank Balance Check Number 1800-209-4324 — Toll Free',
   ubi: 'Union Bank Balance Check Number 9152379484 | Missed Call',
-  'airtel-payments': 'Airtel Payments Bank Missed Call Balance Check 8800688006',
+  'airtel-payments': 'Airtel Bank Balance Check Number 8800688006 | Missed Call',
   'maharashtra-gramin': 'MGB Balance Check Number 9549224443',
   'rajasthan-gramin': 'RGB Balance Check Number 8750187504',
   ippb: '7799022509 IPPB Balance Check Number | Missed Call',
@@ -175,7 +175,7 @@ for (const bank of banks) {
       test('uses a verified, action-oriented meta description', async ({ page }) => {
         const description = await page.locator('meta[name="description"]').getAttribute('content');
         if (bank.slug === 'up-gramin') {
-          expect(description).toBe(`UPGB (उत्तर प्रदेश ग्रामीण बैंक) बैलेंस चेक नंबर ${bank.missedCall}। रजिस्टर्ड घरेलू मोबाइल से मिस्ड कॉल के बाद बैलेंस SMS की जानकारी।`);
+          expect(description).toBe(`UP Gramin Bank (UPGB) balance enquiry missed call: ${bank.missedCall}। उत्तर प्रदेश ग्रामीण बैंक में घरेलू मोबाइल से कॉल पर SMS बैलेंस (SMS command नहीं)।`);
           expect(description).not.toMatch(/तुरंत|उपलब्ध नहीं/);
         } else if (bank.slug === 'ubi') {
           // The source-checked guide does not document instant delivery,

@@ -233,6 +233,7 @@ const faqs = contactGuide ? [...contactGuide.faqs] : [
   ...(bank.notes ? [{ q: `${bank.shortName} balance enquiry के बारे में ज़रूरी जानकारी`, a: bank.notes }] : []),
   ...waFaqs,
   ...psbFaqs,
+  ...(bank.searchGuidance?.extraFaqs ?? []),
 ];
 
 // JSON-LD: BankOrCreditUnion + FAQPage + BreadcrumbList + HowTo
@@ -240,8 +241,8 @@ const bankSchema = {
   '@context': 'https://schema.org',
   '@type': 'BankOrCreditUnion',
   name: bank.name,
-  alternateName: bank.slug === 'psb'
-    ? [bank.shortName, 'Punjab and Sind Bank', 'पंजाब एंड सिंध बैंक']
+  alternateName: bank.searchGuidance?.aliases?.length
+    ? [...new Set([bank.shortName, ...bank.searchGuidance.aliases])]
     : bank.shortName,
   description: contactGuide ? `${bank.name} का टोल-फ्री संपर्क ${bank.missedCall}. ${serviceInstruction}` : `${bank.name} balance enquiry number ${bank.missedCall}. ${serviceInstruction}`,
   url: canonicalUrl,
@@ -320,8 +321,8 @@ const seoOverrides: Partial<Record<string, { title: string; description?: string
     description: `Cosmos Bank balance check number ${bank.missedCall}। रजिस्टर्ड मोबाइल से मिस्ड कॉल दें; बैलेंस SMS और शर्तें बैंक वेबसाइट पर जांचें।`,
   },
   maharashtra: {
-    title: `Bank of Maharashtra Balance Check Number ${bank.missedCall}`,
-    description: `Bank of Maharashtra balance check number ${bank.missedCall}। रजिस्टर्ड मोबाइल से मिस्ड कॉल दें; शर्तें बैंक वेबसाइट पर जांचें।`,
+    title: `Bank of Maharashtra Balance Check Number ${bank.missedCall} | BoM`,
+    description: `बैंक ऑफ महाराष्ट्र / बँक ऑफ महाराष्ट्र बॅलन्स चेक नंबर (Maharashtra Bank): ${bank.missedCall}। Registered mobile से missed call पर SMS बैलेंस; केयर ${bank.customerCare}।`,
   },
   icici: {
     title: `ICICI Bank Balance Check Number ${bank.missedCall}`,
@@ -355,8 +356,8 @@ const seoOverrides: Partial<Record<string, { title: string; description?: string
   // title led with the 'PSB' abbreviation and buried the brand after the
   // number. Full name first, abbreviation as the tail token.
   psb: {
-    title: `Punjab & Sind Bank Balance Check Number ${bank.missedCall} | PSB`,
-    description: `Punjab & Sind Bank (PSB) का बैलेंस चेक नंबर ${bank.missedCall} है। Registered mobile से मिस्ड कॉल दें; शर्तें बैंक वेबसाइट पर जांचें।`,
+    title: `Punjab and Sind Bank Balance Check Number ${bank.missedCall} | PSB`,
+    description: `Punjab & Sind Bank (पंजाब एंड सिंध बैंक / PSB) बैलेंस चेक नंबर ${bank.missedCall}। Registered mobile से missed call पर SMS में बैलेंस; केयर ${bank.customerCare}।`,
   },
   // 1,582 impressions, 85% Latin queries @ 0.07% CTR ('hdfc balance check
   // number' 578 @ pos 6.0, 'hdfc bank balance check number' 208) while the
@@ -388,15 +389,15 @@ const seoOverrides: Partial<Record<string, { title: string; description?: string
   // from the 2026-10-12 retired override, which targeted the separate 'balance
   // check number' query cluster.
   'airtel-payments': {
-    title: `Airtel Payments Bank Missed Call Balance Check ${bank.missedCall}`,
-    description: `Airtel Payments Bank missed call balance check ${bank.missedCall}। रजिस्टर्ड मोबाइल से मिस्ड कॉल दें; शर्तें बैंक वेबसाइट पर जांचें।`,
+    title: `Airtel Bank Balance Check Number ${bank.missedCall} | Missed Call`,
+    description: `Airtel Payments Bank (एयरटेल पेमेंट बैंक) बैलेंस चेक नंबर ${bank.missedCall}। रजिस्टर्ड मोबाइल से मिस्ड कॉल दें; SMS command दर्ज नहीं, केयर ${bank.customerCare}।`,
   },
-  // 2026-08-14..09-12 window: 12,206 impr @ pos 7.4 (0.11% CTR), dominant
-  // query 'केनरा बैंक बैलेंस चेक नंबर' — the template title already carries the
-  // exact Hindi phrase; this locks it and trades the Latin brand tail for the
-  // Hindi "मिस्ड कॉल सेवा" hook users see in the SERP.
+  // 2026-11-26..12-22 28d pull: '8886610360' (2,953 impr, 0.2% CTR, pos 6.3) +
+  // 'केनरा बैंक बैलेंस चेक नंबर' (1,252 impr, 0.2% CTR). Frontloading the
+  // verified Saving Account number + Hindi query phrase answers both reverse
+  // lookup and Hindi balance-check intent immediately in the SERP.
   canara: {
-    title: `केनरा बैंक बैलेंस चेक नंबर ${bank.missedCall} | मिस्ड कॉल सेवा`,
+    title: `${bank.missedCall} केनरा बैंक बैलेंस चेक नंबर | Canara Missed Call`,
     description: canaraGuide?.description,
   },
   // 4,332 impr @ pos 8.6 (0.30%) + 1,457 @ 8.2 on 'indusind bank balance
@@ -582,11 +583,15 @@ const pageDesc = !isMissedCall
       <span class="text-xs font-medium text-brand-700 bg-brand-100 px-3 py-2 rounded-full">{bank.shortName}</span>
     </div>
 
-    {bank.slug === 'psb' && (
-      <div class="mt-4 bg-brand-50 rounded-xl border border-brand-100 p-4">
-        <p class="text-sm text-gray-700 leading-relaxed">
-          <strong>PSB</strong> <span lang="en">Punjab &amp; Sind Bank</span> — पंजाब एंड सिंध बैंक — का ही छोटा नाम है। बैलेंस चेक करने के लिए नंबर वही है चाहे आप PSB, Punjab &amp; Sind Bank या पंजाब एंड सिंध बैंक लिखकर खोजें: registered mobile से <a href={`tel:${bank.missedCall}`} class="text-brand-700 font-bold underline">{bank.missedCall}</a> पर मिस्ड कॉल दें और SMS में बैलेंस पाएं।
-        </p>
+    {bank.searchGuidance?.channelSummary && (
+      <div data-testid="bank-channel-guidance" class="mt-4 bg-brand-50 rounded-xl border border-brand-100 p-4 space-y-2">
+        <p class="text-sm text-gray-800 leading-relaxed">{bank.searchGuidance.channelSummary}</p>
+        {bank.searchGuidance.caveat && (
+          <p class="text-xs text-gray-700 leading-relaxed"><strong>महत्वपूर्ण नोट:</strong> {bank.searchGuidance.caveat}</p>
+        )}
+        {bank.searchGuidance.aliases && bank.searchGuidance.aliases.length > 0 && (
+          <p class="text-xs text-gray-600">प्रचलित नाम: {bank.searchGuidance.aliases.join(' · ')}</p>
+        )}
       </div>
     )}
 

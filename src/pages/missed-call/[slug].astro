@@ -69,7 +69,7 @@ const legacyRecords = mergers.filter(
   (m) => m.successorSlug === bank.slug || m.oldSlug === bank.slug,
 );
 
-const title = composeTitle(
+const title = bank.searchGuidance?.missedCallTitle ?? composeTitle(
   [`${bank.shortName} Missed Call Number ${bank.missedCall}`, `${bank.nameHindi} बैलेंस चेक SMS`],
   'BalCheck',
 );
@@ -77,12 +77,13 @@ const title = composeTitle(
 // snippet even when the 65-char title budget drops it from the title.
 const description = composeDescription(
   verifiedGuide?.description
+    ?? bank.searchGuidance?.missedCallDescription
     ?? (hasVerifiedMissedCall
       ? `${bank.nameHindi} (${bank.name}) का missed call balance check number ${bank.missedCall}। Registered mobile से मिस्ड कॉल दें; सेवा सक्रिय होने पर SMS में बैलेंस जानकारी मिल सकती है।`
       : `${bank.nameHindi} (${bank.name}) के लिए दर्ज नंबर ${bank.missedCall} (अपुष्ट / unconfirmed)। उपयोग से पहले बैंक की वेबसाइट या customer care ${bank.customerCare} से पुष्टि करें।`),
 );
 
-const faqs = verifiedGuide?.faqs ?? [
+const baseFaqs = [
   {
     q: `${bank.shortName} का missed call balance check number क्या है?`,
     a: hasVerifiedMissedCall
@@ -119,6 +120,11 @@ const faqs = verifiedGuide?.faqs ?? [
     q: `${bank.missedCall} पर कॉल करने के बाद SMS नहीं आया तो?`,
     a: `सबसे पहले जांचें कि आपका नंबर बैंक में registered है और नंबर सही डायल हुआ है। फिर SMS inbox/spam फ़ोल्डर देखें, कुछ समय बाद दोबारा जांचें, और ऑपरेटर से SMS सेवा चालू है या नहीं पुष्टि करें। फिर भी SMS न आए तो customer care ${bank.customerCare} या बैंक की आधिकारिक वेबसाइट ${bank.website} से सहायता लें।`,
   },
+];
+
+const faqs = verifiedGuide?.faqs ?? [
+  ...(bank.searchGuidance?.extraFaqs ?? []),
+  ...baseFaqs,
 ];
 
 const graph: Record<string, unknown>[] = [
@@ -290,6 +296,14 @@ const schema = {
     )}
     <div data-testid="missed-call-service" class="bg-white rounded-xl border border-gray-200 p-5 mb-6">
       <h2 class="text-h2 font-semibold text-gray-900 mb-3">{hasVerifiedMissedCall ? `📞 ${bank.shortName} का मिस्ड कॉल नंबर` : `📞 ${bank.shortName} के लिए दर्ज नंबर (अपुष्ट)`}</h2>
+      {bank.searchGuidance?.channelSummary && (
+        <div data-testid="missed-call-channel-guidance" class="bg-brand-50 rounded-xl border border-brand-100 p-4 mb-4 space-y-1.5">
+          <p class="text-sm text-gray-800 leading-relaxed">{bank.searchGuidance.channelSummary}</p>
+          {bank.searchGuidance.caveat && (
+            <p class="text-xs text-gray-700 leading-relaxed"><strong>ध्यान दें:</strong> {bank.searchGuidance.caveat}</p>
+          )}
+        </div>
+      )}
       <p class="text-gray-600 text-sm mb-4">
         बिना space वाला नंबर: <strong class="text-gray-900">{bank.missedCall}</strong> · स्कैन करके डायल करने के लिए:
         <strong class="text-gray-900">{missedCallSpaced}</strong>

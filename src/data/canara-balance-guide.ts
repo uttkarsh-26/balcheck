@@ -33,7 +33,7 @@ export function getCanaraBalanceGuide(bank: Bank) {
     miniSummary,
     miniStatementSteps,
     instruction: 'Saving Account बैलेंस के लिए इस नंबर पर मिस्ड कॉल दें; mini statement के भाषा-वार नंबर अलग हैं।',
-    description: `Canara Bank balance check ${bank.missedCall}। Saving account balance, हिंदी/English mini statement के अलग नंबर और बैंक सहायता की स्रोत-आधारित जानकारी।`,
+    description: `${bank.missedCall} केनरा बैंक (Canara Bank) का Saving account balance missed call नंबर है। बैलेंस कैसे चेक करें, mini statement व ${bank.customerCare} सहायता जानें।`,
     steps: [
       `Saving Account का बैलेंस जानना हो तो ${bank.missedCall} पर मिस्ड कॉल दें; बैंक की table इसे savings balance enquiry के लिए प्रकाशित करती है।`,
       `आखिरी ${evidence.transactionCount} transactions चाहिए तो balance नंबर की जगह mini-statement भाषा चुनें: ${miniSummary}। चुने हुए नंबर पर मिस्ड कॉल दें।`,

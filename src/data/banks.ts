@@ -85,6 +85,20 @@ export interface Bank {
     sourceUrl: string; // exact official URL checked
     note: string; // what the official site offers instead (missed call, app, IVR…)
   };
+  /**
+   * Optional bank-specific search aliases, channel distinction, caveat, and
+   * demand-matched metadata derived strictly from already-verified fields in
+   * this record. Populated only for targeted high-impression banks (never
+   * cloned globally; never introduces unverified numbers, SMS syntax, or URLs).
+   */
+  searchGuidance?: {
+    aliases?: string[];
+    channelSummary?: string;
+    caveat?: string;
+    missedCallTitle?: string;
+    missedCallDescription?: string;
+    extraFaqs?: { q: string; a: string }[];
+  };
 }
 
 type BankInput = Omit<Bank, 'balanceMode'> & { balanceMode?: Bank['balanceMode'] };
@@ -147,6 +161,26 @@ const bankData: BankInput[] = [
     verified: true,
     verificationSource: `${CANARA_BALANCE_EVIDENCE.sources.missedCall} (Saving Account missed-call balance number); ${CANARA_BALANCE_EVIDENCE.sources.contact} (general call-centre number). Published pages read; no live call was made.`,
     lastVerified: CANARA_BALANCE_EVIDENCE.checkedOn,
+    searchGuidance: {
+      aliases: ['Canara Bank', 'केनरा बैंक', '8886610360 Canara Bank'],
+      channelSummary:
+        '8886610360 केनरा बैंक (Canara Bank) का आधिकारिक Saving Account missed-call balance enquiry नंबर है (canarabank.bank.in पर सत्यापित)। खाते में रजिस्टर्ड मोबाइल से इस नंबर पर मिस्ड कॉल देकर बैलेंस जांचा जाता है।',
+      caveat:
+        '8886610360 केवल Saving Account balance enquiry मिस्ड कॉल के लिए है — इस पर कोई SMS keyword नहीं भेजना होता, और mini statement के भाषा-वार नंबर अलग हैं। सामान्य सहायता के लिए टोल-फ्री 18001030 पर संपर्क करें।',
+      missedCallTitle: '8886610360 Canara Missed Call Number — केनरा बैंक बैलेंस चेक',
+      missedCallDescription:
+        '8886610360 केनरा बैंक (Canara Bank) का Saving Account missed call balance check number है। रजिस्टर्ड मोबाइल से कॉल दें; SMS command नहीं, सहायता 18001030।',
+      extraFaqs: [
+        {
+          q: '8886610360 किस बैंक का नंबर है — क्या यह केनरा बैंक का असली बैलेंस चेक नंबर है?',
+          a: 'हाँ। canarabank.bank.in के Missed Call Banking पेज पर 8886610360 को Canara Bank Saving Account balance enquiry के लिए प्रकाशित किया गया है। यह केवल मिस्ड कॉल नंबर है और कभी OTP, PIN या पासवर्ड नहीं मांगता।',
+        },
+        {
+          q: 'केनरा बैंक का बैलेंस कैसे चेक करें?',
+          a: 'केनरा बैंक (Canara Bank) Saving Account का बैलेंस जांचने के लिए खाते में रजिस्टर्ड मोबाइल से 8886610360 पर मिस्ड कॉल दें। कॉल से जवाब न आए तो टोल-फ्री हेल्पलाइन 18001030 या canarabank.bank.in से सहायता लें।',
+        },
+      ],
+    },
   },
   {
     slug: 'ubi',
@@ -234,6 +268,22 @@ const bankData: BankInput[] = [
     notes: 'Official site migrated to bankofmaharashtra.bank.in. Old domain bankofmaharashtra.in still resolves. Mini statement: 7287888886 (per official contact-us page).',
     verificationSource: "https://bankofmaharashtra.bank.in/contact-us (official .bank.in page, 'Balance Enquiry: 98333 35555' confirmed, 2026-07-20)",
     lastVerified: '2026-07-20',
+    searchGuidance: {
+      aliases: ['Maharashtra Bank', 'बैंक ऑफ महाराष्ट्र', 'बँक ऑफ महाराष्ट्र'],
+      channelSummary:
+        'Bank of Maharashtra (Maharashtra Bank / BoM — हिंदी: बैंक ऑफ महाराष्ट्र, मराठी: बँक ऑफ महाराष्ट्र) का आधिकारिक balance enquiry missed call नंबर 9833335555 है। खात्याशी जोडलेल्या (registered) मोबाइलवरून मिस्ड कॉल दिल्यावर SMS द्वारे बॅलन्स माहिती मिळते।',
+      caveat:
+        '9833335555 मिस्ड कॉल से बैलेंस जांच के लिए है — अलग SMS command भेजने की ज़रूरत नहीं। आधिकारिक वेबसाइट bankofmaharashtra.bank.in पर स्थानांतरित हो चुकी है; ग्राहक सेवा के लिए टोल-फ्री 1800-233-4526 उपलब्ध है।',
+      missedCallTitle: 'Bank of Maharashtra Missed Call Number 9833335555 | BoM SMS',
+      missedCallDescription:
+        'बँक ऑफ महाराष्ट्र बॅलन्स चेक नंबर / बैंक ऑफ महाराष्ट्र (Maharashtra Bank) missed call: 9833335555। रजिस्टर्ड मोबाइल से कॉल पर SMS बैलेंस; केयर 1800-233-4526।',
+      extraFaqs: [
+        {
+          q: 'बँक ऑफ महाराष्ट्र बॅलन्स चेक नंबर कोणता आहे? (Maharashtra Bank balance check)',
+          a: 'बँक ऑफ महाराष्ट्र (Bank of Maharashtra / BoM) साठी अधिकृत मिस्ड कॉल बॅलन्स चेक नंबर 9833335555 आहे। बँकेत नोंदणीकृत (registered) मोबाइल नंबरवरून 9833335555 वर मिस्ड कॉल द्या; सेवेनुसार SMS मध्ये खात्यातील शिल्लक (balance) कळते। मदतीसाठी टोल-फ्री 1800-233-4526 वर संपर्क साधा।',
+        },
+      ],
+    },
   },
   {
     slug: 'psb',
@@ -248,7 +298,22 @@ const bankData: BankInput[] = [
     notes: 'Official site migrated to punjabandsind.bank.in. The official homepage lists toll-free customer care 1800-419-8300 and balance enquiry missed-call number 7039035156.',
     verificationSource: "https://punjabandsind.bank.in/ (official .bank.in homepage: customer care 1800-419-8300 and 'For Balance Enquiry (By Missed Call) 7039035156' confirmed, 2026-08-08)",
     lastVerified: '2026-08-08',
-
+    searchGuidance: {
+      aliases: ['Punjab and Sind Bank', 'Punjab & Sind Bank', 'पंजाब एंड सिंध बैंक'],
+      channelSummary:
+        'Punjab and Sind Bank (Punjab & Sind Bank / पंजाब एंड सिंध बैंक / PSB) का आधिकारिक होमपेज punjabandsind.bank.in बैलेंस पूछताछ के लिए 7039035156 (By Missed Call) प्रकाशित करता है। रजिस्टर्ड मोबाइल से मिस्ड कॉल देने पर बैंक SMS में बैलेंस जानकारी भेजता है।',
+      caveat:
+        '7039035156 पर अलग SMS keyword भेजने की विधि आधिकारिक होमपेज पर प्रकाशित नहीं है — केवल मिस्ड कॉल दें। किसी सहायता या शिकायत के लिए टोल-फ्री कस्टमर केयर 1800-419-8300 का उपयोग करें।',
+      missedCallTitle: 'Punjab & Sind Bank Missed Call Number 7039035156 | PSB SMS',
+      missedCallDescription:
+        'Punjab and Sind Bank (पंजाब एंड सिंध बैंक / PSB) missed call balance check: 7039035156। Registered mobile से मिस्ड कॉल पर SMS में बैलेंस; केयर 1800-419-8300।',
+      extraFaqs: [
+        {
+          q: 'Punjab & Sind Bank balance check SMS के ज़रिए कैसे होता है?',
+          a: 'Punjab and Sind Bank (PSB) में बैलेंस SMS पाने के लिए अपने रजिस्टर्ड मोबाइल से 7039035156 पर मिस्ड कॉल दें। आधिकारिक साइट punjabandsind.bank.in इसे missed-call सेवा के रूप में सूचीबद्ध करती है और वहां कोई अलग SMS keyword प्रकाशित नहीं है।',
+        },
+      ],
+    },
   },
   {
     slug: 'iob',
@@ -695,6 +760,22 @@ const bankData: BankInput[] = [
     verified: true,
     verificationSource: "lemonn.co.in (missed call 8800688006) + airtel.in/blog (8800688006 for banking queries) + loansjagat.com (8800688006 confirmed, 2026-07-20)",
     lastVerified: '2026-07-20',
+    searchGuidance: {
+      aliases: ['Airtel Bank', 'Airtel Payments Bank', 'एयरटेल पेमेंट बैंक', 'एयरटेल पेमेंट्स बैंक'],
+      channelSummary:
+        'Airtel Payments Bank (Airtel Bank / एयरटेल पेमेंट बैंक) में बैलेंस चेक के लिए दर्ज मिस्ड कॉल नंबर 8800688006 है। खाते से जुड़े मोबाइल नंबर से कॉल करके बैलेंस की जानकारी जांचें — इस रिकॉर्ड में अलग SMS keyword दर्ज नहीं है।',
+      caveat:
+        'अधिकतर पेमेंट्स बैंक सेवाएं आधिकारिक Airtel Thanks ऐप और airtel.in/bank पर चलती हैं (airtelpayments.bank.in के हेल्प पेज डायनामिक/JS-rendered हैं)। कॉल से जवाब न मिले तो ग्राहक सेवा 1800-103-4400 या आधिकारिक ऐप का उपयोग करें।',
+      missedCallTitle: 'Airtel Payments Bank Missed Call Number 8800688006 | SMS',
+      missedCallDescription:
+        'एयरटेल पेमेंट बैंक (Airtel Payments Bank / Airtel Bank) missed call balance check number 8800688006। रजिस्टर्ड मोबाइल से कॉल दें; केयर 1800-103-4400।',
+      extraFaqs: [
+        {
+          q: 'एयरटेल पेमेंट बैंक बैलेंस चेक नंबर मिस्ड कॉल क्या है?',
+          a: 'Airtel Payments Bank (Airtel Bank / एयरटेल पेमेंट बैंक) के लिए दर्ज मिस्ड कॉल बैलेंस चेक नंबर 8800688006 है। अपने खाते से रजिस्टर्ड मोबाइल नंबर से कॉल करें; यदि सेवा में बदलाव हो तो airtel.in/bank या हेल्पलाइन 1800-103-4400 से पुष्टि करें।',
+        },
+      ],
+    },
   },
   {
     slug: 'jio-payments',
@@ -1107,6 +1188,22 @@ const bankData: BankInput[] = [
     },
     verificationSource: 'https://upgb.bank.in/ (official page carries missedCall + customerCare; audit 2026-09-18 section 2) | audit: docs/audits/bank-number-authenticity-2026-09-18.md',
     lastVerified: '2026-09-18',
+    searchGuidance: {
+      aliases: ['UP Gramin Bank', 'उत्तर प्रदेश ग्रामीण बैंक', 'Uttar Pradesh Gramin Bank'],
+      channelSummary:
+        'Uttar Pradesh Gramin Bank (UP Gramin Bank / UPGB) में 9986454440 एक dedicated missed-call balance enquiry नंबर है। खाते से जुड़े घरेलू मोबाइल से कॉल करने पर पहली ring के बाद कॉल कटती है और बैंक SMS में बैलेंस भेजता है — इस नंबर पर कोई SMS keyword नहीं भेजना होता।',
+      caveat:
+        'केवल resident SB, CA, OD और CC खातों के घरेलू (Indian) मोबाइल पर लागू; 1 मई 2025 में Baroda UP Bank, Prathama UP Gramin Bank और Aryavart Bank के विलय के बाद यही UPGB नंबर मान्य है। सामान्य सहायता के लिए टोल-फ्री 1800-180-0225 है।',
+      missedCallTitle: 'UP Gramin Bank (UPGB) Missed Call Balance Check 9986454440',
+      missedCallDescription:
+        'Uttar Pradesh Gramin Bank (UP Gramin Bank / UPGB) missed call balance enquiry: 9986454440। रजिस्टर्ड घरेलू मोबाइल से कॉल पर बैलेंस SMS (SMS command नहीं)।',
+      extraFaqs: [
+        {
+          q: 'UP Gramin Bank balance check SMS से कैसे करें — क्या 9986454440 पर SMS भेजना है?',
+          a: 'नहीं। UPGB की आधिकारिक वेबसाइट upgb.bank.in के अनुसार 9986454440 पर कोई SMS command नहीं भेजनी है — अपने रजिस्टर्ड घरेलू मोबाइल से 9986454440 पर सिर्फ़ मिस्ड कॉल दें, जिसके बाद बैंक खुद SMS में खाते के अंतिम 4 अंक और बैलेंस भेजता है।',
+        },
+      ],
+    },
   },
   {
     slug: 'uttarakhand-gramin',

@@ -4,7 +4,7 @@ import { getUpGraminBalanceGuide } from '../src/data/up-gramin-balance-guide';
 import { getBankPageGuide } from '../src/data/bank-page-guides';
 
 const bank = banks.find(b => b.slug === 'up-gramin')!;
-const description = `UPGB (उत्तर प्रदेश ग्रामीण बैंक) बैलेंस चेक नंबर ${bank.missedCall}। रजिस्टर्ड घरेलू मोबाइल से मिस्ड कॉल के बाद बैलेंस SMS की जानकारी।`;
+const description = `UP Gramin Bank (UPGB) balance enquiry missed call: ${bank.missedCall}। उत्तर प्रदेश ग्रामीण बैंक में घरेलू मोबाइल से कॉल पर SMS बैलेंस (SMS command नहीं)।`;
 test.use({ localOnlyNetwork: true });
 test.beforeEach(async ({ page }) => {
   await page.goto('/bank/up-gramin/', { waitUntil: 'domcontentloaded' });

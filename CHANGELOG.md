@@ -2,6 +2,17 @@
 
 All notable changes to this repository are recorded here, newest first.
 
+## [2026-12-24]
+
+### Wave 13 real-GSC-query content & CTR upgrade (top 5 high-impression, low-CTR banks)
+- **Bank-specific `searchGuidance` in `src/data/banks.ts` (zero invented numbers/SMS syntax/URLs; 75/75 `verified: true` & `src/data/index-policy.mjs` untouched)**:
+  - `up-gramin`: added `UP Gramin Bank` / `UPGB` / `उत्तर प्रदेश ग्रामीण बैंक` aliases, explicit missed-call vs SMS-reply (no SMS command) guidance and domestic-mobile/merger caveat; updated `/bank/up-gramin/` description (`src/data/bank-page-guides.ts`) and `/missed-call/up-gramin/` title & description.
+  - `psb`: aligned `/bank/psb/` title to `Punjab and Sind Bank Balance Check Number 7039035156 | PSB` (matching the 3,224-impr `punjab and sind` query) with Hindi + `Punjab & Sind Bank` + SMS-reply distinction in description, `searchGuidance`, FAQ, and `/missed-call/psb/`.
+  - `canara`: frontloaded verified Saving Account number `8886610360` + Hindi query in `/bank/canara/` title (`8886610360 केनरा बैंक बैलेंस चेक नंबर | Canara Missed Call`), updated description (`src/data/canara-balance-guide.ts`), added reverse-lookup & balance-check FAQs, and updated `/missed-call/canara/` title/description.
+  - `maharashtra`: added Marathi (`बँक ऑफ महाराष्ट्र बॅलन्स चेक नंबर`), Hindi (`बैंक ऑफ महाराष्ट्र`), and `Maharashtra Bank` / `BoM` coverage across `/bank/maharashtra/`, `/missed-call/maharashtra/`, `searchGuidance`, and Marathi/Hindi FAQ.
+  - `airtel-payments`: updated `/bank/airtel-payments/` title to `Airtel Bank Balance Check Number 8800688006 | Missed Call`, added `एयरटेल पेमेंट बैंक` Hindi phrasing, no-SMS-command disclosure, and Airtel Thanks / `airtel.in/bank` caveat across `/bank/airtel-payments/` and `/missed-call/airtel-payments/`.
+- **Templates & pinned test contracts (`src/pages/bank/[slug].astro`, `src/pages/missed-call/[slug].astro`, `tests/bank-pages.spec.ts`, `tests/up-gramin-bank-repair.spec.ts`)**: rendered `searchGuidance` only for banks that define it (no global template cloning), wired `aliases` into `BankOrCreditUnion.alternateName`, and aligned pinned CTR metadata tests.
+
 ## [2026-12-14]
 
 ### Wave 12 live `.bank.in` verification — 75/75 (100%) verified directory & critical wrong-number fixes
