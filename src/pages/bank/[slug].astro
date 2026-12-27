@@ -377,8 +377,16 @@ const seoOverrides: Partial<Record<string, { title: string; description?: string
   'central-bank': {
     title: `सेंट्रल बैंक बैलेंस चेक नंबर ${bank.missedCall} | Missed Call`,
   },
+  // 28d GSC pull (Wave 14): 'madhya pradesh gramin bank balance check number'
+  // (597 impr, 2.3% CTR, pos 3.5) + 'madhya pradesh gramin bank balance check'
+  // (498, 2.6%, pos 2.5) lead the cluster ahead of 'mpgb balance check' (427),
+  // 'mpgb balance check number' (272), 'mp gramin bank balance check number'
+  // (250), and 'मध्य प्रदेश ग्रामीण बैंक बैलेंस चेक नंबर' (220). Full bank name
+  // leads the title with the verified number + MPGB tail; description covers
+  // Hindi query, MP Gramin Bank alias, missed-call vs no-SMS-code & mpgb.bank.in.
   'mp-gramin': {
-    title: `MPGB Balance Check Number ${bank.missedCall} | Missed Call`,
+    title: `Madhya Pradesh Gramin Bank Balance Check ${bank.missedCall} | MPGB`,
+    description: `मध्य प्रदेश ग्रामीण बैंक बैलेंस चेक नंबर (MP Gramin Bank / MPGB): ${bank.missedCall}। रजिस्टर्ड मोबाइल से मिस्ड कॉल दें (SMS कोड नहीं); ऐप व सेवा mpgb.bank.in पर।`,
   },
   'indian-bank': {
     title: `Indian Bank Balance Check Number ${bank.missedCall}`,

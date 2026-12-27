@@ -1102,10 +1102,35 @@ const bankData: BankInput[] = [
     balanceMode: 'missed-call',
     customerCare: '8010968293',
     website: 'https://mpgb.bank.in',
-    notes: 'Official MPGB site labels 8010968293 as its missed-call facility.',
+    notes: 'आधिकारिक mpgb.bank.in होमपेज 8010968293 को MPGB (मध्य प्रदेश ग्रामीण बैंक) की missed-call facility के रूप में सूचीबद्ध करता है; अलग SMS कोड दर्ज नहीं है।',
     verified: true,
     verificationSource: "https://mpgb.bank.in/ (official homepage: 'MISSED CALL FACILITY HAS BEEN LAUNCHED..(Dial 8010968293)', verified 2026-08-04)",
     lastVerified: '2026-08-04',
+    searchGuidance: {
+      aliases: [
+        'Madhya Pradesh Gramin Bank',
+        'MP Gramin Bank',
+        'मध्य प्रदेश ग्रामीण बैंक',
+        'एमपी ग्रामीण बैंक',
+      ],
+      channelSummary:
+        'Madhya Pradesh Gramin Bank (MP Gramin Bank / MPGB — मध्य प्रदेश ग्रामीण बैंक) में मिस्ड कॉल से बैलेंस चेक सुविधा उपलब्ध है: आधिकारिक mpgb.bank.in होमपेज 8010968293 को missed-call facility के रूप में प्रकाशित करता है। अपने बैंक खाते में रजिस्टर्ड मोबाइल से 8010968293 पर मिस्ड कॉल दें — सेवा सक्रिय होने पर बैंक SMS के ज़रिए बैलेंस जानकारी भेज सकता है।',
+      caveat:
+        '8010968293 मिस्ड कॉल सुविधा के लिए सत्यापित है — हमारे रिकॉर्ड में कोई अलग SMS keyword/shortcode दर्ज नहीं है, इसलिए अनुमानित SMS कमांड न भेजें। मोबाइल ऐप, ऑनलाइन बैंकिंग या अतिरिक्त सहायता विकल्पों की पुष्टि सीधे आधिकारिक वेबसाइट mpgb.bank.in या अपनी MPGB शाखा से करें।',
+      missedCallTitle: 'MPGB Missed Call Balance Check 8010968293 | MP Gramin Bank',
+      missedCallDescription:
+        'मध्य प्रदेश ग्रामीण बैंक (MP Gramin Bank / MPGB) missed call balance check number 8010968293। रजिस्टर्ड मोबाइल से कॉल दें; SMS कोड नहीं, mpgb.bank.in देखें।',
+      extraFaqs: [
+        {
+          q: 'मध्य प्रदेश ग्रामीण बैंक बैलेंस चेक नंबर (MPGB / MP Gramin Bank balance check no) क्या है?',
+          a: 'Madhya Pradesh Gramin Bank (MP Gramin Bank / MPGB — मध्य प्रदेश ग्रामीण बैंक) का सत्यापित missed-call balance check number 8010968293 है। आधिकारिक mpgb.bank.in होमपेज इसे बैंक की missed-call facility के रूप में सूचीबद्ध करता है — खाते में रजिस्टर्ड मोबाइल से 8010968293 पर मिस्ड कॉल दें।',
+        },
+        {
+          q: 'MPGB balance check के लिए missed call, SMS या मोबाइल ऐप — क्या उपलब्ध है?',
+          a: 'हमारे सत्यापित रिकॉर्ड के अनुसार MPGB में 8010968293 पर मिस्ड कॉल बैलेंस सुविधा समर्थित है (कॉल करने पर सेवा सक्रिय होने पर रजिस्टर्ड मोबाइल पर बैलेंस SMS आ सकता है)। इस रिकॉर्ड में कोई अलग SMS keyword या शॉर्टकोड दर्ज नहीं है, इसलिए 8010968293 पर अनुमानित SMS न भेजें। मोबाइल ऐप या इंटरनेट बैंकिंग की उपलब्धता आधिकारिक वेबसाइट mpgb.bank.in या अपनी शाखा से जांचें।',
+        },
+      ],
+    },
   },
   {
     slug: 'maharashtra-gramin',

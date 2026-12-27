@@ -21,7 +21,7 @@ const ctrTitles: Record<string, string> = {
   psb: 'Punjab and Sind Bank Balance Check Number 7039035156 | PSB',
   iob: 'Indian Overseas Bank Balance Check Number 9210622122',
   'central-bank': 'सेंट्रल बैंक बैलेंस चेक नंबर 9555244442 | Missed Call',
-  'mp-gramin': 'MPGB Balance Check Number 8010968293 | Missed Call',
+  'mp-gramin': 'Madhya Pradesh Gramin Bank Balance Check 8010968293 | MPGB',
   'indian-bank': 'Indian Bank Balance Check Number 7827170170',
   canara: '8886610360 केनरा बैंक बैलेंस चेक नंबर | Canara Missed Call',
   indusind: 'IndusInd Bank Balance Check Number 18002741000 — Toll Free',

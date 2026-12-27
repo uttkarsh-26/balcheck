@@ -2,6 +2,14 @@
 
 All notable changes to this repository are recorded here, newest first.
 
+## [2026-12-27]
+
+### Wave 14 real-GSC-query upgrade (`mp-gramin` — Madhya Pradesh Gramin Bank)
+- **Bank record & `searchGuidance` (`src/data/banks.ts`, ONLY `mp-gramin` touched; zero invented numbers/SMS syntax/URLs; 75/75 `verified: true` & `src/data/index-policy.mjs` untouched)**:
+  - Upgraded `mp-gramin` `notes` and added `searchGuidance` (`Madhya Pradesh Gramin Bank`, `MP Gramin Bank`, `मध्य प्रदेश ग्रामीण बैंक`, `एमपी ग्रामीण बैंक` aliases; missed-call `8010968293` vs no-SMS-command vs app/portal `mpgb.bank.in` channel guidance & caveat; targeted Hindi/English FAQs) so both `/bank/mp-gramin/` and `/missed-call/mp-gramin/` cleanly answer the top 28d GSC queries.
+- **Metadata & pinned contract (`src/pages/bank/[slug].astro`, `tests/bank-pages.spec.ts`)**:
+  - Updated `/bank/mp-gramin/` title to `Madhya Pradesh Gramin Bank Balance Check 8010968293 | MPGB` and added an explicit Hindi/English meta description (`<= 155` chars); added non-truncated `/missed-call/mp-gramin/` title (`MPGB Missed Call Balance Check 8010968293 | MP Gramin Bank`) and description (`156` chars) via `searchGuidance`.
+
 ## [2026-12-24]
 
 ### Wave 13 real-GSC-query content & CTR upgrade (top 5 high-impression, low-CTR banks)
