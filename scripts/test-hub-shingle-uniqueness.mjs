@@ -151,6 +151,43 @@ checkGroup(
   0.20,
 );
 
+// 4c. Cross-route anti-spam gate: every /balance-enquiry/<slug>/ body vs its /bank/<slug>/ body
+const enquiryDirs = readdirSync(join(DIST_DIR, 'balance-enquiry')).filter((d) =>
+  statSync(join(DIST_DIR, 'balance-enquiry', d)).isDirectory(),
+);
+assert.equal(
+  enquiryDirs.length,
+  bankDirs.length,
+  `expected ${bankDirs.length} /balance-enquiry/* pages to match /bank/*, found ${enquiryDirs.length}`,
+);
+let crossMax = 0;
+let crossMaxPair = '';
+const crossViolations = [];
+for (const slug of bankDirs) {
+  const readShingles = (family) =>
+    shingles8(
+      tokenize(
+        extractMainVisibleText(readFileSync(join(DIST_DIR, family, slug, 'index.html'), 'utf8')),
+      ),
+    );
+  const score = jaccard(readShingles('balance-enquiry'), readShingles('bank'));
+  if (score > crossMax) {
+    crossMax = score;
+    crossMaxPair = `/balance-enquiry/${slug}/ <-> /bank/${slug}/`;
+  }
+  if (score > 0.18) {
+    crossViolations.push(`${score.toFixed(4)}  /balance-enquiry/${slug}/ <-> /bank/${slug}/`);
+  }
+}
+assert.equal(
+  crossViolations.length,
+  0,
+  `Cross-route /balance-enquiry/* <-> /bank/*: ${crossViolations.length} pair(s) exceeded 0.18:\n${crossViolations.slice(0, 10).join('\n')}`,
+);
+console.log(
+  `PASS Cross-route /balance-enquiry/* <-> /bank/* (${bankDirs.length} pairs): max=${crossMax.toFixed(4)} <= 0.18 (${crossMaxPair})`,
+);
+
 // 4b. Wave 10: all 7 /banks/<category>/ pages (deepened from 159-499w, pairwise max 0.3874)
 const categoryDirs = readdirSync(join(DIST_DIR, 'banks')).filter((d) =>
   statSync(join(DIST_DIR, 'banks', d)).isDirectory(),

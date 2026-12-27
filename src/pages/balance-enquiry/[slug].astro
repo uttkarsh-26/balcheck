@@ -48,7 +48,7 @@ const description = composeDescription(
     : `${bank.nameHindi} (${bank.name}) का दर्ज नंबर ${bank.missedCall} (अपुष्ट / unconfirmed)। उपयोग से पहले बैंक की वेबसाइट या customer care से पुष्टि करें।`,
 );
 
-const faqs = balanceGuide?.faqs ?? verifiedGuide?.faqs ?? [
+const faqs = balanceGuide?.enquiryFaqs ?? balanceGuide?.faqs ?? verifiedGuide?.faqs ?? [
   {
     q: `${bank.shortName} balance enquiry number क्या है?`,
     a: hasVerifiedBalance
